@@ -5,6 +5,8 @@ or
 
     Image.asxh?3
 
+Such that the final reference might look like this `<img src="Image.ashx?3" alt='logo'>`
+
 Using the `File.ashx` handler to fetch large files is fast and efficient because the file is streamed from the storage asynchronously and is not loaded into memory to do so.
 
 Using the `Image.ashx` handler gives you some additional features such as resizing, rotating, and caching (such transformations).  To rotate an image simply pass `rotate` with the number of degrees.  To resize an image, simply pass `height` and `width` parameters or `maxheight` and `maxwidth`.  Using the later will maintain the aspect ratio while using the former will force the image into the provided dimensions.
