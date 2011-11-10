@@ -11,6 +11,7 @@ Using the `Image.ashx` handler gives you some additional features such as resizi
 
     # rotate
     Image.ashx?735A97A3-7A9A-4D3F-BE86-B3874E85E141&rotate=45
+
     # resize
     Image.asxh?3&height=200&width=300
 
