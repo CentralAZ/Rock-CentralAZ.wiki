@@ -5,7 +5,7 @@ or
 
     Image.asxh?3
 
-Such that the final reference might look like this `<img src="Image.ashx?3" alt='logo'>`
+The final reference might look like this `<img src="Image.ashx?3" alt='logo'>`
 
 Using the `File.ashx` handler to fetch large files is fast and efficient because the file is streamed from the storage asynchronously and is not loaded into memory to do so.
 
