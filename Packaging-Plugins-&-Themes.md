@@ -2,7 +2,7 @@ For now, you can package your theme or plugin using the [NuGet Package Explorer]
 
 ## Packaging a Theme
 
-1. Start the explorer (NPE) and select 'Create a new package'.
+1. Start the NuGet Package Explorer(NPE) and select 'Create a new package'.
 2. Edit the Metadata and fill out
  * the permanent **Id** for your package
  * **Version** (please use [Semantic Versioning](http://semver.org/))
@@ -26,4 +26,4 @@ A plugin is simply a collection of one or more blocks with corresponding image, 
 
 > We're working on a convention that will provide you (the plugin developer) a mechanism to automatically execute your SQL on install and upgrade, but we're just not ready yet.
 
-As it turns out, creating a data-less Plugin package is nearly identical to creating Rock Theme.  The only real difference is the _Icon Url_ would be a graphic representing your plugin (of course!) and instead of a _Themes_ folder you will create a _Plugins_ folder under the content folder from step 3 above.  Under the Plugins folder you will create a custom folder to hold your blocks, assets, etc.
+As it turns out, creating a data-less Plugin package is nearly identical to creating a Rock Theme.  The only real difference is the _Icon Url_ would be a graphic representing your plugin (of course!) and instead of a _Themes_ folder you will create a _Plugins_ folder under the content folder from step 3 above.  Under the Plugins folder you will create a custom folder to hold your blocks, assets, etc.
