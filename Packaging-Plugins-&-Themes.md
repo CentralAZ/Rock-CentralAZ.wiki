@@ -16,3 +16,5 @@ For now, you can package your theme or plugin (a collection of one or more block
 4. Save the Metadata (.nuspec) and the package (.nupkg) files
 5. Publish the theme package file at [quarry.rockchms.com](http://quarry.rockchms.com)
 
+> NOTE: If you create a new version of your package that you intend on publishing, 
+you MUST increment the version number as specified in the [Semantic Versioning](http://semver.org/) standard.
