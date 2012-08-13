@@ -1,4 +1,4 @@
-For now, you can package your theme or plugin using the [NuGet Package Explorer](http://npe.codeplex.com/downloads/get/clickOnce/NuGetPackageExplorer.application).
+For now, you can package your theme or plugin using the [NuGet Package Explorer](http://nuget.codeplex.com/downloads/get/clickOnce/NuGetPackageExplorer.application).
 
 ## Packaging a Theme
 
