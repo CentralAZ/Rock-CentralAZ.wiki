@@ -88,7 +88,7 @@ The link to such a wide image should itself be a 765 pixel-wide thumbnail of the
 When including a large image, do it as a 765 pixels wide image linking to the high-resolution version.
 Images narrower than 765 pixels should be included with their natural width and should not be enlarged.
 
-Images should be checked into [github](git@github.com:SparkDevNetwork/Rock-ChMS.wiki.git), in 
+Images should be checked into the [Rock-ChMS github wiki](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/_access), in 
 a subdirectory of the Attachments directory that has the same name as the topic's markdown file.
 If the image exists in small and large versions, the small one should be named the same as the full resolution, but prefixed with "s_".
 
