@@ -169,4 +169,4 @@ In the right sidebar of each topic, you will find a link to the document on Gith
 
 # References
 
-At the time of this writing, much of the structure for this site was adapted from the [[Orchard Documentation project|http://docs.orchardproject.net/]] and from [[Gollum|http://github.com/github/gollum]].
+At the time of this writing, much of the structure and ideas for this wiki was adopted from the [[Orchard Documentation project|http://docs.orchardproject.net/]] and from [[Gollum|http://github.com/github/gollum]].
