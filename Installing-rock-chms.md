@@ -1,0 +1,35 @@
+These are instructions meant for _developers_ to setup Rock-ChMS in their local dev environment.  You'll also need to make sure you've met the [[requirements|Rock-Requirements]].
+
+# Step 1
+Clone the [[Rock-ChMS|https://github.com/SparkDevNetwork/Rock-ChMS]] repo. 
+
+# Step 2
+Create an empty "RockChMS" database on your local system with a default user (owner) of "RockUser". When you run  "Update-Database" (described below), the EF framework will create all the needed tables and data.
+
+# Step 3
+If it does not exist, create an empty web.connectionString.config file under your RockWeb project. Add a `connectionStrings` section for a RockContext with the password you created in step 2:
+
+```xml
+    <connectionStrings>
+        <add name="RockContext" connectionString="Data Source=localhost; Initial Catalog=RockChMS;
+            User Id=RockUser; password=<PASSWORD>; MultipleActiveResultSets=true"
+            providerName="System.Data.SqlClient" />
+    </connectionStrings>
+```
+
+> Replace `<PASSWORD>` with the one you created in the Database step above.
+
+# Step 4
+Start Visual Studio and open the Package Manager Console window and run "Update-Database" (you can pass the –Verbose flag if you wish) as shown below. _Make sure your Default project is set to Rock as shown here in this screenshot._
+
+[[Attachments/Installing-rock-chms/s_PackageManagerConsole.png]]
+
+Once you do this, your RockChMS database will have all the required 
+tables and initial seed data required to be able to run Rock as the 
+Administrator user.
+
+# Step 5
+Press F5 to launch Rock in Debug mode and then login to rock using the 
+default administrator login (Admin) and password (Admin).
+
+> Eventually, if you want to contribute code to the core, please follow our simple [[Coding Standards]].
