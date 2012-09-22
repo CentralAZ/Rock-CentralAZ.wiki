@@ -14,7 +14,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Installing Rock ChMS]]
 * [[Building Your First Custom Block|Building-your-first-custom-block]]
 * [[Creating a Theme]]
-* [[Naming Conventions]]
+* [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
 
 ### Additional Essentials - Rock Dev 102
 * Blocks
