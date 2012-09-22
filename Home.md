@@ -2,7 +2,7 @@
 
 > For now, you'll mostly want to start over on the http://sparkdevnetwork.github.com/Rock-ChMS/ page.  There you'll find some kick-start documentation and the more advanced Developer Handbook.  This is all still in flux but we've decided to move everything here for easier editing.
 
-In the spirit of Rock, this documentation is community driven. You're encouraged to get involved by contributing to the documentation.  Having said that, we have some [[Rock Wiki Guidelines]] we'd like you to follow and we also want to keep the site very organized.  Please add your new topics here and our documentation masters will put them into the table of contents.
+In the spirit of Rock, this documentation is community driven. You're encouraged to get involved by contributing to the documentation.  Having said that, we have some [[Rock Wiki Guidelines]] we'd like you to follow and we also want to keep the site very organized. Go ahead and edit existing pages as needed, but please add your _new, proposed_ topics to the [[proposed topics page]] and our documentation masters will review and put them into the table of contents.
 
 ## Table of Contents
 
