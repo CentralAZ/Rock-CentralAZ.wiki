@@ -6,6 +6,9 @@ This project contains the entity framework (EF) models, repository, services, mi
 
 >Most core and custom entities will inherit from the ```ModelWithAttributes``` class, however some classes will inherit from ```Model``` (such as ```Attribute```, ```AtrributeQualifier```, ```FieldType```, etc.).
 
+[[Attachments/Rock-(Framework)-Project/model-layers.png]]
+
+
 **Service Classes** - These classes (such as ```LocationService.cs```) inherit from the ```Service``` class and represent the proper way to interact (retrieve/save) with the corresponding entities which are persisted in the repository.
 
 ```csharp
@@ -18,7 +21,7 @@ locationService.Save();
 
 Corresponding partial classes (such as ```LocationService.partial.cs```) would hold the non-auto generated "business logic" and convenience methods for the entity.
 
-**Dto Classes** - These Data Transfer Objects (such as ```LocationDto.cs```) represent the light-weight, disconnected (from the repository) objects that are suitable for transmission across the wire.  They implement the IDto interface.
+**Dto Classes** - These Data Transfer Objects (such as ```LocationDto.cs```) represent the light-weight, disconnected (from the repository) objects that are suitable for transmission across the wire.  They implement the ```IDto``` interface.
 
 ##Cms Entities
 
