@@ -37,7 +37,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 ### Internal Overview for Rock Core Developers
 * Solution Structure
  * [[Rock (Framework) Project]]
- * RockWeb Project
+ * [[RockWeb Project]]
  * Rock.Rest
  * Rock.Test
  * Other Projects
