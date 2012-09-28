@@ -1,5 +1,5 @@
-The Rock documentation is built in [Markdown](http://daringfireball.net/projects/markdown/).
-We use a few simple conventions to ensure a homogeneous style throughout the full set of documents.
+This Rock documentation is built in [Markdown](http://daringfireball.net/projects/markdown/).
+We use a few simple conventions to ensure a homogeneous style throughout the full set of documents.  Read more about [Gollum](http://github.com/github/gollum#readme) to learn more about the power of this Github Wiki.
 
 # Page Name And Title
 
