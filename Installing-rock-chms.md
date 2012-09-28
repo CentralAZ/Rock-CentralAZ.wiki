@@ -4,7 +4,7 @@ These are instructions meant for _developers_ to setup Rock-ChMS in their local 
 Clone the [[Rock-ChMS|https://github.com/SparkDevNetwork/Rock-ChMS]] repo. 
 
 # Step 2
-Create an empty "RockChMS" database on your local system with a default user (owner) of "RockUser". When you run  "Update-Database" (described below), the EF framework will create all the needed tables and data.
+Create an empty "RockChMS" database on your local system with a default user (owner) of "RockUser". When you run ```Update-Database``` (described below), the EF framework will create all the needed tables and data.
 
 # Step 3
 If it does not exist, create an empty web.connectionString.config file under your RockWeb project. Add a `connectionStrings` section for a RockContext with the password you created in step 2:
@@ -20,13 +20,16 @@ If it does not exist, create an empty web.connectionString.config file under you
 > Replace `<PASSWORD>` with the one you created in the Database step above.
 
 # Step 4
-Start Visual Studio and open the Package Manager Console window and run "Update-Database" (you can pass the –Verbose flag if you wish) as shown below. _Make sure your Default project is set to Rock as shown here in this screenshot._
+Start Visual Studio and open the Package Manager Console window and run ```Update-Database``` (you can pass the ``–Verbose`` flag if you wish) as shown below. _Make sure your Default project is set to Rock as shown here in this screenshot._
 
 [[Attachments/Installing-rock-chms/s_PackageManagerConsole.png]]
 
 Once you do this, your RockChMS database will have all the required 
 tables and initial seed data required to be able to run Rock as the 
 Administrator user.
+
+## Pulling Rock Updates
+> In the event that you pull down the lastest "**develop**" branch of Rock, you will probably need to run the ```Update-Database``` command again.  This is needed in order to synchronize your development database with the changes that have been made to the core project.
 
 # Step 5
 Press F5 to launch Rock in Debug mode and then login to rock using the 

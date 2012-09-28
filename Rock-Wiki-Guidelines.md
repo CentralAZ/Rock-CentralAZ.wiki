@@ -3,8 +3,7 @@ We use a few simple conventions to ensure a homogeneous style throughout the ful
 
 # Page Name And Title
 
-Each page should not specify its own title as part of the content itself, but its file name should be the document title, with spaces replaced by dashes (-).
-The title will be added by the site dynamically, based on the file name.
+The title of each page will be added by the site dynamically, based on the file name; therefore it should **not** be written in the content itself.  The file name should be the document title, with spaces replaced by dashes (-).  Also, do not use any special characters in the title because they are generally not allowed in file names.
 
 # Structure
 
@@ -22,7 +21,7 @@ Headers should use capital letters to begin each word (see [capitalization][capi
 Subsections should be one level deeper than their parent section.
 
 Do use explicitly named anchors when building links to a specific section of the document.
-Anchors are automatically created for all headers from their title by removing spaces.
+Anchors are automatically created for all headers from their title by removing spaces ([bug #380](https://github.com/github/gollum/issues/380)).
 Anchors can be linked to using the following syntax:
 
     [How To Build Awesome Documentation][link1]
@@ -33,7 +32,7 @@ If the anchor is in another document, use the file name and the anchor name like
     [Follow this link to learn how to build awesome documentation][link1]
     [link1]: name-of-the-linked-document#HowToBuildAwesomeDocumentation
 
-Please note that anchor names are case-sensitive.
+>Please note that anchor names are case-sensitive.
 
 The text within a section should be structured in short paragraphs. Don't forget to include an empty line in wiki markup between paragraphs.
 
@@ -41,7 +40,7 @@ The text within a section should be structured in short paragraphs. Don't forget
 
 Topics should use standard [Markdown](http://daringfireball.net/projects/markdown/) and should avoid inline HTML, including styles.
 
-## Bolding And Italics
+## Bold And Italics
 
 Do not use header styles for emphasis.
 
@@ -69,6 +68,16 @@ Try to break code lines so that the code blocks do not have horizontal scroll ba
         {
         }
     }
+    ```
+```
+
+or
+
+```aspx-cs
+    ```aspx-cs
+    <%@ Control Language="C#" ClassName="HelloWorld"  Inherits="Rock.Web.UI.Block"%>
+
+    <h2>Hello World</h2>
     ```
 ```
 
@@ -159,12 +168,6 @@ For details of table syntax see [Markdown Extra Tables Reference](http://michelf
 # Contributing Documentation
 
 The RockChMS documentation is managed as Markdown files in [a Git-powered wiki hosted on Github](https://github.com/SparkDevNetwork/Rock-ChMS/wiki).
-
-## Making Edits On Existing Topics
-
-In the right sidebar of each topic, you will find a link to the document on Github.
-
-![The Edit Button](../Attachments/rock-wiki-guidelines/TheEditButton.png)
 
 
 # References
