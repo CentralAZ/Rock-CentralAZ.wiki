@@ -17,7 +17,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
 
 ### Additional Essentials - Rock Dev 102
-* [Blocks]
+* [[Blocks]]
  * Block Properties
  * Relative Paths
  * Adding to document.head
