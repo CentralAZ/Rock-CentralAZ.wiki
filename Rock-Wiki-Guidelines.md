@@ -3,7 +3,7 @@ We use a few simple conventions to ensure a homogeneous style throughout the ful
 
 # Page Name And Title
 
-The title of each page will be added by the site dynamically, based on the file name; therefore it should **not** be written in the content itself.  The file name should be the document title, with spaces replaced by dashes (-).  Also, do not use any special characters in the title because they are generally not allowed in file names.
+The title of each page will be added by the site dynamically, based on the file name; therefore it should **not** be written in the content itself.  The file name should be the document title, with spaces replaced by dashes (-).  Also, do not use any special characters in the title because they are generally not allowed in file names.  Page files names must also be globally unique.
 
 # Structure
 
