@@ -24,6 +24,6 @@ you MUST increment the version number as specified in the [Semantic Versioning](
 
 A plugin is simply a collection of one or more blocks with corresponding image, css, and JavaScript assets.  There are two types of Plugins: one that has "data" (_think SQL_) associated with it and the other which does not.  Data-less plugins can be shared today using Rock's Plugin Manager however plugins which need some persisted SQL data are not quite ready for use with Rock's Plugin Manager.
 
-> We're working on a convention that will provide you (the plugin developer) a mechanism to automatically execute your SQL on install and upgrade, but we're just not ready yet.
+> We're working on a convention that will provide you (the plugin developer) a mechanism to automatically execute your SQL on install and upgrade, but we're just not ready yet.  The convention will be to include a "Migrations" folder with a `<version>` subfolder for each version of the plugin.  Example `Migrations\1.0.0\up.sql` and `Migrations\1.0.0\down.sql` Where the `up.sql` will be called when upgrading to that version and the `down.sql` will be called when removing that version.
 
 As it turns out, creating a data-less Plugin package is nearly identical to creating a Rock Theme.  The only real difference is the _Icon Url_ would be a graphic representing your plugin (of course!) and instead of a _Themes_ folder you will create a _Plugins_ folder under the content folder from step 3 above.  Under the Plugins folder you will create a custom folder to hold your blocks, assets, etc.
