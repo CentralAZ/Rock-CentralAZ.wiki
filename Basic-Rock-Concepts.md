@@ -6,7 +6,7 @@ When combined, Layouts and Blocks allow you to compose a powerful application. I
 
 # Blocks
 
-Blocks are usually small pieces of HTML and code (your custom ASP.NET User Controls) and are the fundamental, functional "building blocks" that make up your Plugin, widget, application or whatever you want to call it. They can include anything you want but they must inherit from the Rock.Web.UI.Block class as shown in the following example which is using a Code Behind file.
+Blocks are usually small pieces of HTML and code (your custom ASP.NET User Controls) and are the fundamental, functional "building blocks" that make up your Plugin, widget, application or whatever you want to call it. They can include anything you want but they must inherit from the `Rock.Web.UI.Block` class as shown in the following example which is using a Code Behind file.
 
 _An example Block (ExampleTimeBlock.ascx):_
 ```aspx-cs
