@@ -181,7 +181,7 @@ which would generate a diagram like this:
   server->client: OK
 }}}
 
-Instead of `napkin` you can also use `vs2101`.  Additional documentation on the capabilities can be extracted from looking at the [examples on the WebSequenceDiagram website](http://www.websequencediagrams.com/).
+Instead of `napkin` you can also use `vs2101` style.  Additional details can be extracted from looking at the [examples on the WebSequenceDiagram website](http://www.websequencediagrams.com/examples.html).
 
 The 
 # Contributing Documentation
