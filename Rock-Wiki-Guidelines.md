@@ -167,20 +167,23 @@ For details of table syntax see [Markdown Extra Tables Reference](http://michelf
 
 ## Diagrams
 
-You can create quick sequence diagrams  using this syntax:
+You can create quick napkin style sequence diagrams using this syntax:
 
-    {{{ blue-modern
-      alice->bob: Test
-      bob->alice: Test response
+    {{{napkin
+      client->server: HELO
+      server->client: OK
     }}}
 
 which would generate a diagram like this:
 
-{{{ blue-modern
-  client->server: Test
-  bob->alice: Test response
+{{{napkin
+  client->server: HELO
+  server->client: OK
 }}}
 
+Instead of `napkin` you can also use `vs2101`.  Additional documentation on the capabilities can be extracted from looking at the [examples on the WebSequenceDiagram website](http://www.websequencediagrams.com/).
+
+The 
 # Contributing Documentation
 
 The RockChMS documentation is managed as Markdown files in [a Git-powered wiki hosted on Github](https://github.com/SparkDevNetwork/Rock-ChMS/wiki).
