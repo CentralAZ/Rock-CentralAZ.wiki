@@ -1,9 +1,9 @@
-The Rock documentation is built in [Markdown](http://daringfireball.net/projects/markdown/).
-We use a few simple conventions to ensure a homogeneous style throughout the full set of documents.
+This Rock documentation is built in [Markdown](http://daringfireball.net/projects/markdown/).
+We use a few simple conventions to ensure a homogeneous style throughout the full set of documents.  Read more about [Gollum](http://github.com/github/gollum#readme) to learn more about the power of this Github Wiki.
 
 # Page Name And Title
 
-The title of each page will be added by the site dynamically, based on the file name; therefore it should **not** be written in the content itself.  The file name should be the document title, with spaces replaced by dashes (-).  Also, do not use any special characters in the title because they are generally not allowed in file names.
+The title of each page will be added by the site dynamically, based on the file name; therefore it should **not** be written in the content itself.  The file name should be the document title, with spaces replaced by dashes (-).  Also, do not use any special characters in the title because they are generally not allowed in file names.  Page files names must also be globally unique.
 
 # Structure
 
@@ -165,6 +165,25 @@ Cell A.3 | Cell B.3 | Cell C.3
 
 For details of table syntax see [Markdown Extra Tables Reference](http://michelf.com/projects/php-markdown/extra/#table).
 
+## Diagrams
+
+You can create quick napkin style sequence diagrams using this syntax:
+
+    {{{napkin
+      client->server: HELO
+      server->client: OK
+    }}}
+
+which would generate a diagram like this:
+
+{{{napkin
+  client->server: HELO
+  server->client: OK
+}}}
+
+Instead of `napkin` you can also use `vs2101` style.  Additional details can be extracted from looking at the [examples on the WebSequenceDiagram website](http://www.websequencediagrams.com/examples.html).
+
+The 
 # Contributing Documentation
 
 The RockChMS documentation is managed as Markdown files in [a Git-powered wiki hosted on Github](https://github.com/SparkDevNetwork/Rock-ChMS/wiki).

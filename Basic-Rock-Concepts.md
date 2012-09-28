@@ -1,12 +1,12 @@
 # Rock Basics
 
-From a simplified perspective, Rock is primarily made up of two parts, Theme Layouts and Blocks. Themes have layouts that control the placement and definition of content areas called "Zones" and also include the pieces that define the styling. Blocks are the fundamental, functional code-parts that make up an application, widget, control, module -- or whatever you you call them.
+From a simplified perspective, Rock is primarily made up of three parts: Theme Layouts, Pages, and Blocks. Themes have layouts that control the placement and definition of content areas called "Zones" and also include the pieces that define the styling. Blocks are the fundamental, functional code-parts that make up an application, widget, control, module -- or whatever you you call them.
 
-When combined, Layouts and Blocks allow you to compose a powerful application. In fact, the ChMS parts of Rock are built using these very things. We like to say "Rock is built on Rock".
+When combined, Pages, Layouts and Blocks allow you to compose a powerful application. In fact, the ChMS parts of Rock are built using these very things. We like to say "Rock is built on Rock".
 
 # Blocks
 
-Blocks are usually small pieces of HTML and code (your custom ASP.NET User Controls) and are the fundamental, functional "building blocks" that make up your Plugin, widget, application or whatever you want to call it. They can include anything you want but they must inherit from the Rock.Web.UI.Block class as shown in the following example which is using a Code Behind file.
+[[Blocks]] are usually small pieces of HTML and code (your custom ASP.NET User Controls) and are the fundamental, functional "building blocks" that make up your Plugin, widget, application or whatever you want to call it. They can include anything you want but they must inherit from the `Rock.Web.UI.Block` class as shown in the following example which is using a Code Behind file.
 
 _An example Block (ExampleTimeBlock.ascx):_
 ```aspx-cs
@@ -32,17 +32,6 @@ namespace FakeCompany.Examples
         }
     }
 }
-```
-The standard location for all custom blocks is in the Plugins folder. Create your own folder under the Plugins folder to hold any custom blocks created by your team:
-
-_Location of custom Blocks:_
-```
-+---Plugins
-    \---FakeCompany.com
-        \---TimeClock
-            \---Blocks
-                    ExampleTimeBlock.ascx
-                    ExampleTimeBlock.ascx.cs
 ```
 
 # Theme Layouts
@@ -133,3 +122,9 @@ _Sample folder structure for the RockCMS theme:_
                 html5.js
 ```
 We recommend an Assets folder be used to store any fonts, icons and images your theme uses. Likewise, the CSS and Scripts folder would be used to store stylesheets and any JavaScripts (respectively).
+
+# Pages
+
+Ultimately, a page is what is displayed to Rock users.  A page will use a particular layout, and Blocks will be placed on that page directly or indirectly due to being placed into a layout zone.
+
+[[Attachments/Basic-Rock-Concepts/s_NewPage.png]]
