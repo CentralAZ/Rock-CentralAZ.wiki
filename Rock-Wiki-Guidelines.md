@@ -165,6 +165,22 @@ Cell A.3 | Cell B.3 | Cell C.3
 
 For details of table syntax see [Markdown Extra Tables Reference](http://michelf.com/projects/php-markdown/extra/#table).
 
+## Diagrams
+
+You can create quick sequence diagrams  using this syntax:
+
+    {{{ blue-modern
+      alice->bob: Test
+      bob->alice: Test response
+    }}}
+
+which would generate a diagram like this:
+
+{{{ blue-modern
+  client->server: Test
+  bob->alice: Test response
+}}}
+
 # Contributing Documentation
 
 The RockChMS documentation is managed as Markdown files in [a Git-powered wiki hosted on Github](https://github.com/SparkDevNetwork/Rock-ChMS/wiki).
