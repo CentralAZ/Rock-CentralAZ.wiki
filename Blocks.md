@@ -1,4 +1,4 @@
-As mentioned in the [[Basic Rock Concepts]] section, BlockTypes are simply ASP.NET User Controls that inherit from `Rock.Web.UI.Block`.
+As mentioned in the [[Basic Rock Concepts]] section, BlockTypes are simply ASP.NET User Controls that inherit from `Rock.Web.UI.RockBlock`.
 
 Blocks are simply instances of BlockTypes.  Blocks are added to a page by adding them a zone on a _page_ or by adding them to a zone in a _layout_.  Adding a block to a zone in a _layout_ will cause all pages which use that layout to automatically include that block instance.
 
