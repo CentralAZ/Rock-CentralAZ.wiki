@@ -91,11 +91,11 @@ The list of characters that can be escaped can be found [here](http://daringfire
 
 ## Images
 
-Images should not be wider than 765 pixels if they are going to be embedded into a topic.
+Images should not be wider than 675 pixels if they are going to be embedded into a topic.
 Wider images are acceptable as targets of a link from a page.
-The link to such a wide image should itself be a 765 pixel-wide thumbnail of the image.
-When including a large image, do it as a 765 pixels wide image linking to the high-resolution version.
-Images narrower than 765 pixels should be included with their natural width and should not be enlarged.
+The link to such a wide image should itself be a 675 pixel-wide thumbnail of the image.
+When including a large image, do it as a 675 pixels wide image linking to the high-resolution version.
+Images narrower than 675 pixels should be included with their natural width and should not be enlarged.
 
 Images should be checked into the [Rock-ChMS github wiki](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/_access), in 
 a subdirectory of the Attachments directory that has the same name as the topic's markdown file.
