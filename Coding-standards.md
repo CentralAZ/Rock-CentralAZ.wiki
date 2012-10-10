@@ -13,3 +13,7 @@ The following are the adopted coding standards:
 * Use the Organize Usings | Remove and Sort tool when editing your cs files.  Sort them putting 'System' directives first.  Turn this option on in Visual Studio, under Tools->Options, Text Editor, C#, Advanced, and enable "Place 'System' directives first when sorting usings"
 
   ![Tab Settings](Attachments/Coding-Standards/s_vs-organize-usings-settings.png)
+
+* Use GhostDoc
+
+  Download GhostDoc from http://submain.com/download/ghostdoc/. Enter your email address and click "Download GhostDoc".  Just use the default settings when installing.  Now that it is installed, use it to document methods, classes, properties, etc.  It is OK to just leave the default comments that it generates.  At a minimum, it is nice to get rid of the compiler warnings due to wrong or missing XML comments.
