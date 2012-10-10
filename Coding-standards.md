@@ -6,4 +6,10 @@ The following are the adopted coding standards:
 
 * Follow items 1 through 11 in section **7. Naming Conventions and Standards**.
 
-* Regarding TAB vs Spaces, due to losing the war, we should all use 4 spaces instead of a tab. In Visual Studio, under Tools->Options, Text Editor, C#, Tabs, set your Tab size and Indent size to 4 and radio option to "Insert spaces".
+* Regarding TAB vs Spaces, use 4 spaces instead of a tab. In Visual Studio, under Tools->Options, Text Editor, C#, Tabs, set your Tab size and Indent size to 4 and radio option to "Insert spaces".
+
+  ![Tab Settings](Attachments/Coding-Standards/s_vs-tab-settings.png)
+
+* Use the Organize Usings | Remove and Sort tool when editing your cs files.  Sort them putting 'System' directives first.  Turn this option on in Visual Studio, under Tools->Options, Text Editor, C#, Advanced, and enable "Place 'System' directives first when sorting usings"
+
+  ![Tab Settings](Attachments/Coding-Standards/s_vs-organize-usings-settings.png)
