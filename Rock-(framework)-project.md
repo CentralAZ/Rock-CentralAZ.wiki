@@ -2,14 +2,14 @@ This project contains the entity framework (EF) models, repository, services, mi
 
 [[Attachments/Rock-(Framework)-Project/Rock.csproj.png]]
 
-**Models** - Each class is put under a logical folder whose name comes from the database table prefix (ie, the Location entity from the table ```crmLocation``` goes into the Crm folder) and represents an EF entity whose data is persisted using a corresponding repository class described next.
+**Models** - Each class is put under a logical folder whose name comes from the database table prefix (ie, the Location entity from the table `crmLocation` goes into the Crm folder) and represents an EF entity whose data is persisted using a corresponding repository class described next.
 
->Most core and custom entities will inherit from the ```ModelWithAttributes``` class, however some classes will inherit from ```Model``` (such as ```Attribute```, ```AtrributeQualifier```, ```FieldType```, etc.).
+>The `Model` class extends the `Entity` base class and implements security and attributes.  Most core and custom entities will inherit from the `Model` class, however some classes will inherit directly from `Entity` (such as `Attribute`, `AtrributeQualifier`, `AtrributeValue`, `Service`, etc.).  
 
 [[Attachments/Rock-(Framework)-Project/model-layers.png]]
 
 
-**Service Classes** - These classes (such as ```LocationService.cs```) inherit from the ```Service``` class and represent the proper way to interact (retrieve/save) with the corresponding entities which are persisted in the repository.
+**Service Classes** - These classes (such as `LocationService.cs`) inherit from the `Service` class and represent the proper way to interact (retrieve/save) with the corresponding entities which are persisted in the repository.
 
 ```csharp
 var locationService = new LocationService();
@@ -19,9 +19,9 @@ location.Street1 = "555 Main St";
 locationService.Save();
 ```
 
-Corresponding partial classes (such as ```LocationService.partial.cs```) would hold the non-auto generated "business logic" and convenience methods for the entity.
+Corresponding partial classes (such as `LocationService.partial.cs`) would hold the non-auto generated "business logic" and convenience methods for the entity.
 
-**Dto Classes** - These Data Transfer Objects (such as ```LocationDto.cs```) represent the light-weight, disconnected (from the repository) objects that are suitable for transmission across the wire.  They implement the ```IDto``` interface.
+**Dto Classes** - These Data Transfer Objects (such as `LocationDto.cs`) represent the light-weight, disconnected (from the repository) objects that are suitable for transmission across the wire.  They implement the `IDto` interface.
 
 ##Cms Entities
 
