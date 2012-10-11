@@ -16,7 +16,8 @@ For now, you can package your theme or plugin using the [NuGet Package Explorer]
 4. Save the Metadata (.nuspec) and the package (.nupkg) files
 5. Publish the theme package file at [quarry.rockchms.com](http://quarry.rockchms.com)
  * You will need your publish API key if you want to use the NuGet Package Explorer to publish directly to quarry.rockchms.com.  Create an account on the quarry server and fetch your key from your profile page.
-[[Attachments/Packaging-plugins-and-themes/s_Your-API-Key.png]]
+
+  [[Attachments/Packaging-plugins-and-themes/s_Your-API-Key.png]]
 
 
 > NOTE: If you create a new version of your package that you intend on publishing, 
