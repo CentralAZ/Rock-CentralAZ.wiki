@@ -33,6 +33,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * Performance Related Considerations
  * Transactions
  * Page_Init vs OnInit
+* [[Context Aware Blocks]]
 
 ### Internal Overview for Rock Core Developers
 * Solution Structure
