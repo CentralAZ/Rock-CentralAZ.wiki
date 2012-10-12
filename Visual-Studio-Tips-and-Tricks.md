@@ -1,2 +1,4 @@
 ### Handy Shortcut to add Usings
 When you reference a class that is not in your Usings yet, there is a handy way to add it.  Hover your mouse above the newly added class reference, click on the little blue underline that appears, and the editor will suggest to add the Usings.  Here is an example:
+
+  ![Add Usings Example](Attachments/Visual-Studio-Tips-and-Tricks/s_vs-add-usings-shortcut.png)
