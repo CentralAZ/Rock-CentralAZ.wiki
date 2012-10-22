@@ -17,10 +17,12 @@ Here are several basic things to know about when developing your own custom bloc
 
 ## Block Properties
 
-When a BlockType class is decorated with one or more `Rock.Attribute.Property` attributes, instances of the BlockType will be able to store user (admin) provided values for those properties.  For example, a "Root Page" block property might be found on a BlockType whose purpose is to generate navigation in order store the value of the "root" page id.
+When a BlockType class is decorated with one or more `Rock.Web.UI.BlockProperty` attributes, instances of the BlockType will be able to store user (admin) provided values for those properties.  For example, a "Root Page" block property might be found on a BlockType whose purpose is to generate navigation in order store the value of the "root" page id.
 
 ```c#
-    [Rock.Attribute.Property( 1, "Root Page", "The root page to use for
+    using Rock.Web.UI;
+
+    [BlockProperty( 1, "Root Page", "The root page to use for
        the page collection. Defaults to the current page instance if not set.", false )]
 ```
 
@@ -29,7 +31,7 @@ When a BlockType class is decorated with one or more `Rock.Attribute.Property` a
 Based on the parameters given in the declaration, the property can be ordered, named, categorized, described, required, and a default value can be provided:
 
 ```c#
-  Rock.Attribute.Property( int order, string name, string category, string description, bool required, string defaultValue )
+  BlockProperty( int order, string name, string category, string description, bool required, string defaultValue )
 ```
 
 To retrieve the stored property value use the `AttributeValue(attributeName)` method.
