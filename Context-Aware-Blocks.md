@@ -3,16 +3,18 @@ Sometime it's advantageous to create a block that can perform some generic funct
 The attribute can be used in one of two ways. If your block can support context for any type of entity, you’d just decorate it with the [ContextAware] attribute without any parameter such as:
 
 ```c#
+using Rock.Web.UI;
+
 namespace RockWeb.Blocks.Core
 {
     /// <summary>
     /// User control for editing the value(s) of a set of attributes for a given entity and category
     /// </summary>
     [ContextAware]
-    [Rock.Attribute.Property( 1, "Entity Qualifier Column", "Filter", "The entity column to evaluate when determining if this attribute applies to the entity", false, "" )]
-    [Rock.Attribute.Property( 2, "Entity Qualifier Value", "Filter", "The entity column value to evaluate.  Attributes will only apply to entities with this value", false, "" )]
-    [Rock.Attribute.Property( 3, "Attribute Categories", "Filter", "Delimited List of Attribute Category Names", true, "" )]
-    [Rock.Attribute.Property( 4, "Xslt File", "Behavior", "XSLT File to use.", false, "AttributeValues.xslt" )]
+    [BlockProperty( 1, "Entity Qualifier Column", "Filter", "The entity column to evaluate when determining if this attribute applies to the entity", false, "" )]
+    [BlockProperty( 2, "Entity Qualifier Value", "Filter", "The entity column value to evaluate.  Attributes will only apply to entities with this value", false, "" )]
+    [BlockProperty( 3, "Attribute Categories", "Filter", "Delimited List of Attribute Category Names", true, "" )]
+    [BlockProperty( 4, "Xslt File", "Behavior", "XSLT File to use.", false, "AttributeValues.xslt" )]
 	public partial class AttributeCategoryView : RockBlock
 ```
 
