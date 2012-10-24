@@ -8,14 +8,15 @@ When you reference a class that is not in your Usings yet, there is a handy way 
 ### Handy Trick to get Intellisense to load css in ASCX controls
 ```csharp
 {
-  <%-- trick intellisense into loading css.  Delete this section before committing to Git to avoid warnings --%>
+  <%-- Trick intellisense into loading css.  --%>
+  <%-- Delete this section before committing to Git to avoid warnings --%>
   <% if ( false )
      {  %>
         <link href="~/CSS/bootstrap.min.css" rel="stylesheet" />
   <% } %>
 }
 ```
-Paste the above into your ascx code and intellisense will help autocomplete CssClass=".. items.
+Paste the above into your ascx code and intellisense will help autocomplete CssClass=".. items.  When done, make sure to delete the section to help avoid compiler warnings.
 
 ![Intellisense css](Attachments/Visual-Studio-Tips-and-Tricks/s_vs-ascs_intellisense_css.png)
 
