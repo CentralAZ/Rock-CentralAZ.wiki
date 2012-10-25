@@ -138,14 +138,16 @@ objects specific to current page request. Within your block, you can call:
 ```
 
 Example Usage:
-// try loading the blog object from the page cache
-Rock.Models.Cms.Blog blog = CurrentPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
+```c#
+    // try loading the blog object from the page cache
+    Rock.Models.Cms.Blog blog = CurrentPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
  
-if ( blog == null )
-{
-	blog = blogService.GetBlog( blogId );
-	CurrentPage.SaveSharedItem( "blog", blog );
-}
+    if ( blog == null )
+    {
+        blog = blogService.GetBlog( blogId );
+        CurrentPage.SaveSharedItem( "blog", blog );
+    }
+```
 
 >It’s worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
 
