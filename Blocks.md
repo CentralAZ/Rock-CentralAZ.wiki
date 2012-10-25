@@ -91,19 +91,19 @@ or template file to get the resolved path to the current theme folder. Here’s 
 
 Markup
 ```aspx-cs
-    <img src="<%= ThemePath %>/Images/avatar.gif">
+ <img src="<%= ThemePath %>/Images/avatar.gif">
 ```
 
 Code Behind
 ```c#
-    myImg.ImageUrl = ThemePath + "/Images/avatar.gif";
+ myImg.ImageUrl = ThemePath + "/Images/avatar.gif";
 ```
 
 If trying to reference a resource that is not in the theme folder, you can use the `ResolveUrl()` method of
 the `System.Web.UI.Control` object. For example:
 
 ```aspx-cs
-    <link type="text/css" rel="stylesheet" href='<%# ResolveUrl("~/CSS/reset-core.css") %>' />
+ <link type="text/css" rel="stylesheet" href='<%# ResolveUrl("~/CSS/reset-core.css") %>' />
 ```
 
 ## Adding to document.head
@@ -119,12 +119,12 @@ Custom – ```CurrentPage.AddHtmlLink( this.Page, linkObject );```
 
 Example Usage:
 ```c#
-    System.Web.UI.HtmlControls.HtmlLink rssLink = new System.Web.UI.HtmlControls.HtmlLink();
-    rssLink.Attributes.Add( "type", "application/rss+xml");
-    rssLink.Attributes.Add( "rel", "alternate" );
-    rssLink.Attributes.Add( "href", blog.PublicFeedAddress );
-    rssLink.Attributes.Add( "title", "RSS" );
-    CurrentPage.AddHtmlLink( this.Page, rssLink );
+ System.Web.UI.HtmlControls.HtmlLink rssLink = new System.Web.UI.HtmlControls.HtmlLink();
+ rssLink.Attributes.Add( "type", "application/rss+xml");
+ rssLink.Attributes.Add( "rel", "alternate" );
+ rssLink.Attributes.Add( "href", blog.PublicFeedAddress );
+ rssLink.Attributes.Add( "title", "RSS" );
+ CurrentPage.AddHtmlLink( this.Page, rssLink );
 ```
 
 ## Sharing Objects Between Blocks
@@ -139,14 +139,14 @@ objects specific to current page request. Within your block, you can call:
 
 Example Usage:
 ```c#
-    // try loading the blog object from the page cache
-    Rock.Models.Cms.Blog blog = CurrentPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
+ // try loading the blog object from the page cache
+ Rock.Models.Cms.Blog blog = CurrentPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
  
-    if ( blog == null )
-    {
-        blog = blogService.GetBlog( blogId );
-        CurrentPage.SaveSharedItem( "blog", blog );
-    }
+ if ( blog == null )
+ {
+     blog = blogService.GetBlog( blogId );
+     CurrentPage.SaveSharedItem( "blog", blog );
+ }
 ```
 
 >It’s worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
