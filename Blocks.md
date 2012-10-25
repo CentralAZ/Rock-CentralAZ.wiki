@@ -112,16 +112,18 @@ When a block needs to add a reference into the page Head for another asset (Java
 of these methods from the `Page` class.  The path should be relative to the layout template.
 
 JavaScript - ```CurrentPage.AddScriptLink( this.Page, "../../../scripts/ckeditor/ckeditor.js" );```
+
 CSS - ```CurrentPage.AddCSSLink( this.Page, "../..//css/cms-core.css" );```
-Custom – ```PageInstance.AddHtmlLink( this.Page, linkObject );```
+
+Custom – ```CurrentPage.AddHtmlLink( this.Page, linkObject );```
 
 Example Usage:
 ```c#
     System.Web.UI.HtmlControls.HtmlLink rssLink = new System.Web.UI.HtmlControls.HtmlLink();
-    rssLink.Attributes.Add( ”type”, ”application/rss+xml”);
-    rssLink.Attributes.Add( ”rel”, ”alternate” );
-    rssLink.Attributes.Add( ”href”, blog.PublicFeedAddress );
-    rssLink.Attributes.Add( ”title”, ”RSS” );
+    rssLink.Attributes.Add( "type", "application/rss+xml");
+    rssLink.Attributes.Add( "rel", "alternate" );
+    rssLink.Attributes.Add( "href", blog.PublicFeedAddress );
+    rssLink.Attributes.Add( "title", "RSS" );
     PageInstance.AddHtmlLink( this.Page, rssLink );
 ```
 
@@ -146,7 +148,6 @@ if ( blog == null )
 }
 
 >It’s worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
-
 
 ## Popup Windows
 ## Location
