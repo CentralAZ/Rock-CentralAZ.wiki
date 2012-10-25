@@ -124,7 +124,7 @@ Example Usage:
     rssLink.Attributes.Add( "rel", "alternate" );
     rssLink.Attributes.Add( "href", blog.PublicFeedAddress );
     rssLink.Attributes.Add( "title", "RSS" );
-    PageInstance.AddHtmlLink( this.Page, rssLink );
+    CurrentPage.AddHtmlLink( this.Page, rssLink );
 ```
 
 ## Sharing Objects Between Blocks
