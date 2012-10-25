@@ -1,9 +1,15 @@
-This Rock documentation is built in [Markdown](http://daringfireball.net/projects/markdown/).
-We use a few simple conventions to ensure a homogeneous style throughout the full set of documents.  Read more about [Gollum](http://github.com/github/gollum#readme) to learn more about the power of this Github Wiki.
+This Rock documentation is built in [Markdown](http://daringfireball.net/projects/markdown/)
+and taps into the power of this [Gollum powered wiki](http://github.com/github/gollum#readme).
+
+While we like to use a few simple conventions to ensure a homogeneous style throughout the full set of documents, please
+note that these are _guidelines_ -- so don't let them scare you away from adding to this wiki.
 
 # Page Name And Title
 
-The title of each page will be added by the site dynamically, based on the file name; therefore it should **not** be written in the content itself.  The file name should be the document title, with spaces replaced by dashes (-).  Also, do not use any special characters in the title because they are generally not allowed in file names.  Page files names must also be globally unique.
+The title of each page will be added by the site dynamically, based on the file name; therefore it
+should **not** be written in the content itself.  The file name should be the document title, with spaces
+replaced by dashes (-).  Also, do not use any special characters in the title because they are generally 
+not allowed in file names.  Page files names must also be globally unique.
 
 # Structure
 
@@ -11,7 +17,8 @@ Each page should begin with a brief summary explaining what audience it targets 
 This summary will be displayed in search results, so it should make sense by itself.
 It should consist of one paragraph of text, without a leading title.
 
-If the topic is not complete enough to fulfill its goals, the top of the document should specify `> Draft topic` on the first line.
+If the topic is not complete enough to fulfill its goals, the top of the document should specify `> Draft topic` on
+the first line.
 
 After the summary, the actual contents of the document should all be under section headers,
 and the top section headers should be in header 1 style: `# This Is A Top Header`.
@@ -21,7 +28,8 @@ Headers should use capital letters to begin each word (see [capitalization][capi
 Subsections should be one level deeper than their parent section.
 
 Do use explicitly named anchors when building links to a specific section of the document.
-Anchors are automatically created for all headers from their title by removing spaces ([bug #380](https://github.com/github/gollum/issues/380)).
+Anchors are automatically created for all headers from their title by removing spaces
+([bug #380](https://github.com/github/gollum/issues/380)).
 Anchors can be linked to using the following syntax:
 
     [How To Build Awesome Documentation][link1]
@@ -56,7 +64,8 @@ Inline code should be surrounded by `` `ticks` ``, and multi-line code samples s
 
     This is a code block
 
-Try to break code lines so that the code blocks do not have horizontal scroll bars.  You can use \```(triple ticks) to start and end a code block.  You can also use one of the [pygment lexers](http://pygments.org/docs/lexers/) after the opening triple-tick block for syntax highlighting.
+Try to break code lines so that the code blocks do not have horizontal scroll bars.  You can use \```(triple ticks) to start and end a code block.
+You can also use one of the [pygment lexers](http://pygments.org/docs/lexers/) after the opening triple-tick block for syntax highlighting.
 
 ```csharp
     ```csharp
@@ -134,7 +143,8 @@ Or:
     [Text for the link][ref1]
     [ref1]: http://somesite/somepage
 
-If you are using the reference syntax, the references may be grouped at the end of the document, separating the link itself from the reference definition.
+If you are using the reference syntax, the references may be grouped at the end of the document, separating
+the link itself from the reference definition.
 
 Do use links to specific sections of a document where relevant (see the [structure section][structure]).
 [structure]: #Structure
@@ -181,7 +191,8 @@ which would generate a diagram like this:
   server->client: OK
 }}}
 
-Instead of `napkin` you can also use `vs2101` style.  Additional details can be extracted from looking at the [examples on the WebSequenceDiagram website](http://www.websequencediagrams.com/examples.html).
+Instead of `napkin` you can also use `vs2101` style.  Additional details can be extracted from looking
+at the [examples on the WebSequenceDiagram website](http://www.websequencediagrams.com/examples.html).
 
 The 
 # Contributing Documentation
@@ -191,4 +202,5 @@ The RockChMS documentation is managed as Markdown files in [a Git-powered wiki h
 
 # References
 
-At the time of this writing, much of the structure and ideas for this wiki was adopted from the [[Orchard Documentation project|http://docs.orchardproject.net/]] and from [[Gollum|http://github.com/github/gollum]].
+At the time of this writing, much of the structure and ideas for this wiki was adopted from
+the [[Orchard Documentation project|http://docs.orchardproject.net/]] and from [[Gollum|http://github.com/github/gollum]].

@@ -10,7 +10,7 @@ Here are several basic things to know about when developing your own custom bloc
 * Blocks can also use the `ThemePath` property as a prefix for any theme-specific resources (images, css, etc.).  To reference resources that are not part of a Theme use `ResolveUrl(path)`.
 * Blocks can also control how long they are cached by using the `OutputCacheDuration` property.
 * The cache methods (`AddCacheItem()`, `GetCacheItem()`, `FlushCacheItem()`) can be used to cache custom data across requests.  By default the item’s cache key will be unique to the block instance, but if caching more than one item in your block, you can specify a different key for each item.
-* The `UserAuthorized(actionName)` method can be used to test whether the current user (if there is one) is allowed to perform the requested action
+* The `IsUserAuthorized(string action)` method can be used to test whether the current user (if there is one) is allowed to perform the requested action
 * If a block needs data from the page routing/path information (such as the action value or site ID) it can use the `PageParameter()` method to fetch the value. 
 * The `CurrentPerson` property represents the currently authenticated (logged in) person and the `CurrentPersonId` is that person’s ID.
 * The `CurrentPage` property represents the page the block is currently on.
@@ -42,6 +42,32 @@ To retrieve the stored property value use the `AttributeValue(attributeName)` me
 >Note: Custom field types can be created (that exist in other assemblies) and utilized in block properties -- but that is an advanced topic to be covered elsewhere.
 
 There is different kind of configurable property, called [[Global Attributes]], which are not block instance specific but instead are used to store configurable values for **any and all** blocks and code (Jobs, Transactions, etc.).  See the [[Global Attributes]] section for more information about these settings.
+
+## Securing Access
+
+Securing functionality access within your block is easy to do. 
+Just use the `IsUserAuthorized (string action)` method where action is one of "View", "Edit", or "Configure" as seen here:
+
+```c#
+
+    if ( ! IsUserAuthorized( "View" ) )
+	{
+		message = "You are not allowed to see this content.";
+	   ...
+
+    if ( IsUserAuthorized( "Edit" ) || IsUserAuthorized( "Configure" ) )
+    {
+	    rGrid.Actions.IsAddEnabled = true;
+		...
+```
+
+If you need to define additional custom action names to control your custom functionality, you can simply decorate your block with `[AdditionalActions()]` like this:
+
+```c#
+    [AdditionalActions( new string[] { "Approve" } )]
+```
+
+Once you do this, you can then use the `IsUserAuthorized` method to verify user authorization.
 
 ## Relative Paths
 Both the BlockType and the [[Page]] entities have a public `ThemePath` property that can be used in either a block or template file to get the resolved path to the current theme folder. Here’s an example of how to use this property:

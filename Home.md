@@ -19,6 +19,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 ### Additional Essentials - Rock Dev 102
 * [[Blocks]]
  * Block Properties
+ * Securing Access
  * Relative Paths
  * Adding to document.head
  * Sharing Objects Between Blocks
