@@ -54,8 +54,7 @@ To retrieve the stored property value use the `AttributeValue(attributeName)` me
 >Note: Custom field types can be created (that exist in other assemblies) and utilized in block properties -- but that is an advanced topic to be covered elsewhere.
 
 There is different kind of configurable property, called [[Global Attributes]], which are not block instance specific but instead
-are used to store configurable values for **any and all** blocks and code (Jobs, Transactions, etc.).  See the [[Global Attributes]]
-section for more information about these settings.
+are used to store configurable values for **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
 
 ## Securing Access
 
@@ -136,6 +135,8 @@ objects specific to current page request. Within your block, you can call:
 ```
 
 Example Usage:
+
+```c#
 // try loading the blog object from the page cache
 Rock.Models.Cms.Blog blog = CurrentPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
  
@@ -144,11 +145,30 @@ if ( blog == null )
 	blog = blogService.GetBlog( blogId );
 	CurrentPage.SaveSharedItem( "blog", blog );
 }
+```
 
 >It’s worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
 
 
 ## Popup Windows
+In Rock ChMS we've abstracted the jQuery plugin used for displaying popup windows to standardize its look (animation settings, size, etc) by creating our own "popup" jQuery plugin. It's located in RockWeb\Scripts\rock\popup.js. It currently implements the colorbox plugin but if we later decide to switch from colorbox to something new, it will be an easy swap (provided all Rock Blocks are using our popup plugin).
+To implement a popup, you'll first need to create an anchor tag where the href attribute is either the id of a div element on the same page, or an external page's url. When using the id of a div, it's important to include the '#' character. The plugin evaluates the first character of the href property and will set things up differently (inline div vs. external page) based on the presence of this character.
+You can call the plugin for your anchors like so:
+
+```javascript
+    $(document).ready(function () {
+        $('a.zone-blocks').popup();
+    });
+```
+
+This is all that is needed to display a popup with the default values. Any of the default values can be overridden though. Here's an example overriding the width and `onClosed`:
+
+```javascript
+    $('a.zone-blocks').popup({height: '80%', onClosed:function(){ location.reload(true); }});
+```
+
+> Note: When using an inline div, your div should be wrapped within another div that has the display:none css style.
+
 ## Location
 The standard location for all custom blocks is in the Plugins folder. Create your own folder under the Plugins
 folder to hold any custom blocks created by your team:
@@ -183,3 +203,24 @@ all of the 50 items of the dropdown box will be added to the `ViewState` collect
 method, they will not. For performance sake, we want to keep `ViewState` as small as possible. So whenever
 possible **set the properties of controls in the `OnInit` method**.
 Please read [this article on Understanding ViewState](http://weblogs.asp.net/infinitiesloop/archive/2006/08/03/Truly-Understanding-Viewstate.aspx).
+
+## Caching
+
+To cache methods (`AddCacheItem()`, `GetCacheItem()`, `FlushCacheItem()`) can be used to cache custom data across requests. By default the item's cache key will be unique to the block but if caching several items in your block you can specify your own custom keys for each item.
+
+```c#
+    // Store into cache
+    int cacheDuration = 0;
+    if ( Int32.TryParse( AttributeValue( "CacheDuration" ), out cacheDuration ) && cacheDuration > 0 )
+    {
+        AddCacheItem( entityValue, html, cacheDuration );
+    ...
+
+    // Elsewhere, pull from cache
+    string entityValue = EntityValue();
+    string cachedContent = GetCacheItem( entityValue ) as string;
+
+
+    // When finished, flush the cache
+    FlushCacheItem( entityValue );
+```
