@@ -13,13 +13,13 @@ functionality of a BlockType. See Block Properties for details.
 resources that are not part of a Theme use `ResolveUrl(path)`.
 * Blocks can also control how long they are cached by using the `OutputCacheDuration` property.
 * The cache methods (`AddCacheItem()`, `GetCacheItem()`, `FlushCacheItem()`) can be used to cache custom
-data across requests.  By default the item’s cache key will be unique to the block instance, but if caching more
+data across requests.  By default the item's cache key will be unique to the block instance, but if caching more
 than one item in your block, you can specify a different key for each item.
 * The `IsUserAuthorized(string action)` method should be used to secure access to certain functionality.
 * If a block needs data from the page routing/path information (such as the action value or site ID) it can use
 the `PageParameter()` method to fetch the value. 
 * The `CurrentPerson` property represents the currently authenticated (logged in) person and
-the `CurrentPersonId` is that person’s ID.
+the `CurrentPersonId` is that person's ID.
 * The `CurrentPage` property represents the page the block is currently on.
 
 ## Block Properties
@@ -86,23 +86,23 @@ Once you do this, you can then use the `IsUserAuthorized(string action)` method 
 
 ## Relative Paths
 Both the BlockType and the [[Page]] entities have a public `ThemePath` property that can be used in either a block
-or template file to get the resolved path to the current theme folder. Here’s an example of how to use this property:
+or template file to get the resolved path to the current theme folder. Here's an example of how to use this property:
 
 Markup
 ```aspx-cs
-    <img src="<%= ThemePath %>/Images/avatar.gif">
+ <img src="<%= ThemePath %>/Images/avatar.gif">
 ```
 
 Code Behind
 ```c#
-    myImg.ImageUrl = ThemePath + "/Images/avatar.gif";
+ myImg.ImageUrl = ThemePath + "/Images/avatar.gif";
 ```
 
 If trying to reference a resource that is not in the theme folder, you can use the `ResolveUrl()` method of
 the `System.Web.UI.Control` object. For example:
 
 ```aspx-cs
-    <link type="text/css" rel="stylesheet" href='<%# ResolveUrl("~/CSS/reset-core.css") %>' />
+ <link type="text/css" rel="stylesheet" href='<%# ResolveUrl("~/CSS/reset-core.css") %>' />
 ```
 
 ## Adding to document.head
@@ -111,17 +111,19 @@ When a block needs to add a reference into the page Head for another asset (Java
 of these methods from the `Page` class.  The path should be relative to the layout template.
 
 JavaScript - ```CurrentPage.AddScriptLink( this.Page, "../../../scripts/ckeditor/ckeditor.js" );```
+
 CSS - ```CurrentPage.AddCSSLink( this.Page, "../..//css/cms-core.css" );```
-Custom – ```PageInstance.AddHtmlLink( this.Page, linkObject );```
+
+Custom – ```CurrentPage.AddHtmlLink( this.Page, linkObject );```
 
 Example Usage:
 ```c#
-    System.Web.UI.HtmlControls.HtmlLink rssLink = new System.Web.UI.HtmlControls.HtmlLink();
-    rssLink.Attributes.Add( ”type”, ”application/rss+xml”);
-    rssLink.Attributes.Add( ”rel”, ”alternate” );
-    rssLink.Attributes.Add( ”href”, blog.PublicFeedAddress );
-    rssLink.Attributes.Add( ”title”, ”RSS” );
-    PageInstance.AddHtmlLink( this.Page, rssLink );
+ System.Web.UI.HtmlControls.HtmlLink rssLink = new System.Web.UI.HtmlControls.HtmlLink();
+ rssLink.Attributes.Add( "type", "application/rss+xml");
+ rssLink.Attributes.Add( "rel", "alternate" );
+ rssLink.Attributes.Add( "href", blog.PublicFeedAddress );
+ rssLink.Attributes.Add( "title", "RSS" );
+ CurrentPage.AddHtmlLink( this.Page, rssLink );
 ```
 
 ## Sharing Objects Between Blocks
@@ -137,18 +139,17 @@ objects specific to current page request. Within your block, you can call:
 Example Usage:
 
 ```c#
-// try loading the blog object from the page cache
-Rock.Models.Cms.Blog blog = CurrentPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
+ // try loading the blog object from the page cache
+ Rock.Models.Cms.Blog blog = CurrentPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
  
-if ( blog == null )
-{
-	blog = blogService.GetBlog( blogId );
-	CurrentPage.SaveSharedItem( "blog", blog );
-}
+ if ( blog == null )
+ {
+     blog = blogService.GetBlog( blogId );
+     CurrentPage.SaveSharedItem( "blog", blog );
+ }
 ```
 
->It’s worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
-
+>It's worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
 
 ## Popup Windows
 In Rock ChMS we've abstracted the jQuery plugin used for displaying popup windows to standardize its look (animation settings, size, etc) by creating our own "popup" jQuery plugin. It's located in RockWeb\Scripts\rock\popup.js. It currently implements the colorbox plugin but if we later decide to switch from colorbox to something new, it will be an easy swap (provided all Rock Blocks are using our popup plugin).
