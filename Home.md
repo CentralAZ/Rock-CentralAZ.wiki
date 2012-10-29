@@ -15,6 +15,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Building Your First Custom Block|Building-your-first-custom-block]]
 * [[Creating a Theme]]
 * [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
+* [[Coding Standards]]
 
 ### Additional Essentials - Rock Dev 102
 * [[Blocks]]
@@ -24,6 +25,8 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Adding to document.head
  * Sharing Objects Between Blocks
  * Popup Windows
+ * Location
+ * Performance Considerations
 * Entities
  * Change Logging
 * Exception Handling
