@@ -37,7 +37,7 @@ Your new page will be listed in the child page listing.  You can add another pag
 To change a page's settings (such as marking it to appear in a navigation, changing its layout or name or parent page, etc.) follow these steps.
 
 ## Step 1
-While viewing the page as an administrator, press the Page Properties icon (gear) seen in the bottom right toolbar.  The Page Properties popup window will be shown.
+While viewing the page as an administrator, press the Page Properties icon ([[Attachments/Pages/page-properties-icon.png]]) seen in the bottom right toolbar.  The Page Properties popup window will be shown.
 
 [[Attachments/Pages/s_PageProperties-popup.png]]
 
