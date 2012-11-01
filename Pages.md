@@ -42,10 +42,12 @@ While viewing the page as an administrator, press the Page Properties icon (gear
 [[Attachments/Pages/s_PageProperties-popup.png]]
 
 ## Step 2
+Choose one of the appropriate options and then make your changes.  For example, to change when the page should appear in the menu or whether or not it's child pages should be listed, select the Menu Display button and then make your changes.
 
-[[Attachments/Pages/s_PageProperties-popup.png]]
+[[Attachments/Pages/s_PageProperties-menu-display.png]]
 
-
+## Step 3
+Press "Save".
 
 
 
