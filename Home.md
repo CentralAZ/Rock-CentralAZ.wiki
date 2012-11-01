@@ -34,7 +34,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Notifications
 
 ### Advanced Stuff - Rock Dev 103
-* Performance Related Considerations
+* [[Performance Related Considerations]]
  * Transactions
  * Page_Init vs OnInit
 * [[Context Aware Blocks]]
