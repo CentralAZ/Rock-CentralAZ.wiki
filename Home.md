@@ -29,7 +29,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Performance Considerations
 * Entities
  * Change Logging
-* Exception Handling
+* [[Exception Handling]]
  * Error Pages
  * Notifications
 
