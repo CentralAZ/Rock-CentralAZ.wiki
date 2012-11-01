@@ -13,3 +13,42 @@ The following are some basic properties and methods of the Page class that you w
 * `MenuDisplayDescription` – Tells the drop down menu to add the description to the page's listing.
 * `MenuDisplayIcon` – Tells the drop down menu to add the icon to the page's listing.
 * `MenuDisplayChildPages` – Tells the drop down menu to add a list of child pages to the page's listing.
+
+# Adding Pages to Rock
+
+## Step 1
+While logged in as the administrator, navigate to a page where you want to add a new page as a "child" page and click the "Child Pages" icon ([[Attachments/Pages/child-pages-icon.png]]) seen in the bottom right tool bar.
+
+## Step 2
+Select the "Add" button shown in the bottom right corner of the child page list.
+
+[[Attachments/Pages/s_ChildPages-popup.png]]
+
+Give the page a name and choose the layout you want to use, then press the Add button.
+
+[[Attachments/Pages/s_ChildPages-popup-Add.png]]
+
+## Step 3
+Your new page will be listed in the child page listing.  You can add another page, press "Done", or click on the page to **view or edit** the page.
+
+[[Attachments/Pages/s_ChildPages-listing.png]]
+
+# Page Properties
+To change a page's settings (such as marking it to appear in a navigation, changing its layout or name or parent page, etc.) follow these steps.
+
+## Step 1
+While viewing the page as an administrator, press the Page Properties icon (gear) seen in the bottom right toolbar.  The Page Properties popup window will be shown.
+
+[[Attachments/Pages/s_PageProperties-popup.png]]
+
+## Step 2
+
+[[Attachments/Pages/s_PageProperties-popup.png]]
+
+
+
+
+
+
+
+
