@@ -45,7 +45,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * [[RockWeb Project]]
  * Rock.Rest
  * Rock.Test
- * [[Other Projects]]
+ * [[The Other Projects]]
 
 ### [[Packaging Plugins & Themes]]
 How to manually package your Rock Themes.
