@@ -19,6 +19,8 @@ The following are some basic properties and methods of the Page class that you w
 ## Step 1
 While logged in as the administrator, navigate to a page where you want to add a new page as a "child" page and click the "Child Pages" icon ([[Attachments/Pages/child-pages-icon.png]]) seen in the bottom right tool bar.
 
+[[Attachments/Pages/toolbar.png]]
+
 ## Step 2
 Select the "Add" button shown in the bottom right corner of the child page list.
 
