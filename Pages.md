@@ -50,7 +50,6 @@ Choose one of the appropriate options and then make your changes.  For example, 
 Press "Save".
 
 
+# Adding Blocks to a Page
 
-
-
-
+To add blocks to a page, start at Step 3 on the [[Building Your First Custom Block|Building-your-first-custom-block]] page.
