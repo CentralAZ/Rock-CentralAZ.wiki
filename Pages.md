@@ -24,16 +24,16 @@ While logged in as the administrator, navigate to a page where you want to add a
 ## Step 2
 Select the "Add" button shown in the bottom right corner of the child page list.
 
-[[Attachments/Pages/s_ChildPages-popup.png]]
+[[Attachments/Pages/s_ChildPages-popup.png|frame]]
 
 Give the page a name and choose the layout you want to use, then press the Add button.
 
-[[Attachments/Pages/s_ChildPages-popup-Add.png]]
+[[Attachments/Pages/s_ChildPages-popup-Add.png|frame]]
 
 ## Step 3
 Your new page will be listed in the child page listing.  You can add another page, press "Done", or click on the page to **view or edit** the page.
 
-[[Attachments/Pages/s_ChildPages-listing.png]]
+[[Attachments/Pages/s_ChildPages-listing.png|frame]]
 
 # Page Properties
 To change a page's settings (such as marking it to appear in a navigation, changing its layout or name or parent page, etc.) follow these steps.
@@ -41,12 +41,12 @@ To change a page's settings (such as marking it to appear in a navigation, chang
 ## Step 1
 While viewing the page as an administrator, press the Page Properties icon ([[Attachments/Pages/page-properties-icon.png]]) seen in the bottom right toolbar.  The Page Properties popup window will be shown.
 
-[[Attachments/Pages/s_PageProperties-popup.png]]
+[[Attachments/Pages/s_PageProperties-popup.png|frame]]
 
 ## Step 2
 Choose one of the appropriate options and then make your changes.  For example, to change when the page should appear in the menu or whether or not it's child pages should be listed, select the Menu Display button and then make your changes.
 
-[[Attachments/Pages/s_PageProperties-menu-display.png]]
+[[Attachments/Pages/s_PageProperties-menu-display.png|frame]]
 
 ## Step 3
 Press "Save".
