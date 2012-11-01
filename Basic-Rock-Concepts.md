@@ -125,6 +125,6 @@ We recommend an Assets folder be used to store any fonts, icons and images your 
 
 # Pages
 
-Ultimately, a page is what is displayed to Rock users.  A page will use a particular layout, and Blocks will be placed on that page directly or indirectly due to being placed into a layout zone.
+Ultimately, a page is what is displayed to Rock users.  A page will use a particular layout, and Blocks will be placed on that page directly or indirectly due to being placed into a layout zone.  See the [[Pages]] for more details.
 
 [[Attachments/Basic-Rock-Concepts/s_NewPage.png]]
