@@ -46,7 +46,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Rock Jobs]]
 
 ### [[Packaging Plugins & Themes]]
-* How to manually package your Rock Themes.
+How to manually package your Rock Themes.
 
 ### Internal Overview for Rock Core Developers
 * Solution Structure
@@ -56,7 +56,6 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Rock.Test
  * [[The Other Projects]]
 * [[System GUIDs]]
-
 
 
 ### [[Reference]]
