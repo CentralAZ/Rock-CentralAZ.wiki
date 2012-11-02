@@ -38,6 +38,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Transactions
  * Page_Init vs OnInit
 * [[Context Aware Blocks]]
+* [[Rock Jobs]]
 
 ### Internal Overview for Rock Core Developers
 * Solution Structure
