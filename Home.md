@@ -27,8 +27,10 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Popup Windows
  * Location
  * Performance Considerations
-* Entities
+* [[Entities]]
+ * Code First
  * Change Logging
+ * Helper Methods
 * [[Exception Handling]]
  * Error Pages
  * Notifications
