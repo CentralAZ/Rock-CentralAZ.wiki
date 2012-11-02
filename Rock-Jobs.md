@@ -1,4 +1,6 @@
-Rock is using the open source [Quartz.NET job scheduling system](http://quartznet.sourceforge.net/) for handling longer running tasks (Job).  Although Quartz is complex and feature rich, you only need to know a few things to create a Job for Rock.
+Rock is using the open source [Quartz.NET job scheduling system](http://quartznet.sourceforge.net/) for handling longer running, recurring tasks (Job).  Although Quartz is complex and feature rich, you only need to know a few things to create a Job for Rock.
+
+> NOTE: For shorter running, simple tasks, you can use [[Transactions|Performance related considerations#Transactions]]
 
 # Writing a Rock Job
 
