@@ -1,4 +1,4 @@
-These are instructions meant for _developers_ to setup Rock-ChMS in their local dev environment.  You'll also need to make sure you've met the [[requirements|Rock-Requirements]].
+These are instructions meant for _developers_ to setup Rock-ChMS in their local dev environment.  You'll also need to make sure you've met the [[requirements|Rock-Requirements]].  We also did a [[walk-through-presentation|http://refreshcache.github.com/presentations/2012/HTML/RC2012-NickA-RockDevWorkshop101/]] at RefreshCache 2012.
 
 # Step 1
 Clone the [[Rock-ChMS|https://github.com/SparkDevNetwork/Rock-ChMS]] repo. 
