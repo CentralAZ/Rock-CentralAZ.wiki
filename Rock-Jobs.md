@@ -18,7 +18,7 @@ public class MyCustomJob : IJob
         JobDataMap dataMap = context.JobDetail.JobDataMap;
         int someNumber = Int32.Parse( dataMap.GetString( "MyProperty" ) );
 
-        // TODO: do something interesting
+        // TODO: your code that does something interesting
     }
 }
 ```
