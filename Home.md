@@ -16,6 +16,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Creating a Theme]]
 * [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
 * [[Coding Standards]]
+* [[UI Guidelines]]
 
 ### Additional Essentials - Rock Dev 102
 * [[Blocks]]
