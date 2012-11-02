@@ -45,6 +45,9 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
 
+### [[Packaging Plugins & Themes]]
+* How to manually package your Rock Themes.
+
 ### Internal Overview for Rock Core Developers
 * Solution Structure
  * [[Rock (Framework) Project]]
@@ -52,9 +55,9 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Rock.Rest
  * Rock.Test
  * [[The Other Projects]]
+* [[System GUIDs]]
 
-### [[Packaging Plugins & Themes]]
-How to manually package your Rock Themes.
+
 
 ### [[Reference]]
 A few things that are not covered in the documentation are here in the reference section.
