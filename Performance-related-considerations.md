@@ -51,4 +51,4 @@ The Rock queue manager will wake up (currently every 60 seconds) and drain the q
 
 Sample code can be found in `Rock.Transactions`. In general, although this is very simple, it is also very powerful.
 
-> CONSIDERATION: Transactions are meant for short running tasks and are **not recommended** for very long running tasks. They are not cost-free processing. They still operate in the IIS context and _still use_ processing and memory. Longer running tasks should be developed with other alternatives, such as Rock Jobs.
+> CONSIDERATION: Transactions are meant for short running tasks and are **not recommended** for very long running tasks. They are not cost-free processing. They still operate in the IIS context and _still use_ processing and memory. Longer running tasks should be developed with other alternatives, such as [[Rock Jobs]].
