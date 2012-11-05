@@ -9,8 +9,7 @@ To store a new value in a Global Attribute you can use the `SetValue()` method l
 
 ```c#
     var globalAttributes = Rock.Web.Cache.GlobalAttributesCache.Read();
-    string newValue = "server.mydomain.com";
-    globalAttributes.SetValue("EmailServer", newValue, null, true);
+    globalAttributes.SetValue("EmailServer", "server.mydomain.com", null, true);
 ```
 
 ## MERGE FIELDS
