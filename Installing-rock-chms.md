@@ -37,10 +37,10 @@ tables and initial seed data required to be able to run Rock as the
 Administrator user.
 
 ## Pulling Rock Updates
-> In the event that you pull down the lastest "**develop**" branch of Rock, you will probably need to run the ```Update-Database``` command again.  This is needed in order to synchronize your development database with the changes that have been made to the core project.
+> In the event that you pull down the lastest `develop` branch of Rock, you will probably need to run the ```Update-Database``` command again.  This is needed in order to synchronize your development database with the changes that have been made to the core project.
 
 # Step 5
 Press F5 to launch Rock in Debug mode and then login to rock using the 
-default administrator login (Admin) and password (Admin).
+default administrator login (admin) and password (admin).
 
 > Eventually, if you want to contribute code to the core, please follow our simple [[Coding Standards]].
