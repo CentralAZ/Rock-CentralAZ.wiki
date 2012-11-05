@@ -1,14 +1,16 @@
 Rock has a place where your custom blocks and other code (Jobs, Transactions, etc.) can access globally configured setting values.  To retrieve a value, use the `Rock.Web.Cache.GlobalAttributes.GetValue(string attributeKey)` method as seen here:
 
 ```c#
-    string value = Rock.Web.Cache.GlobalAttributeCache.GetValue("EmailServer");
+    var globalAttributes = Rock.Web.Cache.GlobalAttributesCache.Read();
+    string value = globalAttributes.GetValue("EmailServer");
 ```
 
 To store a new value in a Global Attribute you can use the `SetValue()` method like this:
 
 ```c#
+    var globalAttributes = Rock.Web.Cache.GlobalAttributesCache.Read();
     string newValue = "server.mydomain.com";
-    Rock.Web.Cache.GlobalAttributeCache.SetValue("EmailServer", newValue, null, true);
+    globalAttributes.SetValue("EmailServer", newValue, null, true);
 ```
 
 ## MERGE FIELDS
