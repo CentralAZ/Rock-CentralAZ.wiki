@@ -7,7 +7,8 @@ Rock has a place where your custom blocks and other code (Jobs, Transactions, et
 To store a new value in a Global Attribute you can use the `SetValue()` method like this:
 
 ```c#
-    Rock.Web.Cache.GlobalAttributeCache.SetValue("EmailServer", "server.y.com", null, true);
+    string newValue = "server.mydomain.com";
+    Rock.Web.Cache.GlobalAttributeCache.SetValue("EmailServer", newValue, null, true);
 ```
 
 ## MERGE FIELDS
