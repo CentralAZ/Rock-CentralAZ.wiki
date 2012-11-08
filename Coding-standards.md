@@ -10,12 +10,13 @@ The following are the adopted coding standards:
 
   ![Tab Settings](Attachments/Coding-Standards/s_vs-tab-settings.png)
 
-* Other "Spacing" Settings
-  [[Attachments/Coding-Standards/s_vs-formatting-spacing-1.png|Alt="Check both 'Insert space within argument list parenthesis' options"]]
+* Other C# "Spacing" Settings
 
-  [[Attachments/Coding-Standards/s_vs-formatting-spacing-2.png|Alt="three other spacing options"]]
+  [[Attachments/Coding-Standards/s_vs-formatting-spacing-1.png|frame|alt=Check both 'Insert space within argument list parenthesis' options]]
 
-  [[Attachments/Coding-Standards/s_vs-formatting-spacing-3.png|Alt="four more spacing for delimiter options"]]
+  [[Attachments/Coding-Standards/s_vs-formatting-spacing-2.png|frame|alt=three other spacing options]]
+
+  [[Attachments/Coding-Standards/s_vs-formatting-spacing-3.png|frame|alt=four more spacing for delimiter options]]
 
 * Use the Organize Usings | Remove and Sort tool when editing your cs files.  Sort them putting 'System' directives first.  Turn this option on in Visual Studio, under Tools->Options, Text Editor, C#, Advanced, and enable "Place 'System' directives first when sorting usings"
 
