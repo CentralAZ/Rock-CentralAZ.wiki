@@ -57,6 +57,7 @@ How to manually package your Rock Themes.
  * Rock.Test
  * [[The Other Projects]]
 * [[System GUIDs]]
+* [[Git Branching Strategy]]
 
 
 ### [[Reference]]
