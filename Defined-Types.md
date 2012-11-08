@@ -4,6 +4,6 @@ DefinedTypes are named, have a description, can have a category, can be ordered,
 
 [[Attachments/Defined-Types/s_dt-diagram.png]]
 
-> **NOTE**: By convention, any entity that has a property that ends with *`TypeId` is a reference to the DefinedType.
+> **NOTE**: By convention, any entity that has a property that ends with *`ValueId` is a reference to a DefinedValue.
 
 Instead of having to create many miscellaneous entities and tables to hold these various dictionary-lookup values, developers can simply rely on DefinedTypes in the Rock framework to manage this data.
