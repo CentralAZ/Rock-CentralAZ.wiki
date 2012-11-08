@@ -1,6 +1,6 @@
 ## Rock Developer Documentation!
 
-> For now, you'll mostly want to start over on the http://sparkdevnetwork.github.com/Rock-ChMS/ page.  There you'll find some kick-start documentation and the more advanced Developer Handbook.  This is all still in flux but we've decided to move everything here for easier editing.
+> In addition to this wiki our http://sparkdevnetwork.github.com/Rock-ChMS/ page also has some misc information for Core developers and links to other tools.
 
 In the spirit of Rock, this documentation is community driven. You're encouraged to get involved by contributing to the documentation.  Having said that, we have some [[Rock Wiki Guidelines]] we'd like you to follow and we also want to keep the site very organized. Go ahead and edit existing pages as needed, but please add your _new, proposed_ topics to the [[proposed topics page]] and our documentation masters will review and put them into the table of contents.
 
@@ -16,6 +16,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Creating a Theme]]
 * [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
 * [[Coding Standards]]
+* [[UI Guidelines]]
 
 ### Additional Essentials - Rock Dev 102
 * [[Blocks]]
@@ -31,6 +32,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Code First
  * Change Logging
  * Helper Methods
+* [[Defined Types]]
 * [[Exception Handling]]
  * Error Pages
  * Notifications
@@ -44,6 +46,9 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
 
+### [[Packaging Plugins & Themes]]
+How to manually package your Rock Themes.
+
 ### Internal Overview for Rock Core Developers
 * Solution Structure
  * [[Rock (Framework) Project]]
@@ -51,9 +56,8 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Rock.Rest
  * Rock.Test
  * [[The Other Projects]]
+* [[System GUIDs]]
 
-### [[Packaging Plugins & Themes]]
-How to manually package your Rock Themes.
 
 ### [[Reference]]
 A few things that are not covered in the documentation are here in the reference section.

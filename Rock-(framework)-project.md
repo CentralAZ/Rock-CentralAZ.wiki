@@ -4,7 +4,7 @@ This project contains the entity framework (EF) models, repository, services, mi
 
 **Models** - Each class is put under a logical folder whose name comes from the database table prefix (ie, the Location entity from the table `crmLocation` goes into the Crm folder) and represents an EF entity whose data is persisted using a corresponding repository class described next.
 
->The `Model` class extends the `Entity` base class and implements security and attributes.  Most core and custom entities will inherit from the `Model` class, however some classes will inherit directly from `Entity` (such as `Attribute`, `AtrributeQualifier`, `AtrributeValue`, `Service`, etc.).  
+>The `Model` class extends the `Entity` base class and implements security and attributes.  Most core and custom entities will inherit from the `Model` class, however some classes will inherit directly from `Entity` (such as `AttributeQualifier`, `Audit`, `EntityType`, etc.).  
 
 [[Attachments/Rock-(Framework)-Project/model-layers.png]]
 
