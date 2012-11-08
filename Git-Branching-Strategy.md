@@ -2,7 +2,7 @@ Rock is using a branching model [described by Vincent Driessen](http://nvie.com/
 
 [[Attachments/Git-Branching-Strategy/gitflow-diagram.png]]
 
-Once you have an understanding of Gitflow, read our [[Git Branching document|Attachments/Git-Branching-Strategy/GitBranching.pdf]] which describes in detail exactly how we want you to operate.
+Once you have an understanding of Gitflow, read our [[Git Branching|GitBranching.pdf]] document which describes in detail exactly how we want you to operate.
 
 ## Branch Naming Conventions
     Type | Format | Example
