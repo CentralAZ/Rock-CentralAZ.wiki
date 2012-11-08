@@ -14,4 +14,4 @@ We strongly recommend you place your custom code into a `Rock.Custom.<OID>` name
 
 # Custom API
 
-When developing custom API extensions, developers must use a folder convention `api/<com.domain>/` (such as `api/com.ccvonline/` to avoid collisions with other custom developer APIs.
+When developing custom API extensions, developers must use a folder convention `api/<com.domain>/` (such as `api/com.ccvonline/`) to avoid collisions with other custom developer APIs.
