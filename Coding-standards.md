@@ -17,3 +17,7 @@ The following are the adopted coding standards:
 * Use GhostDoc
 
   Download GhostDoc from http://submain.com/download/ghostdoc/. Enter your email address and click "Download GhostDoc".  Just use the default settings when installing.  Now that it is installed, use it to document methods, classes, properties, etc.  It is OK to just leave the default comments that it generates.  At a minimum, it is nice to get rid of the compiler warnings due to wrong or missing XML comments.
+
+# Git Branching
+
+Read the [[Git Branching Strategy]] page to follow our branching standard convention.
