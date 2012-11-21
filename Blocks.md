@@ -9,7 +9,7 @@ Here are several basic things to know about when developing your own custom bloc
 
 * Instances of blocks can have admin/user controlled, configurable properties.  These can be used to change the behavior or default
 functionality of a BlockType. See Block Properties for details.
-* Blocks can also use the `ThemePath` property as a prefix for any theme-specific resources (images, css, etc.).  To reference
+* Blocks can also use the `CurrentTheme` property as a prefix for any theme-specific resources (images, css, etc.).  To reference
 resources that are not part of a Theme use `ResolveUrl(path)`.
 * Blocks can also control how long they are cached by using the `OutputCacheDuration` property.
 * The cache methods (`AddCacheItem()`, `GetCacheItem()`, `FlushCacheItem()`) can be used to cache custom
@@ -85,17 +85,17 @@ your block with `[AdditionalActions()]` like this:
 Once you do this, you can then use the `IsUserAuthorized(string action)` method to verify user authorization.
 
 ## Relative Paths
-Both the BlockType and the [[Page]] entities have a public `ThemePath` property that can be used in either a block
+Both the BlockType and the [[Page]] entities have a public `CurrentTheme` property that can be used in either a block
 or template file to get the resolved path to the current theme folder. Here's an example of how to use this property:
 
 Markup
 ```aspx-cs
- <img src="<%= ThemePath %>/Images/avatar.gif">
+ <img src="<%= CurrentTheme %>/Images/avatar.gif">
 ```
 
 Code Behind
 ```c#
- myImg.ImageUrl = ThemePath + "/Images/avatar.gif";
+ myImg.ImageUrl = CurrentTheme + "/Images/avatar.gif";
 ```
 
 If trying to reference a resource that is not in the theme folder, you can use the `ResolveUrl()` method of
