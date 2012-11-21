@@ -1,10 +1,10 @@
-When you write custom stuff please adhere to the rules below to avoid collisions with other developer's stuff. Below you'll see reference to your organization's _OID_.  This means - some unique string such as your organization's name, acronym or domain name.
+When you write custom stuff please adhere to the rules below to avoid collisions with other developer's stuff. Below you'll see reference to your organization's `<OID>` .  This means - some unique string such as your organization's name, acronym or domain name.
 
 Examples: `Moz` – for Mozilla, `JordanRift` or `JRift` – for Jordan Rift, `CCV` – for Christ's Church of the Valley
 
 # Custom Tables
 
-Custom tables should be prefixed with an underscore followed by your _<OID>_ such as:
+Custom tables should be prefixed with an underscore followed by your `<OID>` (lowercase) such as:
 `_mozTable1` or `_ccvTableXYZ`
 
 # Custom Classes
