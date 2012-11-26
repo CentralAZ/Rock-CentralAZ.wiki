@@ -38,3 +38,12 @@ void gMyGrid_Add( object sender, EventArgs e )
 }
 
 ```
+
+## Styling
+
+### Full / Light Theme
+
+In addition to the three classes (`grid-table`, `table-bordered`, and `table-stripped`; see [Bootstrap Base CSS Tables](http://twitter.github.com/bootstrap/base-css.html#tables)) used to style the Grid,  there are two other classes (`full` and `light`) which are used based on the grid type (`GridDisplayType`).
+
+### Grid Modal Alerts
+The Rock Grid uses [bootbox](http://bootboxjs.com/) which uses Twitter Bootstrap Modals for things like delete confirmation, etc.  Therefore theme makers will be able to style the modals to suite their needs.
