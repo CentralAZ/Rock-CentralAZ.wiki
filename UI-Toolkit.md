@@ -39,7 +39,7 @@ void gMyGrid_Add( object sender, EventArgs e )
 
 ```
 
-## Styling
+## Styling Rock:Grid
 
 ### Full / Light Theme
 
