@@ -52,8 +52,6 @@ How to manually package your Rock Themes.
 * Solution Structure
  * [[Rock (Framework) Project]]
  * [[RockWeb Project]]
- * Rock.Rest
- * Rock.Test
  * [[The Other Projects]]
 * [[System GUIDs]]
 * [[Git Branching Strategy]]
