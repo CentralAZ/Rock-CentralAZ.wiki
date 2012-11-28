@@ -1,5 +1,11 @@
 The other projects in the solution are for managing other aspects of Rock, such as job/task scheduling, etc.
 
+## Rock.Tests
+This project holds all automated tests for the core system.  Read [[Writing & Running Unit Tests]] for details on how to write and run your own tests.
+
+## Rock.Rest
+TODO
+
 ## Quartz
 This is a customized version of the open source [Quartz.NET job scheduling system](http://quartznet.sourceforge.net/) (v2.0 beta 1 for .NET 4.0 at the time of this writing) which was modified so that it can run in Medium Trust environments, which is required by many hosting companies.  Quartz is the integrated job/task scheduling system in Rock.
 
