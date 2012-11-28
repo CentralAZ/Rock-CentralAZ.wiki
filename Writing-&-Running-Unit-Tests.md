@@ -1,6 +1,6 @@
 [Phil Haack](https://github.com/Haacked) wrote a [blog post](http://haacked.com/archive/2012/01/01/structuring-unit-tests.aspx) in Jan 2012 introducing a really clever way of structuring your unit tests. We thought it was a great fit for our needs, so we're adopting it as well.
 
-The gist of this structuring technique is to set up a single test class to contain all tests for any class you might need to test. Let's assume we have a `Foo` class we need to test. We'll call our container test class `FooTests`. Inside `FooTests` there can be many child classes. Each child class would typically represent a method or property of the parent test class. So our `FooTests` class might have a child class called `TheBarMethod`. Our `TheBarMethod` class could contain as many individual test cases about that particular member of the `Foo` class.
+The gist of this structuring technique is to set up a single test class to contain all tests for any other class you might need to test. Let's assume we have a `Foo` class we need to test. We'll call our container test class `FooTests`. Inside `FooTests` there can be many child classes. Each child class would typically represent a method or property of our `Foo` class. So our `FooTests` class might have a child class called `TheBarMethod`. Our `TheBarMethod` class could contain as many individual test cases about that particular member of the `Foo` class.
 
 ## Example Unit Test with Class Structure
 
