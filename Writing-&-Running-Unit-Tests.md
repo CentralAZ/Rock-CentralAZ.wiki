@@ -13,7 +13,7 @@ public class FooTests
 	public class TheBarMethod
 	{
 		[Test]
-		public void ShouldReturnBar
+		public void ShouldReturnBar()
 		{
 			// Arrange
 			var foo = new Foo();
