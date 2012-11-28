@@ -43,6 +43,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Page_Init vs OnInit
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
+* [[Writing & Running Unit Tests]]
 
 ### [[Packaging Plugins & Themes]]
 How to manually package your Rock Themes.
