@@ -1,16 +1,33 @@
-When you write custom stuff please adhere to the rules below to avoid collisions with other developer's stuff. Below you'll see reference to your organization's `<OID>` .  This means - some unique string such as your organization's name, acronym or domain name.
+When you write custom stuff please adhere to the rules below to avoid collisions with other developer's stuff.  We've decided to standardize on using your church or organizations's domain name as the main naming prefix.
 
-Examples: `Moz` – for Mozilla, `JordanRift` or `JRift` – for Jordan Rift, `CCV` – for Christ's Church of the Valley
+  Component/Item        | Rule                              | Example             
+  --------------------- | --------------------------------- | ------------------- 
+  Tables                | `_<reversed domain>_<tablename>`  | _com_mychurch_Book
+  Classes & Namespaces  | `<reversed domain>.<classname>`   | com.mychurch.Rock.Book
+  Assemblies            | `<reversed domain>.<project>.dll` | com.mychurch.RockUtils.dll
+  Custom Block Location | `Plugins/<domain>/`               | Plugins/mychurch.com/
+  Custom API path       | `api/<reversed domain>/`          | api/com.mychurch/
 
 # Custom Tables
 
-Custom tables should be prefixed with an underscore followed by your `<OID>` (lowercase) such as:
-`_mozTable1` or `_ccvTableXYZ`
+Custom tables should be **prefixed with an underscore** followed by your reversed, lowercase domain name  --replacing all dots with underscores.
 
-# Custom Classes
+# Custom Namespaces, Classes, & Assemblies
 
-We strongly recommend you place your custom code into a `Rock.Custom.<OID>` namespace such as
-`Rock.Custom.CCV.Api` or `Rock.Custom.JordanRift.App1`
+Prefix your namespaces/classes, & assemblies with your reversed, lowercase domain name.
+
+```csharp
+namespace com.mychurch.RockLibrary
+{
+    public class Book
+    {
+        public int Id { get; set; }
+        // ...
+```
+
+# Custom Block Location
+
+Put custom blocks into the Plugins folder into a sub-folder named after your organization's domain name.
 
 # Custom API
 
