@@ -56,6 +56,8 @@ How to manually package your Rock Themes.
 * [[System GUIDs]]
 * [[Git Branching Strategy]]
 
+### [[Rock Administration]]
+This section will inevitably be moved somewhere else, but in the mean time, here are some things that we've captured and don't want to loose. 
 
 ### [[Reference]]
 A few things that are not covered in the documentation are here in the reference section.
