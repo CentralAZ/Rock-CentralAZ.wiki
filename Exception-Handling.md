@@ -1,6 +1,6 @@
 Rock has a built in exception handling mechanism. Most exceptions should be caught and appropriately handled in the Blocks, however any unhandled exceptions will be logged by the core framework and an error page will be displayed.  A few things worth noting:
-* Exceptions are logged in the `coreExceptionLog` table.
-* The `RockCleanup` job will clean this log/table while keeping N number of days' worth of exceptions.
+* Exceptions are logged in the `ExceptionLog` table.
+* The `RockCleanup` job will clean this log/table while keeping _N_ number of days' worth of exceptions.
 * There is an organization global attribute `Log404AsException` that will log any 404 File Not Found errors into the same log (no error will be displayed to the user). By default it is disabled since it adds overhead to the processing of the page. It's there for webmasters to occasionally enable in order to see and fix 404 errors.
 
 ## Error Pages
