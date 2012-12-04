@@ -28,7 +28,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Performance Considerations
 * [[Entities]]
  * Code First
- * Change Logging
+ * Change & Audit Logging
  * Helper Methods
 * [[Defined Types]]
 * [[Exception Handling]]
@@ -41,6 +41,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Performance Related Considerations]]
  * Transactions
  * Page_Init vs OnInit
+* [[Extension Methods]]
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
 * [[Writing & Running Unit Tests]]
