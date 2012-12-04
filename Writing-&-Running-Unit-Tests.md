@@ -76,7 +76,7 @@ public class FooTests
 }
 ```
 
-When the test runner hits this line, the debugger in Visual Studio will launch giving you a list of instances of Visual Studio to use. Make sure to select the project you're currently working on and hit `OK`. You'll begin debugging the tests at the call to `Debugger.Launch()`. You can go ahead and set a breakpoint as needed and hit the green "Play" button to jump to the code you need to debug.
+When the test runner hits this line, the debugger in Visual Studio will launch giving you a list of instances of Visual Studio to use. Make sure to select the project you're currently working on and hit `OK`. You'll begin debugging the tests at the call to `Debugger.Launch()`. You can go ahead and set a breakpoint as needed and hit the green "Play" button inside Visual Studio to jump to the line of code where you need to begin debugging.
 
 ### Note
 
