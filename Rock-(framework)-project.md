@@ -2,14 +2,14 @@ This project contains the entity framework (EF) models, repository, services, mi
 
 [[Attachments/Rock-(Framework)-Project/Rock.csproj.png]]
 
-**Models** - Each class is put under a logical folder whose name comes from the database table prefix (ie, the Location entity from the table `crmLocation` goes into the Crm folder) and represents an EF entity whose data is persisted using a corresponding repository class described next.
+**Models** - Each class is grouped under a logically named folder and represents an EF entity whose data is persisted using a corresponding repository class (described next).
 
 >The `Model` class extends the `Entity` base class and implements security and attributes.  Most core and custom entities will inherit from the `Model` class, however some classes will inherit directly from `Entity` (such as `AttributeQualifier`, `Audit`, `EntityType`, etc.).  
 
 [[Attachments/Rock-(Framework)-Project/model-layers.png]]
 
 
-**Service Classes** - These classes (such as `LocationService.cs`) inherit from the `Service` class and represent the proper way to interact (retrieve/save) with the corresponding entities which are persisted in the repository.
+**Service Classes** - These classes (such as `LocationService.cs`) inherit from the `Service` class and represent the proper way to interact (retrieve/save) with the corresponding entities which are persisted in the repository.   Auto-generated code files may also be found under a `CodeGenerated` sub-folder.
 
 ```csharp
 var locationService = new LocationService();
@@ -21,7 +21,7 @@ locationService.Save();
 
 Corresponding partial classes (such as `LocationService.partial.cs`) would hold the non-auto generated "business logic" and convenience methods for the entity.
 
-**Dto Classes** - These Data Transfer Objects (such as `LocationDto.cs`) represent the light-weight, disconnected (from the repository) objects that are suitable for transmission across the wire.  They implement the `IDto` interface.
+**Dto Classes** - These Data Transfer Objects (such as `LocationDto.cs`) represent the light-weight, disconnected (from the repository) objects that are suitable for transmission across the wire.  They implement the `IDto` interface. Auto-generated code files may also be found under a `CodeGenerated` sub-folder.
 
 ##Cms Entities
 
@@ -36,3 +36,16 @@ The Cms entities are the parts that make up the Content Management System of Roc
 **Auth** – Are used to manage authorization (who can do what) of various Rock entities.
 
 **User** – This represents the authenticated user viewing the website (or Rock application). It typically goes hand-in-hand with the Auth class.
+
+## Crm Entities
+
+These entities are the parts that make up the Congregation/Customer Relationship Management layer of Rock. This includes the Person, Phone Number, Group, Group Member, Campus, etc. and other such things.
+
+**Campus** – This is a name for the group of buildings that make up your church or organization.
+
+**Person** –  A person will generally have things like a `PhoneNumber`, `UserLogin`, etc. and be a `GroupMember` of a family (`Group`) as well as other types of groups. 
+
+**Group** – A group can be many things, but generally speaking, it's just about anything that has a collection of people (`GroupMember`) associated to it.  They are hierarchical (a group can belong to (nested under) another group or it can have groups that belong to it.  Typically a group will have a `Campus` and will also have one or more `Location`.  Its `GroupType` will control various aspects of it's functionality and behavior.
+
+**GroupType** – The group type specifies which GroupRoles are applicable and can also imply some other knowledge.  For example, a "Family" group type may have group roles such as "adult" and "child", while a "Security Roles" group type may imply that it's corresponding collection of related groups are actually security _roles_.  In the latter case, the members (`GroupMember`) of each group would indicate people who have that security role.
+> The flexibility of groups and group types is quite powerful once you understand how to use them.
