@@ -54,3 +54,26 @@ public class FooTests
 ### Note
 
 In addition to the Nunit client, there are several other solutions to running unit tests. Many of which can integrate directly into Visual Studio. We focused on the Nunit client here simply because it's the lowest common denominator, with possibly the lowest learning curve to get developers running their tests.
+
+## Debugging Unit Tests
+
+There's not really a very good obvious way of debugging your unit tests if you're using the Nunit client. You can, however, manually invoke the `System.Diagnostics.Debugger` in your setup methods.
+
+```csharp
+[TestFixture]
+public class FooTests
+{
+    [SetUp]
+    public void SetUp()
+    {
+        System.Diagnostics.Debugger.Launch();
+    }
+
+    public class TheBarMethod
+    {
+        // Tests go in here...
+    }
+}
+```
+
+When the test runner hits this line, the debugger in Visual Studio will launch giving you a list of instances of Visual Studio to use. Make sure to select the project you're currently working on and hit `OK`. You'll begin debugging the tests at the call to `Debugger.Launch()`. You can go ahead and set a breakpoint as needed and hit the green "Play" button to jump to the code you need to debug.
