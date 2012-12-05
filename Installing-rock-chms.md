@@ -10,17 +10,19 @@ Create an empty "RockChMS" database on your local system with a default user (ow
 If it does not exist, create an empty web.ConnectionStrings.config file under your RockWeb project. Add a `connectionStrings` section for a RockContext with the password you created in step 2:
 
 ```xml
-    <connectionStrings>
-        <add name="RockContext" connectionString="Data Source=localhost; Initial Catalog=RockChMS;
-            User Id=RockUser; password=<PASSWORD>; MultipleActiveResultSets=true"
-            providerName="System.Data.SqlClient" />
-    </connectionStrings>
+<?xml version="1.0"?>
+<connectionStrings>
+    <add name="RockContext" connectionString="Data Source=localhost; Initial Catalog=RockChMS;
+        User Id=RockUser; password=<PASSWORD>; MultipleActiveResultSets=true"
+        providerName="System.Data.SqlClient" />
+</connectionStrings>
 ```
 > Replace `<PASSWORD>` with the one you created in the Database step above.
 
 If you are developing using the newer SQL Server 2012 LocalDB Edition, you can use the following connection string:
 
 ```xml
+<?xml version="1.0"?>
 <connectionStrings>
   <add name="RockContext" connectionString="Server=(localdb)\v11.0;Integrated Security=true;MultipleActiveResultSets=true" providerName="System.Data.SqlClient" />
 </connectionStrings>
