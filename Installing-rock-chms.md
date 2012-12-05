@@ -7,7 +7,7 @@ Clone the [[Rock-ChMS|https://github.com/SparkDevNetwork/Rock-ChMS]] repo.
 Create an empty "RockChMS" database on your local system with a default user (owner) of "RockUser". When you run ```Update-Database``` (described below), the EF framework will create all the needed tables and data.
 
 # Step 3
-If it does not exist, create an empty web.connectionStrings.config file under your RockWeb project. Add a `connectionStrings` section for a RockContext with the password you created in step 2:
+If it does not exist, create an empty web.ConnectionStrings.config file under your RockWeb project. Add a `connectionStrings` section for a RockContext with the password you created in step 2:
 
 ```xml
     <connectionStrings>
