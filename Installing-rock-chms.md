@@ -30,7 +30,7 @@ If you are developing using the newer SQL Server 2012 LocalDB Edition, you can u
 ```
 
 # Step 4
-Start Visual Studio and open the Package Manager Console window and run ```Update-Database``` (you can pass the ``–Verbose`` flag if you wish) as shown below. _Make sure your Default project is set to Rock as shown here in this screenshot._
+Start Visual Studio and open the Package Manager Console window and run ```Update-Database``` (you can pass the ``–Verbose`` flag if you wish) as shown below. _Make sure that the Start-up project for your solution is set to RockWeb and your Default project in the package manager is set to Rock as shown here in this screenshot._
 
 [[Attachments/Installing-rock-chms/s_PackageManagerConsole.png]]
 
