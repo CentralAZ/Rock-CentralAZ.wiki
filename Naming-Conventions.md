@@ -32,3 +32,14 @@ Put custom blocks into the Plugins folder into a sub-folder named after your org
 # Custom API
 
 When developing custom API extensions, developers must use a folder convention `api/<com.domain>/` (such as `api/com.ccvonline/`) to avoid collisions with other custom developer APIs.
+
+# Standard Field/Property Naming
+
+If you really want to make the core team happy, you can follow these naming conventions on your entity property/fields:
+
+> TODO: Get from Mike:
+
+   Data Type |  Convention | Example
+   --------- | ----------- | -------
+    TBD      | TBD         | TBD
+
