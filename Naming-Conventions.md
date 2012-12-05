@@ -37,9 +37,33 @@ When developing custom API extensions, developers must use a folder convention `
 
 If you really want to make the core team happy, you can follow these naming conventions on your entity property/fields:
 
-> TODO: Get from Mike:
-
-   Data Type |  Convention | Example
-   --------- | ----------- | -------
-    TBD      | TBD         | TBD
+    Data | Field Name Convention | SQL Datatype | C# Datatype | Note
+    ---- | ------------ | ------------ | ------------ | ----
+    Name        | Name | nvarchar(100) | string | Grids, Unique, Not Null, Not Empty
+    Description | Description | nvarchar(max) | string | NoGrid, NotUnique, Optional
+    Date/Time   | ..DateTime | DateTime | DateTime | 
+    Date        | ..Date | DateTime | DateTime | 
+    Time        | ..Time | DateTime | DateTime | 
+    Url         | ..Url | nvarchar(2000) | string | http://stackoverflow.com/questions/417142/what-is-the-maximum-length-of-a-url
+    Birthdate - Month | BirthMonth | int | int | 
+    Birthdate - Day | BirthDay | int | int | 
+    Birthdate - Year | BirthYear | int | int | optional, null means not disclosed
+    email       | ..Email | nvarchar(254) | string | http://stackoverflow.com/questions/386294/maximum-length-of-a-valid-email-address
+    boolean     | Is.. (unless obvious)  | bit | bool | 0 = false, 1 = true (try to avoid double negatives, for example "NotEnabled")
+    First,Middle,Last name | ..Name | nvarchar(50) | string | 
+    FullName    | ..FullName | nvarchar(152) |  | 
+    Guid        | Guid | uniqueidentifier | Guid | Unique, Not Displayed, Not Null, Not Empty, Required Column for Rock Tables
+    Duration     | ..Duration | int | int | a field that implies a number of seconds or minutes of something
+    Path/FileName | ..Path/Filename | nvarchar(260) | string | http://msdn.microsoft.com/en-us/library/aa365247.aspx
+    Order        | ..Order | int | int | 
+    Currency     | ..Amount | decimal (18,2) | decimal | US Dollar Only
+    Percent      |  |  |  | TBD 100%, 1 or 100.  100 reads better
+    Password     | Password | nvarchar(128) | string | 
+    Html         | ..Html | nvarchar(max) | string | 
+    PhoneNumber  | PhoneNumber | nvarchar(20) | string | store unformatted, no spaces, no dashes, no parentheses
+    PhoneNumberExtension | [PhoneNumber]Extension | nvarchar(20) | string | store unformatted, no spaces, no dashes, no parentheses
+    PrimaryKey   | Id | int | int | 
+    ForeignKey   | `[optional]`+`<ParentTableName>`+Id | int | int | 
+    DefinedValue Foreign Key | `<DefinedType.Name>`+ValueId |  |  | 
+    BinaryFile Foreign Key   | `[optional]`+FileId |  |  | 
 
