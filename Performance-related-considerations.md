@@ -10,7 +10,7 @@ A transaction type class must be created for type of transaction. These must inh
 
 ```csharp
 /// <summary>
-/// Execute method to write transaction to the database.
+/// Execute method to write some data to a file in a Logs folder.
 /// </summary>
 public void Execute()
 {
