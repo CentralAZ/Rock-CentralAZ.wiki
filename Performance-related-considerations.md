@@ -1,6 +1,6 @@
 Speed is a primary feature of Rock ChMS.  Before writing any code think about performance, and when you write code, code for performance.
 
-## Transactions
+## Transaction Queue
 Every effort should be made to return a page back to the user as quickly as possible. Any processing that can be done out-of-process should consider using transactions.
 
 Rock has a built-in transaction queue to handle out-of-process execution of code. A block can create a transaction, add it to the queue and move on. An example usage is the implementation of page analytics. To capture data for pages that have been viewed, a transaction is added to the queue instead of writing to the database directly while the user waits.  In many cases you can see nearly 100x increase in responsiveness .
@@ -35,16 +35,16 @@ public void Execute()
 To use this transaction type on a block you would simply instantiate an object, set its properties, and add it to the transaction queue using the `RockQueue.TransactionQueue.Enqueue()` method.  Using our working example, this is how the Rock page loader uses the `PageViewTransaction` to record page views:
 
 ```csharp
-PageViewTransaction transaction = new PageViewTransaction();
-transaction.DateViewed = DateTime.Now;
-transaction.PageId = PageInstance.Id;
-transaction.SiteId = PageInstance.Site.Id;
-if ( CurrentPersonId != null )
-    transaction.PersonId = (int)CurrentPersonId;
-transaction.IPAddress = Request.UserHostAddress;
-transaction.UserAgent = Request.UserAgent;
+    PageViewTransaction transaction = new PageViewTransaction();
+    transaction.DateViewed = DateTime.Now;
+    transaction.PageId = PageInstance.Id;
+    transaction.SiteId = PageInstance.Site.Id;
+    if ( CurrentPersonId != null )
+        transaction.PersonId = (int)CurrentPersonId;
+    transaction.IPAddress = Request.UserHostAddress;
+    transaction.UserAgent = Request.UserAgent;
 
-RockQueue.TransactionQueue.Enqueue( transaction );
+    RockQueue.TransactionQueue.Enqueue( transaction );
 ```
 
 The Rock queue manager will wake up (currently every 60 seconds) and drain the queue by calling the each transaction's Execute method through the interface.
