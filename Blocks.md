@@ -56,7 +56,8 @@ Example:
 #### IntegerField
 
 ```csharp
-    IntegerFieldAttribute( int order, string name, string defaultValue, string key = null, string category = "", string description = "", bool required = false )
+    IntegerFieldAttribute( int order, string name, string defaultValue, string key = null,
+        string category = "", string description = "", bool required = false )
 ```
 
 Example:
@@ -70,13 +71,15 @@ Example:
 #### TextField
 
 ```csharp
-    TextFieldAttribute( int order, string name, string category, string description, bool required, string defaultValue )
+    TextFieldAttribute( int order, string name, string category, string description,
+        bool required, string defaultValue )
 ```
 
 Example:
 
 ```csharp
-    [TextField( 0, "XSLT File", "Menu XSLT", "The path to the XSLT File ", true, "~/Assets/XSLT/PageList.xslt" )]
+    [TextField( 0, "XSLT File", "Menu XSLT", "The path to the XSLT File ", true,
+        "~/Assets/XSLT/PageList.xslt" )]
 ```
 
 >TODO: once UI settles down, include picture showing this field rendered.
