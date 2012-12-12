@@ -1,65 +1,95 @@
 As mentioned in the [[Basic Rock Concepts]] section, BlockTypes are simply ASP.NET User Controls that inherit from `Rock.Web.UI.RockBlock`.
 
-Blocks are simply instances of BlockTypes.  Blocks are added to a page by adding them a zone on a _page_ or by adding them to a
-zone in a _layout_.  Adding a block to a zone in a _layout_ will cause all pages which use that layout to automatically include that block instance.
+Blocks are simply instances of BlockTypes and can have admin/user controlled, configurable properties which are often used to change the behavior or default functionality of the BlockType.  Blocks are added to a page by adding them a zone on a _page_ or by adding them to a zone in a _layout_.  Adding a block to a zone in a _layout_ will cause all pages which use that layout to automatically include that block instance.
 
+# 
 # Developing Custom Blocks
 
 Here are several basic things to know about when developing your own custom block types:
 
-* Instances of blocks can have admin/user controlled, configurable properties.  These can be used to change the behavior or default
-functionality of a BlockType. See Block Properties for details.
-* Blocks can also use the `CurrentTheme` property as a prefix for any theme-specific resources (images, css, etc.).  To reference
-resources that are not part of a Theme use `ResolveUrl(path)`.
-* Blocks can also control how long they are cached by using the `OutputCacheDuration` property.
-* The cache methods (`AddCacheItem()`, `GetCacheItem()`, `FlushCacheItem()`) can be used to cache custom
-data across requests.  By default the item's cache key will be unique to the block instance, but if caching more
-than one item in your block, you can specify a different key for each item.
-* The `IsUserAuthorized(string action)` method should be used to secure access to certain functionality.
-* If a block needs data from the page routing/path information (such as the action value or site ID) it can use
-the `PageParameter()` method to fetch the value. 
+* If a block needs data from the page routing/path information (such as the action value or site ID) it can use the `PageParameter()` method to fetch the value. 
 * The `CurrentPerson` property represents the currently authenticated (logged in) person and
 the `CurrentPersonId` is that person's ID.
 * The `CurrentPage` property represents the page the block is currently on.
 
-## Block Properties
+## Block Field Attributes
 
-When a BlockType class is decorated with one or more `Rock.Web.UI.BlockProperty` attributes, instances of the BlockType
-will be able to store user (admin) provided values for those properties.  For example, a "Root Page" block property might
-be found on a BlockType whose purpose is to generate navigation in order store the value of the "root" page id.
+When a BlockType class is decorated with one or more `Rock.Attribute` field attributes, administrator users can configure values for each instance of the BlockType.  For example, a "Root Page" attribute might be found on a BlockType whose purpose is to generate navigation in order store the value of the "root" page id.
 
 ```c#
-    using Rock.Web.UI;
+    using Rock.Attribute;
 
-    [BlockProperty( 1, "Root Page", "The root page to use for
+    [IntegerField( 1, "Root Page", "The root page to use for
        the page collection. Defaults to the current page instance if not set.", false )]
 ```
 
-[[Attachments/Blocks/s_BlockProperties.png|frame|alt=UI created by Rock to allow admins to set block properties]]
+[[Attachments/Blocks/s_BlockProperties.png|frame|alt=Rock's Framework UI allows admins to configure block attributes]]
 
-Based on the parameters given in the declaration, the property can be ordered, named, categorized, described, required,
-and a default value can be provided:
+Based on the parameters given in the declaration, the attribute can be ordered, named, categorized, described, required, and a default value can be provided.
 
-```c#
-  BlockProperty( int order, string name, string category, string description, bool required, string defaultValue )
-```
-
-To retrieve the stored property value use the `AttributeValue(attributeName)` method.
+To retrieve the stored property value use the `AttributeValue( attributeName )` method.
 
 ```c#
     int pageId = Convert.ToInt32( AttributeValue( "RootPage") );
 ```
 
+There is different kind of configurable property, called [[Global Attributes]], which are not block instance specific but instead are used to store configurable values for **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
 
->Note: Custom field types can be created (that exist in other assemblies) and utilized in block properties -- but that is an advanced topic to be covered elsewhere.
+### Field Attribute Types
 
-There is different kind of configurable property, called [[Global Attributes]], which are not block instance specific but instead
-are used to store configurable values for **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
+The following are different types of FieldsAttributes which can be used in your blocks.  Generally speaking, Rock will render some appropriate input UI (which corresponds to the datatype of the field) along with the description provided in the decorator.
+
+#### BooleanField
+
+```csharp
+    BooleanFieldAttribute( int order, string name, bool defaultValue, string key, string category = "", string description = "" )
+```
+
+Example:
+
+```csharp
+    [BooleanField( 6, "Require Approval", false, null, "Advanced", "Require that content be approved?")]
+```
+
+>TODO: once UI settles down, include picture showing this field rendered.
+
+#### IntegerField
+
+```csharp
+    IntegerFieldAttribute( int order, string name, string defaultValue, string key = null, string category = "", string description = "", bool required = false )
+```
+
+Example:
+
+```csharp
+        [IntegerField( 2, "Cache Duration", "", null, "", "Number of seconds to cache the content.")]
+```
+
+>TODO: once UI settles down, include picture showing this field rendered.
+
+#### TextField
+
+```csharp
+    TextFieldAttribute( int order, string name, string category, string description, bool required, string defaultValue )
+```
+
+Example:
+
+```csharp
+    [TextField( 0, "XSLT File", "Menu XSLT", "The path to the XSLT File ", true, "~/Assets/XSLT/PageList.xslt" )]
+```
+
+>TODO: once UI settles down, include picture showing this field rendered.
+
+#### Your Own Custom Field Attributes
+
+By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties -- but that is an advanced topic to be covered elsewhere.
+
+> TODO: create another doc, possibly under the 303 or PhD section which describes this.
 
 ## Securing Access
 
-Securing functionality access within your block is easy to do.  To test whether the current user (if there is one)
-is allowed to perform the requested action just use the `IsUserAuthorized (string action)` method
+Securing functionality access within your block is easy to do.  To test whether the current user (if there is one) is allowed to perform the requested action just use the `IsUserAuthorized (string action)` method
 where action is one of "View", "Edit", or "Configure" as seen here:
 
 ```c#
@@ -75,8 +105,7 @@ where action is one of "View", "Edit", or "Configure" as seen here:
         ...
 ```
 
-If you need to define additional custom action names to control your custom functionality, you can simply decorate
-your block with `[AdditionalActions()]` like this:
+If you need to define additional custom action names to control your custom functionality, you can simply decorate your block with `[AdditionalActions()]` like this:
 
 ```c#
     [AdditionalActions( new string[] { "Approve" } )]
@@ -88,12 +117,14 @@ Once you do this, you can then use the `IsUserAuthorized(string action)` method 
 Both the BlockType and the [[Page]] entities have a public `CurrentTheme` property that can be used in either a block
 or template file to get the resolved path to the current theme folder. Here's an example of how to use this property:
 
-Markup
+Markup:
+
 ```aspx-cs
  <img src="<%= CurrentTheme %>/Images/avatar.gif">
 ```
 
-Code Behind
+Code Behind:
+
 ```c#
  myImg.ImageUrl = CurrentTheme + "/Images/avatar.gif";
 ```
@@ -105,18 +136,18 @@ the `System.Web.UI.Control` object. For example:
  <link type="text/css" rel="stylesheet" href='<%# ResolveUrl("~/CSS/reset-core.css") %>' />
 ```
 
-## Adding to document.head
+## Adding References to the HTML Document Head
 
-When a block needs to add a reference into the page Head for another asset (JavaScript, CSS, etc.) it should use one
-of these methods from the `Page` class.  The path should be relative to the layout template.
+When a block needs to add a reference into the page Head for another asset (JavaScript, CSS, etc.) it should use one of these methods from the `Page` class.  The path should be relative to the layout template.
 
-JavaScript - ```CurrentPage.AddScriptLink( this.Page, "../../../scripts/ckeditor/ckeditor.js" );```
+JavaScript - `CurrentPage.AddScriptLink( this.Page, "../../../scripts/ckeditor/ckeditor.js" );`
 
-CSS - ```CurrentPage.AddCSSLink( this.Page, "../..//css/cms-core.css" );```
+CSS - `CurrentPage.AddCSSLink( this.Page, "../..//css/cms-core.css" );`
 
-Custom – ```CurrentPage.AddHtmlLink( this.Page, linkObject );```
+Custom – `CurrentPage.AddHtmlLink( this.Page, linkObject );`
 
 Example Usage:
+
 ```c#
  System.Web.UI.HtmlControls.HtmlLink rssLink = new System.Web.UI.HtmlControls.HtmlLink();
  rssLink.Attributes.Add( "type", "application/rss+xml");
@@ -127,9 +158,7 @@ Example Usage:
 ```
 
 ## Sharing Objects Between Blocks
-Blocks can communicate with each other through the sharing of objects.  The base `Block` class has a CurrentPage object
-that is a reference to the current Cms `Page` object. This object has two methods for saving and retrieving shared
-objects specific to current page request. Within your block, you can call:
+Blocks can communicate with each other through the sharing of objects.  The base `Block` class has a CurrentPage object that is a reference to the current Cms `Page` object. This object has two methods for saving and retrieving shared objects specific to current page request. Within your block, you can call:
 
 ```c#
    CurrentPage.SaveSharedItem( string key, object item )`
@@ -152,6 +181,9 @@ Example Usage:
 >It's worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
 
 ## Popup Windows
+
+> TODO: Is this section still accurate?
+
 In Rock ChMS we've abstracted the jQuery plugin used for displaying popup windows to standardize its look (animation settings, size, etc) by creating our own "popup" jQuery plugin. It's located in RockWeb\Scripts\rock\popup.js. It currently implements the colorbox plugin but if we later decide to switch from colorbox to something new, it will be an easy swap (provided all Rock Blocks are using our popup plugin).
 To implement a popup, you'll first need to create an anchor tag where the href attribute is either the id of a div element on the same page, or an external page's url. When using the id of a div, it's important to include the '#' character. The plugin evaluates the first character of the href property and will set things up differently (inline div vs. external page) based on the presence of this character.
 You can call the plugin for your anchors like so:
@@ -170,7 +202,7 @@ This is all that is needed to display a popup with the default values. Any of th
 
 > Note: When using an inline div, your div should be wrapped within another div that has the display:none css style.
 
-## Location
+## Filesystem Location
 The standard location for all custom blocks is in the Plugins folder. Create your own folder under the Plugins
 folder to hold any custom blocks created by your team:
 
