@@ -40,13 +40,12 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 ### Advanced Stuff - Rock Dev 303
 * [[Performance Related Considerations]]
  * Transactions
- * Page_Init vs OnInit
+ * SQL Profiler
 * [[Custom Field Attributes and FieldTypes]]
 * [[Extension Methods]]
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
 * [[Rock Security]]
-
 
 ### [[Packaging Plugins & Themes]]
 How to manually package your Rock Themes.
