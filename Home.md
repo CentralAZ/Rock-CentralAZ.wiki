@@ -41,6 +41,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Performance Related Considerations]]
  * Transactions
  * Page_Init vs OnInit
+* [[Custom Field Attributes and FieldTypes]]
 * [[Extension Methods]]
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
