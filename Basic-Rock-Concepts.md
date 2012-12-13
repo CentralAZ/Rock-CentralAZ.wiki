@@ -9,6 +9,7 @@ When combined, Pages, Layouts and Blocks allow you to compose a powerful applica
 [[Blocks]] are usually small pieces of HTML and code (your custom ASP.NET User Controls) and are the fundamental, functional "building blocks" that make up your Plugin, widget, application or whatever you want to call it. They can include anything you want but they must inherit from the `Rock.Web.UI.RockBlock` class as shown in the following example which is using a Code Behind file.
 
 _An example Block (ExampleTimeBlock.ascx):_
+
 ```aspx-cs
 <%@ Control Language="C#" AutoEventWireup="true" CodeFile="ExampleTimeBlock.ascx.cs" 
 	Inherits="FakeCompany.Examples.ExampleTimeBlock" %>
@@ -18,6 +19,7 @@ The time is <asp:Literal ID="lTime" runat="server"></asp:Literal>
 ```
 
 _The code-behind for the example Block (ExampleCustomBlock.ascx.cs):_
+
 ```csharp
 using System;
 using Rock.Cms;
@@ -79,11 +81,12 @@ _An example Theme Layout, Splash.aspx, which has a single Zone called "Content":
 </html>
 ```
 
-Notice how that single ```<Rock:Zone``` with ID "Content" is defined in the layout.  Although not shown here, there is another kind of special control called ```<Rock:PageTitle``` that allows the page title to be set dynamically if needed.  Lastly, your layout can also use standard .NET master pages. They will work as you'd expect them to.
+Notice how that single `<Rock:Zone` with ID "Content" is defined in the layout.  Although not shown here, there is another kind of special control called `<Rock:PageTitle` that allows the page title to be set dynamically if needed.  Lastly, your layout can also use standard .NET master pages. They will work as you'd expect them to.
 
 The recommended folder structure for any custom themes you create should be similar to the default RockCMS theme which has four layouts (Default, Dialog, OneColumn, and Splash) as shown below.
 
 _Sample folder structure for the RockCMS theme:_
+
 ```
 \---Themes
     \---RockCMS
@@ -121,6 +124,7 @@ _Sample folder structure for the RockCMS theme:_
         \---Scripts
                 html5.js
 ```
+
 We recommend an Assets folder be used to store any fonts, icons and images your theme uses. Likewise, the CSS and Scripts folder would be used to store stylesheets and any JavaScripts (respectively).
 
 # Pages
