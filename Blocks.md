@@ -86,9 +86,9 @@ Example:
 
 #### Your Own Custom Field Attributes
 
-By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties -- but that is an advanced topic to be covered elsewhere.
+> Note: Creating custom field attributes is considered an advanced topic.
 
-> TODO: create another doc, possibly under the 303 or PhD section which describes this.
+By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties.  See the [[Custom Field Attributes and FieldTypes]] for details.
 
 ## Securing Access
 
