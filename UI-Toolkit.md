@@ -3,7 +3,7 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 # `Rock:Grid`
 The Rock Grid makes it a breeze to quickly display your entity lists.
 
-[[Attachments/UI-Toolkit/rock-grid.png]]
+![Rock Grid](Attachments/UI-Toolkit/rock-grid.png)
 
 ## Add `<new>`
 Set the Grid's `Actions.IsAddEnabled` to true to enable the Add icon on the grid toolbar. Add your custom handler to the grid's `Actions.AddClick` hander as shown in the example below.
@@ -44,6 +44,19 @@ void gMyGrid_Add( object sender, EventArgs e )
 ### Full / Light Theme
 
 In addition to the three classes (`grid-table`, `table-bordered`, and `table-stripped`; see [Bootstrap Base CSS Tables](http://twitter.github.com/bootstrap/base-css.html#tables)) used to style the Grid,  there are two other classes (`full` and `light`) which are used based on the grid type (`GridDisplayType`).
+
+Additionally, setting the `DisplayType` property of the grid to "Light" will create a simplified grid without a heavy header or footer.
+
+```aspx-cs
+    <Rock:Grid ID="gMarketingCampaignAudiencesPrimary" runat="server" DisplayType="Light">
+        <Columns>
+            <asp:BoundField DataField="Name" HeaderText="Primary Audience" />
+            <Rock:DeleteField OnClick="gMarketingCampaignAudiences_Delete" />
+        </Columns>
+    </Rock:Grid>
+```
+
+![A "Light" Rock Grid from the MarketingCampaigns block](Attachments/UI-Toolkit/rock-grid-light.png)
 
 ### Grid Modal Alerts
 The Rock Grid uses [bootbox](http://bootboxjs.com/) which uses Twitter Bootstrap Modals for things like delete confirmation, etc.  Therefore theme makers will be able to style the modals to suite their needs.
