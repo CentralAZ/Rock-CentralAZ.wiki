@@ -131,7 +131,7 @@ When validating a user's input, you'll need to provide some feedback to let them
     <asp:ValidationSummary ID="ValidationSummary1" runat="server" CssClass="alert alert-error" />
 ```
 
-The standard data field controls (DataTextBox, DataDropDownList, etc.) in your [[UI Toolbox]] will also render appropriate error conditions with the proper Bootstrap validation states as seen here:
+The standard data field controls (DataTextBox, DataDropDownList, etc.) in your [[UI Toolkit]] will also render appropriate error conditions with the proper Bootstrap validation states as seen here:
 
 ![a standard error validation state](Attachments/Blocks/block-validation-field-error.png)
 
