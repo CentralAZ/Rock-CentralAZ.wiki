@@ -93,7 +93,7 @@ By extending `Rock.Attribute.FieldAttribute`, custom field types can be created 
 ## Securing Access
 
 Securing functionality access within your block is easy to do.  To test whether the current user (if there is one) is allowed to perform the requested action just use the `IsUserAuthorized (string action)` method
-where action is one of "View", "Edit", or "Configure" as seen here:
+where action is one of "View", "Edit", or "Administrate" as seen here:
 
 ```c#
 
@@ -102,7 +102,7 @@ where action is one of "View", "Edit", or "Configure" as seen here:
         message = "You are not allowed to see this content.";
         ...
 
-    if ( IsUserAuthorized( "Edit" ) || IsUserAuthorized( "Configure" ) )
+    if ( IsUserAuthorized( "Edit" ) || IsUserAuthorized( "Administrate" ) )
     {
         rGrid.Actions.IsAddEnabled = true;
         ...
@@ -116,9 +116,14 @@ If you need to define additional custom action names to control your custom func
 
 Once you do this, you can then use the `IsUserAuthorized(string action)` method to verify user authorization.
 
+### Standard Security Action Meanings
+
+* "View" - grants the ability to view the item's public properties
+* "Edit" - includes view access and the ability to change the item's name and other properties
+* "Configure" - means the item's security and settings can be edited. > TODO: David please confirm.
+
 ## Relative Paths
-Both the BlockType and the [[Page]] entities have a public `CurrentTheme` property that can be used in either a block
-or template file to get the resolved path to the current theme folder. Here's an example of how to use this property:
+Both the BlockType and the [[Page]] entities have a public `CurrentTheme` property that can be used in either a block or template file to get the resolved path to the current theme folder. Here's an example of how to use this property:
 
 Markup:
 
