@@ -60,3 +60,79 @@ Additionally, setting the `DisplayType` property of the grid to "Light" will cre
 
 ### Grid Modal Alerts
 The Rock Grid uses [bootbox](http://bootboxjs.com/) which uses Twitter Bootstrap Modals for things like delete confirmation, etc.  Therefore theme makers will be able to style the modals to suite their needs.
+
+## Rock:GridFilter
+
+The GridFilter provides a standard mechanism for filtering your grid and for retaining the values a user sets in the filter.
+
+![](Attachments/UI-Toolkit/s_rock-grid-filter.png)
+
+_An excerpt from the `Financial.ascx` block._
+
+```aspx-cs
+	<Rock:GridFilter ID="rFilter" runat="server" OnApplyFilterClick="rFilter_ApplyFilterClick">
+	    <Rock:DateTimePicker ID="dtStartDate" runat="server" SourceTypeName="Rock.Model.FinancialTransaction, Rock"
+           PropertyName="TransactionDateTime" LabelText="From Date" />
+	    <Rock:DateTimePicker ID="dtEndDate" runat="server"  SourceTypeName="Rock.Model.FinancialTransaction, Rock"
+           PropertyName="TransactionDateTime" LabelText="To Date" />
+	    <Rock:LabeledTextBox ID="txtFromAmount" runat="server" LabelText="From Amount"></Rock:LabeledTextBox>
+	    <Rock:LabeledTextBox ID="txtToAmount" runat="server" LabelText="To Amount"></Rock:LabeledTextBox>
+	    <Rock:LabeledTextBox ID="txtTransactionCode" runat="server" LabelText="Transaction Code"></Rock:LabeledTextBox>
+	    <Rock:LabeledDropDownList ID="ddlFundType" runat="server" LabelText="Fund Type" />
+	    <Rock:LabeledDropDownList ID="ddlCurrencyType" runat="server" LabelText="Currency Type" />
+	    <Rock:LabeledDropDownList ID="ddlCreditCardType" runat="server" LabelText="Credit Card Type" />
+	    <Rock:LabeledDropDownList ID="ddlSourceType" runat="server" LabelText="Source Type" />
+	</Rock:GridFilter>
+```
+
+Notice how the GridFilter's `ApplyFilterClick` event tied to an event handler in the code behind.  By calling the filter's `SaveUserValue(string key, string value)` method with the value of each field, Rock will store the [user's settings](User-Settings) for re-use next time they use the filter/grid on this page.
+
+```csharp
+    protected void rFilter_ApplyFilterClick( object sender, EventArgs e )
+    {
+        rFilter.SaveUserValue( "From Date", dtStartDate.Text );
+        rFilter.SaveUserValue( "To Date", dtEndDate.Text );
+        rFilter.SaveUserValue( "From Amount", txtFromAmount.Text );
+        rFilter.SaveUserValue( "To Amount", txtToAmount.Text );
+        // ...
+        rFilter.SaveUserValue( "Source", ddlSourceType.SelectedValue != All.Id.ToString() ?
+            ddlSourceType.SelectedValue : string.Empty );
+
+        BindGrid();
+}
+```
+
+The next time the user views the grid on that page, the filter grid will display the user's previously stored values.
+
+![a user's previously stored filter values](Attachments/UI-Toolkit/s_rock-grid-filter-enabled-filters.png)
+
+Normally, this is handled automatically by the framework, however in certain cases the value that is stored is a primary _key_ which is not suitable for displaying.  In this case, you can handle the GridFilter's DisplayFilterValue event in your code.  For example, suppose we've got a dropdown list of SourceTypes in our filter.  To display the _name_ of the selected item in the dropdown list we must convert the stored _key_ value to the proper name as shown in this code snippet from the `Financial.ascx.cs` block.
+
+> Note: remember to wire up the OnDisplayFilterValue event handler inline or in the code behind of your OnInit() method.
+
+```csharp
+protected void rFilter_DisplayFilterValue( object sender, Rock.Web.UI.Controls.GridFilter.DisplayFilterValueArgs e )
+{
+    switch ( e.Key )
+    {
+        // Handle each case as needed
+        // ...
+
+        case "Source":
+            int definedValueId = 0;
+            if ( int.TryParse( e.Value, out definedValueId ) )
+            {
+                var definedValue = DefinedValueCache.Read( definedValueId );
+                if ( definedValue != null )
+                {
+                    e.Value = definedValue.Name;
+                }
+            }
+            break;
+    }
+}
+```
+
+Notice how the e.Value is parsed and used to fetch the corresponding `DefinedValue` from the cache.  If it was found, the e.Value is set to its `Name` property.
+
+
