@@ -1,9 +1,11 @@
-Speed is a primary feature of Rock ChMS.  Before writing any code think about performance, and when you write code, code for performance.
+**Speed is a primary feature of Rock ChMS.**  Before writing any code think about performance, and when you write code, _code for performance_.
 
 ## Transaction Queue
 Every effort should be made to return a page back to the user as quickly as possible. Any processing that can be done out-of-process should consider using transactions.
 
 Rock has a built-in transaction queue to handle out-of-process execution of code. A block can create a transaction, add it to the queue and move on. An example usage is the implementation of page analytics. To capture data for pages that have been viewed, a transaction is added to the queue instead of writing to the database directly while the user waits.  In many cases you can see nearly 100x increase in responsiveness .
+
+> WARNING: Transactions in the queue are not persisted.  In the event of a server crash, shutdown or reboot, items in the queue will be gone.  Therefore use the queue for non-critical data events.
 
 ### Using Transactions
 A transaction type class must be created for type of transaction. These must inherit from `ITransaction` which has one method called `Execute()`. For example, to implement the page analytics feature described above, a `PageViewTransaction.cs` class was created with an Execute method consisting of:
@@ -52,3 +54,7 @@ The Rock queue manager will wake up (currently every 60 seconds) and drain the q
 Sample code can be found in `Rock.Transactions`. In general, although this is very simple, it is also very powerful.
 
 > CONSIDERATION: Transactions are meant for short running tasks and are **not recommended** for very long running tasks. They are not cost-free processing. They still operate in the IIS context and _still use_ processing and memory. Longer running tasks should be developed with other alternatives, such as [[Rock Jobs]].
+
+## SQL Profiler
+
+After you create a new Block or Entity you should run the SQL Profiler while exercising your new code.  You might just discover some performance implications you were not aware of.  Read the [Avoiding EF Deferred Execution in the Tips and Tricks section of the Entities](Entities) documentation for a related situation.
