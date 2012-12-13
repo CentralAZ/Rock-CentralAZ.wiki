@@ -2,7 +2,6 @@ As mentioned in the [[Basic Rock Concepts]] section, BlockTypes are simply ASP.N
 
 Blocks are simply instances of BlockTypes and can have admin/user controlled, configurable properties which are often used to change the behavior or default functionality of the BlockType.  Blocks are added to a page by adding them a zone on a _page_ or by adding them to a zone in a _layout_.  Adding a block to a zone in a _layout_ will cause all pages which use that layout to automatically include that block instance.
 
-# 
 # Developing Custom Blocks
 
 Here are several basic things to know about when developing your own custom block types:
@@ -120,7 +119,23 @@ Once you do this, you can then use the `IsUserAuthorized(string action)` method 
 
 * "View" - grants the ability to view the item's public properties
 * "Edit" - includes view access and the ability to change the item's name and other properties
-* "Configure" - means the item's security and settings can be edited. > TODO: David please confirm.
+* "Administrate" - means the block's security and block's settings can be changed.
+
+> TODO: David please confirm.
+
+## Validation
+
+When validating a user's input, you'll need to provide some feedback to let them know when they've entered something incorrectly.  Use a `ValidationSummary` control at the top of an edit panel with the Bootstrap standard class:
+
+```aspx-cs
+    <asp:ValidationSummary ID="ValidationSummary1" runat="server" CssClass="alert alert-error" />
+```
+
+The standard data field controls (DataTextBox, DataDropDownList, etc.) in your [[UI Toolbox]] will also render appropriate error conditions with the proper Bootstrap validation states as seen here:
+
+![a standard error validation state](Attachments/Blocks/block-validation-field-error.png)
+
+If using a custom or regular input control, be sure to follow the [Bootstrap documentation on Form control Validation states](http://twitter.github.com/bootstrap/base-css.html#forms).
 
 ## Relative Paths
 Both the BlockType and the [[Page]] entities have a public `CurrentTheme` property that can be used in either a block or template file to get the resolved path to the current theme folder. Here's an example of how to use this property:
