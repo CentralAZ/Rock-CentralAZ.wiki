@@ -32,7 +32,7 @@ Here are a few methods we thought we'd highlight for you (-- just enough to give
     {
         Success,
         Fail,
-        Epic Fail,
+        EpicFail,
     }
 
     // elsewhere, you can get the proper enum if you've only got the string value:
