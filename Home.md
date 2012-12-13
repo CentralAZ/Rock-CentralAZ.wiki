@@ -45,7 +45,8 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Extension Methods]]
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
-* [[Writing & Running Unit Tests]]
+* [[Rock Security]]
+
 
 ### [[Packaging Plugins & Themes]]
 How to manually package your Rock Themes.
@@ -57,6 +58,7 @@ How to manually package your Rock Themes.
  * [[The Other Projects]]
 * [[System GUIDs]]
 * [[Git Branching Strategy]]
+* [[Writing & Running Unit Tests]]
 
 ### [[Rock Administration]]
 This section will inevitably be moved somewhere else, but in the mean time, here are some things that we've captured and don't want to loose. 
