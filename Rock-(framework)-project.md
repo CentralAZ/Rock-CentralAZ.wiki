@@ -2,12 +2,13 @@ This project contains the entity framework (EF) models, repository, services, mi
 
 [[Attachments/Rock-(Framework)-Project/Rock.csproj.png]]
 
+> TODO: This is now somewhat out of date since classes have been moved into different folders again.
+
 **Models** - Each class is grouped under a logically named folder and represents an EF entity whose data is persisted using a corresponding repository class (described next).
 
 >The `Model` class extends the `Entity` base class and implements security and attributes.  Most core and custom entities will inherit from the `Model` class, however some classes will inherit directly from `Entity` (such as `AttributeQualifier`, `Audit`, `EntityType`, etc.).  
 
 [[Attachments/Rock-(Framework)-Project/model-layers.png]]
-
 
 **Service Classes** - These classes (such as `LocationService.cs`) inherit from the `Service` class and represent the proper way to interact (retrieve/save) with the corresponding entities which are persisted in the repository.   Auto-generated code files may also be found under a `CodeGenerated` sub-folder.
 
@@ -48,4 +49,5 @@ These entities are the parts that make up the Congregation/Customer Relationship
 **Group** – A group can be many things, but generally speaking, it's just about anything that has a collection of people (`GroupMember`) associated to it.  They are hierarchical (a group can belong to (nested under) another group or it can have groups that belong to it.  Typically a group will have a `Campus` and will also have one or more `Location`.  Its `GroupType` will control various aspects of it's functionality and behavior.
 
 **GroupType** – The group type specifies which GroupRoles are applicable and can also imply some other knowledge.  For example, a "Family" group type may have group roles such as "adult" and "child", while a "Security Roles" group type may imply that it's corresponding collection of related groups are actually security _roles_.  In the latter case, the members (`GroupMember`) of each group would indicate people who have that security role.
+
 > The flexibility of groups and group types is quite powerful once you understand how to use them.
