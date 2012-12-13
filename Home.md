@@ -18,14 +18,15 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 
 ### Additional Essentials - Rock Dev 202
 * [[Blocks]]
- * Block Properties
+ * Block Field Attributes
  * Securing Access
+ * Validation
  * Relative Paths
- * Adding to document.head
+ * Adding to the HTML Document Head
  * Sharing Objects Between Blocks
  * Popup Windows
- * Location
- * Performance Considerations
+ * Filesystem Location
+ * Performance Considerations & Caching
 * [[Entities]]
  * Code First
  * Change & Audit Logging
@@ -36,6 +37,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Notifications
 * [[UI Toolkit]]
  * Rock:Grid
+ * Rock:GridFilter
 
 ### Advanced Stuff - Rock Dev 303
 * [[Performance Related Considerations]]
