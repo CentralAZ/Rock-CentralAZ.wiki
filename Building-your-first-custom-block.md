@@ -2,14 +2,15 @@ Now let's walk through an complete example so you can see how easy it is to crea
 > TODO: include a link to a video screen capture.
 
 ## Step 1
-Create a "MyStuff" folder under the Plugins folder, then right click it an select "Add New Item". Next choose "Web User Control", uncheck the "Place code in separate file" checkbox and give it the name ```HelloWorld.ascx```.
+Create a "MyStuff" folder under the Plugins folder, then right click it an select "Add New Item". Next choose "Web User Control", uncheck the "Place code in separate file" checkbox and give it the name `HelloWorld.ascx`.
 
 [[Attachments/Building-your-first-custom-block/AddWebUserControl.png|frame|alt=Figure: Choose Web User Control and name it HelloWorld.ascx]]
 
 ## Step 2
-Add the ```Inherits="Rock.Web.UI.Block"``` string in the first Control line and type your Hello World as HTML as shown below. (Note: If you did not uncheck the "Place code in separate file" in the previous step then you're using a code-behind file, ```HelloWorld.ascx.cs```, and you'll need to change the inheritance in the *.cs file instead.)
+Add the `Inherits="Rock.Web.UI.Block"` string in the first Control line and type your Hello World as HTML as shown below. (Note: If you did not uncheck the "Place code in separate file" in the previous step then you're using a code-behind file, `HelloWorld.ascx.cs`, and you'll need to change the inheritance in the *.cs file instead.)
 
 _The complete HelloWorld.ascx block:_
+
 ```aspx-cs
 <%@ Control Language="C#" ClassName="HelloWorld"  Inherits="Rock.Web.UI.Block"%>
 
