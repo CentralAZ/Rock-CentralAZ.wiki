@@ -32,10 +32,10 @@ Since we know before-hand that we need the Tag.Name, and Tag.OwnerId, we can mod
 Before:
 
 ```csharp
-    foreach ( var item in service.GetByEntity( base.EntityType, entityQualifierColumn, entityQualifierValue, CurrentPersonId, base.Entity.Id ))
+    foreach ( var item in service.GetByEntity( base.EntityType, entityQualifierColumn,
+        entityQualifierValue, CurrentPersonId, base.Entity.Id ))
     {
-        tagNames.Add( string.Format( "{0}{1}",
-            item.Tag.Name,
+        tagNames.Add( string.Format( "{0}{1}", item.Tag.Name,
             CurrentPersonId.HasValue && item.Tag.OwnerId == CurrentPersonId.Value ? "^personal" : "" ) );
     }
 ```
@@ -43,14 +43,14 @@ Before:
 After:
 
 ```csharp
-    foreach ( dynamic item in service.GetByEntity( base.EntityType, entityQualifierColumn, entityQualifierValue, CurrentPersonId, base.Entity.Id )
+    foreach ( dynamic item in service.GetByEntity( base.EntityType, entityQualifierColumn,
+        entityQualifierValue, CurrentPersonId, base.Entity.Id )
             .Select( i => new {
                 OwnerId = i.Tag.OwnerId,
                 Name = i.Tag.Name
         }))
     {
-        tagNames.Add( string.Format( "{0}{1}",
-	    item.Name,
+        tagNames.Add( string.Format( "{0}{1}", item.Name,
             CurrentPersonId.HasValue && item.OwnerId == CurrentPersonId.Value ? "^personal" : "" ) );
     }
-````
+```
