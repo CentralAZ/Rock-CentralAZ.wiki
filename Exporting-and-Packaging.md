@@ -1,8 +1,20 @@
-This is intended for internal use.  These are the notes for our plans regarding exporting pages, blocks, etc from Rock.  This is for [Trello card #34](https://trello.com/c/E1f4xPzx).
+This is intended for internal use.  These are the notes for our plans regarding exporting pages, blocks, etc from Rock.  This is for [Trello card #34](https://trello.com/c/E1f4xPzx) and [Trello card #133](https://trello.com/c/lDmdempX).
 
 ## Export Overview
 
-During the last step of an export, a manifest specification of what is being exported will be stored for later use/re-use in the [form of a .nuspec](http://docs.nuget.org/docs/reference/nuspec-reference) file.  (This is very useful when creating new versions of a package, etc.)  The exported data (the _virtual_ pages, block metadata, block content) is stored in an export.json data file.
+* Step 1 - Select child pages, and blocks on those pages ([draft sketch](https://trello-attachments.s3.amazonaws.com/4f996b92d4797c50601ea54d/50d0986a5258403e3d00cb0f/be6eaf273b448ebe64b5390184f4aa3c/page-export-step1.gif))
+* Step 2 - Select files (by convention we'll pre-select any Scripts, Assets, CSS folders inside the BlockType's folder ([draft sketch](https://trello-attachments.s3.amazonaws.com/4f996b92d4797c50601ea54d/50d0986a5258403e3d00cb0f/ec88b1275a9759263d9cdda81ab6d7da/page-export-step2.gif))
+* Step 3 - Name your export for saving ([draft sketch](https://trello-attachments.s3.amazonaws.com/4f996b92d4797c50601ea54d/50d0986a5258403e3d00cb0f/756356f5588090f64fa269083e625314/page-export-step3.gif))
+
+## Export Save
+
+During the last step of an export, a manifest specification of what is being exported will be stored for later use/re-use in the [form of a .nuspec](http://docs.nuget.org/docs/reference/nuspec-reference) file.  (This is very useful when creating new versions of a package, etc., but perhaps this need not be a requirement for exporting stuff from Rock?)  The exported data (the _virtual_ pages, block metadata, block content) is stored in an export.json data file.
+
+Lastly, the "package" (all their stuff) will be pushed to the client's browser for saving (and subsequently sharing with others?).
+
+> With a little more coding, we envision that one might also be able to "publish" this to a nuget gallery immediately after exporting.  Also we think a person should be able to re-export using the previously saved `.nuspec` package manifest with very few clicks.
+
+The NuGet library includes a NuGet.PackageBuilder class which is useful for creating the package and the manifest file.
 
 ## Filesystem Location
 
@@ -22,9 +34,9 @@ App_Data
 
 ## Example *.nuspec File
 
-The *.nuspec file retains *ONLY* _references_ to source files which are relative file paths. Therefore it will not be useful for anyone to try to maintain actual _package source code versioning_ using the .nuspec file.  _We believe attempting this is probably out of scope for the requirements of the export system._  However, because the `export.json` data-file is also being stored under the `ExportedPackages/<packageId>.<version>/` folder, it is basically version controlling the data.
+The `.nuspec` file retains *ONLY* _references_ to source files which are relative file paths. Therefore it will not be useful for anyone to try to maintain actual _package source code versioning_ using this system.  (_We believe attempting to handle this is probably out of scope for the requirements of the export system, but could possibly be done by making a copy of all referenced files/folders too._)  However, because the `export.json` data-file is also being stored under the `ExportedPackages/<packageId>.<version>/` folder, it is basically version controlling the data.
 
-This is an example of a .nuspec file which would be saved into a ExportedPackages/MyExportedStuff.1.0.0/ folder:
+This is an example of a `.nuspec` file which would be saved into a ExportedPackages/MyExportedStuff.1.0.0/ folder:
 
 ```xml
 <?xml version="1.0" encoding="utf-16"?>
