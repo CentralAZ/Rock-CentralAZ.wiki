@@ -8,7 +8,7 @@ This is intended for internal use.  These are the notes for our plans regarding 
 
 ## Export Save
 
-During the last step of an export, a manifest specification of what is being exported will be stored for later use/re-use in the [form of a .nuspec](http://docs.nuget.org/docs/reference/nuspec-reference) file.  (This is very useful when creating new versions of a package, etc., but perhaps this need not be a requirement for exporting stuff from Rock?)  The exported data (the _virtual_ pages, block metadata, block content, security/auth, etc.) is stored in an export.json data file.
+During the last step of an export, a manifest specification of what is being exported will be stored for later use/re-use in the [form of a .nuspec](http://docs.nuget.org/docs/reference/nuspec-reference) file.  (_This is very useful when creating new versions of a package, etc., but perhaps this shouldn't be requirement for exporting stuff from Rock?_)  The exported data (the _virtual_ pages, block metadata, block content, security/auth, etc.) is stored in an export.json data file.
 
 Lastly, the "package" (all their stuff) will be pushed to the client's browser for saving (and subsequently sharing with others?).
 
@@ -33,6 +33,8 @@ App_Data
 ```
 
 > Note: Installed packages (aka "Plugins") are written to the `App_Data/packages` folder by NuGet used by our PluginManager.
+
+The folders under ExportePackages could be deleted without any problems except that it would not be possible to re-export the package without walking through the entire process again. 
 
 ## Example *.nuspec File
 
