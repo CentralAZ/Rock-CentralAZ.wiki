@@ -1,6 +1,6 @@
-This is intended for internal use.  These are the notes for our plans regarding exporting pages, blocks, etc from Rock.
+This is intended for internal use.  These are the notes for our plans regarding exporting pages, blocks, etc from Rock.  This is for [Trello card #34](https://trello.com/c/E1f4xPzx).
 
-## Summary
+## Export Overview
 
 During the last step of an export, a manifest specification of what is being exported will be stored for later use/re-use in the [form of a .nuspec](http://docs.nuget.org/docs/reference/nuspec-reference) file.  (This is very useful when creating new versions of a package, etc.)  The exported data (the _virtual_ pages, block metadata, block content) is stored in an export.json data file.
 
