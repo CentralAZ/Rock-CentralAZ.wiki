@@ -29,6 +29,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Performance Considerations & Caching
 * [[Entities]]
  * Code First
+ * Validation
  * Change & Audit Logging
  * Helper Methods
 * [[Defined Types]]
