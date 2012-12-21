@@ -20,7 +20,7 @@ Example:
 
 Using these annotations would make your entity to require a value on the `MimeType` property and would not allow more than 255 characters in the value.
 
-Here a few of the more common attributes you should be familiar with, but a complete [list of data annotation attribute classes can be seen on the MSDN site](http://bit.ly/PHGy4O).
+Here a few of the more common annotations you should be familiar with, but a complete [list of data annotation attribute classes can be seen on the MSDN site](http://bit.ly/PHGy4O).
 
 `[Required]` - Indicates that a value is required.
 
@@ -45,6 +45,9 @@ Example:
 ```csharp
     [StringLength( 250, MinimumLength = 3 )]
 ```
+
+> Tip: Be sure to check out the [validation section on the topic of Blocks][link1]
+[link1]: Blocks#Validation
 
 # Audit Logging
 
