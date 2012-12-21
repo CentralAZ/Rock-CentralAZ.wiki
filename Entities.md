@@ -6,6 +6,46 @@ All Rock models should extend `Model` unless they don't require security and att
 
 > TODO Explain how a 3rd party developer creates their own custom entities.
 
+# Validation
+
+Validation starts with a properly coded Entity.  Since Rock is using Entity Framework's automatic validation features, all you really need to worry about is decorating your entity's properties with the right data annotation attributes:
+
+Example:
+
+```csharp
+    [Required]
+    [MaxLength( 255 )]
+    public string MimeType { get; set; }
+```
+
+Using these annotations would make your entity to require a value on the `MimeType` property and would not allow more than 255 characters in the value.
+
+Here a few of the more common attributes you should be familiar with, but a complete [list of data annotation attribute classes can be seen on the MSDN site](http://bit.ly/PHGy4O).
+
+`[Required]` - Indicates that a value is required.
+
+`[MaxLength(int)]` - Specifies the maximum length of array or string data allowed.
+
+`[Range(int, int)]` - Specifies the numeric range constraints for the value.
+
+`[Url]` - Provides URL validation.
+
+`[RegularExpression(string)]` - Specifies that the value must match the specified regular expression pattern.
+
+Example:
+
+```csharp
+        [RegularExpression(@"^[a-zA-Z0-9]+$", ErrorMessage = "Please enter only alpha-numeric characters.")]
+```
+
+`[StringLength(max)]` - Specifies the minimum and maximum length of characters that are allowed.
+
+Example:
+
+```csharp
+    [StringLength( 250, MinimumLength = 3 )]
+```
+
 # Audit Logging
 
 All changes to entities will now be saved to the `Audit` table.  The `[NotAudited]` attribute can be added to a class or property to prevent changes to that class or property from being logged to the audit table.  (Currently the `ExceptionLog`, `EntityChange`, and `Audit` entities are the only models not logging changes. Any changes to the `LastActivityDate` property on the `UserLogin` table are not logged but the `LastLoginDate` is logged.) When a property on an entity has the `[NotAudited]` attribute changes to that entity will only get logged if _at least one_ of the _other_ properties (without the attribute) are modified.
