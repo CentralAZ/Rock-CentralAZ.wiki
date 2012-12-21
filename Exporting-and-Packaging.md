@@ -1,12 +1,31 @@
 This is intended for internal use.  These are the notes for our plans regarding exporting pages, blocks, etc from Rock.  This is for [Trello card #34](https://trello.com/c/E1f4xPzx) and [Trello card #133](https://trello.com/c/lDmdempX).
 
-## Export Overview
+## Simple "Throw Away" Packaging for Export/Import
 
-* Step 1 - Select child pages, and blocks on those pages ([draft sketch](https://trello-attachments.s3.amazonaws.com/4f996b92d4797c50601ea54d/50d0986a5258403e3d00cb0f/be6eaf273b448ebe64b5390184f4aa3c/page-export-step1.gif))
-* Step 2 - Select files (by convention we'll pre-select any Scripts, Assets, CSS folders inside the BlockType's folder ([draft sketch](https://trello-attachments.s3.amazonaws.com/4f996b92d4797c50601ea54d/50d0986a5258403e3d00cb0f/ec88b1275a9759263d9cdda81ab6d7da/page-export-step2.gif))
-* Step 3 - Name your export for saving ([draft sketch](https://trello-attachments.s3.amazonaws.com/4f996b92d4797c50601ea54d/50d0986a5258403e3d00cb0f/756356f5588090f64fa269083e625314/page-export-step3.gif))
+A simple mechanism for exporting a page (and it's child pages) along with all the corresponding blocks will create a "throw away" package.  That package can then be imported into another page in Rock (on the same server or another Rock server). 
 
-## Export Save
+### Exporting
+
+* Step 1 - On the page properties, choose the "Export/Import" tab and optionally uncheck 'include all child pages' and press the "Export" button.
+* Step 2 - The package is sent to the user and they are prompted to save the RockPages.nupkg file to their desktop.
+
+### Importing
+
+* Step 1 - On the page properties, choose the "Export/Import" tab and click the browse-to-file button to choose a package (.nupkg) file.
+* Step 2 - Press the import button.
+
+## Advanced, Re-usable Packaging
+
+Another system will allow for the packaging and re-packaging of a page, it's child pages, corresponding blocks, and corresponding related files (images, scripts, etc.).
+
+### Exporting
+
+* Step 1 - On the Package Manager page, select the "Package Exporter" tab.
+* Step 2 - Select a page to export, one or all of its child pages, and one or more blocks on those pages ([draft sketch](https://trello-attachments.s3.amazonaws.com/4f996b92d4797c50601ea54d/50d0986a5258403e3d00cb0f/be6eaf273b448ebe64b5390184f4aa3c/page-export-step1.gif))
+* Step 3 - Select files (by convention we'll pre-select any Scripts, Assets, CSS folders inside the BlockType's folder ([draft sketch](https://trello-attachments.s3.amazonaws.com/4f996b92d4797c50601ea54d/50d0986a5258403e3d00cb0f/ec88b1275a9759263d9cdda81ab6d7da/page-export-step2.gif))
+* Step 4 - Name your export for saving ([draft sketch](https://trello-attachments.s3.amazonaws.com/4f996b92d4797c50601ea54d/50d0986a5258403e3d00cb0f/756356f5588090f64fa269083e625314/page-export-step3.gif))
+
+#### Export Save
 
 During the last step of an export, a manifest specification of what is being exported will be stored for later use/re-use in the [form of a .nuspec](http://docs.nuget.org/docs/reference/nuspec-reference) file.  (_This is very useful when creating new versions of a package, etc., but perhaps this shouldn't be requirement for exporting stuff from Rock?_)  The exported data (the _virtual_ pages, block metadata, block content, security/auth, etc.) is stored in an export.json data file.
 
@@ -16,7 +35,7 @@ Lastly, the "package" (all their stuff) will be pushed to the client's browser f
 
 The NuGet library includes a NuGet.PackageBuilder class which is useful for creating the package and the manifest file.
 
-## Filesystem Location
+#### Filesystem Location
 
 The exported stuff will be (optionally?) stored under a `App_Data/ExportedPackages/` folder, inside a folder named using the `packageId + version` as illustrated here:
 
@@ -32,11 +51,11 @@ App_Data
             ANeedyPackage.1.0.0.nupkg
 ```
 
-> Note: Installed packages (aka "Plugins") are written to the `App_Data/packages` folder by NuGet used by our PluginManager.
+> Note: Installed packages (aka "Plugins") are written to the `App_Data/packages` folder by NuGet used by our PluginManager, however, packages imported using this reusable export/import system should not be listed here nor maintained via nuget as an officially "installed" package.
 
-The folders under ExportePackages could be deleted without any problems except that it would not be possible to re-export the package without walking through the entire process again. 
+The folders under ExportedPackages could be deleted without any problems except that it would not be possible to re-export the package without walking through the entire process again. 
 
-## Example *.nuspec File
+#### Example *.nuspec File
 
 The `.nuspec` file retains *ONLY* _references_ to source files which are relative file paths. Therefore it will not be useful for anyone to try to maintain actual _package source code versioning_ using this system.  (_We believe attempting to handle this is probably out of scope for the requirements of the export system, but could possibly be done by making a copy of all referenced files/folders too._)  However, because the `export.json` data-file is also being stored under the `ExportedPackages/<packageId>.<version>/` folder, it is basically version controlling the data.
 
@@ -63,3 +82,7 @@ This is an example of a `.nuspec` file which would be saved into a ExportedPacka
     </files>
 </package>
 ```
+
+### Importing
+
+TBD
