@@ -17,6 +17,7 @@ If it does not exist, create an empty web.ConnectionStrings.config file under yo
         providerName="System.Data.SqlClient" />
 </connectionStrings>
 ```
+
 > Replace `<PASSWORD>` with the one you created in the Database step above.
 
 If you are developing using the newer SQL Server 2012 LocalDB Edition, you can use the following connection string:
@@ -26,7 +27,6 @@ If you are developing using the newer SQL Server 2012 LocalDB Edition, you can u
 <connectionStrings>
   <add name="RockContext" connectionString="Server=(localdb)\v11.0;Integrated Security=true;MultipleActiveResultSets=true" providerName="System.Data.SqlClient" />
 </connectionStrings>
-
 ```
 
 # Step 4

@@ -11,7 +11,7 @@ For now, you can package your theme or plugin using the [NuGet Package Explorer]
 3. From the menu, select Content to add a 'Content Folder' and...
  * under the content folder, add a Themes folder.
  * under Themes, add your custom theme folder (you can drag and drop it under the Themes folder you just created.)
-![NuGet Package Explorer](http://www.rockchms.com/githubwiki/packaging/example.png)
+  [[Attachments/Packaging-plugins-and-themes/example.png]]
 
 4. Save the Metadata (.nuspec) and the package (.nupkg) files
 5. Publish the theme package file at [quarry.rockchms.com](http://quarry.rockchms.com)
