@@ -89,6 +89,10 @@ Example:
 
 By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties.  See the [[Custom Field Attributes and FieldTypes]] for details.
 
+## Storing/Retrieving User Preferences
+
+The Rock framework has a mechanism for storing and retrieving settings for the current user which you can use in your blocks.  For more information about this see the [user's preferences](User-Preferences) document.
+
 ## Securing Access
 
 Securing functionality access within your block is easy to do.  To test whether the current user (if there is one) is allowed to perform the requested action just use the `IsUserAuthorized (string action)` method
