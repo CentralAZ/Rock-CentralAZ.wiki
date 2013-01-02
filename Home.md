@@ -19,6 +19,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 ### Additional Essentials - Rock Dev 202
 * [[Blocks]]
  * Block Field Attributes
+ * Storing/Retrieving User Preferences
  * Securing Access
  * Validation
  * Relative Paths
