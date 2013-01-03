@@ -6,6 +6,29 @@ All Rock models should extend `Model` unless they don't require security and att
 
 > TODO Explain how a 3rd party developer creates their own custom entities.
 
+# Security
+
+Rock supports a flexible security system that can be used for both object level security and/or entity-type based security.  By overriding the `ParentAuthority` in your entity class, you control what should be used when the framework checks for authorization.
+
+For example, looking at Rock's `Model\Group.cs` class we can see that a Group's `ParentAuthority` is first its parent group (if one exists) otherwise it falls back use its `GroupType`:
+
+```csharp
+    public override Security.ISecured ParentAuthority
+    {
+        get
+        {
+            if ( this.ParentGroup != null )
+            {
+                return this.ParentGroup;
+            }
+            else
+            {
+                return this.GroupType;
+            }
+        }
+    }
+```
+
 # Validation
 
 Validation starts with a properly coded Entity.  Since Rock is using Entity Framework's automatic validation features, all you really need to worry about is decorating your entity's properties with the right data annotation attributes:
