@@ -26,10 +26,10 @@ When a BlockType class is decorated with one or more `Rock.Attribute` field attr
 
 Based on the parameters given in the declaration, the attribute can be ordered, named, categorized, described, required, and a default value can be provided.
 
-To retrieve the stored property value use the `AttributeValue( attributeName )` method.
+To retrieve the stored property value use the `GetAttributeValue( attributeName )` method.
 
 ```c#
-    int pageId = Convert.ToInt32( AttributeValue( "RootPage") );
+    int pageId = Convert.ToInt32( GetAttributeValue( "RootPage") );
 ```
 
 There is different kind of configurable property, called [[Global Attributes]], which are not block instance specific but instead are used to store configurable values for **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
@@ -275,7 +275,7 @@ To cache methods (`AddCacheItem()`, `GetCacheItem()`, `FlushCacheItem()`) can be
 ```c#
     // Store into cache
     int cacheDuration = 0;
-    if ( Int32.TryParse( AttributeValue( "CacheDuration" ), out cacheDuration ) && cacheDuration > 0 )
+    if ( Int32.TryParse( GetAttributeValue( "CacheDuration" ), out cacheDuration ) && cacheDuration > 0 )
     {
         AddCacheItem( entityValue, html, cacheDuration );
     ...
