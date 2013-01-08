@@ -53,7 +53,7 @@ public class FooTests
 
 ### Note
 
-In addition to the Nunit client, there are several other solutions to running unit tests. Many of which can integrate directly into Visual Studio. We focused on the Nunit client here simply because it's the lowest common denominator, with possibly the lowest learning curve to get developers running their tests.
+In addition to the Nunit client, there are several other solutions for running unit tests and several of them (including [NUnit Test Adapter](http://nunit.org/index.php?p=vsTestAdapter&r=2.6.2)) can integrate directly into Visual Studio. We focused on the Nunit client here simply because it's the lowest common denominator, with possibly the lowest learning curve to get developers running their tests.
 
 ## Debugging Unit Tests
 
