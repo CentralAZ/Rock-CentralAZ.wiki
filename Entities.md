@@ -6,6 +6,12 @@ All Rock models should extend `Model` unless they don't require security and att
 
 > TODO Explain how a 3rd party developer creates their own custom entities.
 
+First create your simple POCO classes which represent your entites and add them to the Model folder of the Rock project.  You should refer to the [[Naming-Conventions]] document for standard field and property naming when creating new classes.
+
+After creating the necessary POCO classes, run the `Rock.CodeGeneration.exe` tool (found in the Rock.CodeGeneration project) to auto-generate the necessary corresponding services, controllers and REST classes for your entities.  Once they have been auto-generated and *included* to the main Rock and Rock.Rest projects, you should add any of your own custom code into a `*.Partial.cs` code file in the either the Rock project's Model folder (next to the POCO class) or the Rock.Rest project's Controller folder.
+
+> NOTE: For an example of a partial class which adds additional custom functionality in the Rock.Rest project, see the `BlocksController` in the `BlocksController.Partial.cs` file.
+
 # Security
 
 Rock supports a flexible security system that can be used for both object level security and/or entity-type based security.  The framework security works like this:
