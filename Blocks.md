@@ -26,10 +26,10 @@ When a BlockType class is decorated with one or more `Rock.Attribute` field attr
 
 Based on the parameters given in the declaration, the attribute can be ordered, named, categorized, described, required, and a default value can be provided.
 
-To retrieve the stored property value use the `AttributeValue( attributeName )` method.
+To retrieve the stored property value use the `GetAttributeValue( attributeName )` method.
 
 ```c#
-    int pageId = Convert.ToInt32( AttributeValue( "RootPage") );
+    int pageId = Convert.ToInt32( GetAttributeValue( "RootPage") );
 ```
 
 There is different kind of configurable property, called [[Global Attributes]], which are not block instance specific but instead are used to store configurable values for **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
@@ -89,6 +89,10 @@ Example:
 
 By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties.  See the [[Custom Field Attributes and FieldTypes]] for details.
 
+## User Preferences
+
+The Rock framework has a mechanism for storing and retrieving preferences (settings) for the current user.  For example, let's say your block has options for sorting or filtering, and you'd like to "remember" how the user sets them each time they use the block.  This is an ideal case for using this mechanism. See the [user's preferences](User-Preferences) document for more details.
+
 ## Securing Access
 
 Securing functionality access within your block is easy to do.  To test whether the current user (if there is one) is allowed to perform the requested action just use the `IsUserAuthorized (string action)` method
@@ -130,6 +134,10 @@ When validating a user's input, you'll need to provide some feedback to let them
 ```aspx-cs
     <asp:ValidationSummary ID="ValidationSummary1" runat="server" CssClass="alert alert-error" />
 ```
+
+It will look something like this when the user runs into trouble with their input:
+
+![a standard validation summary error](Attachments/Blocks/block-validation-summary.png)
 
 The standard data field controls (DataTextBox, DataDropDownList, etc.) in your [[UI Toolkit]] will also render appropriate error conditions with the proper Bootstrap validation states as seen here:
 
@@ -267,7 +275,7 @@ To cache methods (`AddCacheItem()`, `GetCacheItem()`, `FlushCacheItem()`) can be
 ```c#
     // Store into cache
     int cacheDuration = 0;
-    if ( Int32.TryParse( AttributeValue( "CacheDuration" ), out cacheDuration ) && cacheDuration > 0 )
+    if ( Int32.TryParse( GetAttributeValue( "CacheDuration" ), out cacheDuration ) && cacheDuration > 0 )
     {
         AddCacheItem( entityValue, html, cacheDuration );
     ...

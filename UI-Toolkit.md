@@ -85,24 +85,24 @@ _An excerpt from the `Financial.ascx` block._
 	</Rock:GridFilter>
 ```
 
-Notice how the GridFilter's `ApplyFilterClick` event tied to an event handler in the code behind.  By calling the filter's `SaveUserValue(string key, string value)` method with the value of each field, Rock will store the [user's settings](User-Settings) for re-use next time they use the filter/grid on this page.
+Notice how the GridFilter's `ApplyFilterClick` event tied to an event handler in the code behind.  By calling the filter's `SaveUserPreference(string key, string value)` method with the value of each field, Rock will store the [user's preferences](User-Preferences) for re-use next time they use the filter/grid on this page.
 
 ```csharp
     protected void rFilter_ApplyFilterClick( object sender, EventArgs e )
     {
-        rFilter.SaveUserValue( "From Date", dtStartDate.Text );
-        rFilter.SaveUserValue( "To Date", dtEndDate.Text );
-        rFilter.SaveUserValue( "From Amount", txtFromAmount.Text );
-        rFilter.SaveUserValue( "To Amount", txtToAmount.Text );
+        rFilter.SaveUserPreference( "From Date", dtStartDate.Text );
+        rFilter.SaveUserPreference( "To Date", dtEndDate.Text );
+        rFilter.SaveUserPreference( "From Amount", txtFromAmount.Text );
+        rFilter.SaveUserPreference( "To Amount", txtToAmount.Text );
         // ...
-        rFilter.SaveUserValue( "Source", ddlSourceType.SelectedValue != All.Id.ToString() ?
+        rFilter.SaveUserPreference( "Source", ddlSourceType.SelectedValue != All.Id.ToString() ?
             ddlSourceType.SelectedValue : string.Empty );
 
         BindGrid();
 }
 ```
 
-The next time the user views the grid on that page, the filter grid will display the user's previously stored values.
+The next time the user views the grid on that page, the filter grid will display the user's previously stored preferences.
 
 ![a user's previously stored filter values](Attachments/UI-Toolkit/s_rock-grid-filter-enabled-filters.png)
 

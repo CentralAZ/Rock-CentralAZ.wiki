@@ -6,6 +6,40 @@ All Rock models should extend `Model` unless they don't require security and att
 
 > TODO Explain how a 3rd party developer creates their own custom entities.
 
+First create your simple POCO classes which represent your entites and add them to the Model folder of the Rock project.  You should refer to the [[Naming-Conventions]] document for standard field and property naming when creating new classes.
+
+After creating the necessary POCO classes, run the `Rock.CodeGeneration.exe` tool (found in the Rock.CodeGeneration project) to auto-generate the necessary corresponding services, controllers and REST classes for your entities.  Once they have been auto-generated and *included* to the main Rock and Rock.Rest projects, you should add any of your own custom code into a `*.Partial.cs` code file in the either the Rock project's Model folder (next to the POCO class) or the Rock.Rest project's Controller folder.
+
+> NOTE: For an example of a partial class which adds additional custom functionality in the Rock.Rest project, see the `BlocksController` in the `BlocksController.Partial.cs` file.
+
+# Security
+
+Rock supports a flexible security system that can be used for both object level security and/or entity-type based security.  The framework security works like this:
+
+1. First, authorization is checked for the particular entity _instance_. (This is commonly called object security).  
+2. **_If_** no authorization rules/records were found, then the entity's `ParentAuthority` property is used to check for authorization.
+
+By overriding the `ParentAuthority` in your Entity class, you can control what will be used when the framework checks for authorization (if no authorization exists for the object/instance).  For example, looking at Rock's `Model\Group.cs` class we can see that a Group's `ParentAuthority` is first its parent group (if one exists) otherwise it falls back use its `GroupType`:
+
+```csharp
+    public override Security.ISecured ParentAuthority
+    {
+        get
+        {
+            if ( this.ParentGroup != null )
+            {
+                return this.ParentGroup;
+            }
+            else
+            {
+                return this.GroupType;
+            }
+        }
+    }
+```
+
+
+
 # Validation
 
 Validation starts with a properly coded Entity.  Since Rock is using Entity Framework's automatic validation features, all you really need to worry about is decorating your entity's properties with the right data annotation attributes:

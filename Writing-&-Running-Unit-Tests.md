@@ -43,19 +43,33 @@ public class FooTests
 	* Act - Execute the code being tested (usually a method call).
 	* Assert - Compare the result of running the code to the requirements/expectations.
 
-## Running Unit Tests with Nunit Client
+## Running Unit Tests
 
+> NOTE: We focused on the NUnit Test Adapter and the Nunit client here simply because they are the lowest common denominator, with possibly the lowest learning curve to get developers running their tests.
+
+### Using NUnit Test Adapter (VS integration)
+
+1. In Visual Studio, select TOOLS -> Extensions and Updates...
+2. Search for "NUnit Tets Adapter" and then install it (restart Visual Studio if necessary).
+3. In Visual Studio, select TEST -> Windows -> Test Explorer
+
+[[Attachments/Writing-and-Running-Unit-Tests/s_view-nunit-test-adapter.png]]
+
+4. Click the "Run All" button to run your tests. Tests can be run one all at once, one at a time, or in groups by selecting the tests.
+
+[[Attachments/Writing-and-Running-Unit-Tests/s_test-explorer-run-all.png]]
+
+You can also debug a test by right clicking it and selecting "Debug Selected Tests".
+
+
+### Using NUnit Client
 1. Go to [nunit.org's download page](http://www.nunit.org/index.php?p=download) and download the latest MSI installer.
 2. Run the installer.
 3. Rebuild the Rock solution in Visual Studio.
 4. In the NUnit client open the `Rock.Tests.dll` under `\Rock.Tests\bin\debug`.
 5. Once it's loaded, click the green "Play" button to run your tests. Tests can be run one at a time, or in groups by selecting the relevant parent or child class, or run all at once by selecting the entire project.
 
-### Note
-
-In addition to the Nunit client, there are several other solutions to running unit tests. Many of which can integrate directly into Visual Studio. We focused on the Nunit client here simply because it's the lowest common denominator, with possibly the lowest learning curve to get developers running their tests.
-
-## Debugging Unit Tests
+#### Debugging Unit Tests
 
 There's not really a very good obvious way of debugging your unit tests if you're using the Nunit client. You can, however, manually invoke the `System.Diagnostics.Debugger` in your setup methods.
 
@@ -78,6 +92,6 @@ public class FooTests
 
 When the test runner hits this line, the debugger in Visual Studio will launch giving you a list of instances of Visual Studio to use. Make sure to select the project you're currently working on and hit `OK`. You'll begin debugging the tests at the call to `Debugger.Launch()`. You can go ahead and set a breakpoint as needed and hit the green "Play" button inside Visual Studio to jump to the line of code where you need to begin debugging.
 
-### Note
+#### Note
 
 This step is most likely not necessary if you're running an external runner/debugger VS plugin like TDD.NET or ReSharper.
