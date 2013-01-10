@@ -6,11 +6,11 @@ All Rock models should extend `Model` unless they don't require security and att
 
 > TODO Explain how a 3rd party developer creates their own custom entities.
 
-If you're new to the Entity Framework you should read the [Get Started with Entity Framework](http://msdn.microsoft.com/en-us/ee712907) MSDN article.
+> NOTE: If you're new to the Entity Framework and you want to learn more about what's going on behind the scenes in Rock, you should read the [Get Started with Entity Framework](http://msdn.microsoft.com/en-us/ee712907) and/or the [Working With DbContext](http://msdn.microsoft.com/en-us/jj729737) MSDN articles.
 
-First, create your simple POCO classes which represent your entities and add them to the Model folder of the Rock project.  Decorate each entity property with a [DataMember] attribute as needed.  NOTE: Refer to the [[Naming-Conventions]] document for standard field and property naming when creating new classes.
+First, create simple POCO classes which represent your entities and add them to the `Model` folder of the Rock project.  Decorate each entity property with a `[DataMember]` attribute as needed.  NOTE: Refer to the [[Naming-Conventions]] document for standard field and property naming when creating new classes.
 
-If your entity has a relationship to another entity or an entity collection, remember to add a virtual property to achieve [EF Lazy Loading](http://blogs.msdn.com/b/adonet/archive/2011/01/31/using-dbcontext-in-ef-feature-ctp5-part-6-loading-related-entities.aspx).  For example, as seen in the Person entity, a person has zero or more phone numbers so the PhoneNumbers virtual property looks like this:
+If your entity has a relationship to another entity or an entity collection, remember to add a virtual property to achieve [EF Lazy Loading](http://blogs.msdn.com/b/adonet/archive/2011/01/31/using-dbcontext-in-ef-feature-ctp5-part-6-loading-related-entities.aspx).  For example, as seen in the Person entity, a person can have multiple phone numbers, so the PhoneNumbers virtual property looks like this:
 
 ```csharp
     public partial class Person : Model<Person>
@@ -20,7 +20,7 @@ If your entity has a relationship to another entity or an entity collection, rem
         public virtual ICollection<PhoneNumber> PhoneNumbers { get; set; }
 ```
 
-After creating the necessary POCO classes, run the `Rock.CodeGeneration.exe` tool (found in the Rock.CodeGeneration project) to auto-generate the necessary corresponding services, controllers and REST classes for your entities.  Once they have been auto-generated and *included* to the main Rock and Rock.Rest projects, you should add any of your own custom code into a `*.Partial.cs` code file in the either the Rock project's Model folder (next to the POCO class) or the Rock.Rest project's Controller folder.
+After creating the necessary POCO classes, run the `Rock.CodeGeneration.exe` tool (found in the Rock.CodeGeneration project) to auto-generate the necessary corresponding services, controllers and REST classes for your entities.  Once they have been auto-generated, include them to the main Rock and Rock.Rest projects.  Add any of your own custom code into a corresponding `*.Partial.cs` code file in the either the Rock project's Model folder (next to the POCO class) or the Rock.Rest project's Controller folder.
 
 > NOTE: For an example of a partial class which adds additional custom functionality in the Rock.Rest project, see the `BlocksController` in the `BlocksController.Partial.cs` file.
 
@@ -29,8 +29,6 @@ Next, add any new `DbSet<type>` properties into the Models region in the `Rock\D
 ```csharp
     public DbSet<Campus> Campuses { get; set; }
 ```
-
-> NOTE: For information on this, read the [Working With DbContext](http://msdn.microsoft.com/en-us/jj729737) MSDN article.
 
 Lastly, add any new entity configurations into the `ContextHelper.AddConfigurations()` method of the ContextHelper like this:
 
