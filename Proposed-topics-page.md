@@ -6,4 +6,3 @@
 - Not sure where these belong in the Table of Contents
   - [[Visual Studio Tips and Tricks]]
   - [[Tag]]
-  - [[User Preferences]]
