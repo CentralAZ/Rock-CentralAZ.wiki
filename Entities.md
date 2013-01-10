@@ -19,6 +19,8 @@ Rock supports a flexible security system that can be used for both object level 
 1. First, authorization is checked for the particular entity _instance_. (This is commonly called object security).  
 2. **_If_** no authorization rules/records were found, then the entity's `ParentAuthority` property is used to check for authorization.
 
+## ParentAuthority
+
 By overriding the `ParentAuthority` in your Entity class, you can control what will be used when the framework checks for authorization (if no authorization exists for the object/instance).  For example, looking at Rock's `Model\Group.cs` class we can see that a Group's `ParentAuthority` is first its parent group (if one exists) otherwise it falls back use its `GroupType`:
 
 ```csharp
