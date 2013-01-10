@@ -12,6 +12,12 @@ After creating the necessary POCO classes, run the `Rock.CodeGeneration.exe` too
 
 > NOTE: For an example of a partial class which adds additional custom functionality in the Rock.Rest project, see the `BlocksController` in the `BlocksController.Partial.cs` file.
 
+Lastly, add any new `DbSet<type>` properties into the `Rock\Data\RockContext.cs` as illustrated with this example of the Campus entity:
+
+```csharp
+    public DbSet<Campus> Campuses { get; set; }
+```
+
 # Security
 
 Rock supports a flexible security system that can be used for both object level security and/or entity-type based security.  The framework security works like this:
