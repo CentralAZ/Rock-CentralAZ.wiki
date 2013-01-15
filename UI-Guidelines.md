@@ -13,6 +13,41 @@ The color map below should be used to help reduce the number of colors used with
 [![Caption](Attachments/UI-Guidelines/s_colors.jpg)][img1]
 [img1]: Attachments/UI-Guidelines/colors.jpg
 
+# Stacked vs Horizontal Fluid Layout
+
+There will be times when you need to provide administrators the ability to choose between a stacked layout and horizontal layout.  Since we're using Bootstrap, what this means is you'll want to allow the insertion of additional `row-fluid` divs in your markup so that instead of this...
+
+```aspx-cs
+    <div class="row-fluid">
+        <div class="span6">...</div>
+        <div class="span6">...</div>
+    </div>
+```
+
+ ...you actually need this:
+
+```aspx-cs
+    <div class="row-fluid">
+        <div class="span6">...</div>
+    </div>
+    <div class="row-fluid">
+        <div class="span6">...</div>
+    </div>
+```
+
+You can achieve this with a little inline `if` trickery like this:
+
+```aspx-cs
+    <div class="row-fluid">
+        <div class="span6">...</div>
+    <% if (  UseStackedLayout ) { %>
+    </div>
+    <div class="row-fluid">
+    <% } %>
+        <div class="span6">...</div>
+    </div>
+```
+
 # UX Patterns
 
 ## Grid > ItemDetails > Grid 
