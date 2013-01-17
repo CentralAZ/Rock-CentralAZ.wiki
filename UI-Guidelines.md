@@ -28,25 +28,33 @@ There will be times when you need to provide administrators the ability to choos
 
 ```aspx-cs
     <div class="row-fluid">
-        <div class="span6">...</div>
+        <div class="span12">...</div>
     </div>
     <div class="row-fluid">
-        <div class="span6">...</div>
+        <div class="span12">...</div>
     </div>
 ```
 
-You can achieve this with a little inline `if` trickery like this:
+Assuming your block has a Block Field Attribute of "UseStackedLayout", you can achieve this with a little inline `if` trickery like this:
 
 ```aspx-cs
+    <% var spanClass = ( UseStackedLayout ) ? "span12" : "span6"; %>
+
     <div class="row-fluid">
-        <div class="span6">...</div>
+        <div class="<%= spanClass %>">...</div>
     <% if (  UseStackedLayout ) { %>
     </div>
     <div class="row-fluid">
     <% } %>
-        <div class="span6">...</div>
+        <div class="<%= spanClass %>">...</div>
     </div>
 ```
+
+# Form Field Labels and Placeholders
+
+Use left-aligned labels on top of form controls as shown in the [Boostrap Forms](http://twitter.github.com/bootstrap/base-css.html#forms) document.  When necessary for added syntactic sugar you can also include placeholder's to illustrate the desired input.
+
+[[Attachments/UI-Guidelines/s_form-labels.png]]
 
 # UX Patterns
 
