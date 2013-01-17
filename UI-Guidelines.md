@@ -19,34 +19,38 @@ There will be times when you need to provide administrators the ability to choos
 
 ```aspx-cs
     <div class="row-fluid">
-        <div class="span6">...</div>
-        <div class="span6">...</div>
+        <div class="span6">AAA</div>
+        <div class="span6">BBB</div>
     </div>
 ```
 
- ...you actually need this:
+[[Attachments/UI-Guidelines/s_horizontal-layout.png]]
+
+ ...you actually need it to look like this (based on a "stacked" layout configuration):
 
 ```aspx-cs
     <div class="row-fluid">
-        <div class="span12">...</div>
+        <div class="span12">AAA</div>
     </div>
     <div class="row-fluid">
-        <div class="span12">...</div>
+        <div class="span12">BBB</div>
     </div>
 ```
 
-Assuming your block has a Block Field Attribute of "UseStackedLayout", you can achieve this with a little inline `if` trickery like this:
+[[Attachments/UI-Guidelines/s_stacked-layout.png]]
+
+Assuming your block has a boolean Block Field Attribute called `UseStackedLayout`, you can achieve this with a little inline `if` trickery like this:
 
 ```aspx-cs
     <% var spanClass = ( UseStackedLayout ) ? "span12" : "span6"; %>
 
     <div class="row-fluid">
-        <div class="<%= spanClass %>">...</div>
+        <div class="<%= spanClass %>">AAA</div>
     <% if (  UseStackedLayout ) { %>
     </div>
     <div class="row-fluid">
     <% } %>
-        <div class="<%= spanClass %>">...</div>
+        <div class="<%= spanClass %>">BBB</div>
     </div>
 ```
 
