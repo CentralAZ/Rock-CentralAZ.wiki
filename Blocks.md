@@ -52,6 +52,16 @@ Example:
 
 >TODO: once UI settles down, include picture showing this field rendered.
 
+#### DetailPage
+
+Use this Block attribute when you have a grid that needs to link to a page that handles the details for the grid's item as seen in the [[Grid -> Item Details|UI-Guidelines#Grid-ItemDetails]] UX pattern.
+
+Example:
+
+```csharp
+    [DetailPage]
+```
+
 #### IntegerField
 
 ```csharp
