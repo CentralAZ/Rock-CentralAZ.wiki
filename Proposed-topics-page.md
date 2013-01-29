@@ -6,3 +6,5 @@
 - Not sure where these belong in the Table of Contents
   - [[Visual Studio Tips and Tricks]]
   - [[Tag]]
+
+- (DRT) Wasn't sure where to add this, but you can override the theme a site uses by specifying a new theme in the query string.  i.e. http://www.rocksite.com?theme=newtheme.  When you do this, it saves a temporary site specific cookie that will persist for the current rock site until browser session is closed.  [(Commit)](https://github.com/SparkDevNetwork/Rock-ChMS/commit/25893cfc45762c0e8d3b9fc1b1b4fee6179c847f)
