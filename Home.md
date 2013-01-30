@@ -28,7 +28,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Popup Windows
  * Filesystem Location
  * Performance Considerations & Caching
-* [[Entities]]
+* [[Entities (General)|Entities-(General)]]
  * Code First
  * Security
  * Validation
