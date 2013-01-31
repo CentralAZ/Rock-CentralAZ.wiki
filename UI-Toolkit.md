@@ -43,9 +43,7 @@ void gMyGrid_Add( object sender, EventArgs e )
 
 ### Full / Light Theme
 
-In addition to the three classes (`grid-table`, `table-bordered`, and `table-stripped`; see [Bootstrap Base CSS Tables](http://twitter.github.com/bootstrap/base-css.html#tables)) used to style the Grid,  there are two other classes (`full` and `light`) which are used based on the grid type (`GridDisplayType`).
-
-Additionally, setting the `DisplayType` property of the grid to "Light" will create a simplified grid without a heavy header or footer.
+In addition to the three classes (`grid-table`, `table-bordered`, and `table-striped`; see [Bootstrap Base CSS Tables](http://twitter.github.com/bootstrap/base-css.html#tables)) used to style the Grid,  there are two other classes (`table-full` and `table-light`) which are used based on the grid's (`DisplayType`). Setting the `DisplayType` property of the grid to "Light" will create a simplified grid without a heavy header or footer.
 
 ```aspx-cs
     <Rock:Grid ID="gMarketingCampaignAudiencesPrimary" runat="server" DisplayType="Light">
@@ -134,5 +132,4 @@ protected void rFilter_DisplayFilterValue( object sender, Rock.Web.UI.Controls.G
 ```
 
 Notice how the e.Value is parsed and used to fetch the corresponding `DefinedValue` from the cache.  If it was found, the e.Value is set to its `Name` property.
-
 
