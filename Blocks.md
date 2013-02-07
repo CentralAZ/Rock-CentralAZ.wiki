@@ -99,6 +99,29 @@ Example:
 
 By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties.  See the [[Custom Field Attributes and FieldTypes]] for details.
 
+## Fetching Values from "QueryString"
+
+Use the `PageParameter( string )` method when fetching values from the QueryString or route.  This method hides the complexity of having to find the value in either the QueryString or the URL route.
+
+```csharp
+            if ( !Page.IsPostBack )
+            {
+                string itemId = PageParameter( "categoryId" );
+                if ( !string.IsNullOrWhiteSpace( itemId ) )
+                {
+                    ShowDetail( "categoryId", int.Parse( itemId ) );
+                }
+                else
+                {
+                    pnlDetails.Visible = false;
+                }
+            }
+```
+
+## ShowDetail()
+
+As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface. 
+
 ## User Preferences
 
 The Rock framework has a mechanism for storing and retrieving preferences (settings) for the current user.  For example, let's say your block has options for sorting or filtering, and you'd like to "remember" how the user sets them each time they use the block.  This is an ideal case for using this mechanism. See the [user's preferences](User-Preferences) document for more details.
