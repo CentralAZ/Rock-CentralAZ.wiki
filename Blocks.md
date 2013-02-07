@@ -6,12 +6,13 @@ Blocks are simply instances of BlockTypes and can have admin/user controlled, co
 
 Here are several basic things to know about when developing your own custom block types:
 
-* If a block needs data from the page routing/path information (such as the action value or site ID) it can use the `PageParameter()` method to fetch the value. 
 * The `CurrentPerson` property represents the currently authenticated (logged in) person and
 the `CurrentPersonId` is that person's ID.
 * The `CurrentPage` property represents the page the block is currently on.
 
 ## Block Field Attributes
+
+The Rock framework gives you an amazingly easy way to have configuration settings for each instance of the BlockTypes you develop with very little coding.  The framework even handles building the UI that's needed for setting these configuration values.  This powerful feature lets you develop Blocks that are flexible, generic and configurable. We call this Block Field Attributes or simply **Block Attributes** for short.
 
 When a BlockType class is decorated with one or more `Rock.Attribute` field attributes, administrator users can configure values for each instance of the BlockType.  For example, a "Root Page" attribute might be found on a BlockType whose purpose is to generate navigation in order store the value of the "root" page id.
 
