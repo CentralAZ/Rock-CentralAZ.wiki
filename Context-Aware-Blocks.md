@@ -1,4 +1,10 @@
-Sometime it's advantageous to create a BlockType that can perform some generic functionality against a variety of other entities.  Adding the `[ContextAware]` decoration to your block will give it the ability use the entity that is in the "Context".
+This section has some pretty advanced stuff that's also pretty abstract, but if you're up for the challenge, you'll learn how to take advantage of a very powerful feature in the framework.
+
+> NOTE: Show Chip the Lobster in a "thinking" pose.
+
+It's easy to hard-code some functionality to that operates against a very particular Entity type. But what would you do if that functionality could really apply to various kinds of Entities?  For example, the Note entity in Rock can be used against a Person, a Group, a PrayerRequest, etc.  Wouldn't you like to develop the "Note" BlockType so that it could work against any of those entities?  If this sounds interesting, continue reading; otherwise you can just skip this section.
+
+Sometime it's advantageous to create a BlockType that can perform some functionality against a _variety of other entities_.  Adding the `[ContextAware]` decoration to your block will give it the ability use the entity that is in the "Context".
 
 The attribute can be used in one of two ways. If your block can support context for any type of entity, you’d just decorate it with the [ContextAware] attribute without any parameter as shown here:
 
