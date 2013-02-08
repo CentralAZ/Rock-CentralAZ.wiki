@@ -15,7 +15,7 @@ namespace RockWeb.Blocks.Core
     [TextField( 2, "Entity Qualifier Value", "Filter", "The entity column value to evaluate.  Attributes will only apply to entities with this value", false, "" )]
     [TextField( 3, "Attribute Categories", "Filter", "Delimited List of Attribute Category Names", true, "" )]
     [TextField( 4, "Xslt File", "Behavior", "XSLT File to use.", false, "AttributeValues.xslt" )]
-	public partial class AttributeCategoryView : RockBlock
+    public partial class AttributeCategoryView : RockBlock
 ```
 
 Then, when you _add an instance of your block to a page_, the framework will automatically add a [[Block Field Attribute|Blocks#Block-Field-Attributes]] for the user-admin to set the type of entity that is providing context.
