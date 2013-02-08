@@ -2,11 +2,11 @@ This section has some pretty advanced stuff that's also pretty abstract, but if 
 
 > NOTE: Show Chip the Lobster in a "thinking" pose.
 
-It's easy to hard-code some functionality to that operates against a very particular Entity type. But what would you do if that functionality could really apply to various kinds of Entities?  For example, the Note entity in Rock can be used against a Person, a Group, a PrayerRequest, etc.  Wouldn't you like to develop the "Note" BlockType so that it could work against any of those entities?  If this sounds interesting, continue reading; otherwise you can just skip this section.
+It's easy to hard-code some functionality that operates against a _very particular_ Entity type. But what would you do if that functionality could really apply to various kinds of Entities?  For example, the Note entity in Rock can be used against a Person, a Group, a PrayerRequest, etc.  Wouldn't you like to develop the "Note" BlockType so that it could work against any of those entities?  If this sounds interesting, continue reading; otherwise you can just skip this section.
 
-Sometime it's advantageous to create a BlockType that can perform some functionality against a _variety of other entities_.  Adding the `[ContextAware]` decoration to your block will give it the ability use the entity that is in the "Context".
+Sometime it's advantageous to create a BlockType that can provide some functionality for a _variety of other entities_, or provide some functionality for any instance of a particular entity without the need to worry about which particular instance.  Adding the `[ContextAware]` decoration attribute to your block will give it the ability use the entity that is in the "Context".  In other words, your block can pluck an instance of an entity out of this "context" and use it for whatever it wants.
 
-The attribute can be used in one of two ways. If your block can support context for any type of entity, you’d just decorate it with the [ContextAware] attribute without any parameter as shown here:
+The attribute can be used in one of two ways. If your block can support context for any type of entity, you'd just decorate it with the [ContextAware] attribute without any parameter as shown here:
 
 ```c#
 using Rock.Web.UI;
@@ -24,7 +24,7 @@ namespace RockWeb.Blocks.Core
     public partial class AttributeCategoryView : RockBlock
 ```
 
-Then, when you _add an instance of your block to a page_, the framework will automatically add a [[Block Field Attribute|Blocks#Block-Field-Attributes]] for the user-admin to set the type of entity that is providing context.
+Then, when you _add an instance of your block to a page_, the framework will automatically add a [[Block Field Attribute|Blocks#Block-Field-Attributes]] in order to allow the user-admin to set the _type of entity_ that is providing context.
 
 [[Attachments/Context-Aware-Blocks/Block-properties-config-context.png]]
 
@@ -52,3 +52,5 @@ Continuing with the previous example of a block that is context aware of a `Rock
     {
         Person = ContextEntities["Rock.Crm.Person"] as Person;
 ```
+
+Now your block has a particular Person and didn't need to concern itself with how that person got into the "context".
