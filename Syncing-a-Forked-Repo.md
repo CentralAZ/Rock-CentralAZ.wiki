@@ -1,3 +1,9 @@
+## Fork a Repo
+
+[Github has a very good page that explains](https://help.github.com/articles/fork-a-repo) how contributing developers can set up their environment using a Forked copy of Rock. Once you understand that, you should be able to keep your forked-clone in sync with the main Rock repository.
+
+Below are some notes and a quick reference you may also find useful.
+
 ### COMMAND LINE:
 In Develop Branch:
 * git fetch origin -v
@@ -15,7 +21,6 @@ In Develop Branch:
 * git push (if feature branch is stored remotely on Github)
 
 To update other branches, use the last three commands from the commandline instructions above
-
 
 ### SMARTGIT:
 In Develop Branch:
