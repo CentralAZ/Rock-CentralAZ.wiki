@@ -111,9 +111,9 @@ The next time the user views the grid on that page, the filter grid will display
 
 ### OnDisplayFilterValue
 
-Normally the filter will automatically display previously stored filter preferences, however in certain cases the value that is stored is a primary _key_ which is not suitable for displaying.  In this case, you can handle the GridFilter's `DisplayFilterValue` event in your code.
+Normally the filter will automatically display previously stored filter preferences, however in certain cases the value that is stored is a primary _key_ (i.e., not suitable for displaying).  In this case you should can handle the GridFilter's `DisplayFilterValue` event.
 
-For example, suppose we've got a dropdown list of SourceTypes in our filter which are actually items from a particular [Defined Type](Defined-Types).  To display the _name_ of the selected item in the dropdown list we must convert the stored _key_ value to the proper name as shown in this code snippet from the `Financial.ascx.cs` block.  The event argument's `Key` will be the string you provided when you called `SaveUserPreference`.
+For example, suppose we've got a dropdown list of SourceTypes in our filter which are actually items of a particular [Defined Type](Defined-Types).  To display the _name_ of the selected item in the dropdown list we must convert the stored _key_ value to the proper name as shown in this code snippet from the `Financial.ascx.cs` block.  The event argument's `Key` will be the string you provided when you called `SaveUserPreference`.
 
 ```csharp
 protected void rFilter_DisplayFilterValue( object sender, Rock.Web.UI.Controls.GridFilter.DisplayFilterValueArgs e )
