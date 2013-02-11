@@ -68,7 +68,8 @@ The GridFilter provides a standard mechanism for filtering your grid and for ret
 _An excerpt from the `Financial.ascx` block._
 
 ```aspx-cs
-	<Rock:GridFilter ID="rFilter" runat="server" OnApplyFilterClick="rFilter_ApplyFilterClick">
+	<Rock:GridFilter ID="rFilter" runat="server" 
+OnApplyFilterClick="rFilter_ApplyFilterClick" OnDisplayFilterValue="rFilter_DisplayFilterValue">
 	    <Rock:DateTimePicker ID="dtStartDate" runat="server" SourceTypeName="Rock.Model.FinancialTransaction, Rock"
            PropertyName="TransactionDateTime" LabelText="From Date" />
 	    <Rock:DateTimePicker ID="dtEndDate" runat="server"  SourceTypeName="Rock.Model.FinancialTransaction, Rock"
@@ -83,7 +84,11 @@ _An excerpt from the `Financial.ascx` block._
 	</Rock:GridFilter>
 ```
 
-Notice how the GridFilter's `ApplyFilterClick` event tied to an event handler in the code behind.  By calling the filter's `SaveUserPreference(string key, string value)` method with the value of each field, Rock will store the [user's preferences](User-Preferences) for re-use next time they use the filter/grid on this page.
+### OnApplyFilterClick
+
+The `OnApplyFilterClick` handler will fire once the user clicks the Apply button in the filter. In your handler you may want to save certain settings as [user's preferences](User-Preferences) and re-bind your grid using the filters.
+
+By calling the filter's `SaveUserPreference(string key, string value)` method with the value of each field, Rock will store the [user's preferences](User-Preferences) for re-use next time they use the filter/grid on this page.
 
 ```csharp
     protected void rFilter_ApplyFilterClick( object sender, EventArgs e )
@@ -104,16 +109,18 @@ The next time the user views the grid on that page, the filter grid will display
 
 ![a user's previously stored filter values](Attachments/UI-Toolkit/s_rock-grid-filter-enabled-filters.png)
 
-Normally, this is handled automatically by the framework, however in certain cases the value that is stored is a primary _key_ which is not suitable for displaying.  In this case, you can handle the GridFilter's DisplayFilterValue event in your code.  For example, suppose we've got a dropdown list of SourceTypes in our filter.  To display the _name_ of the selected item in the dropdown list we must convert the stored _key_ value to the proper name as shown in this code snippet from the `Financial.ascx.cs` block.
+### OnDisplayFilterValue
 
-> Note: remember to wire up the OnDisplayFilterValue event handler inline or in the code behind of your OnInit() method.
+Normally the filter will automatically display previously stored filter preferences, however in certain cases the value that is stored is a primary _key_ which is not suitable for displaying.  In this case, you can handle the GridFilter's `DisplayFilterValue` event in your code.
+
+For example, suppose we've got a dropdown list of SourceTypes in our filter.  To display the _name_ of the selected item in the dropdown list we must convert the stored _key_ value to the proper name as shown in this code snippet from the `Financial.ascx.cs` block.  The event argument's `Key` will be the string you provided when you called `SaveUserPreference`.
 
 ```csharp
 protected void rFilter_DisplayFilterValue( object sender, Rock.Web.UI.Controls.GridFilter.DisplayFilterValueArgs e )
 {
     switch ( e.Key )
     {
-        // Handle each case as needed
+        // Handle each user preference as needed
         // ...
 
         case "Source":
@@ -132,4 +139,3 @@ protected void rFilter_DisplayFilterValue( object sender, Rock.Web.UI.Controls.G
 ```
 
 Notice how the e.Value is parsed and used to fetch the corresponding `DefinedValue` from the cache.  If it was found, the e.Value is set to its `Name` property.
-
