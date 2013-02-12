@@ -151,7 +151,7 @@ If you need to define additional custom action names to control your custom func
     [AdditionalActions( new string[] { "Approve" } )]
 ```
 
-Once you do this, you can then use the `IsUserAuthorized(string action)` method to verify user authorization.
+NOTE: You will need to include `using Rock.Security;` in your block.  Once you do this, you can then use the `IsUserAuthorized(string action)` method to verify user authorization.
 
 ### Standard Security Action Meanings
 
