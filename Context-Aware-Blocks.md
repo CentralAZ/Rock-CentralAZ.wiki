@@ -28,7 +28,7 @@ Then, when you _add an instance of your block to a page_, the framework will aut
 
 [[Attachments/Context-Aware-Blocks/Block-properties-config-context.png]]
 
-If your block only supports a specific entity type, you can include that type in the `[ContextAware]` attribute like this:
+If your block only supports a specific entity type, you can specify the type in the `[ContextAware]` attribute like this:
 
 ```c#
 namespace Rock.Web.UI
@@ -36,7 +36,7 @@ namespace Rock.Web.UI
     /// <summary>
     /// A Block used on the person detail page
     /// </summary>
-    [ContextAware( "Rock.Crm.Person" )]
+    [ContextAware( typeof(Person) )]
     public class PersonBlock : RockBlock
 ```
 
@@ -45,12 +45,12 @@ namespace Rock.Web.UI
 ## Using the Context
 The page and framework are responsible for putting the necessary entities into the context when appropriate.
 
-Continuing with the previous example of a block that is context aware of a `Rock.Crm.Person` entity, in order to obtain the _actual person in the context_, the block will use the `ContextEntities` dictionary and the key (which in this case is "Rock.Crm.Person") as shown here:
+Continuing with the previous example of a block that is context aware of a Person entity, in order to obtain the _actual person in the context_, the block will fetch it from its `ContextEntity` for the appropriate type as shown here:
 
 ```c#
-    if ( ContextEntities.ContainsKey( "Rock.Crm.Person" ) )
-    {
-        Person = ContextEntities["Rock.Crm.Person"] as Person;
+    Person = this.ContextEntity<Person>();
+    if ( Person == null )
+    { // throw error or handle as appropriate.
 ```
 
 Now your block has a particular Person and didn't need to concern itself with how that person got into the "context".
