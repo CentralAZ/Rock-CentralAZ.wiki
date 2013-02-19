@@ -61,7 +61,7 @@ The Rock Grid uses [bootbox](http://bootboxjs.com/) which uses Twitter Bootstrap
 
 ## Rock:GridFilter
 
-The GridFilter provides a standard mechanism for filtering your grid and for retaining the values a user sets in the filter.
+The GridFilter provides a standard mechanism for filtering your grid and for retaining the values a user sets in the filter.  By default your grid should 'show everything' and then use filters to reduce the amount of data on the grid.  You should also store the user's filter settings for re-use later.
 
 ![](Attachments/UI-Toolkit/s_rock-grid-filter.png)
 
