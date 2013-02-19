@@ -140,7 +140,7 @@ protected void rFilter_DisplayFilterValue( object sender, Rock.Web.UI.Controls.G
 
 Notice how the e.Value is parsed and used to fetch the corresponding `DefinedValue` from the cache.  If it was found, the e.Value is set to its `Name` property. This will be a common approach when using [Defined Types](Defined-Types) in any grid filters you create.
 
-# Regarding Yes/No Type Options
+### Regarding Yes/No Type Options
 
 When the user has a chance to filter based on a yes/no (boolean) property, it's recommended that you allow them to use a radio-button-list to make their choice with a three option list:
 
