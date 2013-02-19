@@ -1,12 +1,12 @@
 Rock has a collection of fantastic UI controls that will help you develop blocks much quicker than if you has to write everything from scratch.
 
 # `Rock:Grid`
-The Rock Grid makes it a breeze to quickly display your entity lists.
+The Rock Grid makes it a breeze to quickly display your entity lists. (Note: use an `IList`, not `IQueryable`, for your DataSource.)
 
 ![Rock Grid](Attachments/UI-Toolkit/rock-grid.png)
 
 ## Add `<new>`
-Set the Grid's `Actions.IsAddEnabled` to true to enable the Add icon on the grid toolbar. Add your custom handler to the grid's `Actions.AddClick` hander as shown in the example below.
+Set the Grid's `Actions.IsAddEnabled` to true to enable the Add icon on the grid toolbar. Add your custom handler to the grid's `Actions.AddClick` handler as shown in the example below.
 
 ## Export to Excel
 This generates a native XLSX file.  If the grid's `Caption` property is set it will be used for the filename.  There is a property on the grid `ShowActionExcelExport` that allows the developer to disable the display of the icon.
@@ -37,6 +37,17 @@ void gMyGrid_Add( object sender, EventArgs e )
     ShowEdit( 0 ); // a method that builds a form for your entity/item
 }
 
+```
+
+## GridRebind
+
+You also need to implement a `GridRebind` handler for data rebinding:
+
+```csharp
+    protected override void OnInit( EventArgs e )
+    {
+       gMyGrid.GridRebind += gMyGrid_GridRebind;
+       //...
 ```
 
 ## Styling Rock:Grid
