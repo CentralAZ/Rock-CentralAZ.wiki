@@ -1,0 +1,5 @@
+#specific files
+building-epub/run.bat
+
+#specific folders
+[Tt]mp/
