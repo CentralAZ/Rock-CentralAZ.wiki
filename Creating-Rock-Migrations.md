@@ -9,6 +9,7 @@ When your code is ready to check in and you're ready to include it in the databa
 5. Manually add any other data items that were not already accounted for by the SQL script including:
   * EntityTypes
   * NoteTypes
+  * PageContext (if any of your blocks use Context you should double-check this one)
 
 ## Test your new migration class
 
