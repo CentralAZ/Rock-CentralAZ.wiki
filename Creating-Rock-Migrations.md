@@ -6,6 +6,9 @@ When your code is ready to check in and you're ready to include it in the databa
 2. Run `AddMigration [YOUR_MIGRATION_NAME]`
 3. Edit this skeleton migration and paste in the stuff from the MigrationUp output into your migration's `Up()` method and then the MigrationDown output into the `Down()` method.
 4. **REVIEW** each item you just pasted.  Not all of them are things you should include in _your_ migration.
+5. Manually add any other data items that were not already accounted for by the SQL script including:
+  * EntityTypes
+  * NoteTypes
 
 ## Test your new migration class
 
@@ -17,4 +20,3 @@ When your code is ready to check in and you're ready to include it in the databa
 ## Commit/Push/Deploy
 
 If everything looks good, you can commit your changes, merge (as needed) and push up to origin.
-
