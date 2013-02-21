@@ -64,6 +64,7 @@ How to manually package your Rock Themes.
 * [[Git Branching Strategy]]
 * [[Writing & Running Unit Tests]]
 * [[Other Coding Suggestions]]
+* [[Creating Rock Migrations]
 * [[Exporting and Packaging]]
 
 ### [[Rock Administration]]
