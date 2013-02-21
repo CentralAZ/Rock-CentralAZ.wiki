@@ -12,10 +12,10 @@ When your code is ready to check in and you're ready to include it in the databa
 
 ## Test your new migration class
 
-1. Replace your db name with a new database name into your RockContext connection string in your `web.connectionStrings.config` file.
-2. Run Update-Database to see if it worked
-3. Verify everything by running Rock (F5) and checking every detail of your stuff.
-4. If it's not good return to step 3 in the previous section; otherwise proceed to Commit/Push/Deploy
+6. Replace your db name with a new database name into your RockContext connection string in your `web.connectionStrings.config` file.
+7. Run Update-Database to see if it worked
+8. Verify everything by running Rock (F5) and checking every detail of your stuff.
+9. If it's not good return to step 3 in the previous section; otherwise proceed to Commit/Push/Deploy
 
 ## Commit/Push/Deploy
 
