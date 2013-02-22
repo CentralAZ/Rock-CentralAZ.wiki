@@ -14,18 +14,17 @@ the `CurrentPersonId` is that person's ID.
 
 The Rock framework gives you an amazingly easy way to have configuration settings for each instance of the BlockTypes you develop with very little coding.  The framework even handles building the UI that's needed for setting these configuration values.  This powerful feature lets you develop Blocks that are flexible, generic and configurable. We call this Block Field Attributes or simply **Block Attributes** for short.
 
-When a BlockType class is decorated with one or more `Rock.Attribute` field attributes, administrator users can configure values for each instance of the BlockType.  For example, a "Root Page" attribute might be found on a BlockType whose purpose is to generate navigation in order store the value of the "root" page id.
+When a BlockType class is decorated with one or more `Rock.Attribute` field attributes, administrator users can configure values for each instance of the BlockType.  For example, a "Days to Expire" setting might be found on a BlockType in order to let the administrator decide how many days to keep the block's data cached for quicker access.
 
 ```c#
     using Rock.Attribute;
 
-    [IntegerField( 1, "Root Page", "The root page to use for
-       the page collection. Defaults to the current page instance if not set.", false )]
+    [IntegerField( "Days to Expire", "The number of days to leave an image in the cache.", false, 100)]
 ```
 
 [[Attachments/Blocks/s_BlockProperties.png|frame|alt=Rock's Framework UI allows admins to configure block attributes]]
 
-Based on the parameters given in the declaration, the attribute can be ordered, named, categorized, described, required, and a default value can be provided.
+Based on the parameters given in the declaration, the attribute can be ordered, named, categorized/grouped, described, required, and a default value can be provided.
 
 To retrieve the stored property value use the `GetAttributeValue( attributeName )` method.
 
@@ -37,21 +36,39 @@ There is different kind of configurable property, called [[Global Attributes]], 
 
 ### Field Attribute Types
 
-The following are different types of FieldsAttributes which can be used in your blocks.  Generally speaking, Rock will render some appropriate input UI (which corresponds to the datatype of the field) along with the description provided in the decorator.
+The following are the different types which can be used in your blocks.  Generally speaking, Rock will render some appropriate input UI (which corresponds to the datatype of the field) along with the description provided in the decorator.
+
+Each type will generally have a name, description, default value, required, category, and order, but some types will have additional properties you can control.
 
 #### BooleanField
 
-```csharp
-    BooleanFieldAttribute( int order, string name, bool defaultValue, string key, string category = "", string description = "" )
-```
+BooleanField will render a checkbox.
 
-Example:
+Example 1 - a simple checkbox.
 
 ```csharp
-    [BooleanField( 6, "Require Approval", false, null, "Advanced", "Require that content be approved?")]
+    [BooleanField( "Show Notification" )]
 ```
 
->TODO: once UI settles down, include picture showing this field rendered.
+[[Attachments/Blocks/FieldAttributes/boolean_example.png|frame|alt=a simple example, no default setting]]
+
+Example 2 - This will render a checkbox, which defaults to true (checked), within a grouping category called "Applies To" and with a helpful description.  These descriptions appear in the form of a help icon (?) that expand to show the description when clicked.
+
+```csharp
+    [BooleanField( "Global Tags", "Edit global tags (vs. personal tags)?", true, "Applies To" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/boolean_example2a.png|frame|alt=another example, default's to true (checked), with a help description and in a category grouping]]
+
+#### CampusesField
+
+#### CustomCheckboxListField
+
+#### CustomDropdownListField
+
+#### CustomRadioListField
+
+#### DefinedValueField
 
 #### DetailPage
 
@@ -65,18 +82,23 @@ Example:
 
 #### IntegerField
 
-```csharp
-    IntegerFieldAttribute( int order, string name, string defaultValue, string key = null,
-        string category = "", string description = "", bool required = false )
-```
-
 Example:
 
 ```csharp
-        [IntegerField( 2, "Cache Duration", "", null, "", "Number of seconds to cache the content.")]
+    [IntegerField( 2, "Cache Duration", "", null, "", "Number of seconds to cache the content.")]
 ```
 
 >TODO: once UI settles down, include picture showing this field rendered.
+
+#### EntityTypeField
+
+#### GroupField
+
+#### GroupTypesField
+
+#### IntegerField
+
+#### LinkedPage
 
 #### TextField
 
