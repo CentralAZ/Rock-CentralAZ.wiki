@@ -5,11 +5,48 @@ When your code is ready to check in and you're ready to include it in the databa
 1. Run the `Dev Tools\Sql\CodeGen_PagesBlocksAttributesMigration.sql` script.  It will output stuff you'll want to use in your next step.
 2. Run `AddMigration [YOUR_MIGRATION_NAME]`
 3. Edit this skeleton migration and paste in the stuff from the MigrationUp output into your migration's `Up()` method and then the MigrationDown output into the `Down()` method.  Pay particular attention to the _order_ that things are deleted since you cannot delete many things unless any related items are first deleted.
-4. **REVIEW** each item you just pasted.  Not all of them are things you should include in _your_ migration.
+4. **REVIEW** each item you just pasted.  Not all of them will be things you should include in _your_ migration.
 5. Manually add any other data items that were not already accounted for by the SQL script including:
   * EntityTypes
   * NoteTypes
   * PageContext (if any of your blocks use Context you should double-check this one)
+
+**Important**: You should consider a few things when you're creating your `Up()` and `Down()` migration. For example, if your migration adds a new `NoteType` you probably won't want to delete it if there are `Note` records using it.  Those notes are things you did not create and it would probably be bad form if you destroyed that data. Similarly, if you could not delete it during a `Down()` then you probably should check if it exists already during the `Up()`.  Therefore you may want to do something like this in the `Up()`:
+
+```csharp
+    public override void Up()
+    {
+        Sql( @"
+            -- Add 'Prayer Comment' NoteType if it's not already there
+            DECLARE @PrayerCommentNoteTypeId int
+            SELECT @PrayerCommentNoteTypeId = [Id] FROM [NoteType] WHERE [Guid] = '0EBABD75-0890-4756-A9EE-62626282BB5D'
+            IF @PrayerCommentNoteTypeId IS NULL
+            BEGIN
+            INSERT INTO [NoteType] ...
+                    ...
+             ");
+        // ...
+    }
+```
+
+... and this in the `Down()`:
+
+```csharp
+    public override void Down()
+    {
+        Sql( @"
+            -- Delete the NoteType but ONLY if it's not being used...
+            IF NOT EXISTS(SELECT * FROM  [Note] WHERE [NoteTypeId] IN 
+                (SELECT [Id] FROM [NoteType] WHERE [Guid] = '0EBABD75-0890-4756-A9EE-62626282BB5D' )
+            )
+            BEGIN
+                DELETE [NoteType] WHERE [Guid] = '0EBABD75-0890-4756-A9EE-62626282BB5D'
+            END
+             ");
+
+            // ...
+    }
+```
 
 ## Test your new migration class
 
