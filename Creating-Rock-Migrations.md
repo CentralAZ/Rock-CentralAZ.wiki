@@ -6,9 +6,9 @@ There are some complexities with managing EF migrations in a multi-developer env
 * If needed, merge your feature branch to the develop branch.
 * Push your develop branch to origin.
 
-You should wait util your code is ready to commit to the develop branch before you build a migration that will essentially include it into everyone else's development database.
+You should wait util your code is ready to commit to the develop branch before you build a migration.  Once your migration is pushed it's essentially going to include it into everyone else's development environment/database.  You better get it right ;)
 
-Review and use the following checklists below.
+Review and use the following checklists.
 
 ## Create the new migration class
 
@@ -61,11 +61,13 @@ Review and use the following checklists below.
 ## Test your new migration class
 
 6. Replace your db name with a new database name into your RockContext connection string in your `web.connectionStrings.config` file.
-7. Run Update-Database to see if it worked
+7. Run Update-Database to see if it worked.
 8. Verify everything by running Rock (F5) and checking every detail of your stuff.
-9. If it's not good return to step 3 in the previous section; otherwise proceed to next step.
-10. Lastly, test your `Down()` migration by migrating back to the last migration that exists before your new migration.  Use the `Update-Database TargetMigration:[THE_PREVIOUS_ONE]`.  If that was successful, continue to the Commit/Push/Deploy section otherwise go back to step 3 in the previous section.
+9. If it's not good, return to step 3 in the previous section; otherwise proceed to next step.
+10. Test your `Down()` migration by migrating back to the last migration that exists before your new migration.  Use the `Update-Database TargetMigration:[THE_PREVIOUS_ONE]`.  If that was successful, continue.
+11. If applicable, add some data using your new blocks (if any) and re-test your `Down()` and your `Up()` migrations.  This could shake out a few more assumptions you've made about your migration.
+12. When everything is looking A-OK, proceed to the Commit/Push/Deploy section; otherwise go back to step 3 in the previous section.
 
 ## Commit/Push/Deploy
 
-If everything looks good, you can commit your changes, merge (as needed) and push up to origin develop branch.
+If everything looks good, you can commit your changes, merge into the develop branch (as needed), and push up to origin develop branch.
