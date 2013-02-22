@@ -1,4 +1,14 @@
-When your code is ready to check in and you're ready to include it in the database as well, here's a checklist to review and use.
+There are some complexities with managing EF migrations in a multi-developer environment.  In fact, you really have to avoid having a situation where multiple developers have created overlapping (or parallel) migrations. We've found it's best to use the following high-level strategy for adding migrations to source control:
+
+* Pull latest develop branch and make sure you've run the latest migrations
+* If needed, merge your develop into your feature branch.
+* Create a new migration for your branch and test, test, test (up and down).
+* If needed, merge your feature branch to the develop branch.
+* Push your develop branch to origin.
+
+You should wait util your code is ready to commit to the develop branch before you build a migration that will essentially include it into everyone else's development database.
+
+Review and use the following checklists below.
 
 ## Create the new migration class
 
@@ -58,4 +68,4 @@ When your code is ready to check in and you're ready to include it in the databa
 
 ## Commit/Push/Deploy
 
-If everything looks good, you can commit your changes, merge (as needed) and push up to origin.
+If everything looks good, you can commit your changes, merge (as needed) and push up to origin develop branch.
