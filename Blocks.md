@@ -14,12 +14,12 @@ the `CurrentPersonId` is that person's ID.
 
 The Rock framework gives you an amazingly easy way to have configuration settings for each instance of the BlockTypes you develop with very little coding.  The framework even handles building the UI that's needed for setting these configuration values.  This powerful feature lets you develop Blocks that are flexible, generic and configurable. We call this Block Field Attributes or simply **Block Attributes** for short.
 
-When a BlockType class is decorated with one or more `Rock.Attribute` field attributes, administrator users can configure values for each instance of the BlockType.  For example, a "Days to Expire" setting might be found on a BlockType in order to let the administrator decide how many days to keep the block's data cached for quicker access.
+When a BlockType class is decorated with one or more `Rock.Attribute` field attributes, administrator users can configure values for each instance of the BlockType.  For example, the "Cache Duration" setting on the HtmlContent BlockType is used to let the administrator decide how many minutes to keep the block's html content data cached.  The administrator may want to cache some block instances for long periods while not caching other instances at all.  Block Attributes provide configuration flexibility.
 
 ```c#
     using Rock.Attribute;
 
-    [IntegerField( "Days to Expire", "The number of days to leave an image in the cache.", false, 100)]
+    [IntegerField( "Cache Duration", "Number of seconds to cache the content.", false, 0 )]
 ```
 
 [[Attachments/Blocks/s_BlockProperties.png|frame|alt=Rock's Framework UI allows admins to configure block attributes]]
@@ -32,7 +32,7 @@ To retrieve the stored property value use the `GetAttributeValue( attributeName 
     int pageId = Convert.ToInt32( GetAttributeValue( "RootPage") );
 ```
 
-> NOTE: There is different kind of configurable property, called [[Global Attributes]], which are not block instance specific but instead are used to store configurable values for **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
+> NOTE: There is different kind of configurable property, called [[Global Attributes]], which are not block _instance_ specific but instead are used to store configurable values that can be shared and used in **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
 
 ### Field Attribute Types
 
@@ -52,7 +52,7 @@ Example 1 - a simple checkbox.
     [BooleanField( "Show Notification" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/boolean_example.png]]
+[[Attachments/Blocks/FieldAttributes/boolean-example.png]]
 
 Example 2 - This will render a checkbox, which defaults to true (checked), within a grouping category called "Applies To" and with a helpful description.
 
@@ -60,11 +60,39 @@ Example 2 - This will render a checkbox, which defaults to true (checked), withi
     [BooleanField( "Global Tags", "Edit global tags (vs. personal tags)?", true, "Applies To" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/boolean_example2b.png]]
+[[Attachments/Blocks/FieldAttributes/boolean-example2b.png]]
 
 #### CampusesField
 
+Renders a set of checkboxes of each campus allowing for multiple selection.
+
+Example 1 - This will render the campus checkboxes with the required value set to false allowing the administrator to select/check none of them if desired.
+
+```csharp
+    [CampusesField( "Campuses", "Display Ads for selected campus" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/campuses-example.png]]
+
 #### CustomCheckboxListField
+
+This field type lets you define a custom list of values from which the administrator can pick.  It will render the list as a group of checkboxes allowing one or more items to be selected.  The format of the values is a comma delimited set of [value]:[text] pairs.  The [text] part will be shown to the user while the value will be used internally and stored/saved.  In the `defaultValue` parameter you can default select 1 or more items by using a comma delimited set of [value]s as shown below.   
+
+Example 1 - an _Audience to Target_ option will be shown with two checkboxes, "Primary" and a "Secondary", and by default they will both be selected/checked.
+ 
+```csharp
+   [CustomCheckboxListField( "Audience to Target", "The audience to display marketing items for.",
+       "1:Primary,2:Secondary", false, "1,2" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/customcheckboxlist-example.png]]
+
+In order to make things clearer to you and other developers, you can also use named parameters as shown here with the `required` and `defaultValue` parameters:
+ 
+```csharp
+   [CustomCheckboxListField( "Audience to Target", "The audience to display marketing items for.",
+       "1:Primary,2:Secondary", required: false, defaultValue:"1,2" )]
+```
 
 #### CustomDropdownListField
 
