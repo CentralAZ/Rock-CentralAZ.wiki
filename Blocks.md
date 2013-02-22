@@ -32,11 +32,13 @@ To retrieve the stored property value use the `GetAttributeValue( attributeName 
     int pageId = Convert.ToInt32( GetAttributeValue( "RootPage") );
 ```
 
-There is different kind of configurable property, called [[Global Attributes]], which are not block instance specific but instead are used to store configurable values for **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
+> NOTE: There is different kind of configurable property, called [[Global Attributes]], which are not block instance specific but instead are used to store configurable values for **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
 
 ### Field Attribute Types
 
 The following are the different types which can be used in your blocks.  Generally speaking, Rock will render some appropriate input UI (which corresponds to the datatype of the field) along with the description provided in the decorator.
+
+[[Attachments/Blocks/s_BlockProperties-explained.png]]
 
 Each type will generally have a name, description, default value, required, category, and order, but some types will have additional properties you can control.
 
@@ -50,15 +52,15 @@ Example 1 - a simple checkbox.
     [BooleanField( "Show Notification" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/boolean_example.png|frame|alt=a simple example, no default setting]]
+[[Attachments/Blocks/FieldAttributes/boolean_example.png]]
 
-Example 2 - This will render a checkbox, which defaults to true (checked), within a grouping category called "Applies To" and with a helpful description.  These descriptions appear in the form of a help icon (?) that expand to show the description when clicked.
+Example 2 - This will render a checkbox, which defaults to true (checked), within a grouping category called "Applies To" and with a helpful description.
 
 ```csharp
     [BooleanField( "Global Tags", "Edit global tags (vs. personal tags)?", true, "Applies To" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/boolean_example2a.png|frame|alt=another example, default's to true (checked), with a help description and in a category grouping]]
+[[Attachments/Blocks/FieldAttributes/boolean_example2b.png]]
 
 #### CampusesField
 
