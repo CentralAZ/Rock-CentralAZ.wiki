@@ -76,7 +76,9 @@ Example 1 - This will render the campus checkboxes with the required value set t
 
 #### CustomCheckboxListField
 
-This field type lets you define a custom list of values from which the administrator can pick.  It will render the list as a group of checkboxes allowing one or more items to be selected.  The format of the values is a comma delimited set of [value]:[text] pairs.  The [text] part will be shown to the user while the value will be used internally and stored/saved.  In the `defaultValue` parameter you can default select 1 or more items by using a comma delimited set of [value]s as shown below.   
+This field type lets you define a custom list of values from which the administrator can pick.  It will render the list as a group of checkboxes allowing one or more items to be selected.
+
+The format of the `listSource` (values) field is a comma delimited set of [value]s or [value]:[text] pairs or a SQL Select statement that returns result set with a `Value` and `Text` column.  The [text] part will be shown to the user while the value will be used internally and stored/saved.  In the `defaultValue` parameter you can default select one or more items by using a comma delimited set of [value]s as shown below.   
 
 Example 1 - an _Audience to Target_ option will be shown with two checkboxes, "Primary" and a "Secondary", and by default they will both be selected/checked.
  
@@ -95,6 +97,26 @@ In order to make things clearer to you and other developers, you can also use na
 ```
 
 #### CustomDropdownListField
+
+Similar to the previous field, this field type lets you define a custom list of values from which the administrator can pick.  It will render the list as a dropdown list allowing an item to be selected.
+
+The format of the `listSource` (values) field is a comma delimited set of [value]s or [value]:[text] pairs or a SQL Select statement that returns result set with a `Value` and `Text` column.  The [text] part will be shown to the user while the value will be used internally and stored/saved.  In the `defaultValue` parameter you can default select and item by providing the value as shown below. 
+
+```csharp
+    [CustomDropdownListField( "Start Time", "the time at which the notice will be processed",
+        "1:6 AM,2:7 AM,3:8 AM", false, "2" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/customdropdownlist-example.png]]
+
+Example 2 - Using a SQL select statement for the `listSource`. 
+
+```csharp
+    [CustomDropdownListField( "Primary Role", "the main role for this request",
+        listSource:"SELECT [Id] as 'Value', [Name] as 'Text' FROM [GroupRole] ORDER BY [SortOrder]")]
+```
+
+[[Attachments/Blocks/FieldAttributes/customdropdownlist-example2.png]]
 
 #### CustomRadioListField
 
