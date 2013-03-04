@@ -25,7 +25,7 @@ If you are developing using the newer SQL Server 2012 LocalDB Edition, you can u
 ```xml
 <?xml version="1.0"?>
 <connectionStrings>
-  <add name="RockContext" connectionString="Server=(localdb)\v11.0; InitialCatalog=RockChMS;
+  <add name="RockContext" connectionString="Server=(localdb)\v11.0; Initial Catalog=RockChMS;
   Integrated Security=true; MultipleActiveResultSets=true" providerName="System.Data.SqlClient" />
 </connectionStrings>
 ```
