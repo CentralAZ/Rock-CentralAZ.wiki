@@ -120,6 +120,28 @@ Example 2 - Using a SQL select statement for the `listSource`.
 
 #### CustomRadioListField
 
+Similar to the Custom Checkbox and Dropdown attribute fields, this field type lets you define a custom list of values from which the administrator can select one.  It will render the list as a radio button group allowing a single item to be selected.
+
+The format of the `listSource` (values) field is a comma delimited set of [value]s or [value]:[text] pairs or a SQL Select statement that returns result set with a `Value` and `Text` column.  The [text] part will be shown to the user while the value will be used internally and stored/saved.  In the `defaultValue` parameter you can default select and item by providing the value as shown below. 
+
+Example 1 - A static list of radio buttons for Yes and No that defaults to No and is required.
+
+```csharp
+    [CustomRadioListField( "Radio Options", "a list of options", "1:Yes,2:No", required: true,
+        defaultValue: "2" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/customradiolist-example.png]]
+
+Example 2 - Using a SQL select statement for the `listSource` to get a list of Rock Campuses. 
+
+```csharp
+    [CustomRadioListField( "Choose Campus", "a list of campuses",
+        listSource: "SELECT [Id] as 'Value', [Name] as 'Text' FROM [Campus] ORDER BY [Name]" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/customradiolist-example2.png]]
+
 #### DefinedValueField
 
 #### DetailPage
