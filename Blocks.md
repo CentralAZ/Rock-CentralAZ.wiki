@@ -20,6 +20,9 @@ When a BlockType class is decorated with one or more `Rock.Attribute` field attr
     using Rock.Attribute;
 
     [IntegerField( "Cache Duration", "Number of seconds to cache the content.", false, 0 )]
+    public partial class HtmlContent : RockBlock
+    {
+        // ...
 ```
 
 [[Attachments/Blocks/s_BlockProperties.png|frame|alt=Rock's Framework UI allows admins to configure block attributes]]
@@ -131,7 +134,7 @@ Example 1 - A static list of radio buttons for Yes and No that defaults to No an
         defaultValue: "2" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/customradiolist-example.png]]
+[[Attachments/Blocks/FieldAttributes/customradiolistfield-example.png]]
 
 Example 2 - Using a SQL select statement for the `listSource` to get a list of Rock Campuses. 
 
@@ -140,13 +143,22 @@ Example 2 - Using a SQL select statement for the `listSource` to get a list of R
         listSource: "SELECT [Id] as 'Value', [Name] as 'Text' FROM [Campus] ORDER BY [Name]" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/customradiolist-example2.png]]
+[[Attachments/Blocks/FieldAttributes/customradiolistfield-example2.png]]
 
 #### DefinedValueField
 
+This field will build a drop down selector listing all the values for the given [DefinedType](Defined-Types).  Whether your in need of a well known value or a custom value from a custom DefinedType you added into the system, this attribute field simplifies getting & setting the administrator configured value.
+
+```csharp
+    [DefinedValueField( Rock.SystemGuid.DefinedType.MARKETING_CAMPAIGN_AUDIENCE_TYPE, "Audience",
+        "The audience you wish to target with ads." )]
+```
+
+[[Attachments/Blocks/FieldAttributes/definedvaluefield-example.png]]
+
 #### DetailPage
 
-Use this Block attribute when you have a grid that needs to link to a page that handles the details for the grid's item as seen in the [[Grid -> Item Details|UI-Guidelines#Grid-ItemDetails]] UX pattern.
+Use this Block attribute when you have a grid that needs to link to a page that handles the details for the grid's item as seen in the [[Grid -> Item Details|UI-Guidelines#Grid-ItemDetails]] UX pattern.  It currently renders as a dropdown list selector of pages.
 
 Example:
 
@@ -154,21 +166,56 @@ Example:
     [DetailPage]
 ```
 
+[[Attachments/Blocks/FieldAttributes/detailpagefield-example.png]]
+
 #### IntegerField
 
-Example:
+An integer field renders as a textbox that accepts only whole number (integer) values as input.
+
+Example 1 - An empty field that accepts a whole number but does not require a setting.
 
 ```csharp
-    [IntegerField( 2, "Cache Duration", "", null, "", "Number of seconds to cache the content.")]
+    [IntegerField( "Max Items", "Maximum number of items to display; otherwise shows all." )]
 ```
 
->TODO: once UI settles down, include picture showing this field rendered.
+[[Attachments/Blocks/FieldAttributes/integerfield-example.png]]
+
+Example 2 - Defaults to the value of 0 and requires a number to be set.
+
+```csharp
+    [IntegerField( "Cache Duration", "Number of seconds to cache the content.",
+        required: true, defaultValue: 60)]
+```
+
+[[Attachments/Blocks/FieldAttributes/integerfield-example2.png]]
 
 #### EntityTypeField
 
+This will render a drop down list of all known Rock [Entities](Entities-(General)).  It's useful if your block has some general purpose functionality which can be applied to specific entities.
+
+```csharp
+    [EntityType( "Selected Type", "Select the entity type you wish to bind to the tree view." )]
+```
+
+[[Attachments/Blocks/FieldAttributes/entitytypefield-example.png]]
+
 #### GroupField
 
+Renders a flat list of all groups in the form of a dropdown list.
+
+```csharp
+    [GroupField( "Group", "Select the root group to show in this block." )]
+```
+
 #### GroupTypesField
+
+Renders all known group types in the form of a set of checkboxes.
+
+```csharp
+    [GroupTypesField( "Group Types", "Select group types to show in this block." )]
+```
+
+[[Attachments/Blocks/FieldAttributes/grouptypesfield-example.png]]
 
 #### IntegerField
 
