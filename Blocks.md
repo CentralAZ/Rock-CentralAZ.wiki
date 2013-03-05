@@ -39,11 +39,19 @@ To retrieve the stored property value use the `GetAttributeValue( attributeName 
 
 ### Field Attribute Types
 
-The following are the different types which can be used in your blocks.  Generally speaking, Rock will render some appropriate input UI (which corresponds to the datatype of the field) along with the description provided in the decorator.
+The following are the different types which can be used in your blocks.  Generally speaking, Rock renders some appropriate input UI (which corresponds to the datatype of the field) along with the description you provide.
 
 [[Attachments/Blocks/s_BlockProperties-explained.png]]
 
-Each type will generally have a name, description, default value, required, category, and order, but some types will have additional properties you can control.
+Each type will generally have a name, description, default value, required, category, and order, but some types will have additional properties you can control.  You can provide these as named arguments which may make it a bit easier to read in your code.  Here are the parameters that are common to all field attribute types:
+
+* name - (string) This is the _title_ of the field which is shown to the administrator user.  This is different than the programmatic key you use when you call `GetAttributeValue( string )` described earlier. If you don't specify a key argument, by convention, the name (stripped of all spaces) is used as the key.
+* description - (string) This is the text that is shown in the help bubble.
+* required - (boolean) Indicates whether or not a value must be provided/configured.
+* defaultValue - (mixed) Holds a default value which is appropriate for the field type.
+* category - (string) Used to group field attribute types into logical sets.  This is useful when you have many fields which are related.
+* order - (int) Used to order the field attribute types.  The order is used first to determine the ordering for the category groupings and then it's used to order fields within the group.  As such, you may wish to adopt the "tens" strategy whereby your first field category group uses the orders 10, 11, 12, etc. and your next field category uses 20, 21, etc. 
+* key - (string) As mentioned earlier, the key is used to access the stored values for the attributes via the `GetAttributeValue( string )` method.
 
 #### BooleanField
 
@@ -168,27 +176,6 @@ Example:
 
 [[Attachments/Blocks/FieldAttributes/detailpagefield-example.png]]
 
-#### IntegerField
-
-An integer field renders as a textbox that accepts only whole number (integer) values as input.
-
-Example 1 - An empty field that accepts a whole number but does not require a setting.
-
-```csharp
-    [IntegerField( "Max Items", "Maximum number of items to display; otherwise shows all." )]
-```
-
-[[Attachments/Blocks/FieldAttributes/integerfield-example.png]]
-
-Example 2 - Defaults to the value of 0 and requires a number to be set.
-
-```csharp
-    [IntegerField( "Cache Duration", "Number of seconds to cache the content.",
-        required: true, defaultValue: 60)]
-```
-
-[[Attachments/Blocks/FieldAttributes/integerfield-example2.png]]
-
 #### EntityTypeField
 
 This will render a drop down list of all known Rock [Entities](Entities-(General)).  It's useful if your block has some general purpose functionality which can be applied to specific entities.
@@ -219,23 +206,55 @@ Renders all known group types in the form of a set of checkboxes.
 
 #### IntegerField
 
+An integer field renders as a textbox that accepts only whole number (integer) values as input.
+
+Example 1 - An empty field that accepts a whole number but does not require a setting.
+
+```csharp
+    [IntegerField( "Max Items", "Maximum number of items to display; otherwise shows all." )]
+```
+
+[[Attachments/Blocks/FieldAttributes/integerfield-example.png]]
+
+Example 2 - Defaults to the value of 0 and requires a number to be set.
+
+```csharp
+    [IntegerField( "Cache Duration", "Number of seconds to cache the content.",
+        required: true, defaultValue: 60)]
+```
+
+[[Attachments/Blocks/FieldAttributes/integerfield-example2.png]]
+
 #### LinkedPage
+
+Similar to the DetailPage described above, this attribute renders dropdown list of pages. It lets the administrator wire up pages to your block that may be unknown to you (the developer) and is handy when your block has a relationship to something but does not handle the functionality for that thing.
+
+> Note: You can only use one LinkedPage attribute per block.
+
+```csharp
+    [LinkedPage( "Calendar Page", "The page that holds the calendar for viewing upcoming events." )]
+```
 
 #### TextField
 
-```csharp
-    TextFieldAttribute( int order, string name, string category, string description,
-        bool required, string defaultValue )
-```
+Renders a simple textbox useful for collecting a miscellaneous value from the administrator.
 
-Example:
+Example 1 - a textbox with no default and requiring no value.
 
 ```csharp
-    [TextField( 0, "XSLT File", "Menu XSLT", "The path to the XSLT File ", true,
-        "~/Assets/XSLT/PageList.xslt" )]
+    [TextField( "License Key", "The Service Objects License Key" )]
 ```
 
->TODO: once UI settles down, include picture showing this field rendered.
+[[Attachments/Blocks/FieldAttributes/textboxfield-example.png]]
+
+Example 1 - a textbox with a default and also requires a value.
+
+```csharp
+    [TextField( "XSLT File", "The path to the XSLT File ", required: true,
+        defaultValue: "~/Assets/XSLT/PageList.xslt" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/textboxfield-example2.png]]
 
 #### Your Own Custom Field Attributes
 
