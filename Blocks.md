@@ -281,13 +281,32 @@ Use the `PageParameter( string )` method when fetching values from the QueryStri
             }
 ```
 
-## ShowDetail()
+## ShowDetail() 
 
-As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface. 
+As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.
 
 ## User Preferences
 
 The Rock framework has a mechanism for storing and retrieving preferences (settings) for the current user.  For example, let's say your block has options for sorting or filtering, and you'd like to "remember" how the user sets them each time they use the block.  This is an ideal case for using this mechanism. See the [user's preferences](User-Preferences) document for more details.
+
+## Caution When Saving Then Attempting to View Data
+
+When you save a new entity using the service layer, be aware that Entity Framework will not automatically hydrate any related entities unless you use a _new_ service.  For example, a PrayerRequest has a relationship to a Category entity, and when we save a new PrayerRequest after setting its CategoryId property as shown below, the Category property is not automatically populated/hydrated -- even if you try to `Get` it using the _same_ service after saving it: 
+
+```csharp
+    prayerRequest.CategoryId = 9;
+    prayerRequestService.Save( prayerRequest, CurrentPersonId );
+    prayerRequest = prayerRequestService.Get( prayerRequest.Id ); // Warning!
+    var category = prayerRequest.Category; // THIS IS NULL
+```
+
+Instead, you need to use a new service object as shown here:
+
+```csharp
+    // prayerRequest = prayerRequestService.Get( prayerRequest.Id );
+    prayerRequest = new PrayerRequestService().Get( prayerRequest.Id ); // Good.
+    var category = prayerRequest.Category; // Now it's there.
+```
 
 ## Securing Access
 
@@ -320,8 +339,6 @@ NOTE: You will need to include `using Rock.Security;` in your block.  Once you d
 * "View" - grants the ability to view the item's public properties
 * "Edit" - includes view access and the ability to change the item's name and other properties
 * "Administrate" - means the block's security and block's settings can be changed.
-
-> TODO: David please confirm.
 
 ## Validation
 
