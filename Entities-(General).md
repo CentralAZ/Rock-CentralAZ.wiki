@@ -36,6 +36,27 @@ Lastly, add any new entity configurations into the `ContextHelper.AddConfigurati
     modelBuilder.Configurations.Add( new CampusConfiguration() );
 ```
 
+## Class Decorator Attributes
+
+As you've already seen above, Rock uses certain standard and custom .NET [attributes](http://msdn.microsoft.com/en-us/library/z0w1kczw.aspx) to infer things about classes and/or their properties.  The following is a list of custom attributes and what effect they have in Rock.
+
+### [Previewable]
+
+Decorating a property of your Entity with `[Previewable]` will inform Rock that it should be shown in column/tabular when viewing preview results of the entity such as those seen in the Reporting DataView blocks.
+
+```csharp
+    public partial class Person : Model<Person>
+    {
+        // ...
+        [Previewable]
+        public string GivenName { get; set; }
+
+        [Previewable]
+        public string LastName { get; set; }
+```
+
+[[Attachments/Entities/entity-dataview-preview.png|frame|alt=A "preview" of a DataView showing properties that have the [Previewable] attribute]]
+
 # Security
 
 Rock supports a flexible security system that can be used for both object level security and/or entity-type based security.  The framework security works like this:
