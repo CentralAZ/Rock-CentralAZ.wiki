@@ -1,4 +1,8 @@
-Rock has a collection of fantastic UI controls that will help you develop blocks much quicker than if you has to write everything from scratch.
+Rock has a collection of fantastic UI controls that will help you develop blocks much quicker than if you has to write everything from scratch.  This toolkit is quickly becoming one of the coolest features for community Rock developers.
+
+# `Rock:ButtonDropDownList`
+
+
 
 # `Rock:Grid`
 The Rock Grid makes it a breeze to quickly display your entity lists. (Note: use an `IList`, not `IQueryable`, for your DataSource.)
@@ -158,3 +162,107 @@ When the user has a chance to filter based on a yes/no (boolean) property, it's 
 ![using radio button list](Attachments/UI-Toolkit/rock-grid-filter-radio-options.png)
 
 With this approach the user can easily choose to see "all" (yes or no), or only the "yes" or only the "no" items.  In this case, you may also choose to use a drop-down-list.  Normally a drop-down-list hides what other choices a user may make but in this case they are fairly intuitive and expected.
+
+# Rock Grid - Custom Data Bound Fields
+
+There are a growing number of custom data-bound fields you can use inside a Rock Grid for more rapid and consistent development.  You simply use them inside a Rock:Grid as you would other standard data bound grid controls.
+
+```aspx-cs
+    <Rock:Grid ID="gGrid" runat="server">
+        <Columns>
+            <%-- ... Example ... --%>
+            <Rock:SecurityField />
+        </Columns>
+    </Rock:Grid>
+```
+
+
+## `Rock:BadgeField`
+
+The BadgeField will style your field's value into a standard [Bootstrap badge](http://twitter.github.com/bootstrap/components.html#labels-badges).
+
+```aspx-cs
+    <Rock:BadgeField DataField="Blocks.Count" HeaderText="Flag Count" SortExpression="Blocks.Count"
+        ImportantMin="0" ImportantMax="0" InfoMin="1" InfoMax="1" SuccessMin="2"  />
+```
+
+[[Attachments/UI-Toolkit/s_rock-grid-badge-field-example.png]]
+
+You can easily control the badge color (BadgeType) based on the field's value by setting an appropriate *Min and/or *Max value (int) for the Success, Warning, Important, and Info properties as shown above.  If you need more control you can also implement a handler for `OnSetBadgeType` to do something like this:
+
+```csharp
+    protected void Blocks_SetBadgeType( object sender, BadgeRowEventArgs e )
+    {
+        int blockCount = (int)e.FieldValue;
+        if ( blockCount == 0 )
+        {
+            e.BadgeType = BadgeType.Important;
+        }
+        else if ( blockCount > 1 )
+        {
+            e.BadgeType = BadgeType.Success;
+        }
+        else
+        {
+            e.BadgeType = BadgeType.Info;
+        }
+    }
+``` 
+
+## `Rock:BoolField`
+
+## `Rock:DateField`
+
+## `Rock:DateTimeField`
+
+## `Rock:DeleteField`
+
+## `Rock:EditField`
+
+## `Rock:EditValueField`
+
+## `Rock:EnumField`
+
+## `Rock:ReorderField`
+
+## `Rock:SecurityField`
+
+If your item supports security, adding this column will display a security icon button which will allow the user to set the item's security via a modal popup.
+
+```aspx-cs
+    <Rock:SecurityField />
+```
+
+[[Attachments/UI-Toolkit/rock-grid-security-field-example.png]]
+
+Clicking on the security icon will create a modal popup for editing the items security.
+
+[[Attachments/UI-Toolkit/s_rock-grid-security-field.png]]
+
+To properly use this field, you need to set the EntityType to the appropriate Rock [Entity](Entities-(General)) in your Block's `OnInit` method as seen in this example from the `SiteList.ascx.cs` block:
+
+```csharp
+    protected override void OnInit( EventArgs e )
+    {
+        base.OnInit( e );
+
+        // ...
+        SecurityField securityField = gSites.Columns[3] as SecurityField;
+        securityField.EntityType = typeof( Rock.Model.Site );
+    }
+```
+
+## `Rock:ToggleField`
+
+Based on Mattia Larentis' [Bootstrap Switch](http://www.larentis.eu/switch/) project, the ToggleField will generate a modern toggle-style switch that's useful for letting the user change a boolean property inline.  You bind it to your items' property by setting the `DataField` value and you can control the on and off text with the `OnText` and `OffText` respectively.
+
+```aspx-cs
+    <Rock:ToggleField DataField="IsApproved" HeaderText="Approval Status" CssClass="switch-large"
+        Enabled="True" OnText="yes" OffText="no" OnCheckedChanged="gPrayerRequests_CheckChanged" />
+```
+
+You will also need to define an `OnCheckedChanged` handler to make the corresponding changes when the user clicks the toggle button.  See the `gPrayerRequests_CheckChanged` handler in the `PrayerRequestList.ascx.cs` block for an example implementation.
+
+By default the field will use the `switch-mini` CSS style, but you can override it by setting the `CssClass` property.
+
+> NOTE: If you need to disable the toggle field based on a users permissions, since their is currently no way to attach your Block's custom security actions (example `[AdditionalActions( new string[] { "Approve" } )]`) into the grid, you will need to disable each toggle field during the grid's `OnRowDataBound` event.  See the `gPrayerRequests_RowDataBound` method in the `PrayerRequestList.ascx.cs` block for an example implementation.
