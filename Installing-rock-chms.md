@@ -46,4 +46,15 @@ Administrator user.
 Press F5 to launch Rock in Debug mode and then login to rock using the 
 default administrator login (admin) and password (admin).
 
-> Eventually, if you want to contribute code to the core, please follow our simple [[Coding Standards]].
+# Play Data?
+
+You can create your own stuff as you wish, but if you want to play around with Rock using some fake test data there are some SQL scripts in the `Dev Tools\Sql` folder that you can run which populate various tables with data.  **WARNING**: Don't run them in your actual, production Rock database unless you want a real mess on your hands.  I don't even know if it's wise to run them multiple times, so I would not do that either.  I might recommend you try executing the following in this order:
+
+1. Populate_Plethora_of_Person_wRandomNames.sql
+2. Populate_Groups.sql
+3. Populate_Three_Families.sql
+3. Populate_WorkflowTypeAndCategory.sql
+4. Populate_Checkin_Data.sql
+5. Populate_DataViewCategory.sql
+6. Populate_ReportCategory.sql
+7. Populate_MarketingCampaignAds.sql
