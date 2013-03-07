@@ -176,7 +176,6 @@ There are a growing number of custom data-bound fields you can use inside a Rock
     </Rock:Grid>
 ```
 
-
 ## `Rock:BadgeField`
 
 The BadgeField will style your field's value into a standard [Bootstrap badge](http://twitter.github.com/bootstrap/components.html#labels-badges).
@@ -207,7 +206,7 @@ You can easily control the badge color (BadgeType) based on the field's value by
             e.BadgeType = BadgeType.Info;
         }
     }
-``` 
+```
 
 ## `Rock:BoolField`
 
