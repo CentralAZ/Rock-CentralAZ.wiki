@@ -38,7 +38,32 @@ Lastly, add any new entity configurations into the `ContextHelper.AddConfigurati
 
 ## Class Decorator Attributes
 
-As you've already seen above, Rock uses certain standard and custom .NET [attributes](http://msdn.microsoft.com/en-us/library/z0w1kczw.aspx) to infer things about classes and/or their properties.  The following is a list of custom attributes and what effect they have in Rock.
+As you've already seen above, Rock uses certain standard and custom .NET [attributes](http://msdn.microsoft.com/en-us/library/z0w1kczw.aspx) to infer things about classes and/or their properties. Besides the standard data annotation attributes used by EF and Rock validation (see Validation section below) the following is a list of custom attributes and what effect they have in Rock.
+
+> NOTE: Rock [[Blocks]] also use decorator attributes to denote BlockType Field Attributes.  See the "Block Field Attributes" section in the [[Blocks]] for details.
+
+### [NotAudited]
+
+If decorated on the entire class, no object instance changes will be recorded to the Audit table (entity).  If decorated on a property, then changes to that property will not be recorded when other changes are detected on instances of an object.
+
+Example 1 - The entire Audit entity class is decorated to avoid creating duplicate audits.
+
+```csharp
+    [NotAudited]
+    public partial class Audit : Entity<Audit>
+    {
+```
+
+Example 2 - The `UserLogin` entity's `LastActivityDate` property is not audited in order to avoid excessive data collection.
+
+```csharp
+    public partial class UserLogin : Model<UserLogin>
+    {
+        // ...
+
+        [NotAudited]
+        public DateTime? LastActivityDate { get; set; }
+```
 
 ### [Previewable]
 
