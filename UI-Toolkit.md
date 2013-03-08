@@ -165,12 +165,13 @@ With this approach the user can easily choose to see "all" (yes or no), or only 
 
 # Rock Grid - Custom Data Bound Fields
 
-There are a growing number of custom data-bound fields you can use inside a Rock Grid for more rapid and consistent development.  You simply use them inside a Rock:Grid as you would other standard data bound grid controls.
+There are a growing number of custom data-bound fields you can use inside a Rock Grid for more rapid and consistent development.  You simply use them inside a Rock:Grid as you would standard data bound grid controls and bind them to the data item's property using the `DataField`.
 
 ```aspx-cs
     <Rock:Grid ID="gGrid" runat="server">
         <Columns>
-            <%-- ... Example ... --%>
+            <%-- ... Examples ... --%>
+            <Rock:BoolField DataField="IsSystem" HeaderText="System" SortExpression="IsSystem" />
             <Rock:SecurityField />
         </Columns>
     </Rock:Grid>
@@ -210,11 +211,43 @@ You can easily control the badge color (BadgeType) based on the field's value by
 
 ## `Rock:BoolField`
 
+The BoolField simply displays a checkmark (a Bootstrap "ok" icon glyph) when your Boolean value is `true` and displays nothing if it is `false`.
+
+```aspx-cs
+    <Rock:BoolField DataField="IsSystem" HeaderText="System" SortExpression="IsSystem" />
+```
+
+[[Attachments/UI-Toolkit/rock-grid-boolean-field-example.png]]
+
 ## `Rock:DateField`
+
+This field will render your `DateTime` properties using Rock standard date formatting and will not include the time part of the item's value.
+
+```aspx-cs
+    <Rock:DateField DataField="EndDate" HeaderText="End Date" SortExpression="EndDate"/>
+```
+
+[[Attachments/UI-Toolkit/rock-grid-date-field-example.png]]
 
 ## `Rock:DateTimeField`
 
+This field will render your `DateTime` properties using Rock standard date formatting and will not include the time part of the item's value.
+
+```aspx-cs
+    <Rock:DateTimeField DataField="LastRunDateTime" HeaderText="Last Run Date" SortExpression="LastRunDateTime" />
+```
+
+[[Attachments/UI-Toolkit/rock-grid-datetime-field-example.png]]
+
 ## `Rock:DeleteField`
+
+This field adds a standard "delete" button for each item in the grid.  You need to write the OnClick handler to actually perform the delete.
+
+```aspx-cs
+    <Rock:DeleteField OnClick="gCampuses_Delete" />
+```
+
+[[Attachments/UI-Toolkit/rock-grid-delete-field-example.png]]
 
 ## `Rock:EditField`
 
@@ -259,6 +292,8 @@ Based on Mattia Larentis' [Bootstrap Switch](http://www.larentis.eu/switch/) pro
     <Rock:ToggleField DataField="IsApproved" HeaderText="Approval Status" CssClass="switch-large"
         Enabled="True" OnText="yes" OffText="no" OnCheckedChanged="gPrayerRequests_CheckChanged" />
 ```
+
+[[Attachments/UI-Toolkit/rock-grid-toggle-field-example.png]]
 
 You will also need to define an `OnCheckedChanged` handler to make the corresponding changes when the user clicks the toggle button.  See the `gPrayerRequests_CheckChanged` handler in the `PrayerRequestList.ascx.cs` block for an example implementation.
 
