@@ -6,6 +6,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 
 ### About Rock
 * [[Basic Rock Concepts]]
+* [[Adding Pages and Blocks]]
 * [[Rock Requirements]]
 
 ### Getting Started - Rock Dev 101
