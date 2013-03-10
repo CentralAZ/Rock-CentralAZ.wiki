@@ -4,7 +4,7 @@ There are a few ways to "install" Rock.  If you're a developer, you may want to 
 
 Download [the Rock website zip file here](https://github.com/SparkDevNetwork/Rock-ChMS/archive/develop.zip).
 
-Unzip the file. Put the contents of the `Rock-ChMS-develop\RockWeb` folder into the wwwroot folder on your IIS server that's capable of running .NET 4.5 applications.  Alternatively you can [create an IIS Virtual Directory](http://technet.microsoft.com/en-us/library/cc771804%28v=ws.10%29.aspx) and point it to that RockWeb folder.
+> TODO: Additional steps are TBD.
 
 # For Developers
 
