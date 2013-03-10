@@ -14,23 +14,23 @@ Click the "Child Pages" icon ([[Attachments/Adding-Pages-and-Blocks/child-pages-
 
 In the Child Pages popup select the Add button.
 
-[[Attachments/Adding-Pages-and-Blocks/s_child-pages.png|frame|alt=Figure: List of child pages of the current page]]
+[[Attachments/Adding-Pages-and-Blocks/s_child-pages.png]]
 
 ## Step 3
 
 Type "Hello World Page" for the name of your new page, then press the Add button.
 
-[[Attachments/Adding-Pages-and-Blocks/s_add-child-page.png|frame|alt=Figure: Form for adding a new page]]
+[[Attachments/Adding-Pages-and-Blocks/s_add-child-page.png]]
 
 ## Step 4
 
 You should see your new page in the list of child pages.  Press the Done button and then refresh the page in your browser.
 
-[[Attachments/Adding-Pages-and-Blocks/s_added-child-page.png|frame|alt=Figure: Child pages showing the new page at the bottom]]
+[[Attachments/Adding-Pages-and-Blocks/s_added-child-page.png]]
 
 Once you've refreshed the page in your browser you should see the new page listed in the menu.
 
-[[Attachments/Adding-Pages-and-Blocks/s_home-page-with-new-page.png|frame|alt=Figure: New page is now shown in menu]]
+[[Attachments/Adding-Pages-and-Blocks/s_home-page-with-new-page.png]]
 
 Notice that you can't click on your new page to view it.  This is because the default Rock menu uses a two level page structure to organize pages.  The third level is a clickable/viewable page.
 
