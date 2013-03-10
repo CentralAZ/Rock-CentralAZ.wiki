@@ -4,21 +4,25 @@ Now that you know what Pages and Blocks are, let's do something simple.  Let's a
 
 ## Step 1
 
-Open your Rock ChMS website and login as an Administrator. 
+Open your Rock ChMS website and login as an Administrator. You should see the admin toolbar in the bottom right corner of the page.
+
+[[Attachments/Adding-Pages-and-Blocks/admin-toolbar.png]]
 
 ## Step 2
 
-On the home page, choose the "Child Pages" icon ([[Attachments/Adding-Pages-and-Blocks/child-pages-icon.png]]) from the toolbar in the bottom right corner. This is how you add a new page to an existing page. In the Child Pages popup select the Add button.
+Click the "Child Pages" icon ([[Attachments/Adding-Pages-and-Blocks/child-pages-icon.png]]) from the toolbar. This is how you add a new page to an existing page.
+
+In the Child Pages popup select the Add button.
 
 [[Attachments/Adding-Pages-and-Blocks/s_child-pages.png|frame|alt=Figure: List of child pages of the current page]]
 
-## Step 2
+## Step 3
 
 Type "Hello World Page" for the name of your new page, then press the Add button.
 
 [[Attachments/Adding-Pages-and-Blocks/s_add-child-page.png|frame|alt=Figure: Form for adding a new page]]
 
-## Step 3
+## Step 4
 
 You should see your new page in the list of child pages.  Press the Done button and then refresh the page in your browser.
 
@@ -32,7 +36,7 @@ Notice that you can't click on your new page to view it.  This is because the de
 
 Let's move that new page underneath the Intranet -> Office Information menu structure.
 
-## Step 4 - Move the Page
+## Step 5 - Move the Page
 
 Click the "Child Pages" icon in the toolbar again and then click the new Hello World Page.  This will navigate to the page.  Once on that page select the "Page Properties" icon ([[Attachments/Adding-Pages-and-Blocks/page-properties-icon.png]]) in the toolbar and in the window that pops up change the Parent Page to the one called "Office Information"
 
@@ -42,13 +46,13 @@ Press the Save button when finished and then refresh the page in your browser.
 
 [[Attachments/Adding-Pages-and-Blocks/s_after-moving-page.png]]
 
-## Step 5 - Add a Block to the Page.
+## Step 6 - Add a Block to the Page.
 
 Now let's add an HtmlContent block to the page.  Click the Page Zones icon ([[Attachments/Adding-Pages-and-Blocks/page-zones-icon.png]]) from the toolbar.  This will show you each Zone on the page that can hold Blocks.
 
 [[Attachments/Adding-Pages-and-Blocks/s_zones-of-new-page.png]]
 
-## Step 6 
+## Step 7 
 
 Find the zone with the name "Content" and hover over the slide-out and click on the Zone Blocks icon.
 
@@ -60,7 +64,7 @@ You will see a list (which will be empty) of Blocks that are in that zone.
 
 Click the Add button.
 
-## Step 7
+## Step 8
 
 Name your block "HTML editor" and make sure that the Type is "HTML Content".
 
