@@ -5,12 +5,14 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 ## Table of Contents
 
 ### About Rock
+
 * [[Basic Rock Concepts]]
-* [[Adding Pages and Blocks]]
 * [[Rock Requirements]]
+* [[Installing Rock ChMS]]
+* [[Adding Pages and Blocks]]
 
 ### Getting Started - Rock Dev 101
-* [[Installing Rock ChMS]]
+
 * [[Building Your First Custom Block|Building-your-first-custom-block]]
 * [[Creating a Theme]]
 * [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
