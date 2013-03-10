@@ -1,6 +1,6 @@
 Now that you know what Pages and Blocks are, let's do something simple.  Let's add a new page and then add one of Rock's built-in blocks to that new page.
 
-> TODO: This should be in the Admin Guide.  Create a video demo of this.
+> TODO: This should be moved to the Admin Guide once it gets created. Also, create a video demo of this.
 
 ## Step 1
 
@@ -70,6 +70,6 @@ Press Save and then press Done.
 
 ## Done!
 
-Once the page is refreshed, you may not see the new block because there is no content in it.  Clicking the "Block Configuration" icon ([[Attachments/Adding-Pages-and-Blocks/block-configuration-icon.png]]) from the toolbar will let you select the HTML block's edit feature as shown here.
+Once the page is refreshed, you may not "see" the new block because it doesn't have any HTML content yet.  Clicking the "Block Configuration" icon ([[Attachments/Adding-Pages-and-Blocks/block-configuration-icon.png]]) from the toolbar will let you select the HTML block's edit feature so you can add some text.
 
-[[Attachments/Adding-Pages-and-Blocks/s_edit-html-block-content.png]]
+[[Attachments/Adding-Pages-and-Blocks/s_edit-html-block-content.png|frame|alt=Figure: The HTML Block has an edit feature which allows you to edit its HTML.]]
