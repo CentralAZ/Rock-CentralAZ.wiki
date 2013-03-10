@@ -1,12 +1,22 @@
+There are a few ways to "install" Rock.  If you're a developer, you may want to jump down to the section "For Developers" below.
+
+# For Non-Developers
+
+Download [the Rock website zip file here](https://github.com/SparkDevNetwork/Rock-ChMS/archive/develop.zip).
+
+Unzip the file. Put the contents of the `Rock-ChMS-develop\RockWeb` folder into the wwwroot folder on your IIS server.  (Alternatively you can [create an IIS `Virtual Directory`](http://technet.microsoft.com/en-us/library/cc771804(v=ws.10).aspx) and point it to that RockWeb folder.
+
+# For Developers
+
 These are instructions meant for _developers_ to setup Rock-ChMS in their local dev environment.  You'll also need to make sure you've met the [[requirements|Rock-Requirements]].  We also did a [[walk-through-presentation|http://refreshcache.github.com/presentations/2012/HTML/RC2012-NickA-RockDevWorkshop101/]] at RefreshCache 2012.
 
-# Step 1
+## Step 1
 Clone the [[Rock-ChMS|https://github.com/SparkDevNetwork/Rock-ChMS]] repo. 
 
-# Step 2
+## Step 2
 Create an empty "RockChMS" database on your local system with a default user (owner) of "RockUser". When you run ```Update-Database``` (described below), the EF framework will create all the needed tables and data.
 
-# Step 3
+## Step 3
 If it does not exist, create an empty web.ConnectionStrings.config file under your RockWeb project. Add a `connectionStrings` section for a RockContext with the password you created in step 2:
 
 ```xml
@@ -30,7 +40,7 @@ If you are developing using the newer SQL Server 2012 LocalDB Edition, you can u
 </connectionStrings>
 ```
 
-# Step 4
+## Step 4
 Start Visual Studio and open the Package Manager Console window and run ```Update-Database``` as shown below. _Make sure that the Start-up project for your solution is set to RockWeb and your Default project in the package manager is set to **Rock** as shown here in this screenshot._
 
 [[Attachments/Installing-rock-chms/s_PackageManagerConsole.png]]
@@ -39,10 +49,10 @@ Once you do this, your RockChMS database will have all the required
 tables and initial seed data required to be able to run Rock as the 
 Administrator user.
 
-## Pulling Rock Updates
+### Pulling Rock Updates
 > In the event that you pull down the lastest `develop` branch of Rock, you will probably need to run the ```Update-Database``` command again.  This is needed in order to synchronize your development database with the changes that have been made to the core project.
 
-# Step 5
+## Step 5
 Press F5 to launch Rock in Debug mode and then login to rock using the 
 default administrator login (admin) and password (admin).
 
