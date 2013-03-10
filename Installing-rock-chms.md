@@ -11,7 +11,7 @@ Download [the Rock website zip file here](https://github.com/SparkDevNetwork/Roc
 These are instructions meant for _developers_ to setup Rock-ChMS in their local dev environment.  You'll also need to make sure you've met the [[requirements|Rock-Requirements]].  We also did a [[walk-through-presentation|http://refreshcache.github.com/presentations/2012/HTML/RC2012-NickA-RockDevWorkshop101/]] at RefreshCache 2012.
 
 ## Step 1
-Clone the [[Rock-ChMS|https://github.com/SparkDevNetwork/Rock-ChMS]] repo. 
+Clone the [[Rock-ChMS|https://github.com/SparkDevNetwork/Rock-ChMS]] repo or download [the latest Rock website zip file](https://github.com/SparkDevNetwork/Rock-ChMS/archive/develop.zip), and then unzip it.
 
 ## Step 2
 Create an empty "RockChMS" database on your local system with a default user (owner) of "RockUser". When you run ```Update-Database``` (described below), the EF framework will create all the needed tables and data.
