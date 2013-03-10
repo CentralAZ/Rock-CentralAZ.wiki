@@ -11,15 +11,16 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Installing Rock ChMS]]
 * [[Adding Pages and Blocks]]
 
-### Getting Started - Rock Dev 101
+### Getting Started - Rock Development 101
 
 * [[Building Your First Custom Block|Building-your-first-custom-block]]
-* [[Creating a Theme]]
+* [[Creating a Website Theme|Creating a Theme]]
+* [[Creating a Check-in Theme]]
+
+### Additional Essentials - Rock Development 202
 * [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
 * [[Coding Standards]]
 * [[UI Guidelines]]
-
-### Additional Essentials - Rock Dev 202
 * [[Blocks]]
  * Block Field Attributes
  * User Preferences
@@ -45,7 +46,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
  * Rock:Grid
  * Rock:GridFilter
 
-### Advanced Stuff - Rock Dev 303
+### Advanced Stuff - Rock Development 303
 * [[Performance Related Considerations]]
  * Transactions
  * SQL Profiler
