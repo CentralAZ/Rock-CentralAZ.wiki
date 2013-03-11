@@ -251,9 +251,67 @@ This field adds a standard "delete" button for each item in the grid.  You need 
 
 ## `Rock:EditField`
 
+This field adds a standard "edit" button for each item in the grid. 
+
+```aspx-cs
+    <Rock:EditField OnClick="gGridExample_Edit" />
+```
+
+[[Attachments/UI-Toolkit/rock-grid-edit-field.png]]
+
+You need to write the OnClick handler for the edit action.
+
+```csharp
+    protected void gGridExample_Edit( object sender, RowEventArgs e )
+    {
+        // this will be whatever you used for your Grid's DataKeyName
+        Guid aGuid = (Guid)e.RowKeyValue;
+        ShowEdit( aGuid );
+    }
+```
+
 ## `Rock:EditValueField`
 
+Similar to the Rock:EditField, this is actually intended for use with editing an item's column value.  You can see this used in combination with the `Rock:ModalDialog` in the `Attributes.ascx` block.
+
+```aspx-cs
+    <Rock:EditValueField OnClick="rGrid_EditValue" />
+```
+
+[[Attachments/UI-Toolkit/rock-grid-editvalue-field.png]]
+
+You need to write the OnClick handler for the edit action.
+
+```csharp
+    protected void rGrid_EditValue( object sender, RowEventArgs e )
+    {
+        ShowEditValue( (int)rGrid.DataKeys[e.RowIndex]["id"], true );
+    }
+```
+
 ## `Rock:EnumField`
+
+This field can bind to an entity property that is an `enum`.  For example, consider the Workflow entity's `WorkflowTriggerType` property.  It is an enum such as shown here:
+
+```csharp
+    public enum WorkflowTriggerType
+    {
+        PreSave = 0,
+        PostSave = 1,
+        PreDelete = 2,
+        PostDelete = 3
+    }
+```
+
+When binding in a grid like this:
+
+```aspx-cs
+    <Rock:EnumField DataField="WorkflowTriggerType" HeaderText="Type" />
+```
+
+It will display the column data using a 'split on camelCase' and/or 'split on TitleCase' algorithm.
+
+[[Attachments/UI-Toolkit/rock-grid-enum-field.png]]
 
 ## `Rock:ReorderField`
 
