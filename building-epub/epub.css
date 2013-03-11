@@ -90,7 +90,15 @@ td {
 }
 
 blockquote {
-    margin-top: 1.33ex 4ex;
+    background-color: #EC3A2B;
+    color: #FFFFFF;
+		margin: 0.25ex 1.33ex 1.33ex 1.33ex;
+		padding: 0.25em 1.25em;
+}
+blockquote a:link {
+   color: #FFFFFF;
+   font-weight: bold;
+   text-decoration: underline;
 }
 
 p,
