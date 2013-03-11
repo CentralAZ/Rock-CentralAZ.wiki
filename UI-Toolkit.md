@@ -291,7 +291,7 @@ You need to write the OnClick handler for the edit action.
 
 ## `Rock:EnumField`
 
-This field can bind to an entity property that is an `enum`.  For example, consider the Workflow entity's `WorkflowTriggerType` property.  It is an enum such as shown here:
+This field can bind to an entity property that is an `enum`.  For example, consider the Workflow entity's `WorkflowTriggerType` property; it is an enum such as shown here:
 
 ```csharp
     public enum WorkflowTriggerType
@@ -303,18 +303,53 @@ This field can bind to an entity property that is an `enum`.  For example, consi
     }
 ```
 
-When binding in a grid like this:
+When binding in a grid using the `Rock:EnumField` like this:
 
 ```aspx-cs
     <Rock:EnumField DataField="WorkflowTriggerType" HeaderText="Type" />
 ```
 
-It will display the column data using a 'split on camelCase' and/or 'split on TitleCase' algorithm.
+It will display the item's enum name value using a 'split on camelCase' and/or 'split on TitleCase' algorithm.
 
 [[Attachments/UI-Toolkit/rock-grid-enum-field.png]]
 
 ## `Rock:ReorderField`
 
+This is a draggable reorder widget that let's the user reorder an entity item's order.
+
+```aspx-cs
+    <Rock:ReorderField />
+```
+
+[[Attachments/UI-Toolkit/rock-grid-reorder-field.png]]
+
+You will need to implement a `GridReorder` handler to deal with the reorder action when it occurs.  Your method can access the `OldIndex` and `NewIndex` values from the `GridReorderEventArgs`.  Consider this condensed example from the `Tags.ascx.cs` block type:
+
+```csharp
+
+    protected override void OnInit( EventArgs e )
+    {
+        base.OnInit( e );
+        rGrid.GridReorder += rGrid_GridReorder;
+    }
+
+    void rGrid_GridReorder( object sender, GridReorderEventArgs e )
+    {
+        var tagService = new Rock.Model.TagService();
+        var queryable = tagService.Queryable().
+            Where( t => t.EntityTypeId == _entityTypeId &&
+                ( t.EntityTypeQualifierColumn ?? string.Empty ) == _entityQualifierColumn &&
+                ( t.EntityTypeQualifierValue ?? string.Empty ) == _entityQualifierValue );
+    
+        var items = queryable
+            .OrderBy( t => t.Order )
+            .ToList();
+    
+        tagService.Reorder( items, e.OldIndex, e.NewIndex, CurrentPersonId );
+    
+        BindGrid();
+    }
+```
 ## `Rock:SecurityField`
 
 If your item supports security, adding this column will display a security icon button which will allow the user to set the item's security via a modal popup.
