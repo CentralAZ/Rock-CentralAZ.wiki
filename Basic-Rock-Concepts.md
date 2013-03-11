@@ -1,6 +1,8 @@
 # Rock Basics
 
-From a simplified perspective, Rock is primarily made up of three parts: Theme Layouts, Pages, and Blocks. Themes have layouts that control the placement and definition of content areas called "Zones" and also include the pieces that define the styling. Blocks are the fundamental, functional code-parts that make up an application, widget, control, module -- or whatever you you call them.
+From a simplified perspective, Rock is primarily made up of three parts: Theme Layouts, Pages, and Blocks. [[Attachments/Basic-Rock-Concepts/chip.png]] Themes have layouts that control the placement and definition of content areas called "Zones" and also include the pieces that define the styling. Blocks are the fundamental, functional code-parts that make up an application, widget, control, module -- or whatever you you call them.
+
+[[Attachments/Basic-Rock-Concepts/layouts-zones-blocks.png]]
 
 When combined, Pages, Layouts and Blocks allow you to compose a powerful application. In fact, the ChMS parts of Rock are built using these very things. We like to say "Rock is built on Rock".
 
