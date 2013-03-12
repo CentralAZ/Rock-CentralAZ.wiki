@@ -2,6 +2,51 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 
 # `Rock:AttributeEditor`
 
+Attributes are a key part of Rock[[Entities|Entities-(General)]].  This reusable control provides you with a standard mechanism for editing the attributes associated with your entity.  It will generate a form necessary to add/edit an attribute. The AttributeEditor is pretty sophisticated and can handle all the possible FieldTypes supported by Rock.
+
+[[Attachments/UI-Toolkit/s_rock-attribute-editor2.png]]
+
+You'll probably want to wrap it in a panel and make it visible when appropriate.
+
+```aspx-cs
+    <asp:Panel ID="pnlGroupTypeAttribute" runat="server" Visible="false">
+        <Rock:AttributeEditor ID="edtGroupTypeAttributes" runat="server"
+            OnSaveClick="btnSaveGroupTypeAttribute_Click"
+            OnCancelClick="btnCancelGroupTypeAttribute_Click" />
+    </asp:Panel>
+```
+
+You'll need to implement handlers for `OnSaveClick` and `OnCancelClick` -- the later namely to hide the AttributeEditor and show whatever you were showing before the user started editing the attribute.
+
+As shown in this example save handler code, you should pass an attribute to the AttributeEditor's `GetAttributeProperties( Attribute )` method and verify that it's valid (`IsValid`) before you save anything.
+
+```csharp
+    protected void btnSaveGroupTypeAttribute_Click( object sender, EventArgs e )
+    {
+        Rock.Model.Attribute attribute = new Rock.Model.Attribute();
+        edtGroupTypeAttributes.GetAttributeProperties( attribute );
+
+        // Controls will show warnings
+        if ( !attribute.IsValid )
+        {
+            return;
+        }
+
+        // In this example we're only updating a viewstate list (Rock.Web.UI.ViewStateList)
+        // as a temporary measure and will actually save all the attributes later when the
+        // user presses the save button to save the actual entity item.
+        GroupTypeAttributesState.RemoveEntity( attribute.Guid );
+        GroupTypeAttributesState.Add( attribute );
+
+        pnlDetails.Visible = true;
+        pnlGroupTypeAttribute.Visible = false;
+
+        BindGroupTypeAttributesGrid();
+    }
+```
+
+> NOTE: Take a look at the GroupTypeDetail.ascx.cs block to see a fully working implementation.
+
 # `Rock:ButtonDropDownList`
 
 # `Rock:CampusPicker`
