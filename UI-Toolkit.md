@@ -8,6 +8,25 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 
 # `Rock:CategoryPicker`
 
+Gives your users the ability to select a category from a tree style view of categories.
+
+```aspx-cs
+    <Rock:CategoryPicker ID="cpParentCategory" runat="server" LabelText="Parent Category" />
+```
+
+[[Attachments/UI-Toolkit/rock-categorypicker-example.png]]
+
+When using the category picker with an entity that has a category, specify the entity type using the `CategoryEntityTypeName` property.  That will cause the category picker to only list the right kind of categories.
+
+You can also require a value be selected by setting `Required="true"`.
+
+```aspx-cs
+    <Rock:CategoryPicker ID="cpCategory" runat="server" LabelText="Category"
+        Required="true" CategoryEntityTypeName="Rock.Model.PrayerRequest"/>
+```
+
+[[Attachments/UI-Toolkit/rock-categorypicker-example2.png]]
+
 # `Rock:DateTimePicker`
 
 # `Rock:Grid`
