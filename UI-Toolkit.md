@@ -49,6 +49,57 @@ As shown in this example save handler code, you should pass an attribute to the 
 
 # `Rock:ButtonDropDownList`
 
+ButtonDropDownList generates a nice, clean, [Bootstrap Button Dropdown Menu](http://twitter.github.com/bootstrap/components.html#buttonDropdowns).
+
+[[Attachments/UI-Toolkit/rock-buttonddropdownlist-example.png]]
+
+```aspx-cs
+    <Rock:ButtonDropDownList ID="ddlList" runat="server" />
+```
+
+You can manually bind the list's `Items` collection or data bind it as normal:
+
+```csharp
+    ddlList.Items.Clear();
+    ddlList.Items.Add( new ListItem( "Sample 1", "7" ) );
+    ddlList.Items.Add( new ListItem( "Sample 10", "11" ) );
+    ddlList.Items.Add( new ListItem( "Sample 150", "13" ) );
+    ddlList.Items.Add( new ListItem( "Sample 2500", "17" ) );
+    ddlList.SelectedValue = "13";
+
+    // or via normal data-binding...
+    ddlList.DataSource = new Rock.Model.CategoryService().Queryable()
+        .OrderBy( a => a.Name ).ToList();
+    ddlList.DataValueField = "Id";
+    ddlList.DataTextField = "Name";
+    ddlList.DataBind();
+```
+
+You can **set** the selected item by value using the `SelectedValue` property and you can **get** the selected item's value using the `SelectedItem.Value` property:
+
+```csharp
+    // Set selected item by value
+    ddlList.SelectedValue = "13";
+
+    // Get selected value
+    var selectedValue = ddlList.SelectedItem.Value
+```
+
+You can also have auto-postback by setting a handler for the `OnSelectionChanged` property.
+
+```aspx-cs
+    <Rock:ButtonDropDownList ID="ddlWithPostBack" runat="server"
+        OnSelectionChanged="ddlWithPostBack_SelectionChanged"/>
+```
+
+```csharp
+    protected void ddlWithPostBack_SelectionChanged( object sender, EventArgs e )
+    {
+        var text = ddlWithPostBack.SelectedItem.Text;
+        var value = ddlWithPostBack.SelectedItem.Value;
+    }
+```
+
 # `Rock:CampusPicker`
 
 # `Rock:CategoryPicker`
