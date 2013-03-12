@@ -27,6 +27,8 @@ You can also require a value be selected by setting `Required="true"`.
 
 [[Attachments/UI-Toolkit/rock-categorypicker-example2.png]]
 
+When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be set to `Rock.Constants.None.IdValue`.
+
 # `Rock:DateTimePicker`
 
 # `Rock:Grid`
