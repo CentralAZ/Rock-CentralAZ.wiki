@@ -22,34 +22,13 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Coding Standards]]
 * [[UI Guidelines]]
 * [[Blocks]]
- * Block Field Attributes
- * User Preferences
- * Securing Access
- * Validation
- * Relative Paths
- * Adding to the HTML Document Head
- * Sharing Objects Between Blocks
- * Popup Windows
- * Filesystem Location
- * Performance Considerations & Caching
 * [[Entities (General)|Entities-(General)]]
- * Code First
- * Security
- * Validation
- * Change & Audit Logging
- * Helper Methods
 * [[Defined Types]]
 * [[Exception Handling]]
- * Error Pages
- * Notifications
 * [[UI Toolkit]]
- * Rock:Grid
- * Rock:GridFilter
 
 ### Advanced Stuff - Rock Development 303
 * [[Performance Related Considerations]]
- * Transactions
- * SQL Profiler
 * [[Custom Field Attributes and FieldTypes]]
 * [[Extension Methods]]
 * [[Context Aware Blocks]]
