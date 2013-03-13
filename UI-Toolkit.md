@@ -82,7 +82,7 @@ You can **set** the selected item by value using the `SelectedValue` property an
     ddlList.SelectedValue = "13";
 
     // Get selected value
-    var selectedValue = ddlList.SelectedItem.Value
+    var selectedValue = ddlList.SelectedItem.Value;
 ```
 
 You can also enable auto-postback of selection change by setting a handler for the `OnSelectionChanged` property.
@@ -147,6 +147,8 @@ When fetching the selected value using the `SelectedValue` property, if nothing 
 
 # `Rock:DateTimePicker`
 
+> TBD
+
 # `Rock:Grid`
 The Rock Grid makes it a breeze to quickly display your entity lists. (Note: use an `IList`, not `IQueryable`, for your DataSource.)
 
@@ -183,7 +185,6 @@ void gMyGrid_Add( object sender, EventArgs e )
 {
     ShowEdit( 0 ); // a method that builds a form for your entity/item
 }
-
 ```
 
 ## GridRebind
@@ -493,6 +494,7 @@ You will need to implement a `GridReorder` handler to deal with the reorder acti
         BindGrid();
     }
 ```
+
 ## Grid `Rock:SecurityField`
 
 If your item supports security, adding this column will display a security icon button which will allow the user to set the item's security via a modal popup.
@@ -538,7 +540,79 @@ By default the field will use the `switch-mini` CSS style, but you can override 
 > NOTE: If you need to disable the toggle field based on a users permissions, since their is currently no way to attach your Block's custom security actions (example `[AdditionalActions( new string[] { "Approve" } )]`) into the grid, you will need to disable each toggle field during the grid's `OnRowDataBound` event.  See the `gPrayerRequests_RowDataBound` method in the `PrayerRequestList.ascx.cs` block for an example implementation.
 
 # `Rock:GroupPicker`
+
+This control gives you a simple mechanism for picking a group from the list of groups in Rock.
+
+```aspx-cs
+    <Rock:GroupPicker ID="gpGroup" runat="server" Required="false" LabelText="Parent Group"
+        OnSelectItem="gpGroup_SelectedIndexChanged"/>
+```
+
+[[Attachments/UI-Toolkit/rock-grouppicker-example.png]]
+
+You can set the selected item by value using the `SetValue( Group )` method and you can get the selected item's id (string) using the `SelectedValue` property or as an in with the `SelectedValueAsInt()` method:
+
+```csharp
+    // Set selected item by value
+    gpGroup.SetValue( group.ParentGroup );
+
+    // Get selected value (the group id) or get the id value as an int
+    string groupIdstring = gpGroup.SelectedValue;
+    int groupId = gpGroup.SelectedValueAsInt();
+```
+
+You can also enable auto-postback of selection change by setting a handler for the OnSelectItem property.
+
+```csharp
+    protected void gpGroup_SelectedIndexChanged( object sender, EventArgs e )
+    {
+        // Grab the selected item's id and do what ever you need to do
+        int? groupId = gpGroup.SelectedValueAsInt();
+
+        // ...
+```
+
 # `Rock:ImageSelector`
+
+This is a widget for selecting (simple one step uploading) and/or displaying an existing image from Rock.  It uses the [Kendo Upload](http://docs.kendoui.com/api/web/upload) technology.
+
+```aspx-cs
+    <Rock:ImageSelector ID="imgIconSmall" runat="server" LabelText="Small Icon Image" />
+```
+
+[[Attachments/UI-Toolkit/rock-imageselector-example1.png]]
+
+When the user chooses an image from their computer, it will _immediately_ upload the image and store it in the Rock BinaryFile table.  The ImageSelector's `ImageId` property will hold the Id of the `BinaryFile` entity in Rock.  To attach/relate the image to your entity, just set the `ImageId` to the appropriate property of your entity as seen in this example:
+
+```csharp
+    category.IconSmallFileId = imgIconSmall.ImageId;
+    
+    // then save as usual...
+    categoryService.Save( category, CurrentPersonId );
+```
+
+Once an image has been set, it will also display a thumbnail (50x50) of the image as seen in this example:
+
+[[Attachments/UI-Toolkit/rock-imageselector-example2.png]]
+
+To display an image manually, perhaps in your `ShowEditDetails()` methods, simply set the ImageSelector's `ImageId` property to a valid file Id: 
+
+```csharp
+    imgIconSmall.ImageId = category.IconSmallFileId;
+    imgIconLarge.ImageId = category.IconLargeFileId;
+```
+
+If you just want to display an image in a more read only fashion, perhaps in your `ShowDetails()` method, you can use the following approach using the [Image.ashx feature](Files-%26-Images) in Rock:
+
+```aspx-cs
+    <asp:Literal ID="litImageHtml" runat="server" />
+```
+
+```csharp
+    litImageHtml.Text = string.Format( "<img src='{0}Image.ashx?id={1}&width=50&height=50' />",
+        this.ResolveUrl("~"), entity.IconSmallFileId );
+```
+
 # `Rock:LabeledCheckBox`
 # `Rock:LabeledCheckBoxList`
 # `Rock:LabeledDropDownList`
