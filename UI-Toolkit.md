@@ -614,7 +614,48 @@ If you just want to display an image in a more read only fashion, perhaps in you
 ```
 
 # `Rock:LabeledCheckBox`
+
+Generates a standard Rock checkbox with optional "help" feature (`Help` property) that slides open when the user clicks the help icon.
+ 
+```aspx-cs
+    <Rock:LabeledCheckBox ID="cbMenuChildPages" runat="server" Text="Show Child Pages"
+        Help="Should child pages be displayed in a menu?"/>
+```
+
+[[Attachments/UI-Toolkit/rock-labeledcheckbox-example.png]]
+
+Use the `Checked` property to get or set a value indicating whether the LabeledCheckBox is checked.
+
 # `Rock:LabeledCheckBoxList`
+
+
+```aspx-cs
+    <Rock:LabeledCheckBoxList ID="cblGroupTypes" runat="server"
+        LabelText="Group Type(s)" DataTextField="Name" DataValueField="Id" />
+```
+
+[[Attachments/UI-Toolkit/rock-labeledcheckboxlist-example.png]]
+
+You can data-bind the LabeledCheckBoxList as you would any typical control.  Be sure to specify which properties you want to use for the `DataTextField` and `DataValueField` in either the markup declaration or in the code behind.
+
+```csharp
+    cblGroupTypes.DataSource = kiosk.GetLocationGroupTypes();
+    cblGroupTypes.DataBind();
+```
+
+Since the `Items` property is simply a standard ListItemCollection of [ListItems](http://msdn.microsoft.com/en-us/library/system.web.ui.webcontrols.listitem.aspx) you can operate as you would with a normal CheckBoxList as shown in this example:
+
+```csharp
+    var groupTypeIds = new List<int>();
+    foreach(ListItem item in cblGroupTypes.Items)
+    {
+        if ( item.Selected )
+        {
+            groupTypeIds.Add( Int32.Parse( item.Value ) );
+        }
+     }
+```
+
 # `Rock:LabeledDropDownList`
 # `Rock:LabeledRadioButtonList`
 # `Rock:LabeledText`
