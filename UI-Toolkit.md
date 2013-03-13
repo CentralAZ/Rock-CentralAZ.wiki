@@ -1,8 +1,8 @@
-Rock has a collection of fantastic UI controls that will help you develop blocks much quicker than if you has to write everything from scratch.  This toolkit is quickly becoming one of the coolest features for community Rock developers.
+Rock has a collection of fantastic UI controls that will help you develop blocks much quicker than if you had to write everything from scratch.  This toolkit is quickly becoming one of the coolest features for Rock developers.
 
 # `Rock:AttributeEditor`
 
-Attributes are a key part of Rock[[Entities|Entities-(General)]].  This reusable control provides you with a standard mechanism for editing the attributes associated with your entity.  It will generate a form necessary to add/edit an attribute. The AttributeEditor is pretty sophisticated and can handle all the possible FieldTypes supported by Rock.
+Attributes are a key part of Rock [[Entities|Entities-(General)]].  This reusable control provides you with a standard mechanism for editing the attributes associated with your entity.  It will generate a form necessary to add/edit an attribute. The AttributeEditor is pretty sophisticated and can handle all the possible FieldTypes supported by Rock.
 
 [[Attachments/UI-Toolkit/s_rock-attribute-editor2.png]]
 
@@ -85,7 +85,7 @@ You can **set** the selected item by value using the `SelectedValue` property an
     var selectedValue = ddlList.SelectedItem.Value
 ```
 
-You can also have auto-postback by setting a handler for the `OnSelectionChanged` property.
+You can also enable auto-postback of selection change by setting a handler for the `OnSelectionChanged` property.
 
 ```aspx-cs
     <Rock:ButtonDropDownList ID="ddlWithPostBack" runat="server"
@@ -101,6 +101,26 @@ You can also have auto-postback by setting a handler for the `OnSelectionChanged
 ```
 
 # `Rock:CampusPicker`
+
+The CampusPicker generates a checkbox list to enable selection of zero or more campuses.
+
+```aspx-cs
+    <Rock:CampusPicker ID="cpCampuses" runat="server" />
+```
+
+[[Attachments/UI-Toolkit/rock-campuspicker-example.png]]
+
+You can bind it by setting its `Campuses` property like this:
+
+``csharp
+    cpCampuses.Campuses = campusService.Queryable().OrderBy( a => a.Name ).ToList();
+```
+
+To set the selected items, use the `SelectedCampusIds` property setting it to a list of integers.  Here's an example taken from the MarketingCampaignDetail block:
+
+```csharp
+    cpCampuses.SelectedCampusIds = marketingCampaign.MarketingCampaignCampuses.Select( a => a.CampusId ).ToList();
+```
 
 # `Rock:CategoryPicker`
 
