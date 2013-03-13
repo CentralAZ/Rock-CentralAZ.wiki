@@ -112,7 +112,7 @@ The CampusPicker generates a checkbox list to enable selection of zero or more c
 
 You can bind it by setting its `Campuses` property like this:
 
-``csharp
+```csharp
     cpCampuses.Campuses = campusService.Queryable().OrderBy( a => a.Name ).ToList();
 ```
 
