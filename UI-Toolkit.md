@@ -828,7 +828,7 @@ As seen in several blocks including the CampusDetail block, the NotificationBox 
 
 [[Attachments/UI-Toolkit/rock-notificationbox-example.png]]
 
-You just set the `Text` property and Rock will build the rest. It comes in handy when combined with some standard messages such as those found in the `EditModeMessage` enum:
+Just set the `Text` property and Rock will do the hard work.  This also comes in handy when combined with some standard messages found in the `EditModeMessage` enum:
 
 ```csharp
     if ( ! IsUserAuthorized( "Edit" ) )
