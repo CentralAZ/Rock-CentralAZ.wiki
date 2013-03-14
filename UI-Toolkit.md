@@ -713,7 +713,31 @@ Are you seeing a pattern yet?  This control will create a set of radio buttons. 
 [[Attachments/UI-Toolkit/rock-labeledradiobuttonlist-example.png]]
 
 # `Rock:LabeledText`
+
+Have you got some text or html you want to 'label'?  If so, this is the for you.
+
+```aspx-cs
+    <Rock:LabeledText ID="lblSelectedItem1" runat="server" LabelText="Selected Item"
+        Text="<i class='icon-ok'></i> " />
+    <Rock:LabeledText ID="lblStatus" runat="server" LabelText="Status" />
+```
+
+[[Attachments/UI-Toolkit/rock-labeledtext-example.png]]
+
 # `Rock:LabeledTextBox`
+
+Similar to the LabeledText control, this one is used when you want a standard way to label your textboxes.
+
+```aspx-cs
+    <Rock:LabeledTextBox ID="tbName" runat="server" LabelText="File Name" Placeholder="C:\tmp\file.txt"  />
+    <Rock:LabeledTextBox ID="tbQuery" runat="server" LabelText="Query" TextMode="MultiLine"
+        Rows="5" CssClass="input-xlarge" Help="Go ahead, don't be shy.  Put all the helpful information
+        you can think of in here.  That's what it's here for.  If there is some question that the user
+        may not know what to type in here than this is your online documentation tool." />
+```
+
+[[Attachments/UI-Toolkit/rock-labeledtextbox-example]]
+
 # `Rock:LabeledToggle`
 # `Rock:ModalAlert`
 # `Rock:ModalDialog`
