@@ -754,7 +754,7 @@ Use the `Checked` property to see if the toggle is currently 'on' or 'off'.
 
 # `Rock:ModalAlert`
 
-The ModalAlert will handle building a nice, standard Rock modal alert window that slides down when invoked with the `Show()` method.
+The ModalAlert will handle building a nice, standard Rock modal alert window that slides down when invoked with the `Show()` method.  You will probably want put this in your asp:UpdatePanel for the best effect.
 
 ```aspx-cs
     <Rock:ModalAlert ID="mdWarning" runat="server" />
@@ -771,6 +771,42 @@ When needed, you show the modal window using `Show( string, ModalAlertType )`.  
 ```
 
 # `Rock:ModalDialog`
+
+This modal is useful when you really need to get the user's attention and have them supply some data or answer a question before continuing. You'll typically include some stuff inside the `<Content>...</Content>` of the Rock:ModalDialog. A Save and Cancel button will be provided on the modal, but you'll need to set up a handler for the `OnSaveClick` property.
+
+```aspx-cs
+    <Rock:ModalDialog ID="modalBox" runat="server" Title="One More Thing..."
+        OnSaveClick="modalBox_SaveClick">
+        <Content>
+            <asp:ValidationSummary ID="valSummaryValue" runat="server" CssClass="alert alert-error" />
+            <fieldset>
+                <legend>Can I get your name?</legend>
+                <Rock:LabeledTextBox ID="tbMdName" runat="server" LabelText="Full Name"
+                    Placeholder="John Smith" />
+            </fieldset>
+        </Content>
+    </Rock:ModalDialog>
+```
+
+[[Attachments/UI-Toolkit/s_rock-modaldialog-example.png]]
+
+Use the `Show()` method to unhide the modal and then use the `Hide()` method when finished.
+
+```csharp
+    protected void ModalDialog_mdFireButton_Click( object sender, EventArgs e )
+    {
+        // somewhere in your code you've handled some kind of user action
+        // and now you need to show your modal dialog box...
+        modalBox.Show();
+    }
+
+    protected void modalBox_SaveClick( object sender, EventArgs e )
+    {
+        // Do what you need to do and then Hide if all went well.
+        modalBox.Hide();
+    }
+```
+
 # `Rock:NotificationBox`
 # `Rock:PagePicker`
 # `Rock:PersonPicker`
