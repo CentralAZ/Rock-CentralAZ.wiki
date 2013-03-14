@@ -752,6 +752,15 @@ This is similar to the Grid's ToggleField, but it can be used standalone in your
 
 Use the `Checked` property to see if the toggle is currently 'on' or 'off'.
 
+You can also set a handler for the `OnCheckedChanged` property if you want auto-postback handling.
+
+```csharp
+    protected void tShowPreview_CheckedChanged( object sender, EventArgs e )
+    {
+        var text = "You just set it to " + ( ( tShowPreview.Checked ) ? "on" : "off");
+    }
+```
+
 # `Rock:ModalAlert`
 
 The ModalAlert will handle building a nice, standard Rock modal alert window that slides down when invoked with the `Show()` method.  You will probably want put this in your asp:UpdatePanel for the best effect.
@@ -808,6 +817,31 @@ Use the `Show()` method to unhide the modal and then use the `Hide()` method whe
 ```
 
 # `Rock:NotificationBox`
+
+As seen in several blocks including the CampusDetail block, the NotificationBox displays a standard notice box that the user will not miss noticing.  Valid values for the `NotificationBoxType` property are "Info", "Warning", "Error" and "Success".  You can also optionally specify text for the `Heading` which will display as a sort of title for the notification box.
+
+```aspx-cs
+    <Rock:NotificationBox ID="nbEditAccess" runat="server" NotificationBoxType="Error"
+        Heading="Sorry..." />
+    <Rock:NotificationBox ID="nbEditModeMessage" runat="server" NotificationBoxType="Info" />
+```
+
+[[Attachments/UI-Toolkit/rock-notificationbox-example.png]]
+
+You just set the `Text` property and Rock will build the rest. It comes in handy when combined with some standard messages such as those found in the `EditModeMessage` enum:
+
+```csharp
+    if ( ! IsUserAuthorized( "Edit" ) )
+    {
+        nbEditAccess.Text = EditModeMessage.ReadOnlyEditActionNotAllowed( Campus.FriendlyTypeName );
+    }
+
+    if ( campus.IsSystem )
+    {
+        nbEditModeMessage.Text = EditModeMessage.ReadOnlySystem( Campus.FriendlyTypeName );
+    }
+```
+
 # `Rock:PagePicker`
 # `Rock:PersonPicker`
 # `Rock:SecurityButton`
