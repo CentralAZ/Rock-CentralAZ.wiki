@@ -628,11 +628,16 @@ Use the `Checked` property to get or set a value indicating whether the LabeledC
 
 # `Rock:LabeledCheckBoxList`
 
+This is a fairly straightforward type of CheckBoxList control -- except it adds the standard Rock `Help` and `Tip` properties.
 
 ```aspx-cs
     <Rock:LabeledCheckBoxList ID="cblGroupTypes" runat="server"
-        LabelText="Group Type(s)" DataTextField="Name" DataValueField="Id" />
+        LabelText="Group Type(s)" DataTextField="Name" DataValueField="Id" 
+        Tip="Check one or more group types that the device is responsible for." 
+        Help="Lorem ipsum dolor sit amet, consectetuer adipiscing elit." />
 ```
+
+[[Attachments/UI-Toolkit/rock-labeledcheckboxlist-example2.png]]
 
 [[Attachments/UI-Toolkit/rock-labeledcheckboxlist-example.png]]
 
@@ -656,8 +661,57 @@ Since the `Items` property is simply a standard ListItemCollection of [ListItems
      }
 ```
 
+## Regarding DataBinding Rock *Lists
+
+The smart guys that created Rock made some things even easier for you.  For example, by adding a bunch of extension methods for the standard ListControl, you can now data-bind the *List type controls using these additional techniques...
+
+### BindToEnum( Type )
+
+Bind your list to an `enum` like this:
+
+```csharp
+    // example using the Gender enum
+    aListControl.BindToEnum( typeof( Rock.Model.Gender ) );
+```
+
+### BindToDefinedType( DefinedTypeCache )
+
+Bind your list to a [DefinedType](Defined-Types) that's in the `Rock.Web.Cache.DefinedTypeCache`:
+
+```csharp
+    // Grab the GUID for the Person Record Status DefinedType...
+    var guid = new Guid( Rock.SystemGuid.DefinedType.PERSON_RECORD_STATUS);
+
+    // Now grab it from the cache and bind a list to it...
+    aListControl.BindToDefinedType( DefinedTypeCache.Read( guid ) );
+```
+
 # `Rock:LabeledDropDownList`
+
+This is used to create a standard Rock drop down list.  Similar to the `LabeledCheckBoxList` this is a fairly straightforward type of DropDownList control -- except it adds the standard Rock `Help` and `Tip` properties and gives you the additional databinding capabilities described earlier.
+
+```csharp
+    <Rock:LabeledDropDownList ID="aListControl" runat="server"
+      LabelText="Genders" ToolTip="Test tooltip"
+      Help="Test for the help text" Tip="This is the 'Tip' text."/>
+```
+
+[[Attachments/UI-Toolkit/rock-labeleddropdownlist-example.png]]
+
 # `Rock:LabeledRadioButtonList`
+
+Are you seeing a pattern yet?  This control will create a set of radio buttons. In addition to the databinding examples showed earlier with the other similar controls, here's another declarative approach which might make sense in certain situations.
+
+```aspx-cs
+    <Rock:LabeledRadioButtonList ID="rblUrgent" runat="server" LabelText="Urgent Status">
+        <asp:ListItem Text="all" Value="all" Selected="True"></asp:ListItem>
+        <asp:ListItem Text="only urgent" Value="urgent"></asp:ListItem>
+        <asp:ListItem Text="only non-urgent" Value="non-urgent"></asp:ListItem>
+    </Rock:LabeledRadioButtonList>
+```
+
+[[Attachments/UI-Toolkit/rock-labeledradiobuttonlist-example.png]]
+
 # `Rock:LabeledText`
 # `Rock:LabeledTextBox`
 # `Rock:LabeledToggle`
