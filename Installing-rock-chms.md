@@ -68,3 +68,4 @@ You can create your own stuff as you wish, but if you want to play around with R
 5. Populate_DataViewCategory.sql
 6. Populate_ReportCategory.sql
 7. Populate_MarketingCampaignAds.sql
+8. Populate_Financials.sql
