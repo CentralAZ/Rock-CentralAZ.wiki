@@ -736,10 +736,40 @@ Similar to the LabeledText control, this one is used when you want a standard wa
         may not know what to type in here than this is your online documentation tool." />
 ```
 
-[[Attachments/UI-Toolkit/rock-labeledtextbox-example]]
+[[Attachments/UI-Toolkit/rock-labeledtextbox-example.png]]
 
 # `Rock:LabeledToggle`
+
+This is similar to the Grid's ToggleField, but it can be used standalone in your block.
+
+```aspx-cs
+    <Rock:LabeledToggle ID="tShowPreview" runat="server" LabelText="Show Preview?"
+        OnText="Yes" OffText="No" Checked="true"
+        Help="If set to yes, a preview will be shown immediately as you update your criteria." />
+```
+
+[[Attachments/UI-Toolkit/rock-labeledtoggle-example.png]]
+
+Use the `Checked` property to see if the toggle is currently 'on' or 'off'.
+
 # `Rock:ModalAlert`
+
+The ModalAlert will handle building a nice, standard Rock modal alert window that slides down when invoked with the `Show()` method.
+
+```aspx-cs
+    <Rock:ModalAlert ID="mdWarning" runat="server" />
+```
+
+[[Attachments/UI-Toolkit/rock-modalalert-example.png]]
+
+When needed, you show the modal window using `Show( string, ModalAlertType )`.  You can use any of the `Rock.Web.UI.Controls.ModalAlertType` enum values including `Alert`, `Information`, `Warning`.  The modal window header/title will be appropriate to the `ModalAlertType` you specify.
+
+```csharp
+    string errorMessage = "Ouch!  That kinda hurts.";
+    mdWarning.Show( errorMessage, ModalAlertType.Warning );
+    return;
+```
+
 # `Rock:ModalDialog`
 # `Rock:NotificationBox`
 # `Rock:PagePicker`
