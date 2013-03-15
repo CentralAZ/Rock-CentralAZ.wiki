@@ -639,8 +639,6 @@ This is a fairly straightforward type of CheckBoxList control -- except it adds 
 
 [[Attachments/UI-Toolkit/rock-labeledcheckboxlist-example2.png]]
 
-[[Attachments/UI-Toolkit/rock-labeledcheckboxlist-example.png]]
-
 You can data-bind the LabeledCheckBoxList as you would any typical control.  Be sure to specify which properties you want to use for the `DataTextField` and `DataValueField` in either the markup declaration or in the code behind.
 
 ```csharp
