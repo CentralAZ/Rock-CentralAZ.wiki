@@ -1,4 +1,4 @@
-
+`
 /* This defines styles and classes used in the book */
 /*
 body { margin-left: 5%; margin-right: 5%; margin-top: 5%; margin-bottom: 5%; text-align: justify; font-size: medium; }
@@ -49,7 +49,7 @@ h5,
 h6 {
     color: #394986;
     font-height: bold;
-    margin-top: 1.33ex;
+    margin-top: 2em;
     margin-bottom: 1.33ex;
 }
 
@@ -72,6 +72,16 @@ h4 {
 h5,
 h6 {
     font-size: 1em;
+}
+
+h1:first-child { 
+    margin-top: 1.33ex;
+}
+h2:first-child { 
+    margin-top: 1.33ex;
+}
+h3:first-child { 
+    margin-top: 1.33ex;
 }
 
 table {
@@ -133,6 +143,7 @@ pre {
     background-color: #EEEEEE;
     border: 1px solid #C0C0C0;
     padding: 1ex;
+    margin-bottom: 1em;
 }
 
 li {
@@ -305,4 +316,8 @@ span.guilabel {
 
 a img {
     border-style: none;
+}
+
+img {
+   margin-bottom: 1.33ex;
 }
