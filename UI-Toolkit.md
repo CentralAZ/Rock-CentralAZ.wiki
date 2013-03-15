@@ -843,5 +843,53 @@ Just set the `Text` property and Rock will do the hard work.  This also comes in
 ```
 
 # `Rock:PagePicker`
+
+The PagePicker provides a mechanism to select an existing page.  For example, the SiteDetail block uses this to let you choose the default home page for the site being edited.  You can also use the `Required` property to require the user to set a value.  If you set the `Enabled` property to false, the picker will become read-only.
+
+```aspx-cs
+    <Rock:PagePicker ID="ppDefaultPage" runat="server" LabelText="Default Page" Required="true"/>
+```
+
+[[Attachments/UI-Toolkit/rock-pagepicker-example.png]]
+
+Set the `Enabled` property to false to make it read-only. 
+
+Use the `SelectedValue` property to **get** the string (int) or SelectedValueAsInt()` to get the int value.  To **set** the page picker's selected page use the `SetValue( Page )` method.
+
+```csharp
+    // Get the selected page.
+    site.DefaultPageId = ppDefaultPage.SelectedValueAsInt();
+
+    // Set the pagepicker's selected page
+    ppDefaultPage.SetValue( site.DefaultPage );
+```
+
 # `Rock:PersonPicker`
+
+This is used when you need a quick, consistent way to allow the user to select a person from Rock. You can use the `Required` property to require the user to set a value.  Setting the `Enabled` property to false it will make the picker read-only.
+
+```aspx-cs
+    <Rock:PersonPicker runat="server" ID="ppGroupMemberPerson" LabelText="Person" Required="true"/>
+```
+
+[[Attachments/UI-Toolkit/rock-personpicker-example.png]]
+
+[[Attachments/UI-Toolkit/rock-personpicker-example1.png]]
+
+[[Attachments/UI-Toolkit/rock-personpicker-example2.png]]
+
+To **set** the person picker's selected person you must set the `PersonId` and `PersonName` properties.
+
+```csharp
+    ppGroupMemberPerson.PersonId = groupMember.PersonId.ToString();
+    ppGroupMemberPerson.PersonName = groupMember.Person != null ? 
+        groupMember.Person.FullName : None.TextHtml;
+```
+
+To **get** the selected person's id from the picker use the `PersonId` property, however please note that it's an int-string.
+
+```csharp
+    groupMember.PersonId = int.Parse( ppGroupMemberPerson.PersonId );
+```
+
 # `Rock:SecurityButton`
