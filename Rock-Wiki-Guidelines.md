@@ -181,17 +181,17 @@ For details of table syntax see [Markdown Extra Tables Reference](http://michelf
 
 You can create quick napkin style sequence diagrams using this syntax:
 
-    {{{napkin
+    {{{{{{napkin
       client->server: HELO
       server->client: OK
-    }}}
+    }}}}}}
 
 which would generate a diagram like this:
 
-{{{napkin
+{{{{{{napkin
   client->server: HELO
   server->client: OK
-}}}
+}}}}}}
 
 Instead of `napkin` you can also use `vs2101` style.  Additional details can be extracted from looking
 at the [examples on the WebSequenceDiagram website](http://www.websequencediagrams.com/examples.html).
