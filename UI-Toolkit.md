@@ -878,12 +878,15 @@ This is used when you need a quick, consistent way to allow the user to select a
 
 [[Attachments/UI-Toolkit/rock-personpicker-example2.png]]
 
-To **set** the person picker's selected person you must set the `PersonId` and `PersonName` properties.
+To **set** the person picker's selected person you must set the `PersonId` and `PersonName` properties or use the `SetValue( Person )` method if you have a person instance.
 
 ```csharp
     ppGroupMemberPerson.PersonId = groupMember.PersonId.ToString();
     ppGroupMemberPerson.PersonName = groupMember.Person != null ? 
         groupMember.Person.FullName : None.TextHtml;
+
+    // or use SetValue if you already have a "person" object...
+    ppGroupMemberPerson.SetValue( person );
 ```
 
 To **get** the selected person's id from the picker use the `PersonId` property, however please note that it's an int-string.
@@ -893,3 +896,35 @@ To **get** the selected person's id from the picker use the `PersonId` property,
 ```
 
 # `Rock:SecurityButton`
+
+This renders out a small image button that can be used to set security for your item.
+
+```aspx-cs
+    <Rock:SecurityButton ID="btnSecurity" runat="server" class="btn btn-mini pull-right" />
+```
+
+[[Attachments/UI-Toolkit/rock-securitybutton-example.png]]
+
+Setting the `Title` property let's you control the header title on the modal popup:
+
+[[Attachments/UI-Toolkit/s_rock-securitybutton-example2.png]]
+
+Use the `Visible` property to control whether or not to show the button:
+
+```csharp
+    btnSecurity.Visible = report.IsAuthorized( "Administrate", CurrentPerson );
+```
+
+In your block's `OnInit()` method you need to set the `EntityType` property of the security button. Later in your code, when you know what item is being edited, you can specify the actual Entity ID via the `EntityTypeId` property. 
+
+```csharp
+    protected override void OnInit( EventArgs e )
+    {
+        // ...
+        btnSecurity.EntityType = typeof( Rock.Model.Report );
+    }
+
+    // elsewhere in your code you can set the actual entity Id
+    btnSecurity.EntityTypeId = report.Id;
+```
+
