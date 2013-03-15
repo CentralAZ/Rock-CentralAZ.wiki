@@ -23,6 +23,9 @@ Rock Minimal Requirements
     * Stock/Basic public website theme
     * Marketing-Ads
     * Basic reporting
+    * Check-in system (built on Workflow engine)
+       * Check-in workflow actions and admin blocks for setup, label setup, etc.
+       * Check-in label printing from iPad
 * v0.3.0 ("sand")
     * Basic giving
     * Check entry
@@ -32,9 +35,7 @@ Rock Minimal Requirements
     * Upgrade process
 * v0.4.0 ("gravel")
 * v0.5.0 ("pebble")
-    * Check-in system (built on Workflow engine)
-       * Check-in workflow actions and admin blocks for setup, label setup, etc.
-       * Check-in label printing from iPad
+
 * v0.6.0 ("stone")
 * v0.9.0 (official beta release scheduled for Jan 2014)
 * v1.0.0 ("rock") - This version would be released 3-6 months after v0.9 so that we can make any needed refactoring changes which might make it impossible to maintain backwards compatibility with the v0.* releases.  Once v1.0.0 is released it is our intention to maintain compatibility with all future v1.* releases as per Rule #4 in [Semantic Versioning](http://semver.org/).
