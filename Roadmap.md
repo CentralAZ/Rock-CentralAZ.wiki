@@ -33,7 +33,7 @@ Rock Minimal Requirements
 * v0.4.0 ("gravel")
 * v0.5.0 ("pebble")
     * Check-in system (built on Workflow engine)
-       * Check-in workflow actions and admin block 
+       * Check-in workflow actions and admin blocks for setup, label setup, etc.
        * Check-in label printing from iPad
 * v0.6.0 ("stone")
 * v0.9.0 (official beta release scheduled for Jan 2014)
