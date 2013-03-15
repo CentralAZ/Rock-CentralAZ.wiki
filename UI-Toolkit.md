@@ -124,7 +124,7 @@ To set the selected items, use the `SelectedCampusIds` property setting it to a 
 
 # `Rock:CategoryPicker`
 
-Gives your users the ability to select a category from a tree style view of categories.
+This gives your users the ability to select a category from a tree style view of categories.
 
 ```aspx-cs
     <Rock:CategoryPicker ID="cpParentCategory" runat="server" LabelText="Parent Category" />
@@ -143,7 +143,7 @@ You can also require a value be selected by setting `Required="true"`.
 
 [[Attachments/UI-Toolkit/rock-categorypicker-example2.png]]
 
-When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be set to `Rock.Constants.None.IdValue`.
+When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be `Rock.Constants.None.IdValue`.
 
 # `Rock:DateTimePicker`
 
