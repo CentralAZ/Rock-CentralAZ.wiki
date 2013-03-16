@@ -3,13 +3,13 @@
 
 This project contains the entity framework (EF) models, repository, services, migrations, etc. -- or nearly everything that is not a test, part of the REST api, or the website.
 
-[[Attachments/Rock-(Framework)-Project/Rock.csproj.png]]
+[[Attachments/Rock-Project/Rock.csproj.png]]
 
 **Models** - Each class is grouped under a logically named folder and represents an EF entity whose data is persisted using a corresponding repository class (described next).
 
 >The `Model` class extends the `Entity` base class and implements security and attributes.  Most core and custom entities will inherit from the `Model` class, however some classes will inherit directly from `Entity` (such as `AttributeQualifier`, `Audit`, `EntityType`, etc.).  
 
-[[Attachments/Rock-(Framework)-Project/model-layers.png]]
+[[Attachments/Rock-Project/model-layers.png]]
 
 **Service Classes** - These classes (such as `LocationService.cs`) inherit from the `Service` class and represent the proper way to interact (retrieve/save) with the corresponding entities which are persisted in the repository.   Auto-generated code files may also be found under a `CodeGenerated` sub-folder.
 
