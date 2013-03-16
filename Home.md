@@ -40,7 +40,7 @@ How to manually package your Rock Themes.
 
 ### Internal Overview for Rock Core Developers
 * Solution Structure
- * [[Rock (Framework) Project]]
+ * [[Rock Project]]
  * [[RockWeb Project]]
  * [[The Other Projects]]
 * [[System GUIDs]]
