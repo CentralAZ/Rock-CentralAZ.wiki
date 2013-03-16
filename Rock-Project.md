@@ -1,7 +1,5 @@
-
 ## Warning
 > TODO: This document needs to be updated.  Dto classes are no longer used in Rock.  Also, classes have been moved into different folders again -- namely a Model folder for the Rock project and Controllers folder for the Rock.Rest project.
-
 
 This project contains the entity framework (EF) models, repository, services, migrations, etc. -- or nearly everything that is not a test, part of the REST api, or the website.
 
