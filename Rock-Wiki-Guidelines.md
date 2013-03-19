@@ -114,7 +114,9 @@ If the image exists in small and large versions, the small one should be named t
 
 The typical markup to include an image is as follows:
 
+```
     [[Attachments/Name-Of-Topic/NameOfImage.png]]
+```
 
 > Note: Captions are not recommended because they just don't look all that great in the other formats that are generated from this Wiki.
 
