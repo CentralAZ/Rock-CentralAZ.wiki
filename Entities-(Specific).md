@@ -1,8 +1,8 @@
-Below is a breakdown of significant, reusable entities, shown in logical groupings.
+Below is a breakdown of the significant, common, reusable entities that exist in Rock.  They are listed below in logical groupings.
 
 # Category
 
-This is useful when you need a hierarchical structured set of categories, and therefore Categories are best viewed using a tree view control (see [Rock:CategoryPicker](UI-Toolkit#rockcategorypicker)). Categories are tied to a particular EntityType so each EntityType can have it's own category tree.
+This is a hierarchical structured set of categories, and therefore they are best viewed using a tree view control (see [Rock:CategoryPicker](UI-Toolkit#rockcategorypicker)). Categories are tied to a particular EntityType so each EntityType can have it's own category tree.  Several features in Rock use categories including Workflow, PrayerRequests, DataViews, and Reports.
 
 # DefinedType & DefinedValue
 
@@ -15,6 +15,14 @@ DefinedTypes are named, have a description, can have a category, can be ordered,
 > **NOTE**: By convention, any entity that has a property that ends with *`ValueId` is a reference to a DefinedValue.
 
 Instead of having to create many miscellaneous entities and tables to hold these various dictionary-lookup values, developers can simply rely on DefinedTypes in the Rock framework to manage this data.
+
+# Device
+
+> TODO
+
+# Location
+
+> TODO
 
 # NoteType & Note
 
