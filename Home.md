@@ -23,7 +23,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[UI Guidelines]]
 * [[Blocks]]
 * [[Entities (General)|Entities-(General)]]
-* [[Defined Types]]
+* [[Entities (Specific)|Entities-(Specific)]]
 * [[Exception Handling]]
 * [[UI Toolkit]]
 
