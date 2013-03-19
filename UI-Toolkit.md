@@ -661,7 +661,7 @@ Since the `Items` property is simply a standard ListItemCollection of [ListItems
 
 ## Regarding DataBinding Rock *Lists
 
-The smart guys that created Rock made some things even easier for you.  For example, by adding a bunch of extension methods for the standard ListControl, you can now data-bind the *List type controls using these additional techniques...
+The smart guys that created Rock made some things even easier for you.  Because they added a bunch of extension methods for the standard ListControl, you can now data-bind the *List type controls using these additional techniques...
 
 ### BindToEnum( Type )
 
