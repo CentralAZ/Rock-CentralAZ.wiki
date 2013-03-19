@@ -8,9 +8,11 @@ This is a hierarchical structured set of categories, and therefore they are best
 
 You can think of DefinedTypes as a kind of dictionary of possible values for a particular _thing_.  The particular _thing_ is the 'defined type'.  In Rock, developers can define types of reusable fields and their possible values using this generic entity (`DefinedType` and `DefinedValue`; stored in the respective tables of the same name).   For example, there is a well-known `DefinedType` called **Record Type** which has the following `DefinedValues`: _Person_ and _Business_.  There is another type called **Record Status** which has these values: _Active_, _Inactive_, and _Pending_.
 
-DefinedTypes are named, have a description, can have a category, can be ordered, and can also be further specified by a [[FieldType]].  DefinedValues are named, can have a description, and be ordered.
+DefinedTypes are named, have a description, can have a category, can be ordered, and can also be further specified by a [FieldType](Entities-%28Specific%29#FieldType).  DefinedValues are named, can have a description, and be ordered.
 
 [[Attachments/Defined-Types/s_dt-diagram.png]]
+
+There are several reusable UI controls in the UI Toolkit that can be used to bind and display DefinedType's DefinedValues.  See [Databinding Rock Lists](UI-Toolkit#regarding-databinding-rock-lists) for details.
 
 > **NOTE**: By convention, any entity that has a property that ends with *`ValueId` is a reference to a DefinedValue.
 
@@ -19,6 +21,10 @@ Instead of having to create many miscellaneous entities and tables to hold these
 # Device
 
 > TODO
+
+# FieldType
+
+See [[Custom Field Attributes and FieldTypes]].
 
 # Location
 
