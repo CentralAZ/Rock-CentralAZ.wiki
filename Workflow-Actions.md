@@ -6,11 +6,11 @@ A "workflow" is a set of one or more **Activities** (`WorkflowActivity`), and Ac
 
 [[Attachments/Entities/workflow-overview.png]]
 
-Workflows are either **persisted** or **non-persisted**.  Persisted is what you think it is, so we won't belabor you with the obvious.  While persisted workflows are stored in the database, non-persisted workflow are not but are useful for real-time processing that is transient in nature -- for example like during a check-in operation.  When a non-persisted workflow Activities have completed the workflow is gone.
+Workflows are either **persisted** or **non-persisted**.  Persisted is what you think it is, so we won't belabor you with the obvious.  While persisted workflows are stored in the database, non-persisted workflow are not, however they are useful for real-time processing which is transient in nature -- such as what you might have during a check-in operation.  When a non-persisted workflow's activities have completed, the workflow is gone.
 
 ## Workflow Activity
 
-When a workflow is kicked off, each of its activities can be set to be "Activated" based on how it was configured in the Workflow (via the "Activated with Workflow" setting).  This will allow the people who create (or assemble) workflows to fire off several activities in parallel.
+When a workflow is kicked off, each of its activities can be set to be "Activated" based on how it was configured in the Workflow (via the "Activated with Workflow" setting).  This will allow those who create (or assemble) workflows to fire off several activities in parallel.
 
 [[Attachments/Workflow/s_workflow-activities.png]]
 
@@ -18,7 +18,7 @@ When a workflow is kicked off, each of its activities can be set to be "Activate
 
 Before you ask... yes, your custom actions can have attributes!  That's what makes Rock awesome.
 
-Your custom actions will inherit `ActionComponent` (a custom [MEF](http://msdn.microsoft.com/en-us/library/dd460648.aspx) component class in Rock) and basically requires you to implement the`Execute( action, entity, out errorMessages )` method.
+Your custom actions must inherit `ActionComponent` (a custom [MEF](http://msdn.microsoft.com/en-us/library/dd460648.aspx) component class in Rock) and basically requires you to implement the`Execute( action, entity, out errorMessages )` method.
 
 ```csharp
     public class YOUR_ACTION : ActionComponent
@@ -38,13 +38,13 @@ Ok, there is a bit more to it than that.  There is this tiny Managed Extensibili
 
 **`Execute( WorkflowAction, IEntity, out List<string> )`**
 
-* **WorkflowAction** - this is the instance of the action being executed.
-* **IEntity** - this is the entity that the action is operating against.
-* **out List&lt;string&gt;** - this is a list of error messages you should add to in the event an error is encountered while trying to process the action.
+* **WorkflowAction** - This is the instance of the action being executed.
+* **IEntity** - The entity that the action is operating against.
+* **out List&lt;string&gt;** - This is a list of error messages you add to if an error is encountered while trying to process the action.
 
 ### Example Custom Action
 
-Here is a simple action that sends an email to a recipient with the name of the entity that the _action_ is being performed against.  It has several customizable attributes including one to set the recipient's email address and one to designate which email template to use.
+Here is a simple action that sends an email to a recipient and includes the name of the entity that the _action_ is being performed against.  The action has several customizable attributes including one to set the recipient's email address and one to designate which email template to use.
 
 ```csharp
     [Description( "Email the configured recipient the name of the thing being operated against." )]
@@ -75,7 +75,7 @@ Here is a simple action that sends an email to a recipient with the name of the 
             }
 
             recipients.Add( recipientEmail, mergeObjects );
-            Email email = new Email( new System.Guid( GetAttributeValue( action, "EmailTemplate" ) ) );
+            Email email = new Email( new Guid( GetAttributeValue( action, "EmailTemplate" ) ) );
             email.Send( recipients );
 
             action.AddLogEntry( string.Format( "Email sent to '{0}'", recipientEmail ) );
