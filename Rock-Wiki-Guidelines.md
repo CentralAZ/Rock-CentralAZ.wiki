@@ -100,7 +100,9 @@ The list of characters that can be escaped can be found [here](http://daringfire
 
 ## Images
 
-Images should not be wider than 675 pixels if they are going to be embedded into a topic.
+In general, images with a width of 550px are preferred and 430px on the UI Toolkit pages.
+
+Images should never be wider than 675 pixels if they are going to be embedded into a topic.
 Wider images are acceptable as targets of a link from a page.
 The link to such a wide image should itself be a 675 pixel-wide thumbnail of the image.
 When including a large image, do it as a 675 pixels wide image linking to the high-resolution version.
@@ -112,11 +114,15 @@ If the image exists in small and large versions, the small one should be named t
 
 The typical markup to include an image is as follows:
 
+    [[Attachments/Name-Of-Topic/NameOfImage.png]]
+
+> Note: Captions are not recommended because they just don't look all that great in the other formats that are generated from this Wiki.
+
     ![Caption for my image](../Attachments/Name-Of-Topic/NameOfImage.png)
     
 If the image is a link to a higher resolution, the link and image syntaxes must be combined:
 
-    [![Caption](../Attachments/Topic/NameOfImage.png)][img1]
+    [../Attachments/Topic/s_NameOfImage.png][img1]
     [img1]: ../Attachments/Topic/NameOfImage.png
 
 
