@@ -93,7 +93,7 @@ The list is built by a &lt;Item&gt;List block that has a [DetailPage attribute](
 **`NavigateToDetailPage( string itemKey, int itemKeyValue )`**
 
 * **itemKey** - (string) This is item's querystring key (example: "siteId")
-* **itemKeyValue ** - (int) The item's Id (use 0 to represent the need to create a new item).
+* **itemKeyValue** - (int) The item's Id (use 0 to represent the need to create a new item).
 
 ### Detail Block
 
