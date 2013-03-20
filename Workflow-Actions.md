@@ -36,11 +36,11 @@ Ok, there is a bit more to it than that.  There is this tiny Managed Extensibili
 
 ### Methods
 
-**`Execute( WorkflowAction, IEntity, out List<string> )`**
+**`Execute( WorkflowAction action, IEntity entity, out List<string> errorMessages )`**
 
-* **WorkflowAction** - This is the instance of the action being executed.
-* **IEntity** - The entity that the action is operating against.
-* **out List&lt;string&gt;** - This is a list of error messages you add to if an error is encountered while trying to process the action.
+* **action** - (WorkflowAction ) This is the instance of the action being executed.
+* **entity** - (IEntity) The entity that the action is operating against.
+* **errorMessages** - (out List&lt;string&gt;) This is a list of error messages you add to if an error is encountered while trying to process the action.
 
 ### Example Custom Action
 
