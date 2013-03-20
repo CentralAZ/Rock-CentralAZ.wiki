@@ -68,14 +68,42 @@ Use a dropdown list instead of radio buttons when you want to give a choice such
 
 # UX Patterns
 
+## List-Detail Pattern
+
+There is a very common list-to-view/edit pattern for many UI scenarios where you have a page with a list of items that are clickable.  Clicking on an item takes you to another page where a different block handles the view and edit of the item.
+
+[[Attachments/UI-Guidelines/s_list-detail-pattern.png]]
+
+### Page Block Structure
+
+The typical page and block structure for this pattern will be the following -- a page which has the _List_ block and a child page that has the _Detail_ block.
+
+```
+    \--- Page for the List
+        +--- <Item>List.ascx BlockType
+        |
+        +--- Page for the Detail
+            \---<Item>Detail.ascx BlockType
+```
+
+### List Block
+
+The list is built by a &lt;Item&gt;List block that has a [DetailPage attribute](Blocks#detailpage) which is set by the administrator. Clicking on an item should take you to the page with the detail block.  Use the `NavigateToDetailPage( string itemKey, int itemKeyValue)` method.
+
+**`NavigateToDetailPage( string itemKey, int itemKeyValue )`**
+
+* **itemKey** - (string) This is item's querystring key (example: "siteId")
+* **itemKeyValue ** - (int) The item's Id (use 0 to represent the need to create a new item).
+
+### Detail Block
+
+This block should handle both view and edit for the item via two panels wrapped in a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
+
+Initially a 'detail view' of the item is shown.  If the current person is authorized to edit (i.e., `IsUserAuthorized("Edit")`) then an edit button is shown.  Pressing that button would cause the view panel to hide and the edit panel to appear (without causing a full postback) with the appropriate save and cancel buttons.
+
+When appropriate, to return back to the parent page with the list use the `NavigateToParentPage()` method.
+
 ## Grid > ItemDetails > Grid 
 [[Attachments/UI-Guidelines/s_Details-with-child-grid.png]]
 
 Place the initial list/grid in one block and use a secondary block for the details and its list/grid.  On the secondary block use a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
-
-## View-Edit Pattern
-There is a very common view/edit pattern for many UI scenarios where you have a list of items that are clickable.  Clicking on an item should take you to a page-block that can handle both view and edit for the item via two panels wrapped in a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
-
-[[Attachments/UI-Guidelines/s_view-edit-pattern.png]]
-
-Initially 'detail view' of the item is shown.  If the current person is authorized to edit (i.e., `IsUserAuthorized("Edit")`) then an edit button is shown.  Pressing that button would cause the view panel to hide and the edit panel to appear (without causing a full postback) with the appropriate save and cancel buttons.
