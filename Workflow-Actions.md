@@ -49,7 +49,7 @@ Here is a simple action that sends an email to a recipient and includes the name
 ```csharp
     [Description( "Email the configured recipient the name of the thing being operated against." )]
     [Export(typeof(ActionComponent))]
-    [ExportMetadata("ComponentName", "Set Status")]
+    [ExportMetadata("ComponentName", "Send Email")]
     [EmailTemplateField( "EmailTemplate", "The email template to send" )]
     [TextField( "Recipient", "The email address to send to" )]
     public class SendEmail : ActionComponent
