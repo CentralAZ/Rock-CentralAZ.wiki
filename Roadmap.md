@@ -19,10 +19,8 @@ Rock Minimal Requirements
     * ![done](Attachments/icons/checkmark.png) Prayer Administration 
     * ![done](Attachments/icons/checkmark.png) Ability to store metrics
     * Security on person attributes
-    * Communications via email (with plugin strategy for SMS, et al.)
     * Groups (serving, small groups)
         * Jon to breakdown
-    * Stock/Basic public website theme
     * ![done](Attachments/icons/checkmark.png) Marketing-Ads Administration
     * Marketing-Ads public facing
     * Basic reporting (in progress)
@@ -32,7 +30,9 @@ Rock Minimal Requirements
        * hardening: connection timeout, misc cleanup
     * ![done](Attachments/icons/checkmark.png) Multi-site capable (people / groups)
 * v0.3.0 ("sand")
-    * Event registration (crockpot)
+    * Stock/Basic public website theme (JO: mockup)
+    * Communications via email (with plugin strategy for SMS, et al.)
+    * Event registration (in crock pot)
     * Basic giving (close)
     * Check entry (in progress)
     * Batch processing (matching to a person)
