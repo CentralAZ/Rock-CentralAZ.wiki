@@ -69,3 +69,5 @@ You can create your own stuff as you wish, but if you want to play around with R
 6. Populate_ReportCategory.sql
 7. Populate_MarketingCampaignAds.sql
 8. Populate_Financials.sql
+
+> **Warning For Developers:** If you run these, a future database migration (Update-Database) may fail because it may not expect various data to exist in the db.  All that means is you'll need to start with a fresh database when you run the migrations.
