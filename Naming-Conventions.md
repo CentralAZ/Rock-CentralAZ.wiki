@@ -66,3 +66,12 @@ If you really want to make the core team happy, you can follow these naming conv
     ForeignKey        | `[optional]`+`<ParentTableName>`+Id | int | int       | 
     DefinedValue Foreign Key | `<DefinedType.Name>`+ValueId |  |              | 
     BinaryFile Foreign Key   | `[optional]`+FileId          |  |              | 
+
+
+# Utility Class Naming Conventions
+
+    Class Name Convention | Description                                 | Example
+    --------------------- | --------------------------------------------|----------------
+    `..Picker`            |  users selecting and picking an item        | CampusPicker
+    `..Uploader`          |  editor control for selecting or uploading  | ImageUploader
+    `..List`              |
