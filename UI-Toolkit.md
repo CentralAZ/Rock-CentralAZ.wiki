@@ -694,7 +694,13 @@ This is used to create a standard Rock drop down list.  Similar to the `LabeledC
       Help="Test for the help text" Tip="This is the 'Tip' text."/>
 ```
 
+```csharp
+    // Bind the labeled drop down to the Gender options:
+    aListControl.BindToEnum( typeof( Rock.Model.Gender ) );
+```
+
 [[Attachments/UI-Toolkit/rock-labeleddropdownlist-example.png]]
+
 
 # `Rock:LabeledRadioButtonList`
 
@@ -925,4 +931,3 @@ In your block's `OnInit()` method you need to set the `EntityType` property of t
     // elsewhere in your code you can set the actual entity Id
     btnSecurity.EntityTypeId = report.Id;
 ```
-
