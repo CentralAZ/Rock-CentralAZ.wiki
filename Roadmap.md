@@ -14,26 +14,31 @@ Rock Minimal Requirements
     * ![done](Attachments/icons/checkmark.png) Installer (basic)
 * v0.2.0 ("silt")
     * ![done](Attachments/icons/checkmark.png) Workflow engine
-    * Workflow UI 
-    * CMS capabilities to support Spark Website
+    * ![done](Attachments/icons/checkmark.png) Workflow UI 
+    * ![done](Attachments/icons/checkmark.png) CMS capabilities to support Spark Website
+    * ![done](Attachments/icons/checkmark.png) Prayer Administration 
+    * ![done](Attachments/icons/checkmark.png) Ability to store metrics
     * Security on person attributes
     * Communications via email (with plugin strategy for SMS, et al.)
-    * Ability to store metrics
     * Groups (serving, small groups)
+        * Jon to breakdown
     * Stock/Basic public website theme
-    * Marketing-Ads
-    * Basic reporting
+    * ![done](Attachments/icons/checkmark.png) Marketing-Ads Administration
+    * Marketing-Ads public facing
+    * Basic reporting (in progress)
     * Check-in system (built on Workflow engine)
-       * Check-in workflow actions and admin blocks for setup, label setup, etc.
-       * Check-in label printing from iPad
+       * ![done](Attachments/icons/checkmark.png) Check-in workflow actions and admin blocks for setup, label setup, etc.
+       * ![done](Attachments/icons/checkmark.png) Check-in label printing from iPad
+       * hardening: connection timeout, misc cleanup
+    * ![done](Attachments/icons/checkmark.png) Multi-site capable (people / groups)
 * v0.3.0 ("sand")
-    * Event registration
-    * Basic giving
-    * Check entry
+    * Event registration (crockpot)
+    * Basic giving (close)
+    * Check entry (in progress)
     * Batch processing (matching to a person)
     * Ability to chart metrics (basic)
-    * Multi-site capable (people / groups)
-    * Upgrade process
+    * Upgrade process (Nick: tbd)
+    * Prayer for Public
 * v0.4.0 ("gravel")
 * v0.5.0 ("pebble")
 * v0.6.0 ("stone")
