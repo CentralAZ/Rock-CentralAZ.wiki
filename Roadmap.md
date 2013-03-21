@@ -30,6 +30,8 @@ Rock Minimal Requirements
        * hardening: connection timeout, misc cleanup
     * ![done](Attachments/icons/checkmark.png) Multi-site capable (people / groups)
 * v0.3.0 ("sand")
+    * Pledge Administration
+    * Pledge public-facing (in progress)
     * Stock/Basic public website theme (JO: mockup)
     * Communications via email (with plugin strategy for SMS, et al.)
     * Event registration (in crock pot)
@@ -38,8 +40,9 @@ Rock Minimal Requirements
     * Batch processing (matching to a person)
     * Ability to chart metrics (basic)
     * Upgrade process (Nick: tbd)
-    * Prayer for Public
+    * Prayer public-facing
 * v0.4.0 ("gravel")
+    * phone system provider architecture (click to call, etc.)
 * v0.5.0 ("pebble")
 * v0.6.0 ("stone")
 * v0.9.0 (official beta release scheduled for Jan 2014)
