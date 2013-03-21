@@ -74,4 +74,4 @@ If you really want to make the core team happy, you can follow these naming conv
     --------------------- | --------------------------------------------|----------------
     `..Picker`            |  users selecting and picking an item        | CampusPicker
     `..Uploader`          |  editor control for selecting or uploading  | ImageUploader
-    `..List`              |
+    `..List`              |  used for simple list/grid-like controls    | ButtonDropDownList
