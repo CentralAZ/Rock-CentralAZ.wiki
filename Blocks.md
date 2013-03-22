@@ -264,13 +264,13 @@ By extending `Rock.Attribute.FieldAttribute`, custom field types can be created 
 
 ## Liquid Markup and Text/Report Templating
 
-Rock uses [DotLiquid](http://dotliquidmarkup.org/) internally for merging field values into string templates.  That means you can store a "template" and Rock using Liquid can replace your output tokens (things like `{{ person.Person.Name }}`) with the actual values of from your item (like "John Smith").
+Rock uses [DotLiquid](http://dotliquidmarkup.org/) internally for merging field values into string templates.  That means you can store a "template" and Rock using Liquid can replace output tokens (things like `{{ person.FullName }}`) with the actual values of from your item (like "John Smith").
 
 In Rock there is an extension method on `string` called `ResolveMergeFields()` so any string that is a liquid template can easily be merged with a collection of objects to be merged.  Let's look at a simple example where we have the text for an email message and a person that we're sending it to.
 
 **Example 1**
 ```csharp
-    var emailBody = "{{person.GivenName}}, pretend this msgBody was stored somewhere.";
+    string emailBody = "{{person.GivenName}}, pretend this msgBody was stored somewhere.";
     Person person = new PersonService().Get( 1 );
 
     var mergeObjects = new Dictionary<string, object>();
