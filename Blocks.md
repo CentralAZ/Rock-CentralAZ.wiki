@@ -262,41 +262,6 @@ Example 1 - a textbox with a default and also requires a value.
 
 By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties.  See the [[Custom Field Attributes and FieldTypes]] for details.
 
-## Liquid Markup and Text/Report Templating
-
-Rock uses [DotLiquid](http://dotliquidmarkup.org/) internally for merging field values into string templates.  That means you can store a "template" and Rock using Liquid can replace output tokens (things like `{{ person.FullName }}`) with the actual values of from your item (like "John Smith").
-
-In Rock there is an extension method on `string` called `ResolveMergeFields()` so any string that is a liquid template can easily be merged with a collection of objects to be merged.  Let's look at a simple example where we have the text for an email message and a person that we're sending it to.
-
-**Example 1**
-```csharp
-    string emailBody = "{{person.GivenName}}, pretend this msgBody was stored somewhere.";
-    Person person = new PersonService().Get( 1 );
-
-    var mergeObjects = new Dictionary<string, object>();
-
-    // Add a person to the mergeObjects dictionary
-    mergeOjects.Add( "person", person );
-
-    // output will be "Admin, pretend this msgBody was stored somewhere."
-    var output = emailBody.ResolveMergeFields( mergeObjects );
-```
-
-> TODO Explain this next example
-
-**Example 2**
-```csharp
-    {% for location in groupType.Locations %}
-        {% for group in location.Groups %}
-            {% for schedule in group.Schedules %}
-                {{ schedule.Schedule.Name }}
-            {% endfor %}
-        {% endfor %}
-    {% endfor %}
-```
-
-See http://wiki.shopify.com/UsingLiquid and http://dotliquidmarkup.org/ for reference.
-
 ## Fetching Values from "QueryString"
 
 Use the `PageParameter( string )` method when fetching values from the QueryString or route.  This method hides the complexity of having to find the value in either the QueryString or the URL route.
@@ -458,6 +423,40 @@ Example Usage:
 ```
 
 >It's worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
+
+## Liquid Markup and Text/Report Templating
+
+Rock uses [DotLiquid](http://dotliquidmarkup.org/) internally for merging field values into string templates.  That means you can store a "template" and Rock using Liquid can replace output tokens (things like `{{ person.FullName }}`) with the actual values of from your item (like "John Smith").
+
+In Rock there is an extension method on `string` called `ResolveMergeFields()` so any string that is a liquid template can easily be merged with a collection of objects to be merged.  Let's look at a simple example where we have the text for an email message and a person that we're sending it to.
+
+**Example 1**
+```csharp
+    string emailBody = "{{person.GivenName}}, pretend this msgBody was stored somewhere.";
+    Person person = new PersonService().Get( 1 );
+
+    var mergeObjects = new Dictionary<string, object>();
+
+    // Add a person to the mergeObjects dictionary
+    mergeOjects.Add( "person", person );
+
+    // output will be "Admin, pretend this msgBody was stored somewhere."
+    var output = emailBody.ResolveMergeFields( mergeObjects );
+```
+
+> TODO Explain this next example
+
+**Example 2**
+```csharp
+
+    <ul>
+        {% for location in groupType.Locations -%}
+        <li>{{ location.Name }}</li>
+        {% endfor -%}
+    </ul>
+```
+
+See http://wiki.shopify.com/UsingLiquid and http://dotliquidmarkup.org/ for additional reference information.
 
 ## Filesystem Location
 The standard location for all custom blocks is in the Plugins folder. Create your own folder under the Plugins
