@@ -1,5 +1,7 @@
 Rock has a collection of fantastic UI controls that will help you develop blocks much quicker than if you had to write everything from scratch.  This toolkit is quickly becoming one of the coolest features for Rock developers.
 
+[[_TOC_]]
+
 # `Rock:AttributeEditor`
 
 Attributes are a key part of Rock [[Entities|Entities-(General)]].  This reusable control provides you with a standard mechanism for editing the attributes associated with your entity.  It will generate a form necessary to add/edit an attribute. The AttributeEditor is pretty sophisticated and can handle all the possible FieldTypes supported by Rock.
