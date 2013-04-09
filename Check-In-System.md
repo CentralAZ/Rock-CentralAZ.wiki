@@ -1,11 +1,8 @@
-The Rock check-in system is a combination of a set of Blocks (that inherit `CheckInBlock`) that operate against a configured Workflow. From a high level the flow for a standard check-in would be as follows (as visualized by http://www.websequencediagrams.com/)
+The Rock check-in system is a combination of a set of Blocks (that inherit `CheckInBlock`) that operate in cooperation with a configured Workflow. From a high level, the flow for a standard check-in would be as follows (as visualized by http://www.websequencediagrams.com/)
 
->Note: Do NOT destroy this sequence diagram markup because I'm still hopeful that Github's Gollumn will begin supporting them again.  In the mean time I'm manually using the tool at www.websequencediagrams.com to generate an image for the markup.
+>Note: Do NOT destroy this sequence diagram markup below because I'm still hopeful that Github's Gollumn will begin supporting them again.  In the mean time I'm manually using the tool at www.websequencediagrams.com to generate an image for the markup.
 
 [![Caption](Attachments/Checkin-System/s_standard-checkin-sequence.png)][img1]
-[img1]: Attachments/Checkin-System/standard-checkin-sequence.png
-
-[Attachments/Checkin-System/s_standard-checkin-sequence.png][img1]
 [img1]: Attachments/Checkin-System/standard-checkin-sequence.png
 
 ```
@@ -55,3 +52,105 @@ The Rock check-in system is a combination of a set of Blocks (that inherit `Chec
     Success->User: go to person select or welcome
 }}}}}}
 ```
+
+The Blocks invoke one of the six (6) standard check-in workflow `Activities` by name.  They are:
+
+1. Family Search 
+2. Person Search 
+3. Location Search 
+4. Group Search
+5. Schedule Search 
+6. Save Attendance
+
+This means an organization can modify the `Actions` for any of those known check-in Activities in order to change the behavior of the check-in system logic without changing or breaking the standard flow.  New actions can be developed or installed as needed using Rock's Plugin system.
+
+To get a better idea of what Actions do and how they inter-operate with the `CheckInState` object, let's examine the itemized ordered list for the "Person Search" activity:
+
+1. Find Family Members - family members are added to the `People` collection of the selected family in the `checkInState.CheckIn.Families` list.
+2. Find Relationships - TBD
+3. Load Group Types - for each _class_ (a `GroupType`) that the `checkInState.Kiosk` performs check-in for, it is added to each person's GroupTypes list in the selected family `People` collection of the selected family mentioned above.
+4. Filter by Age
+5. Remove Empty People
+6. Update Last Attended
+
+### Find Family Members
+
+In this action, 
+In a nutshell, the members of a family are added to the `CheckInState`, additional people are added too based on their relationship to the family, relevant GroupTypes (classes) are added to each person into the `CheckInState`, and then are filtered out of a person's list based on their age and the min/max age attributes of the GroupType, people who then have no GroupTypes
+
+
+## Custom CheckIn System Actions
+
+Similar to what's described in the [Workflow Actions][Workflow-Actions#workflow-action] section, custom check-in Actions need to inherit from the `CheckInActionComponent` class and implement the required `Execute()` method to function properly with the check-in system.  This will give the Action access to the `CheckInState` instance which represents the state of a person checking in.  Inside the `Execute()` method of a custom check-in action you'd probably want to do something like this:
+
+```csharp
+        var checkInState = GetCheckInState( action, out errorMessages );
+        if ( checkInState != null )
+        {
+            // Do something relevant 
+            // <your code here>
+
+            SetCheckInState( action, checkInState );
+            return true;
+        }
+        return false;
+```
+
+For example, if we look at the code for the `RemoveEmptyPeople` action, we will see the people in each families in the CheckInState who have no GroupTypes are removed from the family for that particular check-in attempt.  This is done so their names do not unnecessarily clutter the screen (since they cannot be checked into anything anyhow).
+
+```csharp
+    public override bool Execute( Model.WorkflowAction action, Data.IEntity entity,
+        out List<string> errorMessages )
+    {
+        var checkInState = GetCheckInState( action, out errorMessages );
+        if ( checkInState != null )
+        {
+            foreach ( var family in checkInState.CheckIn.Families.ToList() )
+            {
+                foreach ( var person in family.People.ToList() )
+                {
+                    if ( person.GroupTypes.Count == 0 )
+                    {
+                        family.People.Remove( person );
+                    }
+                }
+            }
+
+            SetCheckInState( action, checkInState );
+            return true;
+        }
+
+        return false;
+    }
+```
+
+## The `CheckInState` Class
+
+This class is pretty important to understand so let's examine the properties of this class a layer at a time.
+
+[[Attachments/Checkin-System/checkinstate-class-diagram.png]]
+
+### CheckInState Properties
+
+* **CheckIn** - (CheckInStatus) object which has the `SearchType` that was performed, the `SearchValue`, and the list of `Families`.
+* **Kiosk** - (KioskStatus) object which has the `Device` of the kiosk, a list of `KioskGroupTypes`
+The `CheckInState` has a `Kiosk` property.
+
+Let's look at this next layer a little closer...
+
+[[Attachments/Checkin-System/checkinstate-class-diagram-layer2.png]]
+
+### CheckInState.CheckIn Properties
+
+* **ConfirmSingleFamily** - (bool) indicates whether or not the search that results in a single family match should be confirmed before proceeding to the next step.
+* **Families** - (List<CheckInFamily>) this is a list of families that matched the family search.
+* **SearchType** - (`DefinedValue`) the kind of search being performed (such as "Phone Number", "Barcode", etc.).
+* **SearchValue** - (string) the search value (a particular phone number, a barcode id, etc.)
+* **UserEnteredSearch** - (bool) indicates whether or not a person entered the search value; false if it was via a scan of some sort.
+
+### CheckInState.Kiosk Properties
+
+* **Device** - (bool) TBD
+* **HasActiveLocations** - (bool) TBD
+* **HasLocations** - (bool) TBD
+* **KioskGroupTypes** - (List<KioskGroupType>) this is a list of classes (GroupTypes) associated with the kiosk.
