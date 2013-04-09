@@ -147,7 +147,49 @@ When fetching the selected value using the `SelectedValue` property, if nothing 
 
 # `Rock:DateTimePicker`
 
-> TBD
+This is a standard element for picking a valid date or date time.
+
+```aspx-cs
+    <Rock:DateTimePicker ID="dpStartDate" runat="server" LabelText="Start Date"
+        DatePickerType="Date" Required="true" />
+```
+
+[[Attachments/UI-Toolkit/rock-datetimepicker-example2.png]]
+
+Set the `DatePickerType` property to "Date" for selecting only the date portion of a DateTime.
+
+> NOTE: At a later date we're expecting to also support an option for also selecting time.
+
+You can also require that a value be selected by setting `Required="true"`.
+
+You can set or get the value of the selected date using the `SelectedDate` property.
+
+When fetching the selected date using the `SelectedDate` or `SelectedDateTime` property, if nothing has been selected the value will be `null`.
+
+```csharp
+    dpStartDate.SelectedDate = DateTime.Now.AddDays( 2 );
+```
+
+# `Rock:FundPicker`
+
+This is a control for picking a fund from hierarchy of Rock fund entities.
+
+```aspx-cs
+    <Rock:FundPicker ID="fpFund" runat="server" LabelText="Fund" Required="True" />
+```
+
+[[Attachments/UI-Toolkit/rock-fundpicker-example.png]]
+
+You can also require that a value be selected by setting `Required="true"`.
+
+You can programmatically set the value of the selected fund using the `SetValue( int? id )` or `SetValue( Fund fund )` method.
+
+When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be `Rock.Constants.None.IdValue`.
+
+```csharp
+    fpFund.SetValue( 23 );
+    var fund = fpFund.SelectedValue;
+```
 
 # `Rock:Grid`
 The Rock Grid makes it a breeze to quickly display your entity lists. (Note: use an `IList`, not `IQueryable`, for your DataSource.)
