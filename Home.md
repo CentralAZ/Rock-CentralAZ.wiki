@@ -35,6 +35,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
 * [[Rock Security]]
+* [[Check-In System]]
 
 ### [[Packaging Plugins & Themes]]
 How to manually package your Rock Themes.
