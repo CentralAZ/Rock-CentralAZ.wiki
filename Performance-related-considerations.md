@@ -1,5 +1,32 @@
 **Speed is a primary feature of Rock ChMS.**  Before writing any code think about performance, and when you write code, _code for performance_.
 
+## Caching Best Practices
+
+Many of the most important entities are cached by the Rock framework (Rock.Web.Cache namespace) including:
+
+* AttributeCache
+* BlockCache
+* BlockTypeCache
+* CampusCache
+* DefinedTypeCache
+* DefinedValueCache
+* EntityTypeCache
+* FieldTypeCache
+* GlobalAttributesCache
+* PageCache
+* SiteCache
+
+Whenever dealing directly with any of the related entities, you should generally read them from cache:
+
+```csharp
+    // example by id
+    var campus = Rock.Web.Cache.CampusCache.Read( campusId );
+
+    // example by guid
+    var definedValue = DefinedValueCache.Read(
+         Rock.SystemGuid.DefinedValue.CHECKIN_SEARCH_TYPE_PHONE_NUMBER );
+```
+
 ## Transaction Queue
 Every effort should be made to return a page back to the user as quickly as possible. Any processing that can be done out-of-process should consider using transactions.
 
