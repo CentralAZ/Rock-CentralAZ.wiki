@@ -14,7 +14,7 @@ When a workflow is kicked off, each of its activities can be set to be "Activate
 
 [[Attachments/Workflow/s_workflow-activities.png]]
 
-## Workflow Action
+## Custom Workflow Actions
 
 Before you ask... yes, your custom actions can have attributes!  That's what makes Rock awesome.
 
@@ -83,6 +83,19 @@ Here is a simple action that sends an email to a recipient and includes the name
         }
     }
 ```
+
+## Triggering Workflows
+
+Workflow Triggers can be set up to automatically create a workflow anytime a particular EntityType is saved or deleted. You can set these up under Rock's Administration panel.
+
+These triggers can be set up to occur in one of four ways:
+
+* Pre-Save
+* Post-Save
+* Pre-Delete
+* Post-Delete
+
+As you might expect, the "Post" trigger types will fire _after_ the entity is saved/deleted and the "Pre" types will be invoked _before_ the entity instance has been saved/deleted.  It's also important to note that **a Workflow Action that "fails" will prevent the entity save/delete** from occurring.  This is generally useful when an organization wants to enforce some rule using Workflow.
 
 ## Checkin Workflow
 
