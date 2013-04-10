@@ -80,7 +80,7 @@ In a nutshell, the members of a family are added to the `CheckInState`, addition
 
 ## Custom CheckIn System Actions
 
-Similar to what's described in the [Workflow Actions](Workflow-Actions#workflow-action) section, custom check-in Actions need to inherit from the `CheckInActionComponent` class and implement the required `Execute()` method to function properly with the check-in system.  This will give the Action access to the `CheckInState` instance which represents the state of a person checking in.  Inside the `Execute()` method of a custom check-in action you'd probably want to do something like this:
+Similar to what's described in the [Workflow Actions](Workflow#workflow-action) section, custom check-in Actions need to inherit from the `CheckInActionComponent` class and implement the required `Execute()` method to function properly with the check-in system.  This will give the Action access to the `CheckInState` instance which represents the state of a person checking in.  Inside the `Execute()` method of a custom check-in action you'd probably want to do something like this:
 
 ```csharp
         var checkInState = GetCheckInState( action, out errorMessages );
