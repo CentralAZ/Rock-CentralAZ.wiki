@@ -16,7 +16,7 @@ Many of the most important entities are cached by the Rock framework (Rock.Web.C
 * PageCache
 * SiteCache
 
-Whenever dealing directly with any of the related entities, you should generally read them from cache:
+Whenever dealing directly with any of these related entities, you should generally read them from cache:
 
 ```csharp
     // example by id
