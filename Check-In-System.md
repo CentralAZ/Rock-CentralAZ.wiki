@@ -7,7 +7,7 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
 [![Caption](Attachments/Checkin-System/s_standard-checkin-sequence.png)][img1]
 [img1]: Attachments/Checkin-System/standard-checkin-sequence.png
 
-    {{{{{{ vs2010
+{{{{{{ vs2010
     participant User
     Welcome-->WF: SaveState()
     User->+Welcome: *press search
