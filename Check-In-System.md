@@ -1,8 +1,8 @@
-The Rock check-in system is a combination of a set of Blocks (that inherit `CheckInBlock`) that operate in cooperation with a configured non-persisted Workflow.  Using the `CheckInState` (stored in session) these blocks largely control the flow which block is 'displayed' next, while the Workflow Activity "Actions" manipulate the `CheckInState`.
+The Rock check-in system is a combination of a set of Blocks (that inherit `CheckInBlock`) that operate in cooperation with a configured non-persisted Workflow.  Using the `CheckInState` object (stored in session) these blocks largely control the flow which block is displayed next, while the Workflow Activity "Actions" manipulate what's stored in the `CheckInState` object.
 
 From a high level, the current-out-of-the-box flow for a _standard, successful_ check-in would be as follows (as visualized by http://www.websequencediagrams.com/)
 
->Note: Do NOT destroy this sequence diagram markup below because I'm still hopeful that Github's Gollumn will begin supporting them again.  In the mean time I'm manually using the tool at www.websequencediagrams.com to generate an image for the markup.
+>Note: Do NOT delete this sequence diagram markup below because I'm still hopeful that Github's Gollumn will begin supporting them again.  In the mean time I'm manually using the tool at www.websequencediagrams.com to generate an image for the markup.
 
 [![Caption](Attachments/Checkin-System/s_standard-checkin-sequence.png)][img1]
 [img1]: Attachments/Checkin-System/standard-checkin-sequence.png
