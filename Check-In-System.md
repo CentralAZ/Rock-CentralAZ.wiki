@@ -1,4 +1,6 @@
-The Rock check-in system is a combination of a set of Blocks (that inherit `CheckInBlock`) that operate in cooperation with a configured Workflow. From a high level, the flow for a standard check-in would be as follows (as visualized by http://www.websequencediagrams.com/)
+The Rock check-in system is a combination of a set of Blocks (that inherit `CheckInBlock`) that operate in cooperation with a configured non-persisted Workflow.  Using the `CheckInState` (stored in session) these blocks largely control the flow which block is 'displayed' next, while the Workflow Activity "Actions" manipulate the `CheckInState`.
+
+From a high level, the current-out-of-the-box flow for a _standard, successful_ check-in would be as follows (as visualized by http://www.websequencediagrams.com/)
 
 >Note: Do NOT destroy this sequence diagram markup below because I'm still hopeful that Github's Gollumn will begin supporting them again.  In the mean time I'm manually using the tool at www.websequencediagrams.com to generate an image for the markup.
 
@@ -53,7 +55,7 @@ The Rock check-in system is a combination of a set of Blocks (that inherit `Chec
 }}}}}}
 ```
 
-The Blocks invoke one of the six (6) standard check-in workflow `Activities` by name.  They are:
+The Check-in Blocks invoke one of the six (6) standard check-in workflow `Activities` by name.  They are:
 
 1. Family Search 
 2. Person Search 
@@ -78,10 +80,9 @@ To get a better idea of what Actions do and how they inter-operate with the `Che
 In this action, 
 In a nutshell, the members of a family are added to the `CheckInState`, additional people are added too based on their relationship to the family, relevant GroupTypes (classes) are added to each person into the `CheckInState`, and then are filtered out of a person's list based on their age and the min/max age attributes of the GroupType, people who then have no GroupTypes
 
-
 ## Custom CheckIn System Actions
 
-Similar to what's described in the [Workflow Actions][Workflow-Actions#workflow-action] section, custom check-in Actions need to inherit from the `CheckInActionComponent` class and implement the required `Execute()` method to function properly with the check-in system.  This will give the Action access to the `CheckInState` instance which represents the state of a person checking in.  Inside the `Execute()` method of a custom check-in action you'd probably want to do something like this:
+Similar to what's described in the [Workflow Actions](Workflow-Actions#workflow-action) section, custom check-in Actions need to inherit from the `CheckInActionComponent` class and implement the required `Execute()` method to function properly with the check-in system.  This will give the Action access to the `CheckInState` instance which represents the state of a person checking in.  Inside the `Execute()` method of a custom check-in action you'd probably want to do something like this:
 
 ```csharp
         var checkInState = GetCheckInState( action, out errorMessages );
@@ -154,3 +155,10 @@ Let's look at this next layer a little closer...
 * **HasActiveLocations** - (bool) TBD
 * **HasLocations** - (bool) TBD
 * **KioskGroupTypes** - (List<KioskGroupType>) this is a list of classes (GroupTypes) associated with the kiosk.
+
+
+## Custom Check-In Blocks
+
+So what if you want to change the flow of the check-in process?  For this you will need to...
+
+>TODO
