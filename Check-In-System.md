@@ -53,18 +53,18 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
     Success->User: go to person select or welcome
 }}}}}}
 
-The Check-in Blocks invoke one of the six (6) standard check-in workflow `Activities` by name.  They are:
+The Check-in Blocks invoke one of the six (6) _standard_ check-in workflow `Activities` by name.  They are:
 
-1. Family Search 
-2. Person Search 
-3. Location Search 
-4. Group Search
-5. Schedule Search 
-6. Save Attendance
+1. **Family Search** 
+2. **Person Search** 
+3. **Location Search** 
+4. **Group Search**
+5. **Schedule Search** 
+6. **Save Attendance**
 
-This means an organization can modify the `Actions` for any of those known check-in Activities in order to change the behavior of the check-in system logic without changing or breaking the standard flow.  New actions can be developed or installed as needed using Rock's Plugin system.
+This means an organization can modify the `Actions` for any of those known check-in Activities to change the behavior of the check-in system logic without changing or breaking the standard flow.  New actions can be developed or installed as needed using Rock's Plugin system.
 
-To get a better idea of what Actions do and how they inter-operate with the `CheckInState` object, let's examine the itemized ordered list for the "Person Search" activity:
+To get a better idea of what Actions do and how they inter-operate with the `CheckInState` object, let's examine the itemized ordered list for the **Person Search** activity:
 
 1. Find Family Members - family members are added to the `People` collection of the selected family in the `checkInState.CheckIn.Families` list.
 2. Find Relationships - TBD
