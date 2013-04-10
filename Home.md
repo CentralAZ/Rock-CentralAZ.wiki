@@ -28,7 +28,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[UI Toolkit]]
 
 ### Advanced Stuff - Rock Development 303
-* [[Workflow Actions]]
+* [[Workflow]]
 * [[Performance Related Considerations]]
 * [[Custom Field Attributes and FieldTypes]]
 * [[Extension Methods]]
