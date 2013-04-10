@@ -7,7 +7,6 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
 [![Caption](Attachments/Checkin-System/s_standard-checkin-sequence.png)][img1]
 [img1]: Attachments/Checkin-System/standard-checkin-sequence.png
 
-```
     {{{{{{ vs2010
     participant User
     Welcome-->WF: SaveState()
@@ -53,7 +52,6 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
       end note
     Success->User: go to person select or welcome
 }}}}}}
-```
 
 The Check-in Blocks invoke one of the six (6) standard check-in workflow `Activities` by name.  They are:
 
