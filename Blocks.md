@@ -426,9 +426,11 @@ Example Usage:
 
 ## Liquid Markup and Text/Report Templating
 
-Rock uses [DotLiquid](http://dotliquidmarkup.org/) internally for merging field values into string templates.  That means you can store a "template" and Rock using Liquid can replace output tokens (things like `{{ person.FullName }}`) with the actual values of from your item (like "John Smith").
+Rock includes [DotLiquid](http://dotliquidmarkup.org/) which makes it easy to merging field values into string templates.  That means you can store a template-string and Rock (using DotLiquid) can replace things like `{{ person.FullName }}`) with actual values of your object (such as "John Smith").
 
-In Rock there is an extension method on `string` called `ResolveMergeFields()` so any string that is a liquid template can easily be merged with a collection of objects to be merged.  Let's look at a simple example where we have the text for an email message and a person that we're sending it to.
+To tap into this feature, Rock includes an `string` extension method called `ResolveMergeFields()` so any string can easily be merged with a collection of objects.
+
+Let's look at a simple example where we have the body text of an email and a person that we're sending it to.  Here a mergeObjects dictionary is passed into `ResolveMergeFields` and the tokens are replaced with the person's given name.
 
 **Example 1**
 ```csharp
@@ -444,11 +446,12 @@ In Rock there is an extension method on `string` called `ResolveMergeFields()` s
     var output = emailBody.ResolveMergeFields( mergeObjects );
 ```
 
-> TODO Explain this next example
+You can read more about [DotLiquid Templates on the web](https://code.google.com/p/liquid-markup/wiki/UsingLiquidTemplates), but simply put, there are two types of Liquid markup called "Output" and "Tags".  *Output* is surrounded by `{{ two curly brackets }}` and *Tags* are surrounded by `{% a curly bracket and a percent %}`.  The example above shows only *Output* markup.  Tags are where you can put code logic to control aspects of the template.  Using this you can do some pretty complex things -- including looping.
+
+Here is an example string template from the check-in system that will be merged to become a _list_ of location names.
 
 **Example 2**
 ```csharp
-
     <ul>
         {% for location in groupType.Locations -%}
         <li>{{ location.Name }}</li>
@@ -459,8 +462,7 @@ In Rock there is an extension method on `string` called `ResolveMergeFields()` s
 See http://wiki.shopify.com/UsingLiquid and http://dotliquidmarkup.org/ for additional reference information.
 
 ## Filesystem Location
-The standard location for all custom blocks is in the Plugins folder. Create your own folder under the Plugins
-folder to hold any custom blocks created by your team:
+The standard location for all custom blocks is in the Plugins folder. Create your own folder under the Plugins folder to hold any custom blocks created by your team:
 
 ```
 +---Plugins
