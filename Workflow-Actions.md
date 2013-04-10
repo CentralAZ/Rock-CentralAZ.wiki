@@ -86,4 +86,4 @@ Here is a simple action that sends an email to a recipient and includes the name
 
 ## Checkin Workflow
 
-> TODO
+The check-in system uses workflow behind the scenes in conjunction with a set of check-in Blocks.  These matters are covered in the [[Check-In System]] wiki page.
