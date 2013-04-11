@@ -172,12 +172,12 @@ When fetching the selected date using the `SelectedDate` or `SelectedDateTime` p
     dpStartDate.SelectedDate = DateTime.Now.AddDays( 2 );
 ```
 
-# `Rock:FundPicker`
+# `Rock:AccountPicker`
 
-This is a control for picking a fund from hierarchy of Rock fund entities.
+This is a control for picking a financial account (fund) from hierarchy of Financial Account entities.
 
 ```aspx-cs
-    <Rock:FundPicker ID="fpFund" runat="server" LabelText="Fund" Required="True" />
+    <Rock:AccountPicker ID="apFund" runat="server" LabelText="Fund" Required="True" />
 ```
 
 [[Attachments/UI-Toolkit/rock-fundpicker-example.png]]
@@ -189,8 +189,8 @@ You can programmatically set the value of the selected fund using the `SetValue(
 When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be `Rock.Constants.None.IdValue`.
 
 ```csharp
-    fpFund.SetValue( 23 );
-    var fund = fpFund.SelectedValue;
+    apFund.SetValue( 23 );
+    var fund = apFund.SelectedValue;
 ```
 
 # `Rock:Grid`
