@@ -74,9 +74,9 @@ Currently there are ten (10) standard Check-in Blocks that work together to crea
 
 The pages where each of these blocks are found is configured via the block properties.  This allows any block to route the flow to the correct corresponding page/block for the "next step" or a "back" operation.
 
-### Check-in Activities & Actions
+### Standard Check-in Workflow Activities & Actions
 
-The Check-in Blocks invoke one of the six (6) _standard_ check-in workflow `Activities` by name.  They are:
+The standard Check-in Blocks invoke one of the six (6) _standard_ check-in workflow `Activities` by name.  They are:
 
 1. **Family Search** 
 2. **Person Search** 
