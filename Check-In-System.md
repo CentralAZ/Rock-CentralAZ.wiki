@@ -1,3 +1,5 @@
+## Overview
+
 The Rock check-in system is a combination of a set of Blocks (that inherit `CheckInBlock`) that operate in cooperation with a configured non-persisted Workflow.  Using the `CheckInState` object (stored in session) these blocks largely control the flow which block is displayed next, while the Workflow Activity "Actions" manipulate what's stored in the `CheckInState` object.
 
 [[Attachments/Checkin-System/blocks-workflow-checkinstate-diagram.png]]
@@ -54,6 +56,25 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
       end note
     Success->User: go to person select or welcome
 }}}}}}
+
+### Standard Check-in Blocks
+
+Currently there are ten (10) standard Check-in Blocks that work together to create the check-in flow, and they are logically ordered this way:
+
+1. **Admin** - let's the admin choose an existing kiosk configuration and set of group types for which the kiosk will take attendance/check-in.
+2. **Welcome** - displays a start/welcome screen with button for performing phone search
+3. **Search** - a phone search screen
+4. **FamilySelect** - lists all families found during the search
+5. **PersonSelect** - lists all people (family members & related for check-in) that can be checked-in
+6. **GroupTypeSelect** - 
+7. **LocationTypeSelect** - 
+8. **GroupSelect** - 
+9. **TimeSelect** - lists all applicable times for which the person can be checked in.
+10. **Success** - a success screen and handles printing any needed labels; returns to Welcome page-block.
+
+The pages where each of these blocks are found is configured via the block properties.  This allows any block to route the flow to the correct corresponding page/block for the "next step" or a "back" operation.
+
+### Check-in Activities & Actions
 
 The Check-in Blocks invoke one of the six (6) _standard_ check-in workflow `Activities` by name.  They are:
 
@@ -155,7 +176,6 @@ Let's look at this next layer a little closer...
 * **HasActiveLocations** - (bool) TBD
 * **HasLocations** - (bool) TBD
 * **KioskGroupTypes** - (List<KioskGroupType>) this is a list of classes (GroupTypes) associated with the kiosk.
-
 
 ## Custom Check-In Blocks
 
