@@ -24,14 +24,14 @@ You're about to get started developing inside an extremely functional Applicatio
 * [[Creating a Check-in Theme]]
 
 ### Rock Development 202 - Additional Essentials
-* [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
-* [[Coding Standards]]
-* [[UI Guidelines]]
 * [[Blocks]]
+* [[UI Toolkit]]
 * [[Entities (General)|Entities-(General)]]
 * [[Entities (Specific)|Entities-(Specific)]]
 * [[Exception Handling]]
-* [[UI Toolkit]]
+* [[UI Guidelines]]
+* [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
+* [[Coding Standards]]
 
 ### Rock Development 303 - Advanced Stuff
 * [[Workflow]]
