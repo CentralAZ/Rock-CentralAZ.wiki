@@ -4,7 +4,7 @@ You're about to get started developing inside an extremely functional Applicatio
 
 * Rock Development 101 - overly simple examples to help you understand some basics
 * Rock Development 202 - essential details you'll need to create real, meaningful Rock functionality (you really should read through each page in this section if you want to get on track.)
-* Rock Development 303 - deep details you'll need to know if you need to maximize your use of Rock.
+* Rock Development 303 - deep details you'll need to know if you need to maximize your use of Rock
 
 > In the spirit of Rock, this documentation is community driven. You're encouraged to get involved by contributing to the documentation (see [[Rock Wiki Guidelines]]). Go ahead and edit _existing_ pages as needed, but please add your _new, proposed_ topics to the [[proposed topics page]] and someone from the team will review and put them into the table of contents.
 
