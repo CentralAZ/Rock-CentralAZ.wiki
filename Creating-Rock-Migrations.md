@@ -13,7 +13,7 @@ Review and use the following checklists.
 ## Create the new migration class
 
 1. Run the `Dev Tools\Sql\CodeGen_PagesBlocksAttributesMigration.sql` script.  It will output stuff you'll want to use in your next step.
-2. Run `AddMigration [YOUR_MIGRATION_NAME]`
+2. Run `Add-Migration [YOUR_MIGRATION_NAME]`
 3. Edit this skeleton migration and paste in the stuff from the MigrationUp output into your migration's `Up()` method and then the MigrationDown output into the `Down()` method.  Pay particular attention to the _order_ that things are deleted since you cannot delete many things unless any related items are first deleted.
 4. **REVIEW** each item you just pasted.  Not all of them will be things you should include in _your_ migration.
 5. Manually add any other data items that were not already accounted for by the SQL script including:
