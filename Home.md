@@ -1,6 +1,12 @@
 ## Rock Developer Documentation!
 
-In the spirit of Rock, this documentation is community driven. You're encouraged to get involved by contributing to the documentation.  Having said that, we have some [[Rock Wiki Guidelines]] we'd like you to follow and we also want to keep the site very organized. Go ahead and edit existing pages as needed, but please add your _new, proposed_ topics to the [[proposed topics page]] and our core team will review and put them into the table of contents.
+You're about to get started developing inside an extremely functional Application Development Framework called Rock.  There is a lot to learn but to help you get started we've tried to organize the main development sections into three levels:
+
+* Rock Development 101 - overly simple examples to help you understand some basics
+* Rock Development 202 - essential details you'll need to create real, meaningful Rock functionality (you really should read through each page in this section if you want to get on track.)
+* Rock Development 303 - deep details you'll need to know if you need to maximize your use of Rock.
+
+> In the spirit of Rock, this documentation is community driven. You're encouraged to get involved by contributing to the documentation (see [[Rock Wiki Guidelines]]). Go ahead and edit _existing_ pages as needed, but please add your _new, proposed_ topics to the [[proposed topics page]] and someone from the team will review and put them into the table of contents.
 
 ## Table of Contents
 
@@ -11,13 +17,13 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Installing Rock ChMS]]
 * [[Adding Pages and Blocks]]
 
-### Getting Started - Rock Development 101
+### Rock Development 101 - Getting Started
 
 * [[Building Your First Custom Block|Building-your-first-custom-block]]
 * [[Creating a Website Theme|Creating a Theme]]
 * [[Creating a Check-in Theme]]
 
-### Additional Essentials - Rock Development 202
+### Rock Development 202 - Additional Essentials
 * [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
 * [[Coding Standards]]
 * [[UI Guidelines]]
@@ -27,7 +33,7 @@ In the spirit of Rock, this documentation is community driven. You're encouraged
 * [[Exception Handling]]
 * [[UI Toolkit]]
 
-### Advanced Stuff - Rock Development 303
+### Rock Development 303 - Advanced Stuff
 * [[Workflow]]
 * [[Performance Related Considerations]]
 * [[Custom Field Attributes and FieldTypes]]
