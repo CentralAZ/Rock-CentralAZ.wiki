@@ -8,7 +8,7 @@ I wish you _didn't have to read this wiki_, but the truth is Rock is extremely f
 * **Rock Development 202** - essential details you'll need to create real, meaningful Rock functionality (you really should read through each page in this section if you want to get on track.)
 * **Rock Development 303** - deep details you'll need to know if you need to maximize your use of Rock
 
-So read through the [About Rock](#about-rock) section and then down through to the [Rock Development 202](#rock-development-202---additional-essentials) section.  You can then take a break and go develop something.  When you're ready you can come back and read the last sections.
+So read through the **About Rock** section and then down through to the **Rock Development 202** section.  You can then take a break and go develop something.  When you're ready you can come back and read the last sections.
 
 > In the spirit of Rock, this documentation is community driven. You're encouraged to get involved by contributing to the documentation (see [[Rock Wiki Guidelines]]). Go ahead and edit _existing_ pages as needed, but please add your _new, proposed_ topics to the [[proposed topics page]] and someone from the team will review and put them into the table of contents.
 
