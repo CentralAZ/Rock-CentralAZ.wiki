@@ -70,6 +70,8 @@ Use a dropdown list instead of radio buttons when you want to give a choice such
 
 ## List-Detail Pattern
 
+See CampusList and CampusDetail blocks.
+
 There is a very common list-to-view/edit pattern for many UI scenarios where you have a page with a list of items that are clickable.  Clicking on an item takes you to another page where a different block handles the view and edit of the item.
 
 [[Attachments/UI-Guidelines/s_list-detail-pattern.png]]
@@ -103,7 +105,16 @@ Initially a 'detail view' of the item is shown.  If the current person is author
 
 When appropriate, to return back to the parent page with the list use the `NavigateToParentPage()` method.
 
-## Grid > ItemDetails > Grid 
+## Read Only Pattern
+
+See SiteList and SiteDetail example. 
+
+## Well Pattern
+
+See Marketing Campaign Ad blocks.
+
+## Grid > ItemDetails > Grid
+ 
 [[Attachments/UI-Guidelines/s_Details-with-child-grid.png]]
 
 Place the initial list/grid in one block and use a secondary block for the details and its list/grid.  On the secondary block use a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
