@@ -83,6 +83,21 @@ Each type will generally have a name, description, default value, required, cate
 
 > NOTE: This section below is meant for reference.  You can quickly scan through it to familiarize yourself with all the different kinds of block attributes and refer back to it later.
 
+* [BooleanField](Blocks#booleanfield)
+* [CampusesField](Blocks#campusesfield)
+* [CustomCheckboxListField](Blocks#customcheckboxlistfield)
+* [CustomDropdownListField](Blocks#customdropdownlistfield)
+* [CustomRadioListField](Blocks#customradiolistfield)
+* [DefinedValueField](Blocks#definedvaluefield)
+* [DetailPage](Blocks#detailpage)
+* [EntityTypeField](Blocks#entitytypefield)
+* [GroupField](Blocks#groupfield)
+* [GroupTypesField](Blocks#grouptypesfield)
+* [IntegerField](Blocks#integerfield)
+* [LinkedPage](Blocks#linkedpage)
+* [TextField](Blocks#textfield)
+* [WorkflowTypeField](Blocks#workflowtypefield)
+
 #### BooleanField
 
 BooleanField will render a checkbox.
@@ -285,6 +300,16 @@ Example 1 - a textbox with a default and also requires a value.
 ```
 
 [[Attachments/Blocks/FieldAttributes/textboxfield-example2.png]]
+
+#### WorkflowTypeField
+
+Renders field for selecting a single defined workflow.
+
+```csharp
+     [WorkflowTypeField("Workflow", "An optional workflow to activate for any new file uploaded")]
+```
+
+[[Attachments/Blocks/FieldAttributes/workflowtypefield-example.png]]
 
 #### Your Own Custom Field Attributes
 
