@@ -1,6 +1,6 @@
 Blocks are simply _instances_ of BlockTypes that can have configurable properties (or "Attributes"). Changing the values of those properties will typically change the behavior or default functionality of the BlockType.
 
-[Blocks are added to a page](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/Adding-pages-and-blocks#step-6---add-a-block-to-the-page) by adding them a zone on a _page_ or by adding them to a zone in a _layout_.  Adding a block to a zone in a _layout_ will cause all pages which use that layout to automatically include that block instance.
+Besides using the REST API, BlockTypes are the primary mechanism for accessing and changing all the data in Rock. They are the primary building blocks, and by creating and combining BlockTypes together on one or more pages, you can do just about anything you can imagine.
 
 # Developing Custom BlockTypes
 
@@ -26,16 +26,16 @@ to take advantage.
 
 ### Properties
 
-* **CurrentPage** the page the block is currently on.
-* **CurrentPageReference** a URL for the page where the current block is located.
-* **CurrentPersonId** the currently authenticated (logged in) person 
-* **CurrentPerson** - the currently authenticated (logged in) person's ID.
-* **RootPath** - the root URL path to the Rock application
+* **CurrentPage** - The page the block is currently on.
+* **CurrentPageReference** - URL for the page where the current block is located.
+* **CurrentPersonId** - The currently authenticated (logged in) person.
+* **CurrentPerson** - The currently authenticated (logged in) person's ID.
+* **RootPath** - The root URL path to the Rock application.
 
 ### Methods
 
-* **GetAttributeValue( string name )** - gets the value for the given attribute name. This is covered in greater detail in the next section called [Block Field Attributes](Blocks#block-field-attributes).
-* **IsUserAuthorized( string action )** - checks if the CurrentPerson is authorized to perform the requested action name.  See [Securing Access](Blocks#securing-access) below for details.
+* **GetAttributeValue( string name )** - Gets the value for the given attribute name. This is covered in greater detail in the next section called [Block Field Attributes](Blocks#block-field-attributes).
+* **IsUserAuthorized( string action )** - Checks if the CurrentPerson is authorized to perform the requested action name.  See [Securing Access](Blocks#securing-access) below for details.
 * **NavigateToParentPage()** - will redirect the user to the "parent" page of the current block.
 
 ## Block Field Attributes
@@ -67,7 +67,7 @@ To retrieve the stored property value use the `GetAttributeValue( attributeName 
 
 ### Field Attribute Types
 
-The following are the different types which can be used in your blocks.  Generally speaking, Rock renders some appropriate input UI (which corresponds to the datatype of the field) along with the description you provide.
+The following items below are the types of things that can be used as attributes in your blocks.  Generally speaking, Rock renders some appropriate input UI (which corresponds to the datatype of the field) along with the description you provide.
 
 [[Attachments/Blocks/s_BlockProperties-explained.png]]
 
@@ -80,6 +80,8 @@ Each type will generally have a name, description, default value, required, cate
 * **category** - (string) Used to group field attribute types into logical sets.  This is useful when you have many fields which are related.
 * **order** - (int) Used to order the field attribute types.  The order is used first to determine the ordering for the category groupings and then it's used to order fields within the group.  As such, you may wish to adopt the "tens" strategy whereby your first field category group uses the orders 10, 11, 12, etc. and your next field category uses 20, 21, etc. 
 * **key** - (string) As mentioned earlier, the key is used to access the stored values for the attributes via the `GetAttributeValue( string )` method.
+
+> NOTE: This section below is meant for reference.  You can quickly scan through it to familiarize yourself with all the different kinds of block attributes and refer back to it later.
 
 #### BooleanField
 
@@ -288,11 +290,16 @@ Example 1 - a textbox with a default and also requires a value.
 
 > Note: Creating custom field attributes is considered an advanced topic.
 
-By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties.  See the [[Custom Field Attributes and FieldTypes]] for details.
+By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties.  See the [[Custom Field Attributes and FieldTypes]] for the details.
+
+
+## User Preferences
+
+The Rock framework has a mechanism for storing and retrieving preferences (settings) for the current user.  For example, let's say your block has options for sorting or filtering, and you'd like to "remember" how the user sets them each time they use the block.  This is an ideal case for using this mechanism. See the [user's preferences](User-Preferences) document for more details.
 
 ## Fetching Values from "QueryString"
 
-Use the `PageParameter( string )` method when fetching values from the QueryString or route.  This method hides the complexity of having to find the value in either the QueryString or the URL route.
+We're only guessing, but your custom block is probably going to need some data from the QueryString.  Use the `PageParameter( string )` method when fetching values from the QueryString or route.  This method hides the complexity of having to find the value in either the QueryString or the URL route.
 
 ```csharp
             if ( !Page.IsPostBack )
@@ -307,33 +314,6 @@ Use the `PageParameter( string )` method when fetching values from the QueryStri
                     pnlDetails.Visible = false;
                 }
             }
-```
-
-## ShowDetail() 
-
-As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.  See the [List Detail Pattern](UI-Guidelines#list-detail-pattern) in the UI Guidelines section for more.
-
-## User Preferences
-
-The Rock framework has a mechanism for storing and retrieving preferences (settings) for the current user.  For example, let's say your block has options for sorting or filtering, and you'd like to "remember" how the user sets them each time they use the block.  This is an ideal case for using this mechanism. See the [user's preferences](User-Preferences) document for more details.
-
-## Caution When Saving Then Attempting to View Data
-
-When you save a new entity using the service layer, be aware that Entity Framework will not automatically hydrate any related entities unless you use a _new_ service.  For example, a PrayerRequest has a relationship to a Category entity, and when we save a new PrayerRequest after setting its CategoryId property as shown below, the Category property is not automatically populated/hydrated -- even if you try to `Get` it using the _same_ service after saving it: 
-
-```csharp
-    prayerRequest.CategoryId = 9;
-    prayerRequestService.Save( prayerRequest, CurrentPersonId );
-    prayerRequest = prayerRequestService.Get( prayerRequest.Id ); // Warning!
-    var category = prayerRequest.Category; // THIS IS NULL
-```
-
-Instead, you need to use a new service object as shown here:
-
-```csharp
-    // prayerRequest = prayerRequestService.Get( prayerRequest.Id );
-    prayerRequest = new PrayerRequestService().Get( prayerRequest.Id ); // Good.
-    var category = prayerRequest.Category; // Now it's there.
 ```
 
 ## Securing Access
@@ -386,6 +366,17 @@ The standard data field controls (DataTextBox, DataDropDownList, etc.) in your [
 
 If using a custom or regular input control, be sure to follow the [Bootstrap documentation on Form control Validation states](http://twitter.github.com/bootstrap/base-css.html#forms).
 
+## Implementing IDetailBlock
+
+If your custom block is a "Detail" block then you should also implement the `IDetailBlock` interface.
+
+```csharp
+    public partial class PledgeDetail : RockBlock, IDetailBlock
+    {
+```
+
+As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.  See the [List Detail Pattern](UI-Guidelines#list-detail-pattern) in the UI Guidelines section for more details about this pattern.
+
 ## Relative Paths
 Both the BlockType and the [[Page]] entities have a public `CurrentTheme` property that can be used in either a block or template file to get the resolved path to the current theme folder. Here's an example of how to use this property:
 
@@ -410,15 +401,19 @@ the `System.Web.UI.Control` object. For example:
 
 ## Adding References to the HTML Document Head
 
-When a block needs to add a reference into the page Head for another asset (JavaScript, CSS, etc.) it should use one of these methods from the `Page` class.  The path should be relative to the layout template.
+When a block needs to add a reference into the page Head for another asset (JavaScript, CSS, etc.) it should use one of these methods (`AddCSSLink`, `AddScriptLink`, or `AddHtmlLink`) from the `Page` class.  The path should be relative to the layout template.
 
-JavaScript - `CurrentPage.AddScriptLink( this.Page, "../../../scripts/ckeditor/ckeditor.js" );`
+```csharp
+    protected override void OnInit( EventArgs e )
+    {
+        base.OnInit( e );
 
-CSS - `CurrentPage.AddCSSLink( this.Page, "../..//css/cms-core.css" );`
+        RockPage.AddCSSLink( this.Page, "~/css/bootstrap-switch.css" );
+        RockPage.AddScriptLink( this.Page, "~/scripts/jquery.switch.js" );
+```
 
-Custom – `CurrentPage.AddHtmlLink( this.Page, linkObject );`
 
-Example Usage:
+Example AddHtmlLink Usage:
 
 ```c#
  System.Web.UI.HtmlControls.HtmlLink rssLink = new System.Web.UI.HtmlControls.HtmlLink();
@@ -430,6 +425,7 @@ Example Usage:
 ```
 
 ## Sharing Objects Between Blocks
+
 Blocks can communicate with each other through the sharing of objects.  The base `Block` class has a CurrentPage object that is a reference to the current Cms `Page` object. This object has two methods for saving and retrieving shared objects specific to current page request. Within your block, you can call:
 
 ```c#
@@ -451,6 +447,25 @@ Example Usage:
 ```
 
 >It's worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
+
+## Caution When Saving Then Attempting to View Data
+
+When you save a new entity using the service layer, be aware that Entity Framework will not automatically hydrate any related entities unless you use a _new_ service.  For example, a PrayerRequest has a relationship to a Category entity, and when we save a new PrayerRequest after setting its CategoryId property as shown below, the Category property is not automatically populated/hydrated -- even if you try to `Get` it using the _same_ service after saving it: 
+
+```csharp
+    prayerRequest.CategoryId = 9;
+    prayerRequestService.Save( prayerRequest, CurrentPersonId );
+    prayerRequest = prayerRequestService.Get( prayerRequest.Id ); // Warning!
+    var category = prayerRequest.Category; // THIS IS NULL
+```
+
+Instead, you need to use a new service object as shown here:
+
+```csharp
+    // prayerRequest = prayerRequestService.Get( prayerRequest.Id );
+    prayerRequest = new PrayerRequestService().Get( prayerRequest.Id ); // Good.
+    var category = prayerRequest.Category; // Now it's there.
+```
 
 ## Liquid Markup and Text/Report Templating
 
@@ -543,3 +558,9 @@ To cache methods (`AddCacheItem()`, `GetCacheItem()`, `FlushCacheItem()`) can be
     // When finished, flush the cache
     FlushCacheItem( entityValue );
 ```
+
+# How to Add Blocks To Pages?
+ 
+[Blocks are added to a page](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/Adding-pages-and-blocks#step-6---add-a-block-to-the-page) by adding them a zone on a _page_ or by adding them to a zone in a _layout_.  Adding a block to a zone in a _layout_ will cause all pages which use that layout to automatically include that block instance.
+
+> TODO: This should be moved into an Administrative section/guide.
