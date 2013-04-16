@@ -1,8 +1,10 @@
 Rock has a collection of fantastic UI controls that will help you develop blocks much quicker than if you had to write everything from scratch.  This toolkit is quickly becoming one of the coolest features for Rock developers.
 
-> NOTE: This page is meant for reference. You can quickly scan through it to familiarize yourself with all the different kinds of UI controls that are available and refer back to it later. ![alt text][logo]
+![alt text][logo]
 
 [logo]: Attachments/professor-chip-reference.png
+
+> NOTE: This page is meant for reference. You can quickly scan through it to familiarize yourself with all the different kinds of UI controls that are available and refer back to it later. 
 
 [[_TOC_]]
 
