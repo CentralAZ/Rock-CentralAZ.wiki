@@ -63,8 +63,6 @@ To retrieve the stored property value use the `GetAttributeValue( attributeName 
     int pageId = Convert.ToInt32( GetAttributeValue( "RootPage") );
 ```
 
-[[Attachments/Blocks/s_BlockProperties-explained.png]]
-
 Each type will generally have a name, description, default value, required, category, and order, but some types will have additional properties you can control.  You can provide these as named arguments which may make it a bit easier to read in your code.  Here are the parameters that are common to all field attribute types:
 
 * **name** - (string) This is the _title_ of the field which is shown to the administrator user.  This is different than the programmatic key you use when you call `GetAttributeValue( string )` described earlier. If you don't specify a key argument, by convention, the name (stripped of all spaces) is used as the key.
@@ -74,6 +72,8 @@ Each type will generally have a name, description, default value, required, cate
 * **category** - (string) Used to group field attribute types into logical sets.  This is useful when you have many fields which are related.
 * **order** - (int) Used to order the field attribute types.  The order is used first to determine the ordering for the category groupings and then it's used to order fields within the group.  As such, you may wish to adopt the "tens" strategy whereby your first field category group uses the orders 10, 11, 12, etc. and your next field category uses 20, 21, etc. 
 * **key** - (string) As mentioned earlier, the key is used to access the stored values for the attributes via the `GetAttributeValue( string )` method.
+
+[[Attachments/Blocks/s_BlockProperties-explained.png]]
 
 > NOTE: There is different kind of configurable property, called [[Global Attributes]], which are not block _instance_ specific but instead are used to store configurable values that can be shared and used in **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
 
