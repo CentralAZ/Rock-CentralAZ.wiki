@@ -4,9 +4,12 @@
 
 I wish you _didn't have to read this wiki_, but the truth is Rock is extremely functional and has tons of things you should be aware of before you start developing.  To make your life easier and help you get started we've attempted to organize the main development sections into three levels:
 
-* **Rock Development 101** - overly simple examples to help you understand some basics
-* **Rock Development 202** - essential details you'll need to create real, meaningful Rock functionality (you really should read through each page in this section if you want to get on track.)
-* **Rock Development 303** - deep details you'll need to know if you need to maximize your use of Rock
+[![Caption](Attachments/Home/dev-level-1.png)][img1]
+[img1]: http://github.com/SparkDevNetwork/Rock-ChMS/wiki#rock-development-101---getting-started
+[![Caption](Attachments/Home/dev-level-2.png)][img2]
+[img2]: http://github.com/SparkDevNetwork/Rock-ChMS/wiki#rock-development-101---getting-started
+[![Caption](Attachments/Home/dev-level-3.png)][img3]
+[img3]: http://github.com/SparkDevNetwork/Rock-ChMS/wiki#rock-development-101---getting-started
 
 So read through the **About Rock** section and then down through to the **Rock Development 202** section.  You can then take a break and go develop something.  When you're ready you can come back and read the last sections.
 
