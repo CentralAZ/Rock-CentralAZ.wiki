@@ -1,14 +1,42 @@
+Blocks are simply _instances_ of BlockTypes that can have configurable properties (or "Attributes"). Changing the values of those properties will typically change the behavior or default functionality of the BlockType.
+
+[Blocks are added to a page](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/Adding-pages-and-blocks#step-6---add-a-block-to-the-page) by adding them a zone on a _page_ or by adding them to a zone in a _layout_.  Adding a block to a zone in a _layout_ will cause all pages which use that layout to automatically include that block instance.
+
+# Developing Custom BlockTypes
+
 As mentioned in the [[Basic Rock Concepts]] section, BlockTypes are simply ASP.NET User Controls that inherit from `Rock.Web.UI.RockBlock`.
 
-Blocks are simply instances of BlockTypes and can have admin/user controlled, configurable properties which are often used to change the behavior or default functionality of the BlockType.  Blocks are added to a page by adding them a zone on a _page_ or by adding them to a zone in a _layout_.  Adding a block to a zone in a _layout_ will cause all pages which use that layout to automatically include that block instance.
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.UI;
+using Rock.Web.UI;
 
-# Developing Custom Blocks
+namespace com.mychurch.Blocks
+{
+    public partial class PotluckDinnerList : RockBlock
+    {
+```
 
-Here are several basic things to know about when developing your own custom block types:
+## RockBlock Class Methods and Properties
 
-* The `CurrentPerson` property represents the currently authenticated (logged in) person and
-the `CurrentPersonId` is that person's ID.
-* The `CurrentPage` property represents the page the block is currently on.
+Inheriting from RockBlock provides you with access to several important methods and properties you'll want 
+to take advantage.
+
+### Properties
+
+* **CurrentPage** the page the block is currently on.
+* **CurrentPageReference** a URL for the page where the current block is located.
+* **CurrentPersonId** the currently authenticated (logged in) person 
+* **CurrentPerson** - the currently authenticated (logged in) person's ID.
+* **RootPath** - the root URL path to the Rock application
+
+### Methods
+
+* **GetAttributeValue( string name )** - gets the value for the given attribute name. This is covered in greater detail in the next section called [Block Field Attributes](Blocks#block-field-attributes).
+* **IsUserAuthorized( string action )** - checks if the CurrentPerson is authorized to perform the requested action name.  See [Securing Access](Blocks#securing-access) below for details.
+* **NavigateToParentPage()** - will redirect the user to the "parent" page of the current block.
 
 ## Block Field Attributes
 
