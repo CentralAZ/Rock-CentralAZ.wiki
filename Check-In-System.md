@@ -173,10 +173,17 @@ Let's look at this next layer a little closer...
 
 ### CheckInState.Kiosk Properties
 
-* **Device** - (bool) TBD
-* **HasActiveLocations** - (bool) TBD
-* **HasLocations** - (bool) TBD
+* **Device** - the Rock Device model class
+* **HasActiveLocations** - (bool) a flag that indicates whether or not there are **any active** (open) locations associated with the kiosk.  If false, it means the event is essentially 'closed'.
+* **HasLocations** - (bool)  a flag that indicates whether or not there are **any** locations associated with the kiosk.
 * **KioskGroupTypes** - (List<KioskGroupType>) this is a list of classes (GroupTypes) associated with the kiosk.
+
+### All Layers of CheckInState
+
+Here's a diagram depicting all the significant layers and properties of the CheckInState for your reference.  You can also find this class diagram in the Rock solution (called `CheckInStateClassDiagram`).
+
+[![Caption](Attachments/Checkin-System/s_checkinstate-class-diagram-layer-all.png)][CIStateAll]
+[CIStateAll]: Attachments/Checkin-System/checkinstate-class-diagram-layer-all.png
 
 ## Custom Check-In Blocks
 
