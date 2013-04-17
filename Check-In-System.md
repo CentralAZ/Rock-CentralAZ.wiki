@@ -18,6 +18,7 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
     Welcome->-Search: redirect
     Search->User: show phone keypad
     User->+Search: *enter phone
+    Search-->WF: ProcessActivity("Family Search")
     Search-->WF: SaveState()
     Search->-FamilySelect: redirect
     FamilySelect-->WF: ProcessActivity("Person Search")
@@ -76,7 +77,7 @@ The pages where each of these blocks are found is configured via the block prope
 
 ### Standard Check-in Workflow Activities & Actions
 
-The standard Check-in Blocks invoke one of the six (6) _standard_ check-in workflow `Activities` by name.  They are:
+The standard Check-in Blocks (which inherit from `CheckInActionComponent`) invoke one of the six (6) _standard_ check-in workflow `Activities` by name.  They are:
 
 1. **Family Search** 
 2. **Person Search** 
