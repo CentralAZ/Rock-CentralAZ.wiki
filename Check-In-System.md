@@ -59,7 +59,7 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
 
 ### Standard Check-in Blocks
 
-Currently there are ten (10) standard Check-in Blocks that work together to create the check-in flow, and they are logically ordered this way:
+Currently there are ten (10) standard Check-in Blocks (which inherit from `CheckInBlock`) that work together to create the check-in flow, and they are logically ordered this way:
 
 1. **Admin** - let's the admin choose an existing kiosk configuration and set of group types for which the kiosk will take attendance/check-in.
 2. **Welcome** - displays a start/welcome screen with button for performing phone search
