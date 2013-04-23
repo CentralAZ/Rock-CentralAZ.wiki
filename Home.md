@@ -2,9 +2,9 @@
 
 ### Where Do I Start?
 
-I wish you _didn't have to read this wiki_, but the truth is Rock is extremely functional and has tons of things you should be aware of before you start developing.  It will be a little like drinking from a fire-hose, but don't worry - you can **read through it quickly** and reference it later.
+Thanks for getting this far.  I know you're anxious to get Rock up and running but hang tight. There are tons of things you should be aware of before you start developing.  It will be a little like drinking from a fire-hose, but don't worry - you can **read through it quickly** and reference it later.
 
-To make your life easier and help you get started we've attempted to organize the main development sections into three levels:
+To help you get started we've organized the main development sections into three levels:
 
 [![Dev 101](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/dev-level-1.png)][img1]
 [img1]: http://github.com/SparkDevNetwork/Rock-ChMS/wiki#rock-development-101---getting-started
