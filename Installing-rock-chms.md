@@ -1,7 +1,5 @@
 There are a few ways to "install" Rock, but these instructions are meant for the developers.  At a later date we'll make everything much easier so even non-developers can kick Rock's tires.
 
-# Installation for Developers
-
 You'll also need to make sure you've met the [[requirements|Rock-Requirements]].  We also did a [[walk-through-presentation|http://refreshcache.github.com/presentations/2012/HTML/RC2012-NickA-RockDevWorkshop101/]] at RefreshCache 2012 that you may find useful.
 
 ## Step 1
