@@ -12,11 +12,21 @@ DefinedTypes are named, have a description, can have a category, can be ordered,
 
 [[Attachments/Defined-Types/s_dt-diagram.png]]
 
+Instead of having to create many miscellaneous entities and tables to hold these various dictionary-lookup values, developers can simply rely on DefinedTypes in the Rock framework to manage this data.
+
+To get a defined value when the definedValueId is known, use the `DefinedValueCache.Read()` method.
+
+```csharp
+  var statusDefinedValue = DefinedValueCache.Read( definedValueId );
+
+  // the Name property holds the name of the defined value's 'value'
+  string status = statusDefinedValue.Name;
+```
+
 There are several reusable UI controls in the UI Toolkit that can be used to bind and display DefinedType's DefinedValues.  See [Databinding Rock Lists](UI-Toolkit#regarding-databinding-rock-lists) for details.
 
-> **NOTE**: By convention, any entity that has a property that ends with *`ValueId` is a reference to a DefinedValue.
 
-Instead of having to create many miscellaneous entities and tables to hold these various dictionary-lookup values, developers can simply rely on DefinedTypes in the Rock framework to manage this data.
+> **NOTE**: By convention, any entity that has a property that ends with *`ValueId` is a reference to a DefinedValue.
 
 # Device
 
