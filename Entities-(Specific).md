@@ -14,7 +14,7 @@ DefinedTypes are named, have a description, can have a category, can be ordered,
 
 Instead of having to create many miscellaneous entities and tables to hold these various dictionary-lookup values, developers can simply rely on DefinedTypes in the Rock framework to manage this data.
 
-To get a defined value when the definedValueId is known, use the `DefinedValueCache.Read()` method.
+To get a defined value when the only the `id` or `guid` is known, use the `DefinedValueCache.Read()` method.
 
 ```csharp
   var statusDefinedValue = DefinedValueCache.Read( definedValueId );
