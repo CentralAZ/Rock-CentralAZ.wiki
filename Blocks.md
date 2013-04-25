@@ -198,6 +198,21 @@ Example 2 - Using a SQL select statement for the `listSource` to get a list of R
 
 [[Attachments/Blocks/FieldAttributes/customradiolistfield-example2.png]]
 
+#### DateField
+
+This will create a calendar date picker for quickly selecting a particular date.
+
+```csharp
+    [DateField( "Start Date", "The beginning date for the range.", key: "DefaultStartDate" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/datefield-example.png]]
+
+```csharp
+    // Get the admin configured value
+    var start = GetAttributeValue( "DefaultStartDate" );
+```
+
 #### DefinedValueField
 
 This field will build a drop down selector listing all the values for the given [DefinedType](Defined-Types).  Whether your in need of a well known value or a custom value from a custom DefinedType you added into the system, this attribute field simplifies getting & setting the administrator configured value.
@@ -317,6 +332,9 @@ Renders field for selecting a single defined workflow.
 
 By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties.  See the [[Custom Field Attributes and FieldTypes]] for the details.
 
+## Other UI Components To Make Your Life Easier
+
+Rock has tons of _other_ UI components you can use in your blocks.  Whereas the Block Attributes are primarily used by the administrators, these other UI components are intended to be used by the regular users of your blocks.  Be sure to read the [[UI Toolkit]] section for all the details.
 
 ## User Preferences
 
