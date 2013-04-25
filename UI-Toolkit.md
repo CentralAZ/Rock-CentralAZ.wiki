@@ -551,7 +551,7 @@ This is a draggable reorder widget that let's the user reorder an entity item's 
 
 [[Attachments/UI-Toolkit/rock-grid-reorder-field.png]]
 
-You will need to implement a `GridReorder` handler to deal with the reorder action when it occurs.  Your method can access the `OldIndex` and `NewIndex` values from the `GridReorderEventArgs`.  Consider this condensed example from the `Tags.ascx.cs` block type:
+You will need to implement a `GridReorder` handler to deal with the reorder action when it occurs.  Your method can access the `OldIndex` and `NewIndex` values from the `GridReorderEventArgs`.  Consider this simplified example from the `Pages.ascx.cs` block:
 
 ```csharp
 
@@ -563,18 +563,13 @@ You will need to implement a `GridReorder` handler to deal with the reorder acti
 
     void rGrid_GridReorder( object sender, GridReorderEventArgs e )
     {
-        var tagService = new Rock.Model.TagService();
-        var queryable = tagService.Queryable().
-            Where( t => t.EntityTypeId == _entityTypeId &&
-                ( t.EntityTypeQualifierColumn ?? string.Empty ) == _entityQualifierColumn &&
-                ( t.EntityTypeQualifierValue ?? string.Empty ) == _entityQualifierValue );
-    
-        var items = queryable
-            .OrderBy( t => t.Order )
-            .ToList();
-    
-        tagService.Reorder( items, e.OldIndex, e.NewIndex, CurrentPersonId );
-    
+        var pageService = new Rock.Model.PageService();
+        var parentPageId = CurrentPage.ParentPageId;
+
+        // get the list of pages
+        var pagesList = pageService.GetByParentPageId( parentPageId ).ToList();
+        pageService.Reorder( pagesList, e.OldIndex, e.NewIndex, CurrentPersonId );
+
         BindGrid();
     }
 ```
