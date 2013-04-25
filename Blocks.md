@@ -81,11 +81,14 @@ Each type will generally have a name, description, default value, required, cate
 
 The following items below are the types of things that can be used as attributes in your blocks.  Generally speaking, Rock renders some appropriate input UI along with the description you provide.
 
+* [AccountField](Blocks#accountfield)
+* [AccountsField](Blocks#accountsfield)
 * [BooleanField](Blocks#booleanfield)
 * [CampusesField](Blocks#campusesfield)
 * [CustomCheckboxListField](Blocks#customcheckboxlistfield)
 * [CustomDropdownListField](Blocks#customdropdownlistfield)
 * [CustomRadioListField](Blocks#customradiolistfield)
+* [DateField](Blocks#datefield)
 * [DefinedValueField](Blocks#definedvaluefield)
 * [DetailPage](Blocks#detailpage)
 * [EntityTypeField](Blocks#entitytypefield)
@@ -97,6 +100,14 @@ The following items below are the types of things that can be used as attributes
 * [WorkflowTypeField](Blocks#workflowtypefield)
 
 > NOTE: This section below is meant for reference.  You can quickly scan through it to familiarize yourself with all the different kinds of block attributes and refer back to it later.
+
+#### AccountField
+
+AccountField creates an FinancialAccount picker which allows only a single item to be selected.
+
+#### AccountsField
+
+AccountsField is similar to the previous except it allows _multiple items_ to be selected and saved.  You will access the stored values slightly differently when using this attribute field type.
 
 #### BooleanField
 
