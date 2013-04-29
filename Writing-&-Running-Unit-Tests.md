@@ -36,7 +36,8 @@ public class FooTests
 Note: If you decorate each class with the `[Microsoft.VisualStudio.TestTools.UnitTesting.TestClass]` attribute and each test with the `[Microsoft.VisualStudio.TestTools.UnitTesting.TestCategory( "YOUR_TRAIT_HERE" )]` test-category attribute then the NUnit adapter in Visual Studio will allow you to categorize your tests by "Traits".
 
 ```csharp
-   using Microsoft.VisualStudio.TestTools.UnitTesting;
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+    using Assert = NUnit.Framework;
 
     [TestFixture]
     public class DeviceTests
