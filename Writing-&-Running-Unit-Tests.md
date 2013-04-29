@@ -36,15 +36,17 @@ public class FooTests
 Note: If you decorate each class with the `[Microsoft.VisualStudio.TestTools.UnitTesting.TestClass]` attribute and each test with the `[Microsoft.VisualStudio.TestTools.UnitTesting.TestCategory( "YOUR_TRAIT_HERE" )]` test-category attribute then the NUnit adapter in Visual Studio will allow you to categorize your tests by "Traits".
 
 ```csharp
+   using Microsoft.VisualStudio.TestTools.UnitTesting;
+
     [TestFixture]
     public class DeviceTests
     {
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestClass]
+        [TestClass]
         public class TheGeoFenceProperty
         {
             [Test]
-            [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethod]
-            [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategory( "Device" )]
+            [TestMethod]
+            [TestCategory( "Device" )]
             public void ShouldFallWithinGeoFence()
             {
                 // ...
