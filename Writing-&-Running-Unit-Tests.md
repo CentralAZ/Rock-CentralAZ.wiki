@@ -37,7 +37,7 @@ Note: If you decorate each class with the `[Microsoft.VisualStudio.TestTools.Uni
 
 ```csharp
     using Microsoft.VisualStudio.TestTools.UnitTesting;
-    using Assert = NUnit.Framework;
+    using Assert = NUnit.Framework.Assert;
 
     [TestFixture]
     public class DeviceTests
