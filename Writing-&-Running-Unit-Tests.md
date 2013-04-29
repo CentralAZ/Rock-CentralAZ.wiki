@@ -47,7 +47,7 @@ Note: If you decorate each class with the `[Microsoft.VisualStudio.TestTools.Uni
         {
             [Test]
             [TestMethod]
-            [TestCategory( "Device" )]
+            [TestCategory( "Rock.Model.Device" )]
             public void ShouldFallWithinGeoFence()
             {
                 // ...
