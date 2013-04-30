@@ -31,3 +31,7 @@ The following are the adopted coding standards:
 # Git Branching
 
 Read the [[Git Branching Strategy]] page to follow our branching standard convention.
+
+# JavaScript Best Practices
+
+Read the [[JavaScript Coding Standards]] page to get up to speed on what we like to see on the front-end.
