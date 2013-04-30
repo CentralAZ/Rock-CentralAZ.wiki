@@ -1,8 +1,18 @@
-# Adding JS files to the page
+## Adding JS files to the page
 
-Use ScriptManagerProxy from within the block at Load or PreRender time
+If you're developing a block, and you need to register a JavaScript on the page in a way that will ensure that it does not get added more than once, there are a couple different ways to do it. We've exposed a method call on the `CurrentPage` object that will allow you to register your external JS file without worrying about collisions.
 
-# JS code style guide
+```csharp
+protected void OnLoad( EventArgs e )
+{
+    base.OnLoad( e );
+    this.CurrentPage.AddScriptLink( this.Page, "~/Scripts/path-to-your-file.js" );
+}
+```
+
+Under the covers, this method uses ASP.NET's built in `ScriptManager` control to handle registering all JavaScript with the current page.
+
+## JS code style guide
 
 Crockford's style guide, JSLint and JSHint
 
