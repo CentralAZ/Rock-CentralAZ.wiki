@@ -86,9 +86,11 @@ The standard Check-in Blocks (which inherit from `CheckInActionComponent`) invok
 5. **Schedule Search** 
 6. **Save Attendance**
 
-This means an organization can modify the `Actions` for any of those known check-in Activities to change the behavior of the check-in system logic without changing or breaking the standard flow.  New actions can be developed or installed as needed using Rock's Plugin system.
+Each Activity is comprised of a list of `Actions` -- and those actions are automatically fired when an Activity is invoked.
 
-To get a better idea of what Actions do and how they inter-operate with the `CheckInState` object, let's examine the itemized ordered list for the **Person Search** activity:
+An organization can modify the Actions for any of those known check-in Activities to change the behavior of the check-in system logic without changing or breaking the standard flow.  New actions can be developed or installed as needed using Rock's Plugin system.
+
+To get a better idea of **what Actions do** and how they inter-operate with the `CheckInState` object, let's examine the itemized ordered list for the **Person Search** activity:
 
 1. Find Family Members - family members are added to the `People` collection of the selected family in the `checkInState.CheckIn.Families` list.
 2. Find Relationships - TBD
