@@ -7,6 +7,8 @@ Rock uses the Twitter Bootstrap CSS Framework (currently version 2.0.3) as a sta
 * Use appropriate Bootstrap CSS classnames whenever possible.  This will make it easier for others to apply their own styles to your custom [[Blocks]] and will make your Blocks fit in nicely with existing and third party Rock [[Themes]].
 * The internal theme for Rock uses the responsive rows in Twitter Bootstrap. Be sure to use the 'row-fluid' class on row divs.
 
+> We are not using Bootstrap's Tooltip component and are instead using [Tooltipster](http://calebjacob.com/tooltipster/).
+
 # Rock UI Colors
 The color map below should be used to help reduce the number of colors used within the UI. If you need to implement a new UI widget consider pulling from one of the colors in the image below.
 
