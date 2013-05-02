@@ -28,7 +28,7 @@ Crockford's style guide, JSLint and JSHint
 
 * Manual variable hoisting
 * Brace placement
-* With operator
+* `with` operator
 * When it's OK to use `eval`
 
 ### Further reading
