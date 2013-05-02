@@ -18,12 +18,6 @@ Crockford's style guide, JSLint and JSHint
 
 ## Patterns to follow, advanced tips
 
-### Overview of the module pattern
-
-### Overview of the prototype chain
-
-### Why `this` isn't always the current object in scope
-
 ### Common "Gotchas"
 
 * Manual variable hoisting
@@ -31,8 +25,13 @@ Crockford's style guide, JSLint and JSHint
 * `with` operator
 * When it's OK to use `eval`
 
+### Why `this` isn't always the current object in scope
+
+### Overview of the module pattern
+
+### Overview of the prototype chain
+
 ### Further reading
 
 JavaScript: The Good Parts
-
 
