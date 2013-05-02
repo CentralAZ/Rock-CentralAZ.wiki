@@ -24,6 +24,13 @@ Crockford's style guide, JSLint and JSHint
 
 ### Why `this` isn't always the current object in scope
 
+### Common "Gotchas"
+
+* Manual variable hoisting
+* Brace placement
+* With operator
+* When it's OK to use `eval`
+
 ### Further reading
 
 JavaScript: The Good Parts
