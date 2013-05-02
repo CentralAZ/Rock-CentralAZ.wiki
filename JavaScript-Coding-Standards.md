@@ -10,7 +10,7 @@ protected void OnLoad( EventArgs e )
 }
 ```
 
-Under the covers, this method uses ASP.NET's built in `ScriptManager` control to handle registering all JavaScript with the current page.
+Under the covers, this method uses ASP.NET's built in `ScriptManager` control to handle registering all JavaScript with the current page, and will ensure the same script file does not get added to the DOM more than once.
 
 ## JS code style guide
 
