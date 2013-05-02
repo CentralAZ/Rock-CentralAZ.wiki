@@ -101,13 +101,43 @@ The following items below are the types of things that can be used as attributes
 
 > NOTE: This section below is meant for reference.  You can quickly scan through it to familiarize yourself with all the different kinds of block attributes and refer back to it later.
 
+
 #### AccountField
 
 AccountField creates an FinancialAccount picker which allows only a single item to be selected.
 
+```csharp
+    [AccountsField( "Account", "The account that new pledges will be allocated toward", true, "", "", 0, "DefaultAccount" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/accountfield-example.png]]
+
+You can get the selected account's guid like this:
+
+```csharp
+   var accountGuid = GetAttributeValue( "DefaultAccount" );
+```
+
+
 #### AccountsField
 
-AccountsField is similar to the previous except it allows _multiple items_ to be selected and saved.  You will access the stored values slightly differently when using this attribute field type.
+AccountsField is similar to the previous except it allows _multiple accounts_ to be selected and saved.  You will access the stored values slightly differently when using this attribute field type.
+
+```csharp
+    [AccountsField( "Accounts", "The accounts that new pledges will be allocated toward", true, "", "", 0, "DefaultAccounts" )]
+```
+
+[[Attachments/Blocks/FieldAttributes/accountsfield-example.png]]
+
+You can get all the guids (strings) of the selected accounts using the `GetAttributeValues()` method like this:
+
+```csharp
+   List<string> accountGuids = GetAttributeValues( "DefaultAccount" );
+
+  // or if you prefer a list of Guids use this:
+   List<Guid> accountGuids = GetAttributeValues( "DefaultAccounts" ).Select( Guid.Parse ).ToList();
+```
+
 
 #### BooleanField
 
@@ -128,6 +158,7 @@ Example 2 - This will render a checkbox, which defaults to true (checked), withi
 ```
 
 [[Attachments/Blocks/FieldAttributes/boolean-example2b.png]]
+
 
 #### CampusesField
 
