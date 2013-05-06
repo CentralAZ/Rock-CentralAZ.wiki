@@ -90,19 +90,107 @@ Each Activity is comprised of a list of `Actions` -- and those actions are autom
 
 An organization can modify the Actions for any of those known check-in Activities to change the behavior of the check-in system logic without changing or breaking the standard flow.  New actions can be developed or installed as needed using Rock's Plugin system.
 
-To get a better idea of **what Actions do** and how they inter-operate with the `CheckInState` object, let's examine the itemized ordered list for the **Person Search** activity:
+#### Activity: Family Search
+
+Actions:
+
+1. Find Families - finds families that have the phone number matching what was searched.
+
+To get a better idea of how Actions inter-operate with the `CheckInState` object, let's examine the `Execute` method for the single Action for this Activity.  Without getting into too much detail on what else is going on, you'll see on line 10 the phone number that was entered by a user (`checkInState.CheckIn.SearchValue`) is being used to find matching families.
+
+```csharp
+1:  var checkInState = GetCheckInState( action, out errorMessages );  
+2:  if (checkInState != null)  
+3:  {  
+4:    if ( checkInState.CheckIn.SearchType.Guid.Equals( new Guid( SystemGuid.DefinedValue.CHECKIN_SEARCH_TYPE_PHONE_NUMBER ) ) )  
+5:    {  
+6:      using ( new Rock.Data.UnitOfWorkScope() )  
+7:      {  
+8:        var personService = new PersonService();  
+9:        var memberService = new GroupMemberService();  
+10:        foreach ( var person in personService.GetByPhonePartial( checkInState.CheckIn.SearchValue ) )  
+11:        {  
+12:          foreach ( var group in person.Members.Where( m => m.Group.GroupType.Guid == new Guid( SystemGuid.GroupType.GROUPTYPE_FAMILY ) ).Select( m => m.Group ) )  
+13:          {  
+14:            var family = checkInState.CheckIn.Families.Where( f => f.Group.Id == group.Id ).FirstOrDefault();  
+
+```
+
+In lines 17-21, a new family is set up and then on line 22 it's added to the CheckInState's Families collection (`checkInState.CheckIn.Families`).
+
+```csharp
+15:            if ( family == null )  
+16:            {  
+17:              family = new CheckInFamily();  
+18:              family.Group = group.Clone( false );  
+19:              family.Group.LoadAttributes();  
+20:              family.Caption = group.ToString();  
+21:              family.SubCaption = memberService.GetFirstNames( group.Id ).ToList().AsDelimited( ", " );  
+22:              checkInState.CheckIn.Families.Add( family );  
+23:            }  
+24:          }  
+25:        }  
+26:      }  
+27:      if ( checkInState.CheckIn.Families.Count > 0 )  
+28:      {  
+29:        SetCheckInState( action, checkInState );  
+30:        return true;  
+31:      }  
+32:      else  
+33:      {  
+34:        errorMessages.Add( "There are not any families with the selected phone number" );  
+35:      }  
+36:    }  
+37:    else  
+38:    {  
+39:      errorMessages.Add( "Invalid Search Type" );  
+40:    }  
+41:  }  
+42:  return false;
+```
+
+Lastly, on line 29, the updated checkInState is set into the current session's check-in state and the `Execute` method returns true.
+
+This is the kind of thing that the `CheckInState` object is used for during a check-in session.
+
+#### Activity: Person Search
+
+Actions:
 
 1. Find Family Members - family members are added to the `People` collection of the selected family in the `checkInState.CheckIn.Families` list.
 2. Find Relationships - TBD
 3. Load Group Types - for each _class_ (a `GroupType`) that the `checkInState.Kiosk` performs check-in for, it is added to each person's GroupTypes list in the selected family `People` collection of the selected family mentioned above.
 4. Filter by Age
-5. Remove Empty People
-6. Update Last Attended
+5. Remove Empty People - remove any person who does not have a group type associated with them
+6. Update Last Attended - sets the `LastCheckIn` value for each person.
 
-### Find Family Members
+#### Activity: Location Search
 
-In this action, 
-In a nutshell, the members of a family are added to the `CheckInState`, additional people are added too based on their relationship to the family, relevant GroupTypes (classes) are added to each person into the `CheckInState`, and then are filtered out of a person's list based on their age and the min/max age attributes of the GroupType, people who then have no GroupTypes
+Actions:
+
+1. Load Locations
+2. Filter Active Locations
+3. Update Last Attended
+
+#### Activity: Group Search
+
+Actions:
+
+1. Load Groups
+2. Update Last Attended
+
+#### Activity: Schedule Search
+
+Actions:
+
+1. Load Schedules
+
+#### Activity: Save Attendance
+
+Actions:
+
+1. Save Attendance
+2. Create Labels
 
 ## Custom CheckIn System Actions
 
@@ -195,4 +283,3 @@ So what if you want to change the flow of the check-in process?  For this you wi
 2. TODO
 
 >TODO: Complete this section with additional guidance.
-
