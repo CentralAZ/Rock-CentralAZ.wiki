@@ -1,6 +1,6 @@
 ## Overview
 
-The Rock check-in system is a combination of a set of Blocks (that inherit `CheckInBlock`) that operate in cooperation with a configured non-persisted Workflow.  Using the `CheckInState` object (stored in session) these blocks largely control the flow which block is displayed next, while the Workflow Activity "Actions" manipulate what's stored in the `CheckInState` object.
+The Rock check-in system is a set of Blocks that operates in cooperation with a non-persisted Workflow.  These blocks activate well-known Workflow "Activities" that manipulate the `CheckInState` object (stored in session).  The blocks then use the `CheckInState` object to control the flow of which block is displayed next.
 
 [[Attachments/Checkin-System/blocks-workflow-checkinstate-diagram.png]]
 
@@ -9,7 +9,7 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
 [![Caption](Attachments/Checkin-System/s_standard-checkin-sequence.png)][img1]
 [img1]: Attachments/Checkin-System/standard-checkin-sequence.png
 
->Note: Do NOT delete this sequence diagram markup below because I'm still hopeful that Github's Gollumn will begin supporting them again.  In the mean time I'm manually using the tool at www.websequencediagrams.com to generate an image for the markup.
+>Editor Note: Do NOT delete this sequence diagram markup below because I'm still hopeful that Github's Gollumn will begin supporting them again.  In the mean time I'm manually using the tool at www.websequencediagrams.com to generate an image for the markup.
 
 {{{{{{ vs2010
     participant User
@@ -60,7 +60,7 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
 
 ### Standard Check-in Blocks
 
-Currently there are ten (10) standard Check-in Blocks (which inherit from `CheckInBlock`) that work together to create the check-in flow, and they are logically ordered this way:
+Currently there are ten (10) standard Check-in Blocks (which inherit from `CheckInBlock`) that work together to create the check-in flow. They are logically ordered:
 
 1. **Admin** - let's the admin choose an existing kiosk configuration and set of group types for which the kiosk will take attendance/check-in.
 2. **Welcome** - displays a start/welcome screen with button for performing phone search
@@ -73,11 +73,9 @@ Currently there are ten (10) standard Check-in Blocks (which inherit from `Check
 9. **TimeSelect** - lists all applicable times for which the person can be checked in.
 10. **Success** - a success screen and handles printing any needed labels; returns to Welcome page-block.
 
-The pages where each of these blocks are found is configured via the block properties.  This allows any block to route the flow to the correct corresponding page/block for the "next step" or a "back" operation.
-
 ### Standard Check-in Workflow Activities & Actions
 
-These six (6) _standard_ check-in workflow `Activities` are invoked (by name) by the check-in blocks. The Activities are:
+As seen in the diagram above, these six (6) _standard_ check-in workflow `Activities` are invoked (by name) by the check-in blocks. The Activities are:
 
 1. **[Family Search](Check-In-System#activity-family-search)** 
 2. **[Person Search](Check-In-System#activity-person-search)** 
