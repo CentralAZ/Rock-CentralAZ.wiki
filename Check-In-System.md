@@ -79,12 +79,12 @@ The pages where each of these blocks are found is configured via the block prope
 
 The standard Check-in Blocks (which inherit from `CheckInActionComponent`) invoke one of the six (6) _standard_ check-in workflow `Activities` by name.  They are:
 
-1. **Family Search** 
-2. **Person Search** 
-3. **Location Search** 
-4. **Group Search**
-5. **Schedule Search** 
-6. **Save Attendance**
+1. **[Family Search](Check-In-System#activity-family-search)** 
+2. **[Person Search](Check-In-System#activity-person-search)** 
+3. **[Location Search](Check-In-System#activity-location-search)** 
+4. **[Group Search](Check-In-System#activity-group-search)**
+5. **[Schedule Search](Check-In-System#activity-schedule-search)** 
+6. **[Save Attendance](Check-In-System#activity-save-attendance)**
 
 Each Activity is comprised of a list of `Actions` -- and those actions are automatically fired when an Activity is invoked.
 
