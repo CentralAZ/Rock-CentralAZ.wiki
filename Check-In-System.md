@@ -67,9 +67,9 @@ Currently there are ten (10) standard Check-in Blocks (which inherit from `Check
 3. **Search** - a phone search screen
 4. **FamilySelect** - lists all families found during the search
 5. **PersonSelect** - lists all people (family members & related for check-in) that can be checked-in
-6. **GroupTypeSelect** - 
-7. **LocationTypeSelect** - 
-8. **GroupSelect** - 
+6. **GroupTypeSelect** - lists all group types for the selected person
+7. **LocationSelect** - lists all locations for the selected group type.
+8. **GroupSelect** - lists all groups for the selected person, group type and location.
 9. **TimeSelect** - lists all applicable times for which the person can be checked in.
 10. **Success** - a success screen and handles printing any needed labels; returns to Welcome page-block.
 
@@ -77,7 +77,7 @@ The pages where each of these blocks are found is configured via the block prope
 
 ### Standard Check-in Workflow Activities & Actions
 
-The standard Check-in Blocks (which inherit from `CheckInActionComponent`) invoke one of the six (6) _standard_ check-in workflow `Activities` by name.  They are:
+These six (6) _standard_ check-in workflow `Activities` are invoked (by name) by the check-in blocks. The Activities are:
 
 1. **[Family Search](Check-In-System#activity-family-search)** 
 2. **[Person Search](Check-In-System#activity-person-search)** 
@@ -96,7 +96,7 @@ Actions:
 
 1. Find Families - finds families that have the phone number matching what was searched.
 
-To get a better idea of how Actions inter-operate with the `CheckInState` object, let's examine the `Execute` method for the single Action for this Activity.  Without getting into too much detail on what else is going on, you'll see on line 10 the phone number that was entered by a user (`checkInState.CheckIn.SearchValue`) is being used to find matching families.
+To get a better idea of how Actions inter-operate with the `CheckInState` object, let's examine the `Execute` method for the single Action for this Activity.  [Details on creating a custom Action](Check-In-System#custom-checkin-system-actions) are described below, so without getting into too much detail on what else is going on, you'll see on line 10 the phone number that was entered by a user (`checkInState.CheckIn.SearchValue`) is being used to find matching families.
 
 ```csharp
 1:  var checkInState = GetCheckInState( action, out errorMessages );  
