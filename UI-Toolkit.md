@@ -34,13 +34,13 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 * [Rock:LabeledRadioButtonList](UI-Toolkit#rocklabeledradiobuttonlist)
 * [Rock:LabeledText](UI-Toolkit#rocklabeledtext)
 * [Rock:LabeledTextBox](UI-Toolkit#rocklabeledtextbox)
-* [Rock:LabeledToggle](UI-Toolkit#rocklabeledtoggle)
 * [Rock:ModalAlert](UI-Toolkit#rockmodalalert)
 * [Rock:ModalDialog](UI-Toolkit#rockmodaldialog)
 * [Rock:NotificationBox](UI-Toolkit#rocknotificationbox)
 * [Rock:PagePicker](UI-Toolkit#rockpagepicker)
 * [Rock:PersonPicker](UI-Toolkit#rockpersonpicker)
 * [Rock:SecurityButton](UI-Toolkit#rocksecuritybutton)
+* [Rock:Toggle](UI-Toolkit#rocktoggle)
 
 # `Rock:AttributeEditor`
 
@@ -821,29 +821,6 @@ Similar to the LabeledText control, this one is used when you want a standard wa
 
 [[Attachments/UI-Toolkit/rock-labeledtextbox-example.png]]
 
-# `Rock:LabeledToggle`
-
-This is similar to the Grid's ToggleField, but it can be used standalone in your block.
-
-```aspx-cs
-    <Rock:LabeledToggle ID="tShowPreview" runat="server" LabelText="Show Preview?"
-        OnText="Yes" OffText="No" Checked="true"
-        Help="If set to yes, a preview will be shown immediately as you update your criteria." />
-```
-
-[[Attachments/UI-Toolkit/rock-labeledtoggle-example.png]]
-
-Use the `Checked` property to see if the toggle is currently 'on' or 'off'.
-
-You can also set a handler for the `OnCheckedChanged` property if you want auto-postback handling.
-
-```csharp
-    protected void tShowPreview_CheckedChanged( object sender, EventArgs e )
-    {
-        var text = "You just set it to " + ( ( tShowPreview.Checked ) ? "on" : "off");
-    }
-```
-
 # `Rock:ModalAlert`
 
 The ModalAlert will handle building a nice, standard Rock modal alert window that slides down when invoked with the `Show()` method.  You will probably want put this in your asp:UpdatePanel for the best effect.
@@ -1009,4 +986,27 @@ In your block's `OnInit()` method you need to set the `EntityType` property of t
 
     // elsewhere in your code you can set the actual entity Id
     btnSecurity.EntityTypeId = report.Id;
+```
+
+# `Rock:Toggle`
+
+This is similar to the Grid's ToggleField, but it can be used standalone in your block.
+
+```aspx-cs
+    <Rock:Toggle ID="tShowPreview" runat="server" LabelText="Show Preview?"
+        OnText="Yes" OffText="No" Checked="true"
+        Help="If set to yes, a preview will be shown immediately as you update your criteria." />
+```
+
+[[Attachments/UI-Toolkit/rock-labeledtoggle-example.png]]
+
+Use the `Checked` property to see if the toggle is currently 'on' or 'off'.
+
+You can also set a handler for the `OnCheckedChanged` property if you want auto-postback handling.
+
+```csharp
+    protected void tShowPreview_CheckedChanged( object sender, EventArgs e )
+    {
+        var text = "You just set it to " + ( ( tShowPreview.Checked ) ? "on" : "off");
+    }
 ```
