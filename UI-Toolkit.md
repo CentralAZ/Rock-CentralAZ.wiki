@@ -204,12 +204,12 @@ Set the `DatePickerType` property to "Date" for selecting only the date portion 
 
 You can also require that a value be selected by setting `Required="true"`.
 
-You can set or get the value of the selected date using the `SelectedDate` property.
+You can set or get the value of the selected date using the `SelectedDateTime` property.
 
-When fetching the selected date using the `SelectedDate` or `SelectedDateTime` property, if nothing has been selected the value will be `null`.
+When fetching the selected date using the `SelectedDateTime` property, if nothing has been selected the value will be `null`.
 
 ```csharp
-    dpStartDate.SelectedDate = DateTime.Now.AddDays( 2 );
+    dpStartDate.SelectedDateTime = DateTime.Now.AddDays( 2 );
 ```
 
 # `Rock:AccountPicker`
