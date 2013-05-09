@@ -178,6 +178,7 @@ if (someCondition) {
 
 // Do this...
 if (typeof foo.bar === 'function') {
+    // This is very durable. It will never throw an error.
     foo.bar();
 }
 
@@ -188,7 +189,13 @@ if (foo.bar !== null) {
 }
 ```
 
-You will also run into logical operators being used in expressions. These are also used to evalut
+You will also run into logical operators being used in expressions. They can be used to evaluate the truthiness of the operand. You'll see the or `||` operator used in similar fashion to C#'s null coalescing operator `??`.
+
+```javascript
+// If window.Rock is not `undefined`, `null`, `false`, `0` or `''`, window.Rock will be assigned.
+// Otherwise, Rock will be assigned the value of a new object. 
+var Rock = window.Rock || {};
+```
 
 ### Why `this` isn't always the current object in scope
 
