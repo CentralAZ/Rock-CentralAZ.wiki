@@ -309,7 +309,7 @@ Using instances of objects paired with the module pattern can become an incredib
     'use strict';
     window.Rock = window.Rock || {};
     Rock.someModule = (function () {
-
+        // We can define a class as a private member of a module
         var SomeClass = function (options) {
             this.id = options.id
         };
@@ -321,6 +321,10 @@ Using instances of objects paired with the module pattern can become an incredib
         var exports = {
             cache: {},
             init: function (options) {
+                // And whenever the module is initialized by outside code, it can
+                // create an instance of an object that encapsulates all necessary
+                // functionality, and cache it for later if needed (this can be
+                // very handy for storing the results of ajax requests, history, etc).
                 var someObj = new SomeClass(options);
                 exports.cache[options.id] = someObj;
                 someObj.doSomething();
