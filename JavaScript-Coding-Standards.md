@@ -199,7 +199,7 @@ You will also run into logical operators being used in expressions. They can be 
 var Rock = window.Rock || {};
 ```
 
-** Strict mode**
+**Strict mode**
 
 It's considered good practice to put your development code into [strict mode](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Functions_and_function_scope/Strict_mode). To do this, include the `'use strict';` pragma at the top of your outermost function closure in all of your JS files. This will put constraints on what the browser will allow you to do. The browser will now perform handy "compile-time" error checking on your code, which includes things like throwing an error if you forget a `var` keyword in front of a variable declaration or define duplicate properties on an object.
 
