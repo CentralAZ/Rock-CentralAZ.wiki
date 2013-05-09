@@ -37,7 +37,7 @@ Under the covers, this method uses ASP.NET's built in `ScriptManager` control to
 
 ## JS code style guide
 
-Crockford's style guide, JSLint and JSHint
+We try to adhere pretty closely to [Doug Crockford's JS style guide](http://javascript.crockford.com/code.html). Use `var` in front of your declarations, manually hoist your variables, try to never use `eval`, etc.
 
 ## Patterns to follow, advanced tips
 
