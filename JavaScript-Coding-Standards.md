@@ -205,7 +205,7 @@ It's considered good practice to put your development code into [strict mode](ht
 
 ### Overview of the module pattern
 
-Within Rock's client API's we make heavy use of the [Module Pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#modulepatternjavascript). You can think of a JavaScript "module" as being similar to a Singleton. However, since JavaScript in the browser is currently single-threaded, there's no need to worry as much about concurrency, locking, etc. Here's an example of the anatomy of a JavaScript module as we use it in Rock:
+Within Rock's client API's we make heavy use of the [Module Pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#modulepatternjavascript). You can think of a JavaScript "module" as being similar to a [Singleton](http://msdn.microsoft.com/en-us/library/ff650316.aspx). However, since JavaScript in the browser is currently single-threaded, there's no need to worry as much about concurrency, locking, etc. Here's an example of the anatomy of a JavaScript module as we use it in Rock:
 
 ```javascript
 // We wrap our entire code block in an anonymous, self-calling function, or "closure".
@@ -255,6 +255,30 @@ Within Rock's client API's we make heavy use of the [Module Pattern](http://addy
 ```
 
 ### Overview of the prototype chain
+
+JavaScript doesn't do inheritance the way most *"reasonable"* languages do. Rather than `class`es and classical inheritance, JavaScript uses the object [prototype chain](https://developer.mozilla.org/en-US/docs/JavaScript/Guide/Inheritance_and_the_prototype_chain) to achieve the same behavior.
+
+```javascript
+// This may seem like a normal function, but depending on how it is invoked, it will
+// create an instance of itself.
+var Animal = function (name) {
+    
+    // By using `this` here, we're adding a property to the function's prototype
+    // that will be accessible on an instance of this function.
+    this.name = name;
+};
+
+// You can create methods on an object by adding functions to its prototype
+Animal.prototype.speak = function () {
+    return 'blergh!';
+};
+
+// If we invoke this function with the `new` operator, we get an instance of it, with
+// access to its prototype.
+var george = new Animal('George');
+console.log(george.name);     // > 'George'
+console.log(george.speak());  // > 'blergh!'
+```
 
 ### Why `this` isn't always the current object in scope
 
