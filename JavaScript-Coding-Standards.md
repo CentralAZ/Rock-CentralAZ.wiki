@@ -63,9 +63,16 @@ To avoid any confusion it's considered good practice to manually hoist all of yo
 function foo () {
     var a = 3,
         b = function () {
-            var c = 1;
+            var c = 0,
+                i;
+    
+            for (i = 0; i < 5; i++) {
+                c += i;
+            }
+
             return c;
         };
+
     console.log(a + b());
 }
 ```
