@@ -189,6 +189,8 @@ if (foo.bar !== null) {
 }
 ```
 
+***
+
 You will also run into logical operators being used in expressions. They can be used to evaluate the truthiness of the operand. You'll see the or `||` operator used in similar fashion to C#'s null coalescing operator `??`.
 
 ```javascript
