@@ -289,7 +289,7 @@ Dinosaur.prototype = Animal;
 
 // We can now call the `speak` method on a Dinosaur...
 var dino = new Dinosaur();
-console.log(dino.speak());     // > 'roar!'
+console.log(dino.speak());  // > 'blergh!'
 
 // And we can override methods of the "super class" simply by defining them on the "base class"
 Dinosaur.prototype.speak = function () {
@@ -300,6 +300,36 @@ var animal = new Animal();
 console.log(animal.speak());    // > 'blergh!'
 var dinosaur = new Dinosaur();
 console.log(dinosaur.speak());  // > 'roar!'
+```
+
+Using instances of objects paired with the module pattern can become an incredibly powerful way of managing instances of functionality on the same page.
+
+```javascript
+(function () {
+    'use strict';
+    window.Rock = window.Rock || {};
+    Rock.someModule = (function () {
+
+        var SomeClass = function (options) {
+            this.id = options.id
+        };
+
+        SomeClass.prototype.doSomething = function () {
+            console.log('processing #' + this.id);
+        };
+
+        var exports = {
+            cache: {},
+            init: function (options) {
+                var someObj = new SomeClass(options);
+                exports.cache[options.id] = someObj;
+                someObj.doSomething();
+            }
+        };
+
+        return exports;
+    }());
+}());
 ```
 
 ### Why `this` isn't always the current object in scope
