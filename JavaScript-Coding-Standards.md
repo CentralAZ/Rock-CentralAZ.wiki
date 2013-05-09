@@ -43,7 +43,33 @@ We try to adhere pretty closely to [Doug Crockford's JS style guide](http://java
 
 ### Common "Gotchas"
 
-* Manual variable hoisting
+**Manual variable hoisting**
+
+The current version of JavaScript supported in modern browsers does not have block-level scope. So variables declared within code blocks, like `for` loops or `if` blocks are visible outside of that scope.
+
+```javascript
+if (true) {
+    var a = 3;
+}
+
+// This will actually output '3' to the console.
+console.log(a);
+```
+JavaScript has lexical (or function) scope. A variable will be available within the scope of the function it was declared, and any child functions declared within that scope.
+
+To avoid any confusion it's considered good practice to manually hoist all of your variable declarations to the top of the function in which it was declared.
+
+```javascript
+function foo () {
+    var a = 3,
+        b = function () {
+            var c = 1;
+            return c;
+        };
+    console.log(a + b());
+}
+```
+
 * Brace placement
 * `with` operator
 * When it's OK to use `eval`
