@@ -81,6 +81,8 @@ function foo () {
 }
 ```
 
+**Equality checks and type coercion**
+
 ### Why `this` isn't always the current object in scope
 
 ### Overview of the module pattern
