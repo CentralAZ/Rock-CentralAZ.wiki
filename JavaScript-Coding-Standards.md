@@ -83,6 +83,113 @@ function foo () {
 
 **Equality checks and type coercion**
 
+When checking for equality of values, it's best to use the "triple equals" notation, rather than "double equals". When using "double equals" on values of two disparate typ, JavaScript will attempt to cast the second one to the first one's type in order to determine whether that statement is "truthy" or "falsy".
+
+```javascript
+// Do this...
+if (a === b) {
+    // ...
+}
+
+// And this...
+if (a !== b) {
+    // ...
+}
+
+// Not this...
+if (a == b) {
+    // ...
+}
+
+// Or this...
+if (a != b) {
+    // ...
+}
+```
+
+***
+
+The reasoning is that "triple equals" will not attempt to use type coercion to evaluate the values being compared. If you're comparing two disparate types, they will remain two disparate types. 
+
+Here are a few examples of why "double equals" can be dangerous:
+
+```javascript
+'' == 0
+> true
+
+'' === 0
+> false
+
+0 == false
+> true
+
+0 === false
+> false
+
+'' == null
+> false
+
+'' === null
+> false
+
+undefined == null
+> true
+
+undefined === null
+> false
+```
+
+***
+
+When checking the "truthiness" of a value, and you don't know what type it might be (e.g. - it could be an object, or a string), it's best to test the "truthiness" of the variable itself, rather than comparing it to multiple values:
+
+```javascript
+// Do this...
+if (foo) {
+    //...
+}
+
+// And this...
+var a = foo ? 1 : 0;
+
+// Not this...
+if (foo !== null && (typeof foo === 'string' || typeof foo === 'object')) {
+    // ...
+}
+
+// Or this...
+var a = (foo !== null && (typeof foo === 'string' || typeof foo === 'object')) ? 1 : 0;
+```
+
+***
+
+When testing the existence of a member or an object, it's considered best practice to check for its type, rather than checking whether or not it's null:
+```javascript
+// Consider this case...
+var foo = {
+    bar: function () {
+        console.log('hi there!');
+    }
+};
+
+if (someCondition) {
+    foo.bar = 'baz';
+}
+
+// Do this...
+if (typeof foo.bar === 'function') {
+    foo.bar();
+}
+
+// Not this...
+if (foo.bar !== null) {
+    // If foo.bar === 'baz', the next line will throw an error.
+    foo.bar();
+}
+```
+
+You will also run into logical operators being used in expressions. These are also used to evalut
+
 ### Why `this` isn't always the current object in scope
 
 ### Overview of the module pattern
