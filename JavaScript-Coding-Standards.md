@@ -203,11 +203,61 @@ var Rock = window.Rock || {};
 
 It's considered good practice to put your development code into [strict mode](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Functions_and_function_scope/Strict_mode). To do this, include the `'use strict';` pragma at the top of your outermost function closure in all of your JS files. This will put constraints on what the browser will allow you to do. The browser will now perform handy "compile-time" error checking on your code, which includes things like throwing an error if you forget a `var` keyword in front of a variable declaration or define duplicate properties on an object.
 
-### Why `this` isn't always the current object in scope
-
 ### Overview of the module pattern
 
+Within Rock's client API's we make heavy use of the [Module Pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#modulepatternjavascript). You can think of a JavaScript "module" as being similar to a Singleton. However, since JavaScript in the browser is currently single-threaded, there's no need to worry as much about concurrency, locking, etc. Here's an example of the anatomy of a JavaScript module as we use it in Rock:
+
+```javascript
+// We wrap our entire code block in an anonymous, self-calling function, or "closure".
+// You will often see global variables passed in to ensure their durability, and encapsulate
+// them within the closure. It's important to remember that all code defined within the 
+// closure is inaccessible from outside. This helps keep each module neatly encapsulated.
+(function ($) {
+
+    // Make sure to put your code into strict mode...
+    'use strict';
+
+    // Establishing proper namespacing. This helps minimize collisions in the global scope.
+    window.Rock = window.Rock || {};
+    Rock.someNamespace = Rock.someNamespace || {};
+
+    // And here's our module. Notice it's another self-calling anonymous function.
+    // Whatever our anonymous function returns will be accessible from the global
+    // scope like so: `var foos = Rock.someNamespace.someModule.findFoos(5);`
+    Rock.someNamespace.someModule = (function () {
+
+        // This is a private function. It is not accessible from outside the module,
+        // but can be freely accessed from inside.
+        var _findFoos = function (num) {
+                var foos = [],
+                    i;
+                
+                for (i = 0; i < num; i++) {
+                    foos.push('foo_' + (i + 1));
+                }
+
+                return foos;
+            },
+
+            // Here's our return value, enabling our module to have an external interface.
+            // Naming your return value exports is a convention we've taken from the Common.js
+            // module standard.
+            exports = {
+                findFoos: function (num) {
+                    return _findFoos(num);
+                }
+            };
+
+        return exports;
+    }());
+
+}(jQuery));
+```
+
 ### Overview of the prototype chain
+
+### Why `this` isn't always the current object in scope
+
 
 ### Further reading
 
