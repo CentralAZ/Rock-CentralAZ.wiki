@@ -43,6 +43,10 @@ We try to adhere pretty closely to [Doug Crockford's JS style guide](http://java
 
 ### Common "Gotchas"
 
+**Brace placement, casing, etc**
+
+In our JavaScript code, the Rock team uses the [K&R brace placement style](http://en.wikipedia.org/wiki/Indent_style#K.26R_style). We use camelCasing for all variable declarations, and PascalCasing for "class" declarations. That style is pretty standard throughout the JavaScript community, and we believe that you shouldn't be able to tell what a developer's favorite server stack is by looking at their JavaScript.
+
 **Manual variable hoisting**
 
 The current version of JavaScript supported in modern browsers does not have block-level scope. So variables declared within code blocks, like `for` loops or `if` blocks are visible outside of that scope.
@@ -76,10 +80,6 @@ function foo () {
     console.log(a + b());
 }
 ```
-
-* Brace placement
-* `with` operator
-* When it's OK to use `eval`
 
 ### Why `this` isn't always the current object in scope
 
