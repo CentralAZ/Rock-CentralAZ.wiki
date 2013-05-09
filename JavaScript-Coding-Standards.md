@@ -126,10 +126,10 @@ Here are a few examples of why "double equals" can be dangerous:
 0 === false
 > false
 
-'' == null
-> false
+'1' == 1
+> true
 
-'' === null
+'1' === 1
 > false
 
 undefined == null
