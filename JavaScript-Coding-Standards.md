@@ -9,7 +9,7 @@ The core feature set of Rock's front-end functionality depend heavily upon a few
 * jQuery TinyScrollbar
 * Bootbox
 
-We seek to minimize dependence on third party libraries, we will be maintaining these and are committing to staying on a recent version of each library. In the interest of performance, all of these libraries will be bundled together and minified, and included in the DOM via `~/bundles/RockLibs`.
+We seek to minimize dependence on third party libraries. We will be maintaining these and are committing to staying on a recent version of each library. In the interest of performance, all of these libraries will be bundled together and minified, and included in the DOM via `~/bundles/RockLibs`.
 
 ```csharp
 bundles.Add( new ScriptBundle( "~/bundles/RockLibs" ).Include(
@@ -83,7 +83,7 @@ function foo () {
 
 **Equality checks and type coercion**
 
-When checking for equality of values, it's best to use the "triple equals" notation, rather than "double equals". When using "double equals" on values of two disparate typ, JavaScript will attempt to cast the second one to the first one's type in order to determine whether that statement is "truthy" or "falsy".
+When checking for equality of values, it's best to use the "triple equals" notation, rather than "double equals". When using "double equals" on values of two disparate types, JavaScript will attempt to cast the second one to the first one's type in order to determine whether that statement is "truthy" or "falsy".
 
 ```javascript
 // Do this...
