@@ -37,7 +37,7 @@ Under the covers, this method uses ASP.NET's built in `ScriptManager` control to
 
 ## JS code style guide
 
-We try to adhere pretty closely to [Doug Crockford's JS style guide](http://javascript.crockford.com/code.html). Use `var` in front of your declarations, manually hoist your variables, try to never use `eval`, etc.
+We try to adhere pretty closely to [Doug Crockford's JS style guide](http://javascript.crockford.com/code.html). We use `var` in front of all of our declarations, manually hoist our variables, and try to never use `eval`, etc.
 
 ## Patterns to follow, advanced tips
 
