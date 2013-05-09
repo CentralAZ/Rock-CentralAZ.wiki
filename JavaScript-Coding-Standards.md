@@ -240,7 +240,7 @@ Within Rock's client API's we make heavy use of the [Module Pattern](http://addy
             },
 
             // Here's our return value, enabling our module to have an external interface.
-            // Naming your return value exports is a convention we've taken from the Common.js
+            // Naming our return value exports is a convention we've taken from the Common.js
             // module standard.
             exports = {
                 findFoos: function (num) {
