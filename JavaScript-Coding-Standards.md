@@ -311,14 +311,15 @@ Using instances of objects paired with the module pattern can become an incredib
     Rock.someModule = (function () {
         // We can define a class as a private member of a module
         var SomeClass = function (options) {
-            this.id = options.id
-        };
+                this.id = options.id
+            },
+            exports;
 
         SomeClass.prototype.doSomething = function () {
             console.log('processing #' + this.id);
         };
 
-        var exports = {
+        exports = {
             cache: {},
             init: function (options) {
                 // And whenever the module is initialized by outside code, it can
