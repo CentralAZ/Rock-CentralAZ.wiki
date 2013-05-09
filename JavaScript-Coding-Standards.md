@@ -260,7 +260,8 @@ JavaScript doesn't do inheritance the way most *"reasonable"* languages do. Rath
 
 ```javascript
 // This may seem like a normal function, but depending on how it is invoked, it will
-// create an instance of itself.
+// create an instance of itself. If we use the `new` keyword, we can consider this
+// function to be a constructor.
 var Animal = function (name) {
     
     // By using `this` here, we're adding a property to the function's prototype
@@ -278,6 +279,27 @@ Animal.prototype.speak = function () {
 var george = new Animal('George');
 console.log(george.name);     // > 'George'
 console.log(george.speak());  // > 'blergh!'
+
+var Dinosaur = function (name) {
+    this.name = name;
+};
+
+// We can have our `Dinosaur` "class" inherit from `Animal` by assigning its prototype
+Dinosaur.prototype = Animal;
+
+// We can now call the `speak` method on a Dinosaur...
+var dino = new Dinosaur();
+console.log(dino.speak());     // > 'roar!'
+
+// And we can override methods of the "super class" simply by defining them on the "base class"
+Dinosaur.prototype.speak = function () {
+    return 'roar!'
+};
+
+var animal = new Animal();
+console.log(animal.speak());    // > 'blergh!'
+var dinosaur = new Dinosaur();
+console.log(dinosaur.speak());  // > 'roar!'
 ```
 
 ### Why `this` isn't always the current object in scope
