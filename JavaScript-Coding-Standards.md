@@ -83,7 +83,7 @@ function foo () {
 
 **Equality checks and type coercion**
 
-When checking for equality of values, it's best to use the "triple equals" notation, rather than "double equals". When using "double equals" on values of two disparate types, JavaScript will attempt to cast the second one to the first one's type in order to determine whether that statement is "truthy" or "falsy".
+When checking for equality of values, it's best to use the "triple equals" notation, rather than "double equals". When using "double equals" on values of two disparate types, JavaScript will attempt to cast the second operand to the first one's type in order to determine whether that statement is "truthy" or "falsy".
 
 ```javascript
 // Do this...
