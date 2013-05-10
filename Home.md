@@ -25,6 +25,7 @@ So read through the **About Rock** section and then down through to the **Rock D
 
 * [[Basic Rock Concepts]]
 * [[Rock Requirements]]
+* [[Install Sql Server]]
 * [[Installing Rock ChMS]]
 * [[Adding Pages and Blocks]]
 
