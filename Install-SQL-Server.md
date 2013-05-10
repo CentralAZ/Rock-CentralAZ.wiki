@@ -1,6 +1,6 @@
 Screenshots of steps
 
-ToDo: Organize and add comments
+ToDo: Organize and add comments, Add screenshot of how to create RockUser Login in SQL Server
 
 ![Install](Attachments/Install-SQL-Server/Start-Install.png)
 
@@ -23,3 +23,4 @@ ToDo: Organize and add comments
 ![Install](Attachments/Install-SQL-Server/Step9-Service-Accounts.png)
 
 ![Install](Attachments/Install-SQL-Server/Step10-Server-Configuration.png)
+
