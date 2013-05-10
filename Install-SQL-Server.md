@@ -4,11 +4,11 @@ ToDo: Organize and add comments
 
 ![Install](Attachments/Install-SQL-Server/Start-Install.png)
 
-![Install](Attachments/Step2-Setup Support Rules.png)
+![Install](Attachments/Step2-Setup-Support-Rules.png)
 
-![Install](Attachments/Step3-ProductUpdates.png)
+![Install](Attachments/Step3-Product-Updates.png)
 
-![Install](Attachments/Step4-SetupSupportRulesAgain.png)
+![Install](Attachments/Step4-Setup-Support-Rules-Again.png)
 
 ![Install](Attachments/Step5-Install-New-Default.png)
 
