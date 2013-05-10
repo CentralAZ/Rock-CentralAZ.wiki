@@ -22,7 +22,7 @@ On the Installation Type page, choose "Perform a new installation of SQL Server 
 On the Product Key page, choose either the free Express edition or enter your product key.  Either edition will work for Rock, but if you have a product key, go ahead and choose the product key option.
 ![Install](Attachments/Install-SQL-Server/Step6-Product-Key.png)
 
-_TODO_
+On the Setup Role page, choose the SQL Server Feature Installation option
 ![Install](Attachments/Install-SQL-Server/Step6-Setup-Role.png)
 
 On the Feature Selection page, you'll need at a minimum: Database Engine Services, Management Tools, and SQL Client Connectivity SDK.
