@@ -12,3 +12,9 @@ On the Login - New page, put RockUser as the Login name and choose SQL Server au
 
 Now, while still on the Login - New page, select "Server Roles" and grant "dbcreater" and "public" as shown.  Now you can press OK, and your SQL Server RockUser login is created.
 ![Login](Attachments/Create-SQL-Server-RockUser-Login/RockUser-ServerRoles.png)
+
+Now, you probably already did this when you installed SQL Server, but you should really double-check that your SQL Server instance is setup for mixed-mode auth.  To do that, in the Object Explorer window right-click on "localhost" and choose Properties.
+![Login](Attachments/Create-SQL-Server-RockUser-Login/ServerProperties.png)
+
+Now select the "Security" page (on the left) and make sure Server authentication is set up as shown "SQL Server and Windows Authentication mode"), then press OK.
+![Login](Attachments/Create-SQL-Server-RockUser-Login/Ensure-SqlServer-Mixed-Mode.png)
