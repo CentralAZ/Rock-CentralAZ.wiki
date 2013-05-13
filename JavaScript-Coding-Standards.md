@@ -375,9 +375,45 @@ This technique can be leveraged very powerfully once you get your mind wrapped a
 // the event. So by wrapping it in a jQuery `$()` call, you get all of the
 // magic of jQuery at your disposal.
 
-$('#some-button).click(function () {
+$('#some-button').click(function () {
     $(this).next().toggle();
 });
+```
+
+But when you combine some of these concepts, it can get pretty confusing.
+
+```javascript
+$(function () {
+    'use strict';
+    var Rock = window.Rock || {};
+    Rock.someModule = (function () {
+        var SomeClass = function (options) {
+                this.id = options.id;
+            },
+            exports;
+
+        SomeClass.prototype.init = function () {
+            // Out here `this` is the current instance of `SomeClass`
+            // in scope.
+            var id = this.id;
+
+            $('#' + id).click(function () {
+                // However, in here, `this` is the DOM element
+                // that triggered this event handler.
+                if ($(this).next().is(':hidden')) {
+                    $(this).next().show().text(id);
+                }
+            });
+        };
+
+        exports = {
+            init: function (options) {
+                var someObj = new SomeClass(options);
+                someObj.init();
+            }
+        };
+    }());
+}());
 ```
 
 *Under the hood, JavaScript actually has more in common with LISP than it does with C/C++, yet many developers assume the opposite, because it looks so familiar.
