@@ -389,19 +389,23 @@ $(function () {
     Rock.someModule = (function () {
         var SomeClass = function (options) {
                 this.id = options.id;
+                this.name = options.name;
             },
             exports;
 
         SomeClass.prototype.init = function () {
             // Out here `this` is the current instance of `SomeClass`
-            // in scope.
-            var id = this.id;
+            // in scope. It can be helpful to stash `this` in a variable
+            // in an outer scope, so you can refer to it from within
+            // an inner scope.
+            var that = this;
 
-            $('#' + id).click(function () {
-                // However, in here, `this` is the DOM element
-                // that triggered this event handler.
-                if ($(this).next().is(':hidden')) {
-                    $(this).next().show().text(id);
+            $('#' + that.id).click(function () {
+                // In here, `this` is the DOM element that triggered the event handler.
+                var $el = $(this);
+
+                if ($el.next().is(':hidden')) {
+                    $el.next().show().text(that.name);
                 }
             });
         };
@@ -414,6 +418,9 @@ $(function () {
         };
     }());
 }());
+
+// And here's the usage of our neatly encapsulated module.
+Rock.someModule.init({ 1, 'Foo' });
 ```
 
 *Under the hood, JavaScript actually has more in common with LISP than it does with C/C++, yet many developers assume the opposite, because it looks so familiar.
