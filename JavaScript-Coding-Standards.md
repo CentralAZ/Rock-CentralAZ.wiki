@@ -113,28 +113,28 @@ Here are a few examples of why double equals can be dangerous:
 
 ```javascript
 '' == 0
-> true
+// > true
 
 '' === 0
-> false
+// > false
 
 0 == false
-> true
+// > true
 
 0 === false
-> false
+// > false
 
 '1' == 1
-> true
+// > true
 
 '1' === 1
-> false
+// > false
 
 undefined == null
-> true
+// > true
 
 undefined === null
-> false
+// > false
 ```
 
 ***
