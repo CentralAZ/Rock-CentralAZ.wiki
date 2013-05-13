@@ -81,7 +81,7 @@ function foo () {
 
 **Equality checks and type coercion**
 
-When checking for equality of values, it's best to use the "triple equals" notation, rather than "double equals". When using "double equals" on values of two disparate types, JavaScript will attempt to cast the second operand to the first one's type in order to determine whether that statement is "truthy" or "falsy".
+When checking for equality of values, it's best to use the **triple equals** (`===`) notation, rather than **double equals** (`==`). When using double equals on values of two disparate types, JavaScript will attempt to cast the second operand to the first one's type in order to determine whether that statement is **truthy** or **falsy**.
 
 ```javascript
 // Do this...
@@ -107,9 +107,9 @@ if (a != b) {
 
 ***
 
-The reasoning is that "triple equals" will not attempt to use type coercion to evaluate the values being compared. If you're comparing two disparate types, they will remain two disparate types. 
+The reasoning is that triple equals will not attempt to use type coercion to evaluate the values being compared. If you're comparing two disparate types, they will remain two disparate types. 
 
-Here are a few examples of why "double equals" can be dangerous:
+Here are a few examples of why double equals can be dangerous:
 
 ```javascript
 '' == 0
@@ -139,7 +139,7 @@ undefined === null
 
 ***
 
-When checking the "truthiness" of a value, and you don't know what type it might be (e.g. - it could be an object, or a string), it's best to test the "truthiness" of the variable itself, rather than comparing it to multiple values:
+When checking the truthiness of a value, and you don't know what type it might be (e.g. - it could be an object, or a string), it's best to test the truthiness of the variable itself, rather than comparing it to multiple values:
 
 ```javascript
 // Do this...
@@ -162,6 +162,7 @@ var a = (foo !== null && (typeof foo === 'string' || typeof foo === 'object')) ?
 ***
 
 When testing the existence of a member or an object, it's considered best practice to check for its type, rather than checking whether or not it's null:
+
 ```javascript
 // Consider this case...
 var foo = {
@@ -189,7 +190,7 @@ if (foo.bar !== null) {
 
 ***
 
-You will also run into logical operators being used in expressions. They can be used to evaluate the truthiness of the operand. You'll see the or `||` operator used in similar fashion to C#'s null coalescing operator `??`.
+You will also run into logical operators being used in expressions. They can be used to evaluate the truthiness of the operand. You'll see the or logical OR operator (`||`) used in similar fashion to C#'s null coalescing operator (`??`).
 
 ```javascript
 // If window.Rock is not `undefined`, `null`, `false`, `0` or `''`, window.Rock will be assigned.
@@ -199,7 +200,7 @@ var Rock = window.Rock || {};
 
 **Strict mode**
 
-It's considered good practice to put your development code into [strict mode](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Functions_and_function_scope/Strict_mode). To do this, include the `'use strict';` pragma at the top of your outermost function closure in all of your JS files. This will put constraints on what the browser will allow you to do. The browser will now perform handy "compile-time" error checking on your code, which includes things like throwing an error if you forget a `var` keyword in front of a variable declaration or define duplicate properties on an object.
+It's considered good practice to put your development code into [strict mode](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Functions_and_function_scope/Strict_mode). To do this, include the `'use strict';` pragma at the top of your outermost function closure in all of your JS files. This will put constraints on what the browser will allow you to do. The browser will now perform handy JIT-time error checking on your code, which includes things like throwing an error if you forget a `var` keyword in front of a variable declaration or define duplicate properties on an object.
 
 ## Patterns to follow, advanced tips
 
