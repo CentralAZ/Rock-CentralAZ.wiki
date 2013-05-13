@@ -427,7 +427,7 @@ $(function () {
 Rock.someModule.init({ 1, 'Foo' });
 ```
 
-There are some libraries that can help clear up the confusion. Libraries like [Underscore](http://underscorejs.org/) have helper functions built in that will bind all the methods of an object in a predictable manner
+There are some libraries that can help clear up the confusion. Libraries like [Underscore](http://underscorejs.org/) have helper functions built in that will bind all the methods of an object in a predictable manner. This can help non-JS developers have a better handle on what's going on in their code, thereby lessening the amount of hair needlessly pulled out in frustration.
 
 *Under the hood, JavaScript actually has more in common with LISP than it does with C/C++, yet many developers assume the opposite, because it looks so familiar.
 
