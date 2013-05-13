@@ -379,6 +379,14 @@ This technique can be leveraged very powerfully once you get your mind wrapped a
 $('#some-button').click(function () {
     $(this).next().toggle();
 });
+
+// Under the covers, the way the jQuery team implemented it probably looks
+// something like this:
+
+var handleEvent = function (id, fn, eventArgs) {
+    var el = document.getElementByID(id);
+    fn.call(el, eventArgs);
+};
 ```
 
 But when you combine some of these concepts, it can get pretty confusing.
