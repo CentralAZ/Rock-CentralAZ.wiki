@@ -433,4 +433,6 @@ There are some libraries that can help clear up the confusion. Libraries like [U
 
 ### Further reading
 
-JavaScript: The Good Parts
+If you're looking for a really solid overview of all the important stuff, I highly recommend reading [Doug Crockford](http://en.wikipedia.org/wiki/Douglas_Crockford)'s [JavaScript: The Good Parts](http://shop.oreilly.com/product/9780596517748.do). This is widely considered to be the definitive book on understanding the basics of JS, the common "gotchas" and how to write JS well.
+
+If you want to dive deeper, [Addy Osmani](https://twitter.com/addyosmani) has a great (open source) book on JS Design Patterns: [Learning JavaScript Design Patterns](http://addyosmani.com/resources/essentialjsdesignpatterns/book/).
