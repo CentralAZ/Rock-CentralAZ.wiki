@@ -339,6 +339,38 @@ Using instances of objects paired with the module pattern can become an incredib
 
 ### Why `this` isn't always the current object in scope
 
+Because JavaScript is a dynamically typed, **functional*** language, it has a bit of a wonky treatment of the context of `this`. Since JavaScript's `function` construct is actually a first class citizen with its own prototype, it has a notion of "calling context".
+
+```javascript
+var foo = function (str) {
+    console.log(str);
+};
+
+// When you invoke a function this way...
+foo('foo');
+
+// It's actually shorthand for this...
+foo.call(window, 'foo');
+
+// If the object is invoked as a member of the global scope, or is 
+// not tied to an object literal or prototype, `this` will default 
+// to `window`.
+
+// Now if we add our function to an object...
+var bar = {
+    foo: foo
+}
+
+// And we call it like this...
+bar.foo('baz');
+
+// It's actually shorthand for this...
+bar.foo.call(bar, 'baz');
+```
+
+
+
+*Under the hood, JavaScript actually has more in common with LISP than it does with C/C++, yet many developers assume the opposite, because it looks so familiar.
 
 ### Further reading
 
