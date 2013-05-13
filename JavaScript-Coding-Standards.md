@@ -9,7 +9,7 @@ The core feature set of Rock's front-end functionality depend heavily upon a few
 * jQuery TinyScrollbar
 * Bootbox
 
-We seek to minimize dependence on third party libraries. We will be maintaining these and are committing to staying on a recent version of each library. In the interest of performance, all of these libraries will be bundled together and minified, and included in the DOM via `~/bundles/RockLibs`.
+We seek to minimize dependence on third party libraries. **We will be maintaining these and are committing to staying on a recent version of each library.** In the interest of performance, all of these libraries will be bundled together and minified, and included in the DOM via `~/bundles/RockLibs`.
 
 ```csharp
 bundles.Add( new ScriptBundle( "~/bundles/RockLibs" ).Include(
@@ -43,7 +43,7 @@ We try to adhere pretty closely to [Doug Crockford's JS style guide](http://java
 
 **Brace placement, casing, etc**
 
-In our JavaScript code, the Rock team uses the [K&R brace placement style](http://en.wikipedia.org/wiki/Indent_style#K.26R_style). We use camelCasing for all variable declarations, and PascalCasing for "class" or module declarations. That style is pretty standard throughout the JavaScript community, and we believe that you shouldn't be able to tell what a developer's favorite server stack is by looking at their JavaScript.
+In our JavaScript code, the Rock team uses the [K&R brace placement style](http://en.wikipedia.org/wiki/Indent_style#K.26R_style). We use `camelCasing` for all variable declarations, and `PascalCasing` for "class" or module declarations. That style is pretty standard throughout the JavaScript community, and we believe that you shouldn't be able to tell what a developer's favorite server stack is by looking at their JavaScript.
 
 **Manual variable hoisting**
 
