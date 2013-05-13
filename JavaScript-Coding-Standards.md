@@ -368,7 +368,17 @@ bar.foo('baz');
 bar.foo.call(bar, 'baz');
 ```
 
+This technique can be leveraged very powerfully once you get your mind wrapped around it. We're all probably familiar with how the jQuery team has leveraged this feature of JavaScript in a very useful way.
 
+```javascript
+// In a jQuery event handler, `this` is the DOM element that triggered
+// the event. So by wrapping it in a jQuery `$()` call, you get all of the
+// magic of jQuery at your disposal.
+
+$('#some-button).click(function () {
+    $(this).next().toggle();
+});
+```
 
 *Under the hood, JavaScript actually has more in common with LISP than it does with C/C++, yet many developers assume the opposite, because it looks so familiar.
 
