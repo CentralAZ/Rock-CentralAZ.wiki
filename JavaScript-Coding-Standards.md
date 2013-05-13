@@ -340,7 +340,7 @@ Using instances of objects paired with the module pattern can become an incredib
 
 ### Why `this` isn't always the current object in scope
 
-Because JavaScript is a dynamically typed, **functional*** language, it has a bit of a wonky treatment of the context of `this`. Since JavaScript's `function` construct is actually a first class citizen with its own prototype, it has a notion of "calling context".
+Because JavaScript is a dynamically typed, **functional*** language, it has a bit of a wonky treatment of the context of `this`. Since JavaScript's `function` construct is actually a first class citizen with its own prototype, it has a notion of "calling context" and its own set of methods (e.g. - `call`, `apply`, etc).
 
 ```javascript
 var foo = function (str) {
