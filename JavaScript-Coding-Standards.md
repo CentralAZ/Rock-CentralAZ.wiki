@@ -401,8 +401,12 @@ $(function () {
             var that = this;
 
             $('#' + that.id).click(function () {
-                // In here, `this` is the DOM element that triggered the event handler.
+                // In here, `this` is the DOM element that triggered the event 
+                // handler. It's very helpful (and more performant) to stash
+                // that jQuery return value in a variable if you're going to refer 
+                // to it more than once inside your event handlers.
                 var $el = $(this);
+                $el.siblings('input:hidden').val(that.id);
 
                 if ($el.next().is(':hidden')) {
                     $el.next().show().text(that.name);
@@ -422,6 +426,8 @@ $(function () {
 // And here's the usage of our neatly encapsulated module.
 Rock.someModule.init({ 1, 'Foo' });
 ```
+
+There are some libraries that can help clear up the confusion. Libraries like [Underscore](http://underscorejs.org/) have helper functions built in that will bind all the methods of an object in a predictable manner
 
 *Under the hood, JavaScript actually has more in common with LISP than it does with C/C++, yet many developers assume the opposite, because it looks so familiar.
 
