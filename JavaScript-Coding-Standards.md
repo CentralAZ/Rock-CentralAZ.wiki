@@ -2,12 +2,12 @@
 
 The core feature set of Rock's front-end functionality depend heavily upon a few common JavaScript libraries. These will be included on every page:
 
-* jQuery
-* jQuery UI *(may be subject to change)*
-* Bootstrap
-* Kendo UI
-* jQuery TinyScrollbar
-* Bootbox
+* [jQuery](http://jquery.com/)
+* [jQuery UI](http://jqueryui.com/) *(may be subject to change)*
+* [Bootstrap](http://twitter.github.io/bootstrap/)
+* [Kendo UI](http://www.kendoui.com/)
+* [jQuery TinyScrollbar](http://baijs.nl/tinyscrollbar/)
+* [Bootbox](http://bootboxjs.com/)
 
 We seek to minimize dependence on third party libraries. **We will be maintaining these and are committing to staying on a recent version of each library.** In the interest of performance, all of these libraries will be bundled together and minified, and included in the DOM via `~/bundles/RockLibs`.
 
