@@ -284,14 +284,12 @@ So what if you want to change the flow of the check-in process?  For this you wi
 
 # Appendix for Centralized Check-In Notes
 
-With a auto (best match) centralized checkin system, you'll need to configure the workflow actions slightly differently.
+With an auto (best match) centralized check-in system, you'll need to configure the workflow actions slightly differently.
 
-1. Family Search
-   - Actions:
+1. Family Search - Actions:
    1. Find Families
 
-2. Person Search
-   - Actions:
+2. Person Search - Actions:
     1. Find Family Members
     2. Find Relationships
     3. Load Group Types
@@ -300,8 +298,7 @@ With a auto (best match) centralized checkin system, you'll need to configure th
     6. Remove Empty People
     7. Update Last Attended
 
-3. Location Search 
-   - Actions:
+3. Location Search - Actions:
    1. Load Locations
    1. Filter Active Locations
    1. Update Last Attended
@@ -310,16 +307,13 @@ With a auto (best match) centralized checkin system, you'll need to configure th
    1. Filter Location Groups by LastName
    1. Remove Empty Locations
 
-4. Group Search 
-   - Actions:
+4. Group Search - Actions:
    1. Load Groups
    2. Update Last Attended
 
-5. Schedule Search 
-   - Actions:
+5. Schedule Search - Actions:
    1. Load Schedules
 
-6. Save Attendance 
-   - Actions:
+6. Save Attendance - Actions:
    1. Save Attendance
    2. Create Labels
