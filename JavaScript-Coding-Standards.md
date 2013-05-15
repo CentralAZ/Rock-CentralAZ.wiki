@@ -393,7 +393,7 @@ var handleEvent = function (id, fn, eventArgs) {
 But when you combine some of these concepts, it can get pretty confusing.
 
 ```javascript
-$(function () {
+(function () {
     'use strict';
     var Rock = window.Rock || {};
     Rock.someModule = (function () {
