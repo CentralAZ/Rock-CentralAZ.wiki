@@ -821,6 +821,15 @@ Similar to the LabeledText control, this one is used when you want a standard wa
 
 [[Attachments/UI-Toolkit/rock-labeledtextbox-example.png]]
 
+Use the `PrependText` and `AppendText` properties to put standard formatted text around your textbox:
+
+```aspx-cs
+     <Rock:LabeledTextBox ID="tbAppPrepend" runat="server" LabelText="Amount"
+        PrependText="$" AppendText="<i class='icon-ok-sign'></i>" Placeholder="0.00"  />
+```
+
+[[Attachments/UI-Toolkit/rock-labeledtextbox-example2.png]]
+
 # `Rock:ModalAlert`
 
 The ModalAlert will handle building a nice, standard Rock modal alert window that slides down when invoked with the `Show()` method.  You will probably want put this in your asp:UpdatePanel for the best effect.
