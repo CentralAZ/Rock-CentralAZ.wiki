@@ -29,7 +29,7 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
  * [Grid Rock:SecurityField](UI-Toolkit#grid-rocksecurityfield)
  * [Grid Rock:ToggleField](UI-Toolkit#grid-rocktogglefield)
 * [Rock:GroupPicker](UI-Toolkit#rockgrouppicker)
-* [Rock:ImageSelector](UI-Toolkit#rockimageselector)
+* [Rock:ImageUploader](UI-Toolkit#rockimageuploader)
 * [Rock:LabeledCheckBox](UI-Toolkit#rocklabeledcheckbox)
 * [Rock:LabeledCheckBoxList](UI-Toolkit#rocklabeledcheckboxlist)
 * [Rock:LabeledDropDownList](UI-Toolkit#rocklabeleddropdownlist)
@@ -258,7 +258,7 @@ When fetching the selected date using the `SelectedDateTime` property, if nothin
 
 # `Rock:FileUploader`
 
-This control is wrapper of the excellent, easy to use [Kendo UI Upload widget](http://docs.kendoui.com/api/web/upload) but we've made it even easier for developers too.
+This control (primarily intended for use with non-image files) is wrapper of the excellent, easy to use [Kendo UI Upload widget](http://docs.kendoui.com/api/web/upload) but we've made it even easier for developers too.
 
 [[Attachments/UI-Toolkit/rock-fileuploader-example1.png]]
 
@@ -287,6 +287,8 @@ Using the `BinaryFileService()`, you can get a reference to the file that was sa
 ```
 
 > NOTE: Remember, if you are going to use the BinaryFileService() class and another data *Service class, you will need to wrap your code in a `using (new Rock.Data.UnitOfWorkScope() ){ // your code }` block.
+
+If you're expecting images to be uploaded, check out the [Rock:ImageUploader](UI-Toolkit#rockimageuploader) described below.
 
 
 # `Rock:Grid`
@@ -707,17 +709,17 @@ You can also enable auto-postback of selection change by setting a handler for t
         // ...
 ```
 
-# `Rock:ImageSelector`
+# `Rock:ImageUploader`
 
 This is a widget for selecting (simple one step uploading) and/or displaying an existing image from Rock.  It uses the [Kendo Upload](http://docs.kendoui.com/api/web/upload) technology.
 
 ```aspx-cs
-    <Rock:ImageSelector ID="imgIconSmall" runat="server" LabelText="Small Icon Image" />
+    <Rock:ImageUploader ID="imgIconSmall" runat="server" LabelText="Small Icon Image" />
 ```
 
 [[Attachments/UI-Toolkit/rock-imageselector-example1.png]]
 
-When the user chooses an image from their computer, it will _immediately_ upload the image and store it in the Rock BinaryFile table.  The ImageSelector's `ImageId` property will hold the Id of the `BinaryFile` entity in Rock.  To attach/relate the image to your entity, just set the `ImageId` to the appropriate property of your entity as seen in this example:
+When the user chooses an image from their computer, it will _immediately_ upload the image and store it in the Rock BinaryFile table.  The ImageUploader's `ImageId` property will hold the Id of the `BinaryFile` entity in Rock.  To attach/relate the image to your entity, just set the `ImageId` to the appropriate property of your entity as seen in this example:
 
 ```csharp
     category.IconSmallFileId = imgIconSmall.ImageId;
@@ -730,7 +732,7 @@ Once an image has been set, it will also display a thumbnail (50x50) of the imag
 
 [[Attachments/UI-Toolkit/rock-imageselector-example2.png]]
 
-To display an image manually, perhaps in your `ShowEditDetails()` methods, simply set the ImageSelector's `ImageId` property to a valid file Id: 
+To display an image manually, perhaps in your `ShowEditDetails()` methods, simply set the ImageUploader's `ImageId` property to a valid file Id: 
 
 ```csharp
     imgIconSmall.ImageId = category.IconSmallFileId;
