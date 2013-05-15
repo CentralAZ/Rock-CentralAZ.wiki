@@ -75,7 +75,8 @@ function foo () {
             return c;
         };
 
-    console.log(a + b());
+    console.log(a + b());  // > 7
+    console.log(c);        // > undefined
 }
 ```
 
