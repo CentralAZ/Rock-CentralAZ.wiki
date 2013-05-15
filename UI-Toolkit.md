@@ -8,13 +8,14 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 
 [[_TOC_]]
 
+* [Rock:AccountPicker](UI-Toolkit#rockaccountpicker)
 * [Rock:AttributeEditor](UI-Toolkit#rockattributeeditor) 
 * [Rock:ButtonDropDownList](UI-Toolkit#rockbuttondropdownlist)
 * [Rock:CampusPicker](UI-Toolkit#rockcampuspicker)
 * [Rock:CategoryPicker](UI-Toolkit#rockcategorypicker)
 * [Rock:DataDropDownList](UI-Toolkit#rockdatadropdownlist)
 * [Rock:DateTimePicker](UI-Toolkit#rockdatetimepicker)
-* [Rock:AccountPicker](UI-Toolkit#rockaccountpicker)
+* [Rock:FileUploader](UI-Toolkit#rockfileuploader)
 * [Rock:Grid](UI-Toolkit#rockgrid)
  * [Grid Rock:BadgeField](UI-Toolkit#grid-rockbadgefield)
  * [Grid Rock:BoolField](UI-Toolkit#grid-rockboolfield)
@@ -43,6 +44,28 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 * [Rock:PersonPicker](UI-Toolkit#rockpersonpicker)
 * [Rock:SecurityButton](UI-Toolkit#rocksecuritybutton)
 * [Rock:Toggle](UI-Toolkit#rocktoggle)
+
+
+# `Rock:AccountPicker`
+
+This is a control for picking a financial account (fund) from hierarchy of Financial Account entities.
+
+```aspx-cs
+    <Rock:AccountPicker ID="apFund" runat="server" LabelText="Fund" Required="True" />
+```
+
+[[Attachments/UI-Toolkit/rock-fundpicker-example.png]]
+
+You can also require that a value be selected by setting `Required="true"`.
+
+You can programmatically set the value of the selected fund using the `SetValue( int? id )` or `SetValue( Fund fund )` method.
+
+When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be `Rock.Constants.None.IdValue`.
+
+```csharp
+    apFund.SetValue( 23 );
+    var fund = apFund.SelectedValue;
+```
 
 # `Rock:AttributeEditor`
 
@@ -232,26 +255,39 @@ When fetching the selected date using the `SelectedDateTime` property, if nothin
     dpStartDate.SelectedDateTime = DateTime.Now.AddDays( 2 );
 ```
 
-# `Rock:AccountPicker`
 
-This is a control for picking a financial account (fund) from hierarchy of Financial Account entities.
+# `Rock:FileUploader`
+
+This control is wrapper of the excellent, easy to use [Kendo UI Upload widget](http://docs.kendoui.com/api/web/upload) but we've made it even easier for developers too.
+
+[[Attachments/UI-Toolkit/rock-fileuploader-example1.png]]
+
+As soon as the user selects the file, it's automatically uploaded and stored in Rock.
+
+[[Attachments/UI-Toolkit/rock-fileuploader-example2.png]]
 
 ```aspx-cs
-    <Rock:AccountPicker ID="apFund" runat="server" LabelText="Fund" Required="True" />
+    <Rock:FileUploader ID="fsFile" runat="server" LabelText="Upload New File"
+        OnFileUploaded="fsFile_FileUploaded"
+ />
 ```
 
-[[Attachments/UI-Toolkit/rock-fundpicker-example.png]]
-
-You can also require that a value be selected by setting `Required="true"`.
-
-You can programmatically set the value of the selected fund using the `SetValue( int? id )` or `SetValue( Fund fund )` method.
-
-When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be `Rock.Constants.None.IdValue`.
+Using the `BinaryFileService()`, you can get a reference to the file that was saved as illustrated in this example OnFileUploaded handler:
 
 ```csharp
-    apFund.SetValue( 23 );
-    var fund = apFund.SelectedValue;
+    protected void fsFile_FileUploaded( object sender, EventArgs e )
+    {
+        var binaryFileService = new BinaryFileService();
+        var binaryFile = binaryFileService.Get(fsFile.BinaryFileId);
+        if ( binaryFile != null )
+        {
+            // do something with the file
+        }
+    }
 ```
+
+> NOTE: Remember, if you are going to use the BinaryFileService() class and another data *Service class, you will need to wrap your code in a `using (new Rock.Data.UnitOfWorkScope() ){ // your code }` block.
+
 
 # `Rock:Grid`
 The Rock Grid makes it a breeze to quickly display your entity lists. (Note: use an `IList`, not `IQueryable`, for your DataSource.)
