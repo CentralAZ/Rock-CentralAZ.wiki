@@ -12,7 +12,15 @@ Here are a few methods we thought we'd highlight for you (-- just enough to give
 
 * `Ellipsis(int)` - Truncates a string after a max length and adds ellipsis.  Truncation will occur at first space prior to maxLength.
 
+* `EscapeQuotes()` - turns `'` into `\\'` and turns `"` into `\\"`
+
 * `Pluralize()` - Pluralizes the specified string. In other words book becomes books and candy becomes candies.
+
+* `Singularize()` - Does the opposite of `Pluralize`.
+
+* `SplitCase()` - Splits "camelCase" or "PascalCase" strings into "camel Case" and "Pascal Case". 
+ 
+* `SplitDelimitedValues(bool)` - Returns a string array after splitting on any combination of whitespace, comma, semi-colon, or pipe characters.  Use the 
 
 ## Boolean Methods
 
