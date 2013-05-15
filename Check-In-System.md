@@ -36,11 +36,11 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
     GroupTypeSelect-->WF: ProcessActivity("Location Search")
     GroupTypeSelect-->WF: SaveState()
     GroupTypeSelect->-LocationTypeSelect: redirect
-    LocationTypeSelect->User: show group type locations
-    User->+LocationTypeSelect: *select location
-    LocationTypeSelect-->WF: ProcessActivity("Group Search")
-    LocationTypeSelect-->WF: SaveState()
-    LocationTypeSelect->-GroupSelect: redirect
+    LocationSelect->User: show group type locations
+    User->+LocationSelect: *select location
+    LocationSelect-->WF: ProcessActivity("Group Search")
+    LocationSelect-->WF: SaveState()
+    LocationSelect->-GroupSelect: redirect
     GroupSelect->User: show location's groups
     User->+GroupSelect: *select group
     GroupSelect-->WF: ProcessActivity("Schedule Search")
@@ -281,3 +281,45 @@ So what if you want to change the flow of the check-in process?  For this you wi
 2. TODO
 
 >TODO: Complete this section with additional guidance.
+
+# Appendix for Centralized Check-In Notes
+
+With a auto (best match) centralized checkin system, you'll need to configure the workflow actions slightly differently.
+
+1. Family Search
+   - Actions:
+   1. Find Families
+
+2. Person Search
+   - Actions:
+    1. Find Family Members
+    2. Find Relationships
+    3. Load Group Types
+    4. Filter by Age
+    5. Filter by Grade
+    6. Remove Empty People
+    7. Update Last Attended
+
+3. Location Search 
+   - Actions:
+   1. Load Locations
+   1. Filter Active Locations
+   1. Update Last Attended
+   1. Load Groups for All Locations
+   1. Filter Location Groups by Special Needs
+   1. Filter Location Groups by LastName
+   1. Remove Empty Locations
+
+4. Group Search 
+   - Actions:
+   1. Load Groups
+   2. Update Last Attended
+
+5. Schedule Search 
+   - Actions:
+   1. Load Schedules
+
+6. Save Attendance 
+   - Actions:
+   1. Save Attendance
+   2. Create Labels
