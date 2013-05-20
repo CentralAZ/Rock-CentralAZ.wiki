@@ -21,7 +21,7 @@ Here are the steps I took to get Rock running on Azure.  This is not to say ther
 3. VS, edit web.config 
     1. change `key="AutoMigrateDatabase"` value to "True"
 4. VS, edit web.connectionStrings.config
-   1. Update RockContext with database connection string from earlier step must include "`;MultipleActiveResultSets=true`".
+   1. Update RockContext with database connection string from earlier step (must also include "`;MultipleActiveResultSets=true`").
 5. VS, Right click RockWeb, and choose "Publish Web Site"
     1. Import profile (one-time)
     2. Publish
