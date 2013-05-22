@@ -4,7 +4,7 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 
 [logo]: Attachments/professor-chip-reference.png
 
-> NOTE: This page is meant for reference. You can quickly scan through it to familiarize yourself with all the different kinds of UI controls that are available and refer back to it later. 
+> NOTE: Just quickly scan through this page to familiarize yourself with all the different kinds of UI controls that are available and refer back to it later. 
 
 
 # `Rock:AccountPicker`
@@ -15,7 +15,8 @@ This is a control for picking a financial account (fund) from hierarchy of Finan
     <Rock:AccountPicker ID="apFund" runat="server" LabelText="Fund" Required="True" />
 ```
 
-[[Attachments/UI-Toolkit/rock-fundpicker-example.png]]
+![Rock:AccountPicker](Attachments/UI-Toolkit/rock-fundpicker-example.png)
+
 
 You can also require that a value be selected by setting `Required="true"`.
 
@@ -32,7 +33,8 @@ When fetching the selected value using the `SelectedValue` property, if nothing 
 
 Attributes are a key part of Rock [[Entities|Entities-(General)]].  This reusable control provides you with a standard mechanism for editing the attributes associated with your entity.  It will generate a form necessary to add/edit an attribute. The AttributeEditor is pretty sophisticated and can handle all the possible FieldTypes supported by Rock.
 
-[[Attachments/UI-Toolkit/s_rock-attribute-editor2.png]]
+![Rock:AttributeEditor](Attachments/UI-Toolkit/s_rock-attribute-editor2.png)
+
 
 You'll probably want to wrap it in a panel and make it visible when appropriate.
 
@@ -79,7 +81,7 @@ As shown in this example save handler code, you should pass an attribute to the 
 
 ButtonDropDownList generates a nice, clean, [Bootstrap Button Dropdown Menu](http://twitter.github.com/bootstrap/components.html#buttonDropdowns).
 
-[[Attachments/UI-Toolkit/rock-buttonddropdownlist-example.png]]
+![Rock:ButtonDropDownList](Attachments/UI-Toolkit/rock-buttonddropdownlist-example.png)
 
 ```aspx-cs
     <Rock:ButtonDropDownList ID="ddlList" runat="server" />
@@ -136,7 +138,7 @@ The CampusPicker generates a checkbox list to enable selection of zero or more c
     <Rock:CampusPicker ID="cpCampuses" runat="server" />
 ```
 
-[[Attachments/UI-Toolkit/rock-campuspicker-example.png]]
+![Rock:CampusPicker](Attachments/UI-Toolkit/rock-campuspicker-example.png)
 
 You can bind it by setting its `Campuses` property like this:
 
@@ -158,7 +160,7 @@ This gives your users the ability to select a category from a tree style view of
     <Rock:CategoryPicker ID="cpParentCategory" runat="server" LabelText="Parent Category" />
 ```
 
-[[Attachments/UI-Toolkit/rock-categorypicker-example.png]]
+![Rock:CategoryPicker](Attachments/UI-Toolkit/rock-categorypicker-example.png)
 
 When using the category picker with an entity that has a category, specify the entity type using the `CategoryEntityTypeName` property.  That will cause the category picker to only list the right kind of categories.
 
@@ -169,7 +171,7 @@ You can also require a value be selected by setting `Required="true"`.
         Required="true" CategoryEntityTypeName="Rock.Model.PrayerRequest"/>
 ```
 
-[[Attachments/UI-Toolkit/rock-categorypicker-example2.png]]
+![Rock:CategoryPicker2](Attachments/UI-Toolkit/rock-categorypicker-example2.png)
 
 When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be `Rock.Constants.None.IdValue`.
 
@@ -177,7 +179,7 @@ When fetching the selected value using the `SelectedValue` property, if nothing 
 
 DataDropDownList generates a simple dropdown list .
 
-[[Attachments/UI-Toolkit/rock-datadropdownlist-example.png]]
+![Rock:DataDropDownList](Attachments/UI-Toolkit/rock-datadropdownlist-example.png)
 
 ```aspx-cs
     <Rock:DataDropDownList ID="ddlFrequencyType" runat="server"
