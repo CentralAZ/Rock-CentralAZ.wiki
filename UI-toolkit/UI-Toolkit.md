@@ -7,6 +7,7 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 > NOTE: Just quickly scan through this page to familiarize yourself with all the different kinds of UI controls that are available and refer back to it later. 
 
 
+
 # `Rock:AccountPicker`
 
 This is a control for picking a financial account (fund) from hierarchy of Financial Account entities.
@@ -28,6 +29,7 @@ When fetching the selected value using the `SelectedValue` property, if nothing 
     apFund.SetValue( 23 );
     var fund = apFund.SelectedValue;
 ```
+
 
 # `Rock:AttributeEditor`
 
@@ -76,6 +78,7 @@ As shown in this example save handler code, you should pass an attribute to the 
 ```
 
 > NOTE: Take a look at the GroupTypeDetail.ascx.cs block to see a fully working implementation.
+
 
 # `Rock:ButtonDropDownList`
 
@@ -130,6 +133,7 @@ You can also enable auto-postback of selection change by setting a handler for t
     }
 ```
 
+
 # `Rock:CampusPicker`
 
 The CampusPicker generates a checkbox list to enable selection of zero or more campuses.
@@ -151,6 +155,7 @@ To set the selected items, use the `SelectedCampusIds` property setting it to a 
 ```csharp
     cpCampuses.SelectedCampusIds = marketingCampaign.MarketingCampaignCampuses.Select( a => a.CampusId ).ToList();
 ```
+
 
 # `Rock:CategoryPicker`
 
@@ -175,6 +180,7 @@ You can also require a value be selected by setting `Required="true"`.
 
 When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be `Rock.Constants.None.IdValue`.
 
+
 # `Rock:DataDropDownList`
 
 DataDropDownList generates a simple dropdown list .
@@ -193,6 +199,7 @@ Your can bind to the DataDropDownList using the `BindToDefinedType()` method sho
     ddlFrequencyType.BindToDefinedType( DefinedTypeCache.Read( frequencyTypeGuid ) );
 ```
 
+
 # `Rock:DateTimePicker`
 
 This is a standard element for picking a valid date or date time.
@@ -202,7 +209,7 @@ This is a standard element for picking a valid date or date time.
         DatePickerType="Date" Required="true" />
 ```
 
-[[Attachments/UI-Toolkit/rock-datetimepicker-example2.png]]
+![Rock:DateTimePicker2](Attachments/UI-Toolkit/rock-datetimepicker-example2.png)
 
 Set the `DatePickerType` property to "Date" for selecting only the date portion of a DateTime.
 
@@ -223,11 +230,11 @@ When fetching the selected date using the `SelectedDateTime` property, if nothin
 
 This control (primarily intended for use with non-image files) is wrapper of the excellent, easy to use [Kendo UI Upload widget](http://docs.kendoui.com/api/web/upload) but we've made it even easier for developers too.
 
-[[Attachments/UI-Toolkit/rock-fileuploader-example1.png]]
+![Rock:FileUploader](Attachments/UI-Toolkit/rock-fileuploader-example1.png)
 
 As soon as the user selects the file, it's automatically uploaded and stored in Rock.
 
-[[Attachments/UI-Toolkit/rock-fileuploader-example2.png]]
+![Rock:FileUploader2](Attachments/UI-Toolkit/rock-fileuploader-example2.png)
 
 ```aspx-cs
     <Rock:FileUploader ID="fsFile" runat="server" LabelText="Upload New File"
@@ -259,13 +266,16 @@ The Rock Grid makes it a breeze to quickly display your entity lists. (Note: use
 
 ![Rock Grid](Attachments/UI-Toolkit/rock-grid.png)
 
+
 ## Add `<new>`
 Set the Grid's `Actions.IsAddEnabled` to true to enable the Add icon on the grid toolbar. Add your custom handler to the grid's `Actions.AddClick` handler as shown in the example below.
+
 
 ## Export to Excel
 This generates a native XLSX file.  If the grid's `Caption` property is set it will be used for the filename.  There is a property on the grid `ShowActionExcelExport` that allows the developer to disable the display of the icon.
 
 Set the Grid's `Actions.IsExcelExportEnabled` to false to prevent the default Export to Excel functionality.
+
 
 ## Reordering
 Tap into the grid's drag-and-drop reordering capabilities by binding your custom reorder handler to the grid's `GridReorder` event handler.  Since the Rock.Data.Service has a `Reorder()` method, any entity service class that inherits from `Service<t>` can easily have its items reordered.
@@ -292,6 +302,7 @@ void gMyGrid_Add( object sender, EventArgs e )
 }
 ```
 
+
 ## GridRebind
 
 You also need to implement a `GridRebind` handler for data rebinding:
@@ -302,6 +313,7 @@ You also need to implement a `GridRebind` handler for data rebinding:
        gMyGrid.GridRebind += gMyGrid_GridRebind;
        //...
 ```
+
 
 ## Styling Rock:Grid
 
@@ -320,8 +332,10 @@ In addition to the three classes (`grid-table`, `table-bordered`, and `table-str
 
 ![A "Light" Rock Grid from the MarketingCampaigns block](Attachments/UI-Toolkit/rock-grid-light.png)
 
+
 ### Grid Modal Alerts
 The Rock Grid uses [bootbox](http://bootboxjs.com/) which uses Twitter Bootstrap Modals for things like delete confirmation, etc.  Therefore theme makers will be able to style the modals to suite their needs.
+
 
 ## Rock:GridFilter
 
@@ -348,6 +362,7 @@ OnApplyFilterClick="rFilter_ApplyFilterClick" OnDisplayFilterValue="rFilter_Disp
 	</Rock:GridFilter>
 ```
 
+
 ### OnApplyFilterClick
 
 The `OnApplyFilterClick` handler will fire once the user clicks the Apply button in the filter. In your handler you may want to save certain settings as [user's preferences](User-Preferences) and re-bind your grid using the filters.
@@ -372,6 +387,7 @@ By calling the filter's `SaveUserPreference(string key, string value)` method wi
 The next time the user views the grid on that page, the filter grid will display the user's previously stored preferences.
 
 ![a user's previously stored filter values](Attachments/UI-Toolkit/s_rock-grid-filter-enabled-filters.png)
+
 
 ### OnDisplayFilterValue
 
@@ -404,6 +420,7 @@ protected void rFilter_DisplayFilterValue( object sender, Rock.Web.UI.Controls.G
 
 Notice how the e.Value is parsed and used to fetch the corresponding `DefinedValue` from the cache.  If it was found, the e.Value is set to its `Name` property. This will be a common approach when using [Defined Types](Defined-Types) in any grid filters you create.
 
+
 ### Regarding Yes/No Type Options
 
 When the user has a chance to filter based on a yes/no (boolean) property, it's recommended that you allow them to use a radio-button-list to make their choice with a three option list:
@@ -411,6 +428,7 @@ When the user has a chance to filter based on a yes/no (boolean) property, it's 
 ![using radio button list](Attachments/UI-Toolkit/rock-grid-filter-radio-options.png)
 
 With this approach the user can easily choose to see "all" (yes or no), or only the "yes" or only the "no" items.  In this case, you may also choose to use a drop-down-list.  Normally a drop-down-list hides what other choices a user may make but in this case they are fairly intuitive and expected.
+
 
 # Rock Grid - Custom Data Bound Fields
 
@@ -426,6 +444,7 @@ There are a growing number of custom data-bound fields you can use inside a Rock
     </Rock:Grid>
 ```
 
+
 ## Grid `Rock:BadgeField`
 
 The BadgeField will style your field's value into a standard [Bootstrap badge](http://twitter.github.com/bootstrap/components.html#labels-badges).
@@ -435,7 +454,7 @@ The BadgeField will style your field's value into a standard [Bootstrap badge](h
         ImportantMin="0" ImportantMax="0" InfoMin="1" InfoMax="1" SuccessMin="2"  />
 ```
 
-[[Attachments/UI-Toolkit/s_rock-grid-badge-field-example.png]]
+![Rock:BadgeField](Attachments/UI-Toolkit/s_rock-grid-badge-field-example.png)
 
 You can easily control the badge color (BadgeType) based on the field's value by setting an appropriate *Min and/or *Max value (int) for the Success, Warning, Important, and Info properties as shown above.  If you need more control you can also implement a handler for `OnSetBadgeType` to do something like this:
 
@@ -458,6 +477,7 @@ You can easily control the badge color (BadgeType) based on the field's value by
     }
 ```
 
+
 ## Grid `Rock:BoolField`
 
 The BoolField simply displays a checkmark (a Bootstrap "ok" icon glyph) when your Boolean value is `true` and displays nothing if it is `false`.
@@ -466,7 +486,8 @@ The BoolField simply displays a checkmark (a Bootstrap "ok" icon glyph) when you
     <Rock:BoolField DataField="IsSystem" HeaderText="System" SortExpression="IsSystem" />
 ```
 
-[[Attachments/UI-Toolkit/rock-grid-boolean-field-example.png]]
+![Rock:BoolField](Attachments/UI-Toolkit/rock-grid-boolean-field-example.png)
+
 
 ## Grid `Rock:DateField`
 
@@ -476,7 +497,8 @@ This field will render your `DateTime` properties using Rock standard date forma
     <Rock:DateField DataField="EndDate" HeaderText="End Date" SortExpression="EndDate"/>
 ```
 
-[[Attachments/UI-Toolkit/rock-grid-date-field-example.png]]
+![Rock:DateField](Attachments/UI-Toolkit/rock-grid-date-field-example.png)
+
 
 ## Grid `Rock:DateTimeField`
 
@@ -486,7 +508,8 @@ This field will render your `DateTime` properties using Rock standard date forma
     <Rock:DateTimeField DataField="LastRunDateTime" HeaderText="Last Run Date" SortExpression="LastRunDateTime" />
 ```
 
-[[Attachments/UI-Toolkit/rock-grid-datetime-field-example.png]]
+![Rock:DateTimeField](Attachments/UI-Toolkit/rock-grid-datetime-field-example.png)
+
 
 ## Grid `Rock:DeleteField`
 
@@ -496,7 +519,8 @@ This field adds a standard "delete" button for each item in the grid.  You need 
     <Rock:DeleteField OnClick="gCampuses_Delete" />
 ```
 
-[[Attachments/UI-Toolkit/rock-grid-delete-field-example.png]]
+![Rock:DeleteField](Attachments/UI-Toolkit/rock-grid-delete-field-example.png)
+
 
 ## Grid `Rock:EditField`
 
@@ -506,7 +530,7 @@ This field adds a standard "edit" button for each item in the grid.
     <Rock:EditField OnClick="gGridExample_Edit" />
 ```
 
-[[Attachments/UI-Toolkit/rock-grid-edit-field.png]]
+![Rock:EditField](Attachments/UI-Toolkit/rock-grid-edit-field.png)
 
 You need to write the OnClick handler for the edit action.
 
@@ -519,6 +543,7 @@ You need to write the OnClick handler for the edit action.
     }
 ```
 
+
 ## Grid `Rock:EditValueField`
 
 Similar to the Rock:EditField, this is actually intended for use with editing an item's column value.  You can see this used in combination with the `Rock:ModalDialog` in the `Attributes.ascx` block.
@@ -527,7 +552,7 @@ Similar to the Rock:EditField, this is actually intended for use with editing an
     <Rock:EditValueField OnClick="rGrid_EditValue" />
 ```
 
-[[Attachments/UI-Toolkit/rock-grid-editvalue-field.png]]
+![Rock:EditValueField](Attachments/UI-Toolkit/rock-grid-editvalue-field.png)
 
 You need to write the OnClick handler for the edit action.
 
@@ -537,6 +562,7 @@ You need to write the OnClick handler for the edit action.
         ShowEditValue( (int)rGrid.DataKeys[e.RowIndex]["id"], true );
     }
 ```
+
 
 ## Grid `Rock:EnumField`
 
@@ -560,7 +586,8 @@ When binding in a grid using the `Rock:EnumField` like this:
 
 It will display the item's enum name value using a 'split on camelCase' and/or 'split on TitleCase' algorithm.
 
-[[Attachments/UI-Toolkit/rock-grid-enum-field.png]]
+![Rock:EnumField](Attachments/UI-Toolkit/rock-grid-enum-field.png)
+
 
 ## Grid `Rock:ReorderField`
 
@@ -570,7 +597,7 @@ This is a draggable reorder widget that let's the user reorder an entity item's 
     <Rock:ReorderField />
 ```
 
-[[Attachments/UI-Toolkit/rock-grid-reorder-field.png]]
+![Rock:ReorderField](Attachments/UI-Toolkit/rock-grid-reorder-field.png)
 
 You will need to implement a `GridReorder` handler to deal with the reorder action when it occurs.  Your method can access the `OldIndex` and `NewIndex` values from the `GridReorderEventArgs`.  Consider this simplified example from the `Pages.ascx.cs` block:
 
@@ -595,6 +622,7 @@ You will need to implement a `GridReorder` handler to deal with the reorder acti
     }
 ```
 
+
 ## Grid `Rock:SecurityField`
 
 If your item supports security, adding this column will display a security icon button which will allow the user to set the item's security via a modal popup.
@@ -603,11 +631,11 @@ If your item supports security, adding this column will display a security icon 
     <Rock:SecurityField />
 ```
 
-[[Attachments/UI-Toolkit/rock-grid-security-field-example.png]]
+![Rock:SecurityField](Attachments/UI-Toolkit/rock-grid-security-field-example.png)
 
 Clicking on the security icon will create a modal popup for editing the items security.
 
-[[Attachments/UI-Toolkit/s_rock-grid-security-field.png]]
+![Rock:SecurityField2](Attachments/UI-Toolkit/s_rock-grid-security-field.png)
 
 To properly use this field, you need to set the EntityType to the appropriate Rock [Entity](Entities-(General)) in your Block's `OnInit` method as seen in this example from the `SiteList.ascx.cs` block:
 
@@ -622,6 +650,7 @@ To properly use this field, you need to set the EntityType to the appropriate Ro
     }
 ```
 
+
 ## Grid `Rock:ToggleField`
 
 Based on Mattia Larentis' [Bootstrap Switch](http://www.larentis.eu/switch/) project, the ToggleField will generate a modern toggle-style switch that's useful for letting the user change a boolean property inline.  You bind it to your items' property by setting the `DataField` value and you can control the on and off text with the `OnText` and `OffText` respectively.
@@ -631,13 +660,14 @@ Based on Mattia Larentis' [Bootstrap Switch](http://www.larentis.eu/switch/) pro
         Enabled="True" OnText="yes" OffText="no" OnCheckedChanged="gPrayerRequests_CheckChanged" />
 ```
 
-[[Attachments/UI-Toolkit/rock-grid-toggle-field-example.png]]
+![Rock:ToggleField](Attachments/UI-Toolkit/rock-grid-toggle-field-example.png)
 
 You will also need to define an `OnCheckedChanged` handler to make the corresponding changes when the user clicks the toggle button.  See the `gPrayerRequests_CheckChanged` handler in the `PrayerRequestList.ascx.cs` block for an example implementation.
 
 By default the field will use the `switch-mini` CSS style, but you can override it by setting the `CssClass` property.
 
 > NOTE: If you need to disable the toggle field based on a users permissions, since their is currently no way to attach your Block's custom security actions (example `[AdditionalActions( new string[] { "Approve" } )]`) into the grid, you will need to disable each toggle field during the grid's `OnRowDataBound` event.  See the `gPrayerRequests_RowDataBound` method in the `PrayerRequestList.ascx.cs` block for an example implementation.
+
 
 # `Rock:GroupPicker`
 
@@ -648,7 +678,7 @@ This control gives you a simple mechanism for picking a group from the list of g
         OnSelectItem="gpGroup_SelectedIndexChanged"/>
 ```
 
-[[Attachments/UI-Toolkit/rock-grouppicker-example.png]]
+![Rock:GroupPicker](Attachments/UI-Toolkit/rock-grouppicker-example.png)
 
 You can set the selected item by value using the `SetValue( Group )` method and you can get the selected item's id (string) using the `SelectedValue` property or as an in with the `SelectedValueAsInt()` method:
 
@@ -672,6 +702,7 @@ You can also enable auto-postback of selection change by setting a handler for t
         // ...
 ```
 
+
 # `Rock:ImageUploader`
 
 This is a widget for selecting (simple one step uploading) and/or displaying an existing image from Rock.  It uses the [Kendo Upload](http://docs.kendoui.com/api/web/upload) technology.
@@ -680,7 +711,7 @@ This is a widget for selecting (simple one step uploading) and/or displaying an 
     <Rock:ImageUploader ID="imgIconSmall" runat="server" LabelText="Small Icon Image" />
 ```
 
-[[Attachments/UI-Toolkit/rock-imageselector-example1.png]]
+![Rock:ImageUploader](Attachments/UI-Toolkit/rock-imageselector-example1.png)
 
 When the user chooses an image from their computer, it will _immediately_ upload the image and store it in the Rock BinaryFile table.  The ImageUploader's `ImageId` property will hold the Id of the `BinaryFile` entity in Rock.  To attach/relate the image to your entity, just set the `ImageId` to the appropriate property of your entity as seen in this example:
 
@@ -693,7 +724,7 @@ When the user chooses an image from their computer, it will _immediately_ upload
 
 Once an image has been set, it will also display a thumbnail (50x50) of the image as seen in this example:
 
-[[Attachments/UI-Toolkit/rock-imageselector-example2.png]]
+![Rock:ImageUploader2](Attachments/UI-Toolkit/rock-imageselector-example2.png)
 
 To display an image manually, perhaps in your `ShowEditDetails()` methods, simply set the ImageUploader's `ImageId` property to a valid file Id: 
 
@@ -713,6 +744,7 @@ If you just want to display an image in a more read only fashion, perhaps in you
         this.ResolveUrl("~"), entity.IconSmallFileId );
 ```
 
+
 # `Rock:LabeledCheckBox`
 
 Generates a standard Rock checkbox with optional "help" feature (`Help` property) that slides open when the user clicks the help icon.
@@ -722,9 +754,10 @@ Generates a standard Rock checkbox with optional "help" feature (`Help` property
         Help="Should child pages be displayed in a menu?"/>
 ```
 
-[[Attachments/UI-Toolkit/rock-labeledcheckbox-example.png]]
+![Rock:LabeledCheckBox](Attachments/UI-Toolkit/rock-labeledcheckbox-example.png)
 
 Use the `Checked` property to get or set a value indicating whether the LabeledCheckBox is checked.
+
 
 # `Rock:LabeledCheckBoxList`
 
@@ -737,7 +770,7 @@ This is a fairly straightforward type of CheckBoxList control -- except it adds 
         Help="Lorem ipsum dolor sit amet, consectetuer adipiscing elit." />
 ```
 
-[[Attachments/UI-Toolkit/rock-labeledcheckboxlist-example2.png]]
+![Rock:LabeledCheckBoxList](Attachments/UI-Toolkit/rock-labeledcheckboxlist-example2.png)
 
 You can data-bind the LabeledCheckBoxList as you would any typical control.  Be sure to specify which properties you want to use for the `DataTextField` and `DataValueField` in either the markup declaration or in the code behind.
 
@@ -759,9 +792,11 @@ Since the `Items` property is simply a standard ListItemCollection of [ListItems
      }
 ```
 
+
 ## Regarding DataBinding Rock *Lists
 
 The smart guys that created Rock made some things even easier for you.  Because they added a bunch of extension methods for the standard ListControl, you can now data-bind the *List type controls using these additional techniques...
+
 
 ### BindToEnum( Type )
 
@@ -771,6 +806,7 @@ Bind your list to an `enum` like this:
     // example using the Gender enum
     aListControl.BindToEnum( typeof( Rock.Model.Gender ) );
 ```
+
 
 ### BindToDefinedType( DefinedTypeCache )
 
@@ -783,6 +819,7 @@ Bind your list to a [DefinedType](Defined-Types) that's in the `Rock.Web.Cache.D
     // Now grab it from the cache and bind a list to it...
     aListControl.BindToDefinedType( DefinedTypeCache.Read( guid ) );
 ```
+
 
 # `Rock:LabeledDropDownList`
 
@@ -799,7 +836,7 @@ This is used to create a standard Rock drop down list.  Similar to the `DataDrop
     aListControl.BindToEnum( typeof( Rock.Model.Gender ) );
 ```
 
-[[Attachments/UI-Toolkit/rock-labeleddropdownlist-example.png]]
+![Rock:LabeledDropDownList](Attachments/UI-Toolkit/rock-labeleddropdownlist-example.png)
 
 
 # `Rock:LabeledRadioButtonList`
@@ -814,7 +851,8 @@ Are you seeing a pattern yet?  This control will create a set of radio buttons. 
     </Rock:LabeledRadioButtonList>
 ```
 
-[[Attachments/UI-Toolkit/rock-labeledradiobuttonlist-example.png]]
+![Rock:LabeledRadioButtonList](Attachments/UI-Toolkit/rock-labeledradiobuttonlist-example.png)
+
 
 # `Rock:LabeledText`
 
@@ -826,7 +864,8 @@ Have you got some text or html you want to 'label'?  If so, this is the for you.
     <Rock:LabeledText ID="lblStatus" runat="server" LabelText="Status" />
 ```
 
-[[Attachments/UI-Toolkit/rock-labeledtext-example.png]]
+![Rock:LabeledText](Attachments/UI-Toolkit/rock-labeledtext-example.png)
+
 
 # `Rock:LabeledTextBox`
 
@@ -840,7 +879,7 @@ Similar to the LabeledText control, this one is used when you want a standard wa
         may not know what to type in here than this is your online documentation tool." />
 ```
 
-[[Attachments/UI-Toolkit/rock-labeledtextbox-example.png]]
+![Rock:LabeledTextBox](Attachments/UI-Toolkit/rock-labeledtextbox-example.png)
 
 Use the `PrependText` and `AppendText` properties to put standard formatted text around your textbox:
 
@@ -849,7 +888,8 @@ Use the `PrependText` and `AppendText` properties to put standard formatted text
         PrependText="$" AppendText="<i class='icon-ok-sign'></i>" Placeholder="0.00"  />
 ```
 
-[[Attachments/UI-Toolkit/rock-labeledtextbox-example2.png]]
+![Rock:LabeledTextBox2](Attachments/UI-Toolkit/rock-labeledtextbox-example2.png)
+
 
 # `Rock:ModalAlert`
 
@@ -859,7 +899,7 @@ The ModalAlert will handle building a nice, standard Rock modal alert window tha
     <Rock:ModalAlert ID="mdWarning" runat="server" />
 ```
 
-[[Attachments/UI-Toolkit/rock-modalalert-example.png]]
+![Rock:ModalAlert](Attachments/UI-Toolkit/rock-modalalert-example.png)
 
 When needed, you show the modal window using `Show( string, ModalAlertType )`.  You can use any of the `Rock.Web.UI.Controls.ModalAlertType` enum values including `Alert`, `Information`, `Warning`.  The modal window header/title will be appropriate to the `ModalAlertType` you specify.
 
@@ -868,6 +908,7 @@ When needed, you show the modal window using `Show( string, ModalAlertType )`.  
     mdWarning.Show( errorMessage, ModalAlertType.Warning );
     return;
 ```
+
 
 # `Rock:ModalDialog`
 
@@ -887,7 +928,7 @@ This modal is useful when you really need to get the user's attention and have t
     </Rock:ModalDialog>
 ```
 
-[[Attachments/UI-Toolkit/s_rock-modaldialog-example.png]]
+![Rock:ModalDialog](Attachments/UI-Toolkit/s_rock-modaldialog-example.png)
 
 Use the `Show()` method to unhide the modal and then use the `Hide()` method when finished.
 
@@ -906,6 +947,7 @@ Use the `Show()` method to unhide the modal and then use the `Hide()` method whe
     }
 ```
 
+
 # `Rock:NotificationBox`
 
 As seen in several blocks including the CampusDetail block, the NotificationBox displays a standard notice box that the user will not miss noticing.  Valid values for the `NotificationBoxType` property are "Info", "Warning", "Error" and "Success".  You can also optionally specify text for the `Heading` which will display as a sort of title for the notification box.
@@ -916,7 +958,7 @@ As seen in several blocks including the CampusDetail block, the NotificationBox 
     <Rock:NotificationBox ID="nbEditModeMessage" runat="server" NotificationBoxType="Info" />
 ```
 
-[[Attachments/UI-Toolkit/rock-notificationbox-example.png]]
+![Rock:NotificationBox](Attachments/UI-Toolkit/rock-notificationbox-example.png)
 
 Just set the `Text` property and Rock will do the hard work.  This also comes in handy when combined with some standard messages found in the `EditModeMessage` enum:
 
@@ -932,6 +974,7 @@ Just set the `Text` property and Rock will do the hard work.  This also comes in
     }
 ```
 
+
 # `Rock:NumberBox`
 
 This will create a entry field that that accepts a whole number that must be less than the defined max length and fall within the min and max values:
@@ -941,7 +984,8 @@ This will create a entry field that that accepts a whole number that must be les
         LabelText="Pin" MaxLength="3" MinimumValue="0" MaximumValue="100" />
 ```
 
-[[Attachments/UI-Toolkit/rock-numberbox-example.png]]
+![Rock:NumberBox](Attachments/UI-Toolkit/rock-numberbox-example.png)
+
 
 # `Rock:PagePicker`
 
@@ -951,7 +995,7 @@ The PagePicker provides a mechanism to select an existing page.  For example, th
     <Rock:PagePicker ID="ppDefaultPage" runat="server" LabelText="Default Page" Required="true"/>
 ```
 
-[[Attachments/UI-Toolkit/rock-pagepicker-example.png]]
+![Rock:PagePicker](Attachments/UI-Toolkit/rock-pagepicker-example.png)
 
 Set the `Enabled` property to false to make it read-only. 
 
@@ -965,6 +1009,7 @@ Use the `SelectedValue` property to **get** the string (int) or SelectedValueAsI
     ppDefaultPage.SetValue( site.DefaultPage );
 ```
 
+
 # `Rock:PersonPicker`
 
 This is used when you need a quick, consistent way to allow the user to select a person from Rock. You can use the `Required` property to require the user to set a value.  Setting the `Enabled` property to false it will make the picker read-only.
@@ -973,11 +1018,11 @@ This is used when you need a quick, consistent way to allow the user to select a
     <Rock:PersonPicker runat="server" ID="ppGroupMemberPerson" LabelText="Person" Required="true"/>
 ```
 
-[[Attachments/UI-Toolkit/rock-personpicker-example.png]]
+![Rock:PersonPicker](Attachments/UI-Toolkit/rock-personpicker-example.png)
 
-[[Attachments/UI-Toolkit/rock-personpicker-example1.png]]
+![Rock:PersonPicker1](Attachments/UI-Toolkit/rock-personpicker-example1.png)
 
-[[Attachments/UI-Toolkit/rock-personpicker-example2.png]]
+![Rock:PersonPicker2](Attachments/UI-Toolkit/rock-personpicker-example2.png)
 
 To **set** the person picker's selected person you must set the `PersonId` and `PersonName` properties or use the `SetValue( Person )` method if you have a person instance.
 
@@ -1004,11 +1049,11 @@ This renders out a small image button that can be used to set security for your 
     <Rock:SecurityButton ID="btnSecurity" runat="server" class="btn btn-mini pull-right" />
 ```
 
-[[Attachments/UI-Toolkit/rock-securitybutton-example.png]]
+![Rock:SecurityButton](Attachments/UI-Toolkit/rock-securitybutton-example.png)
 
 Setting the `Title` property let's you control the header title on the modal popup:
 
-[[Attachments/UI-Toolkit/s_rock-securitybutton-example2.png]]
+![Rock:SecurityButton2](Attachments/UI-Toolkit/s_rock-securitybutton-example2.png)
 
 Use the `Visible` property to control whether or not to show the button:
 
@@ -1039,7 +1084,7 @@ This is similar to the Grid's ToggleField, but it can be used standalone in your
         Help="If set to yes, a preview will be shown immediately as you update your criteria." />
 ```
 
-[[Attachments/UI-Toolkit/rock-labeledtoggle-example.png]]
+![Rock:Toggle](Attachments/UI-Toolkit/rock-labeledtoggle-example.png)
 
 Use the `Checked` property to see if the toggle is currently 'on' or 'off'.
 
