@@ -1,19 +1,19 @@
 Welcome to **Rock ChMS** - the free, open-source, extensible Church Management System.
 
-This wiki is the main source of documentation for developers working with (or contributing to) Rock.  If you're not a developer, we recommend you visit the [Spark Development Network website](http://www.sparkdevelopmentnetwork.com/).
+This wiki is the main source of documentation for **developers** working with (or contributing to) Rock.  If you're not a developer, we recommend you visit the [Spark Development Network website](http://www.sparkdevelopmentnetwork.com/).
 
 ### Where Do I Start?
 
-To help you get started we've organized sections into three levels:
+To help you get started we've organized the developer sections into three levels:
 
-[![Dev 101](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/dev-level-1.png)][img1]
-[img1]: http://github.com/SparkDevNetwork/Rock-ChMS/wiki#rock-development-101---getting-started
+[![Dev 101](Attachments/Home/dev-level-1.png)][img1]
+[img1]: Home#rock-development-101---getting-started
 
-[![Dev 202](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/dev-level-2.png)][img2]
-[img2]: http://github.com/SparkDevNetwork/Rock-ChMS/wiki#rock-development-202---additional-essentials
+[![Dev 202](Attachments/Home/dev-level-2.png)][img2]
+[img2]: Home#rock-development-202---additional-essentials
 
-[![Dev 303](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/dev-level-3.png)][img3]
-[img3]: http://github.com/SparkDevNetwork/Rock-ChMS/wiki#rock-development-303---advanced-stuff
+[![Dev 303](Attachments/Home/dev-level-3.png)][img3]
+[img3]: Home#rock-development-303---advanced-stuff
 
 So read through the **About Rock** section and then down through to the **Rock Development 202** section.  You can then take a break and go develop something.  When you're ready you can come back and read the last sections.
 
