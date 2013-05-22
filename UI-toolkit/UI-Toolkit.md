@@ -4,7 +4,7 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 
 [logo]: Attachments/professor-chip-reference.png
 
-> NOTE: Just quickly scan through this page to familiarize yourself with all the different kinds of UI controls that are available and refer back to it later. 
+> NOTE: Just quickly scan through this page to familiarize yourself with all UI controls that are available and refer back to it later. 
 
 
 
@@ -64,9 +64,9 @@ As shown in this example save handler code, you should pass an attribute to the 
             return;
         }
 
-        // In this example we're only updating a viewstate list (Rock.Web.UI.ViewStateList)
-        // as a temporary measure and will actually save all the attributes later when the
-        // user presses the save button to save the actual entity item.
+        // In this example we're only updating viewstate list (Rock.Web.UI.ViewStateList)
+        // as a temporary measure and will actually save all the attributes later when
+        // the user presses the save button to save the actual entity item.
         GroupTypeAttributesState.RemoveEntity( attribute.Guid );
         GroupTypeAttributesState.Add( attribute );
 
@@ -153,7 +153,8 @@ You can bind it by setting its `Campuses` property like this:
 To set the selected items, use the `SelectedCampusIds` property setting it to a list of integers.  Here's an example taken from the MarketingCampaignDetail block:
 
 ```csharp
-    cpCampuses.SelectedCampusIds = marketingCampaign.MarketingCampaignCampuses.Select( a => a.CampusId ).ToList();
+    cpCampuses.SelectedCampusIds = marketingCampaign.MarketingCampaignCampuses
+      .Select( a => a.CampusId ).ToList();
 ```
 
 
@@ -162,7 +163,7 @@ To set the selected items, use the `SelectedCampusIds` property setting it to a 
 This gives your users the ability to select a category from a tree style view of categories.
 
 ```aspx-cs
-    <Rock:CategoryPicker ID="cpParentCategory" runat="server" LabelText="Parent Category" />
+    <Rock:CategoryPicker ID="cpCategory" runat="server" LabelText="Parent Category" />
 ```
 
 ![Rock:CategoryPicker](Attachments/UI-Toolkit/rock-categorypicker-example.png)
@@ -189,13 +190,15 @@ DataDropDownList generates a simple dropdown list .
 
 ```aspx-cs
     <Rock:DataDropDownList ID="ddlFrequencyType" runat="server"
-      SourceTypeName="Rock.Model.FinancialPledge, Rock" PropertyName="PledgeFrequencyValueId"/>
+      SourceTypeName="Rock.Model.FinancialPledge, Rock"
+      PropertyName="PledgeFrequencyValueId"/>
 ```
 
 Your can bind to the DataDropDownList using the `BindToDefinedType()` method shown in this example:
 
 ```csharp
-    var frequencyTypeGuid = new Guid( Rock.SystemGuid.DefinedType.FINANCIAL_PLEDGE_FREQUENCY );
+    var frequencyTypeGuid = 
+        new Guid( Rock.SystemGuid.DefinedType.FINANCIAL_PLEDGE_FREQUENCY );
     ddlFrequencyType.BindToDefinedType( DefinedTypeCache.Read( frequencyTypeGuid ) );
 ```
 
@@ -346,19 +349,19 @@ The GridFilter provides a standard mechanism for filtering your grid and for ret
 _An excerpt from the `Financial.ascx` block._
 
 ```aspx-cs
-	<Rock:GridFilter ID="rFilter" runat="server" 
+<Rock:GridFilter ID="rFilter" runat="server" 
 OnApplyFilterClick="rFilter_ApplyFilterClick" OnDisplayFilterValue="rFilter_DisplayFilterValue">
-	    <Rock:DateTimePicker ID="dtStartDate" runat="server" SourceTypeName="Rock.Model.FinancialTransaction, Rock"
-           PropertyName="TransactionDateTime" LabelText="From Date" />
-	    <Rock:DateTimePicker ID="dtEndDate" runat="server"  SourceTypeName="Rock.Model.FinancialTransaction, Rock"
-           PropertyName="TransactionDateTime" LabelText="To Date" />
-	    <Rock:LabeledTextBox ID="txtFromAmount" runat="server" LabelText="From Amount"></Rock:LabeledTextBox>
-	    <Rock:LabeledTextBox ID="txtToAmount" runat="server" LabelText="To Amount"></Rock:LabeledTextBox>
-	    <Rock:LabeledTextBox ID="txtTransactionCode" runat="server" LabelText="Transaction Code"></Rock:LabeledTextBox>
-	    <Rock:LabeledDropDownList ID="ddlFundType" runat="server" LabelText="Fund Type" />
-	    <Rock:LabeledDropDownList ID="ddlCurrencyType" runat="server" LabelText="Currency Type" />
-	    <Rock:LabeledDropDownList ID="ddlCreditCardType" runat="server" LabelText="Credit Card Type" />
-	    <Rock:LabeledDropDownList ID="ddlSourceType" runat="server" LabelText="Source Type" />
+  <Rock:DateTimePicker ID="dtStartDate" runat="server" SourceTypeName="Rock.Model.FinancialTransaction, Rock"
+    PropertyName="TransactionDateTime" LabelText="From Date" />
+	<Rock:DateTimePicker ID="dtEndDate" runat="server"  SourceTypeName="Rock.Model.FinancialTransaction, Rock"
+    PropertyName="TransactionDateTime" LabelText="To Date" />
+	<Rock:LabeledTextBox ID="txtFromAmount" runat="server" LabelText="From Amount"></Rock:LabeledTextBox>
+	<Rock:LabeledTextBox ID="txtToAmount" runat="server" LabelText="To Amount"></Rock:LabeledTextBox>
+	<Rock:LabeledTextBox ID="txtTransactionCode" runat="server" LabelText="Transaction Code"></Rock:LabeledTextBox>
+	<Rock:LabeledDropDownList ID="ddlFundType" runat="server" LabelText="Fund Type" />
+	<Rock:LabeledDropDownList ID="ddlCurrencyType" runat="server" LabelText="Currency Type" />
+	<Rock:LabeledDropDownList ID="ddlCreditCardType" runat="server" LabelText="Credit Card Type" />
+	<Rock:LabeledDropDownList ID="ddlSrcType" runat="server" LabelText="Source Type" />
 	</Rock:GridFilter>
 ```
 
@@ -370,17 +373,17 @@ The `OnApplyFilterClick` handler will fire once the user clicks the Apply button
 By calling the filter's `SaveUserPreference(string key, string value)` method with the value of each field, Rock will store the [user's preferences](User-Preferences) for re-use next time they use the filter/grid on this page.
 
 ```csharp
-    protected void rFilter_ApplyFilterClick( object sender, EventArgs e )
-    {
-        rFilter.SaveUserPreference( "From Date", dtStartDate.Text );
-        rFilter.SaveUserPreference( "To Date", dtEndDate.Text );
-        rFilter.SaveUserPreference( "From Amount", txtFromAmount.Text );
-        rFilter.SaveUserPreference( "To Amount", txtToAmount.Text );
-        // ...
-        rFilter.SaveUserPreference( "Source", ddlSourceType.SelectedValue != All.Id.ToString() ?
-            ddlSourceType.SelectedValue : string.Empty );
+  protected void rFilter_ApplyFilterClick( object sender, EventArgs e )
+  {
+      rFilter.SaveUserPreference( "From Date", dtStartDate.Text );
+      rFilter.SaveUserPreference( "To Date", dtEndDate.Text );
+      rFilter.SaveUserPreference( "From Amount", txtFromAmount.Text );
+      rFilter.SaveUserPreference( "To Amount", txtToAmount.Text );
+      // ...
+      rFilter.SaveUserPreference( "Source", ddlSrcType.SelectedValue != All.Id.ToString() ?
+        ddlSrcType.SelectedValue : string.Empty );
 
-        BindGrid();
+      BindGrid();
 }
 ```
 
@@ -438,7 +441,8 @@ There are a growing number of custom data-bound fields you can use inside a Rock
     <Rock:Grid ID="gGrid" runat="server">
         <Columns>
             <%-- ... Examples ... --%>
-            <Rock:BoolField DataField="IsSystem" HeaderText="System" SortExpression="IsSystem" />
+            <Rock:BoolField DataField="IsSystem" HeaderText="System" 
+               SortExpression="IsSystem" />
             <Rock:SecurityField />
         </Columns>
     </Rock:Grid>
@@ -450,8 +454,9 @@ There are a growing number of custom data-bound fields you can use inside a Rock
 The BadgeField will style your field's value into a standard [Bootstrap badge](http://twitter.github.com/bootstrap/components.html#labels-badges).
 
 ```aspx-cs
-    <Rock:BadgeField DataField="Blocks.Count" HeaderText="Flag Count" SortExpression="Blocks.Count"
-        ImportantMin="0" ImportantMax="0" InfoMin="1" InfoMax="1" SuccessMin="2"  />
+    <Rock:BadgeField DataField="Blocks.Count" HeaderText="Flag Count"
+        SortExpression="Blocks.Count" ImportantMin="0" ImportantMax="0"
+        InfoMin="1" InfoMax="1" SuccessMin="2"  />
 ```
 
 ![Rock:BadgeField](Attachments/UI-Toolkit/s_rock-grid-badge-field-example.png)
@@ -505,7 +510,8 @@ This field will render your `DateTime` properties using Rock standard date forma
 This field will render your `DateTime` properties using Rock standard date formatting and will not include the time part of the item's value.
 
 ```aspx-cs
-    <Rock:DateTimeField DataField="LastRunDateTime" HeaderText="Last Run Date" SortExpression="LastRunDateTime" />
+    <Rock:DateTimeField DataField="LastRunDateTime" HeaderText="Last Run Date"
+      SortExpression="LastRunDateTime" />
 ```
 
 ![Rock:DateTimeField](Attachments/UI-Toolkit/rock-grid-datetime-field-example.png)
@@ -656,8 +662,9 @@ To properly use this field, you need to set the EntityType to the appropriate Ro
 Based on Mattia Larentis' [Bootstrap Switch](http://www.larentis.eu/switch/) project, the ToggleField will generate a modern toggle-style switch that's useful for letting the user change a boolean property inline.  You bind it to your items' property by setting the `DataField` value and you can control the on and off text with the `OnText` and `OffText` respectively.
 
 ```aspx-cs
-    <Rock:ToggleField DataField="IsApproved" HeaderText="Approval Status" CssClass="switch-large"
-        Enabled="True" OnText="yes" OffText="no" OnCheckedChanged="gPrayerRequests_CheckChanged" />
+    <Rock:ToggleField DataField="IsApproved" HeaderText="Approval Status"
+      CssClass="switch-large" Enabled="True" OnText="yes" OffText="no"
+      OnCheckedChanged="gPrayerRequests_CheckChanged" />
 ```
 
 ![Rock:ToggleField](Attachments/UI-Toolkit/rock-grid-toggle-field-example.png)
@@ -674,8 +681,8 @@ By default the field will use the `switch-mini` CSS style, but you can override 
 This control gives you a simple mechanism for picking a group from the list of groups in Rock.
 
 ```aspx-cs
-    <Rock:GroupPicker ID="gpGroup" runat="server" Required="false" LabelText="Parent Group"
-        OnSelectItem="gpGroup_SelectedIndexChanged"/>
+   <Rock:GroupPicker ID="gpGroup" runat="server" Required="false" LabelText="Parent Group"
+     OnSelectItem="gpGroup_SelectedIndexChanged"/>
 ```
 
 ![Rock:GroupPicker](Attachments/UI-Toolkit/rock-grouppicker-example.png)
@@ -736,11 +743,11 @@ To display an image manually, perhaps in your `ShowEditDetails()` methods, simpl
 If you just want to display an image in a more read only fashion, perhaps in your `ShowDetails()` method, you can use the following approach using the [Image.ashx feature](Files-%26-Images) in Rock:
 
 ```aspx-cs
-    <asp:Literal ID="litImageHtml" runat="server" />
+    <asp:Literal ID="litImgHtml" runat="server" />
 ```
 
 ```csharp
-    litImageHtml.Text = string.Format( "<img src='{0}Image.ashx?id={1}&width=50&height=50' />",
+    litImgHtml.Text = string.Format( "<img src='{0}Image.ashx?id={1}&width=50&height=50'/>",
         this.ResolveUrl("~"), entity.IconSmallFileId );
 ```
 
@@ -872,11 +879,13 @@ Have you got some text or html you want to 'label'?  If so, this is the for you.
 Similar to the LabeledText control, this one is used when you want a standard way to label your textboxes.
 
 ```aspx-cs
-    <Rock:LabeledTextBox ID="tbName" runat="server" LabelText="File Name" Placeholder="C:\tmp\file.txt"  />
-    <Rock:LabeledTextBox ID="tbQuery" runat="server" LabelText="Query" TextMode="MultiLine"
-        Rows="5" CssClass="input-xlarge" Help="Go ahead, don't be shy.  Put all the helpful information
-        you can think of in here.  That's what it's here for.  If there is some question that the user
-        may not know what to type in here than this is your online documentation tool." />
+    <Rock:LabeledTextBox ID="tbName" runat="server" LabelText="File Name"
+      Placeholder="C:\tmp\file.txt"  />
+    <Rock:LabeledTextBox ID="tbQuery" runat="server" LabelText="Query"
+      TextMode="MultiLine" Rows="5" CssClass="input-xlarge" Help="Go ahead,
+      don't be shy.  Put all the helpful information you can think of in
+      here.  That's what it's here for.  If there is some question that the user
+      may not know what to type in here than this is your online documentation tool." />
 ```
 
 ![Rock:LabeledTextBox](Attachments/UI-Toolkit/rock-labeledtextbox-example.png)
@@ -918,7 +927,8 @@ This modal is useful when you really need to get the user's attention and have t
     <Rock:ModalDialog ID="modalBox" runat="server" Title="One More Thing..."
         OnSaveClick="modalBox_SaveClick">
         <Content>
-            <asp:ValidationSummary ID="valSummaryValue" runat="server" CssClass="alert alert-error" />
+            <asp:ValidationSummary ID="valSummaryValue" runat="server"
+              CssClass="alert alert-error" />
             <fieldset>
                 <legend>Can I get your name?</legend>
                 <Rock:LabeledTextBox ID="tbMdName" runat="server" LabelText="Full Name"
@@ -953,9 +963,9 @@ Use the `Show()` method to unhide the modal and then use the `Hide()` method whe
 As seen in several blocks including the CampusDetail block, the NotificationBox displays a standard notice box that the user will not miss noticing.  Valid values for the `NotificationBoxType` property are "Info", "Warning", "Error" and "Success".  You can also optionally specify text for the `Heading` which will display as a sort of title for the notification box.
 
 ```aspx-cs
-    <Rock:NotificationBox ID="nbEditAccess" runat="server" NotificationBoxType="Error"
+    <Rock:NotificationBox ID="nbEdit" runat="server" NotificationBoxType="Error"
         Heading="Sorry..." />
-    <Rock:NotificationBox ID="nbEditModeMessage" runat="server" NotificationBoxType="Info" />
+    <Rock:NotificationBox ID="nbEditMode" runat="server" NotificationBoxType="Info" />
 ```
 
 ![Rock:NotificationBox](Attachments/UI-Toolkit/rock-notificationbox-example.png)
@@ -965,12 +975,12 @@ Just set the `Text` property and Rock will do the hard work.  This also comes in
 ```csharp
     if ( ! IsUserAuthorized( "Edit" ) )
     {
-        nbEditAccess.Text = EditModeMessage.ReadOnlyEditActionNotAllowed( Campus.FriendlyTypeName );
+        nbEdit.Text = EditModeMessage.ReadOnlyEditActionNotAllowed( Campus.FriendlyTypeName );
     }
 
     if ( campus.IsSystem )
     {
-        nbEditModeMessage.Text = EditModeMessage.ReadOnlySystem( Campus.FriendlyTypeName );
+        nbEditMode.Text = EditModeMessage.ReadOnlySystem( Campus.FriendlyTypeName );
     }
 ```
 
@@ -992,7 +1002,8 @@ This will create a entry field that that accepts a whole number that must be les
 The PagePicker provides a mechanism to select an existing page.  For example, the SiteDetail block uses this to let you choose the default home page for the site being edited.  You can also use the `Required` property to require the user to set a value.  If you set the `Enabled` property to false, the picker will become read-only.
 
 ```aspx-cs
-    <Rock:PagePicker ID="ppDefaultPage" runat="server" LabelText="Default Page" Required="true"/>
+    <Rock:PagePicker ID="ppDefaultPage" runat="server" LabelText="Default Page"
+      Required="true"/>
 ```
 
 ![Rock:PagePicker](Attachments/UI-Toolkit/rock-pagepicker-example.png)
@@ -1015,7 +1026,8 @@ Use the `SelectedValue` property to **get** the string (int) or SelectedValueAsI
 This is used when you need a quick, consistent way to allow the user to select a person from Rock. You can use the `Required` property to require the user to set a value.  Setting the `Enabled` property to false it will make the picker read-only.
 
 ```aspx-cs
-    <Rock:PersonPicker runat="server" ID="ppGroupMemberPerson" LabelText="Person" Required="true"/>
+    <Rock:PersonPicker runat="server" ID="ppGroupMember" LabelText="Person"
+      Required="true"/>
 ```
 
 ![Rock:PersonPicker](Attachments/UI-Toolkit/rock-personpicker-example.png)
@@ -1027,18 +1039,18 @@ This is used when you need a quick, consistent way to allow the user to select a
 To **set** the person picker's selected person you must set the `PersonId` and `PersonName` properties or use the `SetValue( Person )` method if you have a person instance.
 
 ```csharp
-    ppGroupMemberPerson.PersonId = groupMember.PersonId.ToString();
-    ppGroupMemberPerson.PersonName = groupMember.Person != null ? 
+    ppGroupMember.PersonId = groupMember.PersonId.ToString();
+    ppGroupMember.PersonName = groupMember.Person != null ? 
         groupMember.Person.FullName : None.TextHtml;
 
     // or use SetValue if you already have a "person" object...
-    ppGroupMemberPerson.SetValue( person );
+    ppGroupMember.SetValue( person );
 ```
 
 To **get** the selected person's id from the picker use the `PersonId` property, however please note that it's an int-string.
 
 ```csharp
-    groupMember.PersonId = int.Parse( ppGroupMemberPerson.PersonId );
+    groupMember.PersonId = int.Parse( ppGroupMember.PersonId );
 ```
 
 # `Rock:SecurityButton`
@@ -1046,7 +1058,8 @@ To **get** the selected person's id from the picker use the `PersonId` property,
 This renders out a small image button that can be used to set security for your item.
 
 ```aspx-cs
-    <Rock:SecurityButton ID="btnSecurity" runat="server" class="btn btn-mini pull-right" />
+    <Rock:SecurityButton ID="btnSecurity" runat="server"
+        class="btn btn-mini pull-right" />
 ```
 
 ![Rock:SecurityButton](Attachments/UI-Toolkit/rock-securitybutton-example.png)
@@ -1081,7 +1094,8 @@ This is similar to the Grid's ToggleField, but it can be used standalone in your
 ```aspx-cs
     <Rock:Toggle ID="tShowPreview" runat="server" LabelText="Show Preview?"
         OnText="Yes" OffText="No" Checked="true"
-        Help="If set to yes, a preview will be shown immediately as you update your criteria." />
+        Help="If set to yes, a preview will be shown immediately as you 
+          update your criteria." />
 ```
 
 ![Rock:Toggle](Attachments/UI-Toolkit/rock-labeledtoggle-example.png)
