@@ -6,25 +6,10 @@ Rock provides several extension methods to various .NET objects. For a developer
 
 Here are a few methods we thought we'd highlight for you (-- just enough to give you some incentive to go read the code.)
 
-> TODO - once Sandcastle is building our class reference documentation we'll add a link to the page for the `Rock.ExtensionMethods` class documentation.
-
-## String Extension Methods
-
-* `Ellipsis(int)` - Truncates a string after a max length and adds ellipsis.  Truncation will occur at first space prior to maxLength.
-
-* `EscapeQuotes()` - turns `'` into `\\'` and turns `"` into `\\"`
-
-* `Pluralize()` - Pluralizes the specified string. In other words book becomes books and candy becomes candies.
-
-* `Singularize()` - Does the opposite of `Pluralize`.
-
-* `SplitCase()` - Splits "camelCase" or "PascalCase" strings into "camel Case" and "Pascal Case". 
- 
-* `SplitDelimitedValues(bool)` - Returns a string array after splitting on any combination of whitespace, comma, semi-colon, or pipe characters.  Use the 
-
 ## Boolean Methods
 
 * `ToYesNo()` - Returns Yes for `true` and No for `false`.
+
 
 ## Enum
 
@@ -47,6 +32,7 @@ Here are a few methods we thought we'd highlight for you (-- just enough to give
     Status s = "Epic Fail".ConvertToEnum<Status>();    // w00t!
 ```
 
+
 ## DropDownList/ListControl Extensions
 
 * `BindToDefinedType( DefinedTypeCache )` - Binds a given DefinedType to your drop down ListControl.  Example:
@@ -55,3 +41,32 @@ Here are a few methods we thought we'd highlight for you (-- just enough to give
     ListControl ddl = new ListControl();
     ddl.BindToDefinedType( DefinedTypeCache.Read( myConfiguredDefinedTypeGuid ) );
 ```
+
+
+## HtmlControl and WebControl Extension Methods
+
+* `AddCssClass(string)` - Adds the specified class to the Html control.
+
+Example
+
+```csharp
+    var linkButton = e.Item.FindControl( "lbSelect" ) as LinkButton;
+    linkButton.AddCssClass( "btn-dimmed" );
+```
+
+* `RemoveCssClass(string)` - Removes the specified class to the Html control.
+
+
+## String Extension Methods
+
+* `Ellipsis(int)` - Truncates a string after a max length and adds ellipsis.  Truncation will occur at first space prior to maxLength.
+
+* `EscapeQuotes()` - turns `'` into `\\'` and turns `"` into `\\"`
+
+* `Pluralize()` - Pluralizes the specified string. In other words book becomes books and candy becomes candies.
+
+* `Singularize()` - Does the opposite of `Pluralize`.
+
+* `SplitCase()` - Splits "camelCase" or "PascalCase" strings into "camel Case" and "Pascal Case". 
+ 
+* `SplitDelimitedValues(bool)` - Returns a string array after splitting on any combination of whitespace, comma, semi-colon, or pipe characters.  Use the 
