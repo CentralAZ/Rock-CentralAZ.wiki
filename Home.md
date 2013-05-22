@@ -1,10 +1,10 @@
-## Rock Developer Documentation
+Welcome to **Rock ChMS** - the free, open-source, extensible Church Management System.
+
+This wiki is the main source of documentation for developers working with (or contributing to) Rock.  If you're not a developer, we recommend you visit the [Spark Development Network website](http://www.sparkdevelopmentnetwork.com/).
 
 ### Where Do I Start?
 
-Thanks for getting this far.  I know you're anxious to get Rock up and running but hang tight. There are tons of things you should be aware of before you start developing.  It will be a little like drinking from a fire-hose, but don't worry - you can **read through it quickly** and reference it later.
-
-To help you get started we've organized the main development sections into three levels:
+To help you get started we've organized sections into three levels:
 
 [![Dev 101](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/dev-level-1.png)][img1]
 [img1]: http://github.com/SparkDevNetwork/Rock-ChMS/wiki#rock-development-101---getting-started
