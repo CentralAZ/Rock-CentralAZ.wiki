@@ -1,16 +1,18 @@
-Blocks are simply _instances_ of BlockTypes that can have configurable properties (or "Attributes"). Changing the values of those properties will typically change the behavior or default functionality of the BlockType.
+Blocks are simply _instances_ of BlockTypes that can have configurable properties (aka "Attributes"). Changing the values of those properties will typically change the behavior or default functionality of the Block.  For simplicity we'll refer to BlockTypes as "Blocks".
 
-Besides using the REST API, BlockTypes are the primary mechanism for accessing and changing all the data in Rock. They are the primary building blocks, and by creating and combining BlockTypes together on one or more pages, you can do just about anything you can imagine.
+Besides using the REST API, Blocks are the primary mechanism for accessing and changing all the data in Rock. They are the primary building blocks, and by creating and combining Blocks together on one or more pages, you can do just about anything you can imagine.
 
-# Developing Custom BlockTypes
+# Developing Custom Blocks
 
-As mentioned in the [[Basic Rock Concepts]] section, BlockTypes are simply ASP.NET User Controls that inherit from `Rock.Web.UI.RockBlock`.
+As mentioned in the [[Basic Rock Concepts]] section, Blocks should inherit from `Rock.Web.UI.RockBlock`.
 
 ```csharp
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
+using Rock;
+using Rock.Attribute;
 using Rock.Web.UI;
 
 namespace com.mychurch.Blocks
@@ -21,8 +23,7 @@ namespace com.mychurch.Blocks
 
 ## RockBlock Class Methods and Properties
 
-Inheriting from RockBlock provides you with access to several important methods and properties you'll want 
-to take advantage.
+Inheriting from RockBlock provides you with access to several important methods and properties.
 
 ### Properties
 
@@ -40,9 +41,11 @@ to take advantage.
 
 ## Block Field Attributes
 
-The Rock framework gives you an amazingly easy way to have configuration settings for each instance of the BlockTypes you develop with very little coding.  The framework even handles building the UI that's needed for setting these configuration values.  This powerful feature lets you develop Blocks that are flexible, generic and configurable. We call this Block Field Attributes or simply **Block Attributes** for short.
+The Rock framework gives you an amazingly easy way to have configuration settings for the Blocks you develop with minimal coding.  This powerful feature lets you develop Blocks that are flexible, generic and configurable.  We call "Block Field Attributes" simply **Block Attributes**.
 
-When a BlockType class is decorated with one or more `Rock.Attribute` field attributes, administrator users can configure values for each instance of the BlockType.  For example, the "Cache Duration" setting on the HtmlContent BlockType is used to let the administrator decide how many minutes to keep the block's html content data cached.  The administrator may want to cache some block instances for long periods while not caching other instances at all.  Block Attributes provide configuration flexibility.
+When a Block class is decorated with one or more `Rock.Attribute` field attributes, administrator users can set values for each instance of the Block. (The framework automatically builds the UI that's needed for setting these values.)
+
+For example, the "Cache Duration" setting on the HtmlContent block is an `IntegerField` which used to let the administrator decide how many minutes to keep the block's html content data cached.  The administrator may want to cache some block instances for long periods while not caching other instances at all.  Block Attributes provide configuration flexibility.
 
 ```c#
     using Rock.Attribute;
@@ -55,7 +58,7 @@ When a BlockType class is decorated with one or more `Rock.Attribute` field attr
 
 [[Attachments/Blocks/s_BlockProperties.png|frame|alt=Rock's Framework UI allows admins to configure block attributes]]
 
-Based on the parameters given in the declaration, the attribute can be ordered, named, categorized/grouped, described, required, and a default value can be provided.
+Based on the parameters in the declaration, the attribute can be ordered, named, categorized/grouped, described, required, and a default value can be provided.
 
 To retrieve the stored property value use the `GetAttributeValue( attributeName )` method.
 
@@ -63,7 +66,7 @@ To retrieve the stored property value use the `GetAttributeValue( attributeName 
     int pageId = Convert.ToInt32( GetAttributeValue( "RootPage") );
 ```
 
-Each type will generally have a name, description, default value, required, category, and order, but some types will have additional properties you can control.  You can provide these as named arguments which may make it a bit easier to read in your code.  Here are the parameters that are common to all field attribute types:
+Each field type will generally have a name, description, default value, required, category, and order, but some types will have additional properties you can control.  You can provide these as named arguments which may make it a bit easier to read in your code.  Here are the parameters that are common to all field attribute types:
 
 * **name** - (string) This is the _title_ of the field which is shown to the administrator user.  This is different than the programmatic key you use when you call `GetAttributeValue( string )` described earlier. If you don't specify a key argument, by convention, the name (stripped of all spaces) is used as the key.
 * **description** - (string) This is the text that is shown in the help bubble.
