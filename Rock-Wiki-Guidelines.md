@@ -52,11 +52,12 @@ Topics should use standard [Markdown](http://daringfireball.net/projects/markdow
 
 Do not use header styles for emphasis.
 
-Use `*surrounding asterisks*` for *emphasis*, which will be rendered as italics.
+Use `_surrounding underscores_` for _emphasis_, which will be rendered as italics.
 
 Use `**double asterisks**` for **strong emphasis**, which will be rendered as bold.
 
-> Use `> angle bracket paragraphs` to highlight a whole paragraph.
+> Use `> angle bracket paragraphs` to highlight a whole paragraph as in a "NOTE:" callout.
+
 
 ## Code
 
@@ -100,9 +101,9 @@ The list of characters that can be escaped can be found [here](http://daringfire
 
 ## Images
 
-In general, images with a width of 550px are preferred and 430px on the UI Toolkit pages.
+In general, images should have a width of 550px (or 430px on the UI Toolkit page).
 
-Images should never be wider than 675 pixels if they are going to be embedded into a topic.
+Images should NEVER be wider than 675 pixels if they are going to be embedded into a topic.
 Wider images are acceptable as targets of a link from a page.
 The link to such a wide image should itself be a 675 pixel-wide thumbnail of the image.
 When including a large image, do it as a 675 pixels wide image linking to the high-resolution version.
@@ -127,6 +128,10 @@ If the image is a link to a higher resolution, the link and image syntaxes must 
     [../Attachments/Topic/s_NameOfImage.png][img1]
     [img1]: ../Attachments/Topic/NameOfImage.png
 
+If you need to link an image/graphic **to another page** or named anchor on the page use this syntax:
+
+    [![Dev 101](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/dev-level-1.png)][img1]
+    [img1]: Home#rock-development-101---getting-started
 
 Acceptable image formats are PNG, JPG and GIF. Images should be reasonably compressed.
 Avoid JPG for screenshots, and reserve it for photos.
@@ -213,4 +218,4 @@ The RockChMS documentation is managed as Markdown files in [a Git-powered wiki h
 # References
 
 At the time of this writing, much of the structure and ideas for this wiki was adopted from
-the [[Orchard Documentation project|http://docs.orchardproject.net/]] and from [[Gollum|http://github.com/github/gollum]].
+the [[Orchard Documentation project|http://docs.orchardproject.net/]] and from [[Gollum|http://github.com/github/gollum]] as well as some ideas from the [[Snowplow project wiki|https://github.com/snowplow/snowplow/wiki]].
