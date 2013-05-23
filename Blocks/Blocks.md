@@ -56,7 +56,7 @@ For example, the "Cache Duration" setting on the HtmlContent block is an `Intege
         // ...
 ```
 
-[[Attachments/Blocks/s_BlockProperties.png|frame|alt=Rock's Framework UI allows admins to configure block attributes]]
+![Rock's Framework UI allows admins to configure block attributes](Attachments/Blocks/s_BlockProperties.png)
 
 Based on the parameters in the declaration, the attribute can be ordered, named, categorized/grouped, described, required, and a default value can be provided.
 
@@ -76,7 +76,7 @@ Each field type will generally have a name, description, default value, required
 * **order** - (int) Used to order the field attribute types.  The order is used first to determine the ordering for the category groupings and then it's used to order fields within the group.  As such, you may wish to adopt the "tens" strategy whereby your first field category group uses the orders 10, 11, 12, etc. and your next field category uses 20, 21, etc. 
 * **key** - (string) As mentioned earlier, the key is used to access the stored values for the attributes via the `GetAttributeValue( string )` method.
 
-[[Attachments/Blocks/s_BlockProperties-explained.png]]
+![ ](Attachments/Blocks/s_BlockProperties-explained.png)
 
 > NOTE: There is different kind of configurable property, called [[Global Attributes]], which are not block _instance_ specific but instead are used to store configurable values that can be shared and used in **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
 
@@ -113,7 +113,7 @@ AccountField creates an FinancialAccount picker which allows only a single item 
     [AccountsField( "Account", "The account that new pledges will be allocated toward", true, "", "", 0, "DefaultAccount" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/accountfield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/accountfield-example.png)
 
 You can get the selected account's guid like this:
 
@@ -130,7 +130,7 @@ AccountsField is similar to the previous except it allows _multiple accounts_ to
     [AccountsField( "Accounts", "The accounts that new pledges will be allocated toward", true, "", "", 0, "DefaultAccounts" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/accountsfield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/accountsfield-example.png)
 
 You can get all the guids (strings) of the selected accounts using the `GetAttributeValues()` method like this:
 
@@ -152,7 +152,7 @@ Example 1 - a simple checkbox.
     [BooleanField( "Show Notification" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/boolean-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/boolean-example.png)
 
 Example 2 - This will render a checkbox, which defaults to true (checked), within a grouping category called "Applies To" and with a helpful description.
 
@@ -160,7 +160,7 @@ Example 2 - This will render a checkbox, which defaults to true (checked), withi
     [BooleanField( "Global Tags", "Edit global tags (vs. personal tags)?", true, "Applies To" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/boolean-example2b.png]]
+![ ](Attachments/Blocks/FieldAttributes/boolean-example2b.png)
 
 
 #### CampusesField
@@ -173,7 +173,7 @@ Example 1 - This will render the campus checkboxes with the required value set t
     [CampusesField( "Campuses", "Display Ads for selected campus" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/campuses-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/campuses-example.png)
 
 #### CustomCheckboxListField
 
@@ -188,7 +188,7 @@ Example 1 - an _Audience to Target_ option will be shown with two checkboxes, "P
        "1:Primary,2:Secondary", false, "1,2" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/customcheckboxlist-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/customcheckboxlist-example.png)
 
 In order to make things clearer to you and other developers, you can also use named parameters as shown here with the `required` and `defaultValue` parameters:
  
@@ -208,7 +208,7 @@ The format of the `listSource` (values) field is a comma delimited set of [value
         "1:6 AM,2:7 AM,3:8 AM", false, "2" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/customdropdownlist-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/customdropdownlist-example.png)
 
 Example 2 - Using a SQL select statement for the `listSource`. 
 
@@ -217,7 +217,7 @@ Example 2 - Using a SQL select statement for the `listSource`.
         listSource:"SELECT [Id] as 'Value', [Name] as 'Text' FROM [GroupRole] ORDER BY [SortOrder]")]
 ```
 
-[[Attachments/Blocks/FieldAttributes/customdropdownlist-example2.png]]
+![ ](Attachments/Blocks/FieldAttributes/customdropdownlist-example2.png)
 
 #### CustomRadioListField
 
@@ -232,7 +232,7 @@ Example 1 - A static list of radio buttons for Yes and No that defaults to No an
         defaultValue: "2" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/customradiolistfield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/customradiolistfield-example.png)
 
 Example 2 - Using a SQL select statement for the `listSource` to get a list of Rock Campuses. 
 
@@ -241,7 +241,7 @@ Example 2 - Using a SQL select statement for the `listSource` to get a list of R
         listSource: "SELECT [Id] as 'Value', [Name] as 'Text' FROM [Campus] ORDER BY [Name]" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/customradiolistfield-example2.png]]
+![ ](Attachments/Blocks/FieldAttributes/customradiolistfield-example2.png)
 
 #### DateField
 
@@ -251,7 +251,7 @@ This will create a calendar date picker for quickly selecting a particular date.
     [DateField( "Start Date", "The beginning date for the range.", key: "DefaultStartDate" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/datefield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/datefield-example.png)
 
 ```csharp
     // Get the admin configured value
@@ -267,7 +267,7 @@ This field will build a drop down selector listing all the values for the given 
         "The audience you wish to target with ads." )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/definedvaluefield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/definedvaluefield-example.png)
 
 #### DetailPage
 
@@ -279,7 +279,7 @@ Example:
     [DetailPage]
 ```
 
-[[Attachments/Blocks/FieldAttributes/detailpagefield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/detailpagefield-example.png)
 
 #### EntityTypeField
 
@@ -289,7 +289,7 @@ This will render a drop down list of all known Rock [Entities](Entities-(General
     [EntityType( "Selected Type", "Select the entity type you wish to bind to the tree view." )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/entitytypefield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/entitytypefield-example.png)
 
 #### GroupField
 
@@ -307,7 +307,7 @@ Renders all known group types in the form of a set of checkboxes.
     [GroupTypesField( "Group Types", "Select group types to show in this block." )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/grouptypesfield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/grouptypesfield-example.png)
 
 #### IntegerField
 
@@ -319,7 +319,7 @@ Example 1 - An empty field that accepts a whole number but does not require a se
     [IntegerField( "Max Items", "Maximum number of items to display; otherwise shows all." )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/integerfield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/integerfield-example.png)
 
 Example 2 - Defaults to the value of 0 and requires a number to be set.
 
@@ -328,7 +328,7 @@ Example 2 - Defaults to the value of 0 and requires a number to be set.
         required: true, defaultValue: 60)]
 ```
 
-[[Attachments/Blocks/FieldAttributes/integerfield-example2.png]]
+![ ](Attachments/Blocks/FieldAttributes/integerfield-example2.png)
 
 #### LinkedPage
 
@@ -350,7 +350,7 @@ Example 1 - a textbox with no default and requiring no value.
     [TextField( "License Key", "The Service Objects License Key" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/textboxfield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/textboxfield-example.png)
 
 Example 1 - a textbox with a default and also requires a value.
 
@@ -359,7 +359,7 @@ Example 1 - a textbox with a default and also requires a value.
         defaultValue: "~/Assets/XSLT/PageList.xslt" )]
 ```
 
-[[Attachments/Blocks/FieldAttributes/textboxfield-example2.png]]
+![ ](Attachments/Blocks/FieldAttributes/textboxfield-example2.png)
 
 #### WorkflowTypeField
 
@@ -369,7 +369,7 @@ Renders field for selecting a single defined workflow.
      [WorkflowTypeField("Workflow", "An optional workflow to activate for any new file uploaded")]
 ```
 
-[[Attachments/Blocks/FieldAttributes/workflowtypefield-example.png]]
+![ ](Attachments/Blocks/FieldAttributes/workflowtypefield-example.png)
 
 #### Your Own Custom Field Attributes
 
