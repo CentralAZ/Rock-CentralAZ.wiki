@@ -1,6 +1,11 @@
+# What is Rock?
+
+Rock is a fully extensible, modular, application framework upon which the Rock Church Management System (ChMS) has been built.
+
+
 # Rock Basics
 
-From a simplified perspective, Rock is primarily made up of three parts: Theme Layouts, Pages, and Blocks. Themes have layouts that control the placement and definition of content areas called "Zones" and also include the pieces that define the styling. Blocks are the fundamental, functional code-parts that make up an application, widget, control, module -- or whatever you you call them.
+Rock is primarily made up of three parts: Theme Layouts, Pages, and Blocks. Themes have layouts that control the placement and definition of content areas called "Zones" and also include the pieces that define the styling. Pages will usually have several blocks on them.  And Blocks are the fundamental, functional code-parts that make up an application, widget, control, module -- or whatever you like to call them.  Blocks are the parts that expose all the other things (such as people, campuses, groups, prayer requests, marketing ads, etc.) in Rock.
 
 [[Attachments/Basic-Rock-Concepts/chip.png]]
 
