@@ -1,9 +1,9 @@
 [HOME](Home) > [Rock 202](Home#rock-development-202---additional-essentials) > [**Blocks**](Blocks)
 
 * [Developing Custom Blocks](Blocks#developing-custom-blocks)
-  * [RockBlock Class Methods and Properties](Blocks#rockblock-class-methods-and-properties)
-    * [Properties](Blocks#properties)
-    * [Methods](Blocks#methods)
+    * [RockBlock Class Methods and Properties](Blocks#rockblock-class-methods-and-properties)
+        * [Properties](Blocks#properties)
+        * [Methods](Blocks#methods)
   * [Block Field Attributes](Blocks#block-field-attributes)
     * [Types of Block Attributes](Blocks#types-of-block-attributes)
       * [AccountField](Blocks#accountfield)
