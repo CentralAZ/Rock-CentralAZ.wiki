@@ -1,7 +1,9 @@
 [HOME](Home) > [Appendix](_pages) > [**Rock Wiki Guidelines**](Rock-Wiki-Guidelines)
 
+* [Page Location](Rock-Wiki-Guidelines#page-location)
+* [Sidebar Navigation](Rock-Wiki-Guidelines#sidebar-navigation)
 * [Page Name And Title](Rock-Wiki-Guidelines#page-name-and-title)
-* [Structure](Rock-Wiki-Guidelines#structure)
+* [Content Structure](Rock-Wiki-Guidelines#content-structure)
 * [Markup and Styles](Rock-Wiki-Guidelines#markup-and-styles)
   * [Bold And Italics](Rock-Wiki-Guidelines#bold-and-italics)
   * [Code](Rock-Wiki-Guidelines#code)

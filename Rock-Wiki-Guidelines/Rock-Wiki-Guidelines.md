@@ -4,6 +4,24 @@ and taps into the power of this [Gollum powered wiki](http://github.com/github/g
 While we like to use a few simple conventions to ensure a homogeneous style throughout the full set of documents, please
 note that these are _guidelines_ -- so don't let them scare you away from adding to this wiki.
 
+# Page Location
+
+Pages are either at the root of the wiki or in a folder of the same name as the markdown file.
+
+
+# Sidebar Navigation
+
+To make a sidebar navigation specific to a particular page it must be inside the folder (of the same name as the markdown file) and called `_Sidebar.md`.  It should be structured like this:
+
+```
+    [HOME](Home) > [Appendix](_pages) > [**Rock Wiki Guidelines**](Rock-Wiki-Guidelines)
+
+    * [Page Location](Rock-Wiki-Guidelines#page-location)
+    * [Sidebar Navigation](Rock-Wiki-Guidelines#sidebar-navigation)
+    * [Page Name And Title](Rock-Wiki-Guidelines#page-name-and-title)
+```
+
+
 # Page Name And Title
 
 The title of each page will be added by the site dynamically, based on the file name; therefore it
@@ -11,14 +29,13 @@ should **not** be written in the content itself.  The file name should be the do
 replaced by dashes (-).  Also, do not use any special characters in the title because they are generally 
 not allowed in file names.  Page files names must also be globally unique.
 
-# Structure
+# Content Structure
 
 Each page should begin with a brief summary explaining what audience it targets and their key takeaways.
 This summary will be displayed in search results, so it should make sense by itself.
 It should consist of one paragraph of text, without a leading title.
 
-If the topic is not complete enough to fulfill its goals, the top of the document should specify `> Draft topic` on
-the first line.
+If the topic is not complete enough to fulfill its goals, the top of the document should specify `> Draft topic` on the first line.
 
 After the summary, the actual contents of the document should all be under section headers,
 and the top section headers should be in header 1 style: `# This Is A Top Header`.
@@ -28,17 +45,17 @@ Headers should use capital letters to begin each word (see [capitalization][capi
 Subsections should be one level deeper than their parent section.
 
 Do use explicitly named anchors when building links to a specific section of the document.
-Anchors are automatically created for all headers from their title by removing spaces
-([bug #380](https://github.com/github/gollum/issues/380)).
+Anchors are automatically created by Gollum for all headers.  You can manually create reference anchors by changing spaces to dashes from the header section's lowercase title.
+
 Anchors can be linked to using the following syntax:
 
     [How To Build Awesome Documentation][link1]
-    [link1]: #HowToBuildAwesomeDocumentation
+    [link1]: #how-to-build-awesome-documentation
 
 If the anchor is in another document, use the file name and the anchor name like this:
 
     [Follow this link to learn how to build awesome documentation][link1]
-    [link1]: name-of-the-linked-document#HowToBuildAwesomeDocumentation
+    [link1]: name-of-the-linked-document#how-to-build-awesome-documentation
 
 >Please note that anchor names are case-sensitive.
 
