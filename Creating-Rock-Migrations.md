@@ -20,8 +20,9 @@ Review and use the following checklists.
   * EntityTypes
   * NoteTypes
   * PageContext (if any of your blocks use Context you should double-check this one)
+  * Global Attributes
 
-**Important**: You should consider a few things when you're creating your `Up()` and `Down()` migration. For example, if your migration adds a new `NoteType` you probably won't want to delete it if there are `Note` records using it.  Those notes are things you did not create and it would probably be bad form if you destroyed that data. Similarly, if you could not delete it during a `Down()` then you probably should check if it exists already during the `Up()`.  Therefore you may want to do something like this in the `Up()`:
+**Important**: You should consider a few things when you're creating your `Up()` and `Down()` migration. For example, if your migration adds a new `NoteType` be aware that there could be `Note` records using it.  Those notes are things you did not create and it might be problematic if you destroyed that data. Similarly, if you could not delete it during a `Down()` then you probably should check if it exists already during the `Up()`.  Therefore you may want to do something like this in the `Up()`:
 
 ```csharp
     public override void Up()
