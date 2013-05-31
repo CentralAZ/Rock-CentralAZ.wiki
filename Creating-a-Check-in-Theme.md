@@ -1,7 +1,7 @@
 These are the high level steps for creating a new check-in theme.
 
-1. Using this Photoshop PSD as a guide (skip to step 2 if you don't have Photoshop)...
-    1. Change the background to an image of your choosing. These should be retina sized images (2696 x 2048). 
+1. Using [this Photoshop PSD](Attachments/Creating-a-Check-in-Theme/Check-in-Template.psd) as a guide (skip to step 2 if you don't have Photoshop)...
+    1. Change the background to an image of your choosing. It should be retina sized images (2696 x 2048). 
     2. Change the colors on the assets (buttons, headers, etc.) to suite your needs and compliment your background colors.
     3. Hide the assets layer and save the background to your desktop as `background@2x.jpg`.
     4. Re-size the file to 50% and save this to your desktop as `background.jpg`.
