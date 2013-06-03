@@ -6,7 +6,7 @@ There are some complexities with managing EF migrations in a multi-developer env
 * If needed, merge your feature branch to the develop branch.
 * Push your develop branch to origin.
 
-You should wait util your code is ready to commit to the develop branch before you build a migration.  Once your migration is pushed it's essentially going to include it into everyone else's development environment/database.  You better get it right ;)
+You should wait util your code is ready to commit to the develop branch before you build a migration.  Once your migration is pushed it's essentially going to include it into everyone else's development environment/database.  You better get it right ;)  ...but if you don't, see the section below on how to undo the trouble you might have created. 
 
 Review and use the following checklists.
 
@@ -69,6 +69,21 @@ Review and use the following checklists.
 11. If applicable, add some data using your new blocks (if any) and re-test your `Down()` and your `Up()` migrations.  This could shake out a few more assumptions you've made about your migration.
 12. When everything is looking A-OK, proceed to the Commit/Push/Deploy section; otherwise go back to step 3 in the previous section.
 
+> NOTE: Never delete your migration before you run a 'Down' migration (targetting the previous migration).
+
+
 ## Commit/Push/Deploy
 
 If everything looks good, you can commit your changes, merge into the develop branch (as needed), and push up to origin develop branch.
+
+
+## Trouble During Pull and Rebase
+
+If you run into trouble during a git pull rebase it probably implies that someone else committed a migration before yours.  You should consider the following steps to undo/reorder your migration to come after the other new migrations.
+
+   0. Determine if you should ignore (exclude from project) any new migrations that might be in your Rock.csproj file.  Resolve conflicts enough to be able to load the Rock project in Visual Studio.
+   1. Perform an `Update-Database TargetMigration:[THE_PREVIOUS_ONE]` to return to the migration prior to yours.
+   2. Make a copy of you migration file (outside of your solution) and delete it.
+   3. Re-include any migrations (if you excluded them in step 1) and run Update-Database.
+   4. Recreate your migration using the procedure described in the earlier section.
+   5. When everything's ready commit and push your changes to Github.
