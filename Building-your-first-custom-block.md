@@ -8,12 +8,12 @@ Create a "MyStuff" folder under the Plugins folder, then right click it an selec
 
 ## Step 2
 
-Add the `Inherits="Rock.Web.UI.Block"` string in the first Control line and type your Hello World as HTML as shown below. (Note: If you did not uncheck the "Place code in separate file" in the previous step then you're using a code-behind file, `HelloWorld.ascx.cs`, and you'll need to change the inheritance in the *.cs file instead.)
+Add the `Inherits="Rock.Web.UI.RockBlock"` string in the first Control line and type your Hello World as HTML as shown below. (Note: If you did not uncheck the "Place code in separate file" in the previous step then you're using a code-behind file, `HelloWorld.ascx.cs`, and you'll need to change the inheritance in the *.cs file instead.)
 
 _The complete HelloWorld.ascx block:_
 
 ```aspx-cs
-<%@ Control Language="C#" ClassName="HelloWorld"  Inherits="Rock.Web.UI.Block"%>
+<%@ Control Language="C#" ClassName="HelloWorld"  Inherits="Rock.Web.UI.RockBlock"%>
 
 <h2>Hello World</h2>
 ```
