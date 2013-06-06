@@ -8,3 +8,4 @@ Put your name into the "Claimer" field if you're assigning the block to you or y
 | Baptism Scheduler      | NickA/JasonO |   TBD
 |   TBD   |    TBD       |  TBD
 
+> NOTE: We may consider moving this list to a Trello Board if necessary for better task/card management.
