@@ -24,7 +24,7 @@ This will show how to make a simple Custom Rock Library Plugin that can be used 
     + Choose C:\Projects\mychurch-rock\ as the Location, and name your Library in the format of com.mychurch.<name>.  For example: com.mychurch.MyFirstRockLibrary
 
 
-### todo...
+### TODO...  Still editing this doc...
 
 ![Install](Attachments/How-to-make-a-Custom-Rock-Library-Plugin/Add-Existing-Website-1.png)
 
