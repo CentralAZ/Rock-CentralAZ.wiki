@@ -26,8 +26,6 @@ This will show how to make a simple Custom Rock Library Plugin that can be used 
 
 ### todo...
 
-![Install](Attachments/How-to-make-a-Custom-Rock-Library-Plugin/Start-Install.png)
-
 ![Install](Attachments/How-to-make-a-Custom-Rock-Library-Plugin/Add-Existing-Website-1.png)
 
 ![Install](Attachments/How-to-make-a-Custom-Rock-Library-Plugin/Add-Existing-Website-2.png)
