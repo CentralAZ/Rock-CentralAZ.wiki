@@ -56,6 +56,7 @@ Step 3 - Copy and Paste C:\Projects\RockCore\RockWeb into C:\Projects\SomeAwesom
 
 Step 4 - Edit web.config
 + manually copy the values for the following appSettings keys from web.SomeAwesomeChurch.config into web.config
+    
     <appSettings>
         <add key="RunJobsInIISContext" value="..." /> 
         <add key="EnablePageViewTracking" value="..." />
@@ -63,6 +64,7 @@ Step 4 - Edit web.config
         <add key="PasswordKey" value="..." />
         <add key="DataEncryptionKey" value="..." />
     </appSettings>
+
 + After confirming that your appSettings values from web.SomeAwesomeChurch.config have been successfully merged into the real web.config, you can delete web.SomeAwesomeChurch.config
 
 
