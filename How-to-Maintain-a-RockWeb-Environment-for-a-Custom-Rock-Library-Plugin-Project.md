@@ -20,11 +20,22 @@ In your c:\Projects\SomeAwesomeChurch-Rock\ folder, we'll want
 + the main solution file
 
 So, let's say you just have one plugin so far. Here what the contents of your c:\Projects\SomeAwesomeChurch-Rock\ should look like
-'
-PotluckDinner\
-RockWeb\
-SomeAwesomeChurch-Rock.sln
-'
+
+    PotluckDinner\
+    RockWeb\
+    SomeAwesomeChurch-Rock.sln
+
+and as you add additional plugins, you'll have a folder for each and add those projects to your main solution
+
+    NewPastorTraining\
+    PotluckDinner\
+    StaffVacationPlanner\
+    SummerCampSignup\    
+    RockWeb\
+    SomeAwesomeChurch-Rock.sln
+
+## Keeping RockWeb updated 
+So, now that we have our folder and solution organized, We need to figure out how to keep RockWeb updated as newer versions of the Rock Core are released
                                    
 
 
