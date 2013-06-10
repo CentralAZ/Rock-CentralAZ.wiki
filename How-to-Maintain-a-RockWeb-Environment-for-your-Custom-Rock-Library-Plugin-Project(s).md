@@ -101,7 +101,7 @@ You only want some of the files in RockWeb\Bin to be commited/pushed to GitHub. 
 	#Ignore all these file types
 	*.resources.dll
 
-	#Ignore these too (if you have access to the RockWeb//.gitignore from RockCore, you can use that to help you build this list)
+	#Ignore these too (this list might need to be updated if RockCore add/removes 3rd party dlls)
 	/AjaxControlToolkit.dll
 	/AjaxControlToolkit.pdb
 	/EntityFramework.dll
