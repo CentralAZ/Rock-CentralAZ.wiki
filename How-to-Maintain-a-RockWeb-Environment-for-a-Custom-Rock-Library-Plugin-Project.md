@@ -69,7 +69,7 @@ Step 4 - Edit web.config
 
 + After confirming that your appSettings values from web.SomeAwesomeChurch.config have been successfully merged into the real web.config, you can delete web.SomeAwesomeChurch.config
 
-## Update/Create your RockWeb\Bin\.gitignore
+## Update/Create your RockWeb\Bin\\.gitignore
 You only want some of the files in RockWeb\Bin to be commited/pushed to GitHub. A good rule-of-thumb is that the RockWeb\bin github repository should only include files that don't get copied into RockWeb\Bin as a result of building your solution.  For example, here is what your .gitignore in RockWeb\Bin should look like
 
 	#NOTE: RockWeb\bin repository should only include files that don't get copied into RockWeb\Bin as a result of building the application
