@@ -35,7 +35,37 @@ and as you add additional plugins, you'll have a folder for each and add those p
     SomeAwesomeChurch-Rock.sln
 
 ## Keeping RockWeb updated 
-So, now that we have our folder and solution organized, We need to figure out how to keep RockWeb updated as newer versions of the Rock Core are released
+So, now that we have our folder and solution organized, we need to figure out how to keep RockWeb updated as newer versions of the Rock Core are released
+
+Step 1 - Get the most recent version RockWeb from a RockCore build/install, but don't paste it into your solution folder just yet. Let's say this is on your hard drive as C:\Projects\RockCore\RockWeb
+
+Step 2 - Clean up your \SomeAwesomeChurch\RockWeb folder
++ Keep these
+    + Plugins (folder)
+    + web.config
+    + web.connectionString.config
+    + any other customizations you might have, for example:
+        + Assets\SomeAwesomeChurch\
+        + Css\SomeAwesomeChurch\
+        + Themes\SomeAwesomeChurch\
++ Rename this
+    + web.config to web.SomeAwesomeChurch.config
++ Delete everything else
+
+Step 3 - Copy and Paste C:\Projects\RockCore\RockWeb into C:\Projects\SomeAwesomeChurch\
+
+Step 4 - Edit web.config
++ manually copy the values for the following appSettings keys from web.SomeAwesomeChurch.config into web.config
+    <appSettings>
+        <add key="RunJobsInIISContext" value="..." /> 
+        <add key="EnablePageViewTracking" value="..." />
+        <add key="AutoMigrateDatabase" value="..." />
+        <add key="PasswordKey" value="..." />
+        <add key="DataEncryptionKey" value="..." />
+    </appSettings>
++ After confirming that your appSettings values from web.SomeAwesomeChurch.config have been successfully merged into the real web.config, you can delete web.SomeAwesomeChurch.config
+
+
                                    
 
 
