@@ -79,47 +79,19 @@ Step 5 - Edit web.config
 ## Update/Create your RockWeb\Bin\\.gitignore
 You only want some of the files in RockWeb\Bin to be commited/pushed to GitHub. A good rule-of-thumb is that the RockWeb\bin github repository should only include files that don't get copied into RockWeb\Bin as a result of building your solution.  For example, here is what your .gitignore in RockWeb\Bin should look like
 
-	#NOTE: RockWeb\bin repository should only include files that don't get copied into RockWeb\Bin as a result of building the application
-	#  except for these files:
-	#    Microsoft.Data.Edm.dll
-	#    Microsoft.Data.OData.dll
-	#    System.Spatial.dll
+    #NOTE: RockWeb\bin repository should only include files that don't get copied into RockWeb\Bin as a result of building your plugin
 
-	#For non-core RockWeb projects, 
-	#  don't ignore these:
-	#    Rock.dll
-	#    Rock.Rest.dll
-	#    Quartz.dll
-	#    DDay.iCal.dll
+    # for non-core RockWeb projects, ignore your project output, for example
+    #  com.yourchurch.yourproject.dll
+    #  com.yourchurch.yourproject.pbd
+    com.ccvonline.potluckdinner.dll
+    com.ccvonline.potluckdinner.pdb
 
-	#Ignore stuff from plugins that we build
-	/com.SomeAwesomeChurch.PotluckDinner.dll
-	/com.SomeAwesomeChurch.PotluckDinner.pdb
-	/com.SomeAwesomeChurch.CampSignUp.dll
-	/com.SomeAwesomeChurch.CampSignUp.pdb
-	
-	#Ignore all these file types
-	*.resources.dll
-
-	#Ignore these too (this list might need to be updated if RockCore add/removes 3rd party dlls)
-	/AjaxControlToolkit.dll
-	/AjaxControlToolkit.pdb
-	/EntityFramework.dll
-	/EntityFramework.xml
-	/Facebook.dll
-	/Facebook.xml
-	/Microsoft.Data.Edm.xml
-	/Microsoft.Data.OData.Contrib.dll
-	/Microsoft.Data.OData.xml
-	/Newtonsoft.Json.dll
-	/Newtonsoft.Json.xml
-	/Quartz.pdb
-	/Rock.Rest.pdb
-	/Rock.pdb
-	/System.Spatial.xml
-	/System.Web.Http.OData.dll
-	/EntityFramework.SqlServer.dll
-	/EntityFramework.SqlServer.xml
+    #  also ignore EntityFramework related stuff, since that comes from the nuget package in your project
+    /EntityFramework.dll
+    /EntityFramework.xml
+    /EntityFramework.SqlServer.dll
+    /EntityFramework.SqlServer.xml
 
 ## Verify, Commit, and Push to Git
 Using Smartgit (or whatever git client / diffs viewer you use), verify that the changes make sense, then commit and push them.  
