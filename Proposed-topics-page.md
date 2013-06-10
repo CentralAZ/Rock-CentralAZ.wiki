@@ -20,6 +20,6 @@ VS didn't pick up these settings however, so I ended up starting my server from 
 - (MikePeterson) Not sure where these belong in the Table of Contents...
   - [[Visual Studio Tips and Tricks]]
   - [[How to make a Custom Rock Library Plugin]]
-  - [[How to maintain a RockWeb installation for a Custom Rock Library Plugin project]]
+  - [[How to maintain a RockWeb installation for your Custom Rock Library Plugin project(s)]]
 
 [[My Topic]] new topic
