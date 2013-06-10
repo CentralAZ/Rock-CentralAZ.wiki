@@ -54,7 +54,14 @@ Step 2 - Clean up your \SomeAwesomeChurch\RockWeb folder
 
 Step 3 - Copy and Paste C:\Projects\RockCore\RockWeb into C:\Projects\SomeAwesomeChurch\
 
-Step 4 - Edit web.config
+Step 4 - After copying, clean up some of the files that came from RockCore/RockWeb
++ Delete from C:\Projects\SomeAwesomeChurch\RockWeb...
+    + contents of RockWeb\Cache
+    + contents of RockWeb\Logs
+    + all of the *.refresh files in RockWeb\Bin
++ If RockWeb\bin\\.gitignore got overwritten with a copy from RockCore/RockWeb, revert it (we'll make a custom one in a later step)    
+
+Step 5 - Edit web.config
 + manually copy the values for the following appSettings keys from web.SomeAwesomeChurch.config into web.config
 
 ```xml
@@ -94,7 +101,7 @@ You only want some of the files in RockWeb\Bin to be commited/pushed to GitHub. 
 	#Ignore all these file types
 	*.resources.dll
 
-	#Ignore these too
+	#Ignore these too (if you have access to the RockWeb//.gitignore from RockCore, you can use that to help you build this list)
 	/AjaxControlToolkit.dll
 	/AjaxControlToolkit.pdb
 	/EntityFramework.dll
@@ -115,7 +122,7 @@ You only want some of the files in RockWeb\Bin to be commited/pushed to GitHub. 
 	/EntityFramework.SqlServer.xml
 
 ## Verify, Commit, and Push to Git
-Using Smartgit (or whatever git client / diffs viewer you use), verify that the changes make sense, then commit and push them
+Using Smartgit (or whatever git client / diffs viewer you use), verify that the changes make sense, then commit and push them.  
 
 That's about it!
 
