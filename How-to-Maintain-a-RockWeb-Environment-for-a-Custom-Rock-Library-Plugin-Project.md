@@ -1,9 +1,24 @@
 If you are Plugin Developer and often update to a newer version of the Rock Core, this doc is for you!
 
 The main topics in this doc are
-+ Organizing your project's Visual Studio solution (*.sln)
 + Organizing your GitHub repo for the solution
++ Organizing your project's Visual Studio solution (*.sln)
 + How to refresh your RockWeb installation/environment from updated builds of the Rock Core.
+
+## Your GitHub Account
+First, you should really have a GitHub account for your Plugin Project(s). Typically, this would be a account specifically for the Church that you are working for. So, let's say your church is called Some Awesome Church.  So, you would probably have an Account called github.com/SomeAwesomeChurch. 
+
+### Your Rock GitHub Repo
+Now, have a GitHub Repo for the Rock Plugin Project(s).  Let's just call in Rock.  So, the full repo name would be github.com/SomeAwesomeChurch/Rock.
+
+## Your Visual Studio solution (*.sln)
+Now, after pulling your Repo, etc to your local machine, let's say you put it at c:\Projects\MyAwesomeChurch\Rock.  This is where we are going to create the Visual Studio solution for all the plugin projects. So, whether you are going to just have one Plugin project for this church or dozens, let's just keep them all in one master solution.  
+
+
+
+
+
+
 
 
 
