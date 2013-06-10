@@ -6,13 +6,26 @@ The main topics in this doc are
 + How to refresh your RockWeb installation/environment from updated builds of the Rock Core.
 
 ## Your GitHub Account
-First, you should really have a GitHub account for your Plugin Project(s). Typically, this would be a account specifically for the Church that you are working for. So, let's say your church is called Some Awesome Church.  So, you would probably have an Account called github.com/SomeAwesomeChurch. 
+First, you should really have a GitHub account for your Plugin Project(s). Typically, this would be a account specifically for the Church that you are working for. So, let's say your church is called Some Awesome Church. So, you would probably have an Account called github.com/SomeAwesomeChurch. 
 
 ### Your Rock GitHub Repo
-Now, have a GitHub Repo for the Rock Plugin Project(s).  Let's just call in Rock.  So, the full repo name would be github.com/SomeAwesomeChurch/Rock.
+Now, have a GitHub Repo for the Rock Plugin Project(s). Let's just call it Rock. So, the full repo name would be github.com/SomeAwesomeChurch/Rock.
 
 ## Your Visual Studio solution (*.sln)
-Now, after pulling your Repo, etc to your local machine, let's say you put it at c:\Projects\MyAwesomeChurch\Rock.  This is where we are going to create the Visual Studio solution for all the plugin projects. So, whether you are going to just have one Plugin project for this church or dozens, let's just keep them all in one master solution.  
+Now, after pulling your Repo, etc., to your local machine, let's say you put it at c:\Projects\SomeAwesomeChurch-Rock\ This is where we are going to create the Visual Studio solution for all the plugin projects. So, whether you are going to just have one Plugin project for this church or dozens, let's just keep them all in one master solution.
+
+In your c:\Projects\SomeAwesomeChurch-Rock\ folder, we'll want 
++ the RockWeb folder from a RockCore build
++ a folder for each specific plugin
++ the main solution file
+
+So, let's say you just have one plugin so far. Here what the contents of your c:\Projects\SomeAwesomeChurch-Rock\ should look like
+'
+PotluckDinner\
+RockWeb\
+SomeAwesomeChurch-Rock.sln
+'
+                                   
 
 
 
