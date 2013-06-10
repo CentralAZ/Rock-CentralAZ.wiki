@@ -110,7 +110,7 @@ Since we have multiple dbContexts in Plugin Projects (RockContext from Rock core
 [[Attachments/How-to-make-a-Custom-Rock-Library-Plugin/RockCoreConfiguration.png]]
 
 ###Special Note about Multiple Context migrations
-As of EntityFramework 6 Beta1 (and probably for the released version too), Add-Migration might try to include table changes from other dbContexts.  The RockCSharpMigrationCodeGenerator will try to prevent this from happening, but it is something you will need to be aware of.  Also, even if use RockCSharpMigrationCodeGenerator, you will might need to make an "Empty" migration for your plugin if only Core tables where changed since your last Rock.dll update.  
+As of EntityFramework 6 Beta1 (and probably for the released version too), Add-Migration might try to include table changes from other dbContexts.  The RockCSharpMigrationCodeGenerator will try to prevent this from happening, but it is something you will need to be aware of.  Also, even if you use RockCSharpMigrationCodeGenerator, you will need to make an "Empty" migration for your plugin if Core tables where changed since your last Rock.dll update (you'll get an error otherwise).
 
 ###web.ConnectionStrings.config
 **web.ConnectionStrings.config** does **not** need to have the 'name="RockContext"' part changed, or any additional connectionString entries for your Plugin's dbContext.  You might think it would, since we have multiple DbContexts, but if you followed instructions on [[How to make a Custom Rock Library Plugin]] you'll see that your context uses RockContext as the connectionstring.
