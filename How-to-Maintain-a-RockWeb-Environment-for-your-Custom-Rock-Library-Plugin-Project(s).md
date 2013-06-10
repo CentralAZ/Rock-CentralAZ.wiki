@@ -43,7 +43,7 @@ Step 2 - Clean up your \SomeAwesomeChurch\RockWeb folder
 + Keep these
     + Plugins (folder)
     + web.config
-    + web.connectionString.config
+    + web.ConnectionStrings.config
     + any other customizations you might have, for example:
         + Assets\SomeAwesomeChurch\
         + Css\SomeAwesomeChurch\
@@ -97,6 +97,25 @@ You only want some of the files in RockWeb\Bin to be commited/pushed to GitHub. 
 
 ## Verify, Commit, and Push to Git
 Using Smartgit (or whatever git client / diffs viewer you use), verify that the changes make sense, then commit and push them.  
+
+
+## Misc Notes
+
+###Running "Update-Database" and "Add-Migration"
+Since we have multiple dbContexts in Plugin Projects (RockContext from Rock core, and xxContext for the Plugin Project, you'll have to careful of which context you specify.  There are a couple of ways to do this.
+
+1. Set AutoMigrateDatabase=True in web.config, and just launch Rock to create and update the core Rock Tables, then just simply use Update-Database and Add-Migrate as you would normally do, but being aware that this will be for your dbContext, not Rock's RockContext.
+
+2. Have **two** configuration classes in your Configuration.cs.  One for your Plugin and the other for RockCore.  Then for all your Update-Database and Add-Migration operations, include a -ConfigurationTypeName:<classname> parameter.  Here is what that would look like
+[[Attachments/How-to-make-a-Custom-Rock-Library-Plugin/RockCoreConfiguration.png]]
+
+###Special Note about Multiple Context migrations
+As of EntityFramework 6 Beta1 (and probably for the released version too), Add-Migration might try to include table changes from other dbContexts.  The RockCSharpMigrationCodeGenerator will try to prevent this from happening, but it is something you will need to be aware of.  Also, even if use RockCSharpMigrationCodeGenerator, you will might need to make an "Empty" migration for your plugin if only Core tables where changed since your last Rock.dll update.  
+
+###web.ConnectionStrings.config
+**web.ConnectionStrings.config** does **not** need to have the 'name="RockContext"' part changed, or any additional connectionString entries for your Plugin's dbContext.  You might think it would, since we have multiple DbContexts, but if you followed instructions on [[How to make a Custom Rock Library Plugin]] you'll see that your context uses RockContext as the connectionstring.
+
+
 
 That's about it!
 
