@@ -114,7 +114,8 @@ You only want some of the files in RockWeb\Bin to be commited/pushed to GitHub. 
 	/EntityFramework.SqlServer.dll
 	/EntityFramework.SqlServer.xml
 
-## Using Smartgit (or whatever git client / diffs viewer you use), verify that the changes make sense, then commit and push them
+## Verify, Commit, and Push to Git
+Using Smartgit (or whatever git client / diffs viewer you use), verify that the changes make sense, then commit and push them
 
 That's about it!
 
