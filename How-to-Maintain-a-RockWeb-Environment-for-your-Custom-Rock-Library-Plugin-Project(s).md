@@ -60,7 +60,7 @@ Step 4 - After copying, clean up some of the files that came from RockCore/RockW
     + contents of RockWeb\Logs
     + all of the *.refresh files in RockWeb\Bin
     + all of the *.pdb files in RockWeb\Bin
-    + all of the *.xml files in RockWeb\Bin
++ Keep the *.xml files (and store them in your git repo). They are handy for showing inline documentation on stuff.
 + If RockWeb\bin\\.gitignore got overwritten with a copy from RockCore/RockWeb, revert it (we'll make a custom one in a later step)    
 
 Step 5 - Edit web.config
