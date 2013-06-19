@@ -1,12 +1,15 @@
 When you write custom stuff please adhere to the rules below to avoid collisions with other developer's stuff.  We've decided to standardize on using your church or organizations's domain name as the main naming prefix.
 
-    Component/Item        | Rule                              | Example
-    --------------------- | --------------------------------- | -------------------
-    Tables                | `_<reversed domain>_<tablename>`  | _com_mychurch_Book
-    Classes & Namespaces  | `<reversed domain>.<classname>`   | com.mychurch.Rock.Book
-    Assemblies            | `<reversed domain>.<project>.dll` | com.mychurch.RockUtils.dll
-    Custom Block Location | `Plugins/<domain>/`               | Plugins/mychurch.com/
-    Custom API path       | `api/<reversed domain>/`          | api/com.mychurch/
+    Component/Item         | Rule                                            | Example
+    ---------------------- | ----------------------------------------------- | -------------------
+    Tables          | `_<reversed.domain>_<project>_<tablename>` | `com_mychurch_MyProjectName_Book`
+    Class Namespace | `<reversed.domain>.<project>` | `com.mychurch.MyProjectName`
+    Assemblies      | `<reversed.domain>.<project>.dll` | `com.mychurch.MyProjectName.dll`
+    Block Location  | `RockWeb/Plugins/<reversed_domain>/` | `RockWeb/Plugins/com_mychurch/`
+    Block Namespace | `RockWeb.Plugins.<reversed_domain>.<project>` | `RockWeb.Plugins.com_mychurch.MyProjectName`
+    API path        | `api/<reversed.domain>/` | `api/com.mychurch/`
+
+*Note that for Blocks, the Reversed Domain uses an Underscore instead of a Dot. This is intentional to help prevent namespace resolution conflicts.
 
 # Custom Tables
 
