@@ -2,7 +2,7 @@ When you write custom stuff please adhere to the rules below to avoid collisions
 
     Component/Item         | Rule                                            | Example
     ---------------------- | ----------------------------------------------- | -------------------
-    Tables          | `_<reversed.domain>_<project>_<tablename>` | `com_mychurch_MyProjectName_Book`
+    Tables          | `_<reversed.domain>_<project>_<tablename>` | `_com_mychurch_MyProjectName_Book`
     Class Namespace | `<reversed.domain>.<project>` | `com.mychurch.MyProjectName`
     Assemblies      | `<reversed.domain>.<project>.dll` | `com.mychurch.MyProjectName.dll`
     Block Location  | `RockWeb/Plugins/<reversed_domain>/` | `RockWeb/Plugins/com_mychurch/`
