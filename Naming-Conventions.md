@@ -5,7 +5,7 @@ When you write custom stuff please adhere to the rules below to avoid collisions
     Tables          | `_<reversed.domain>_<project>_<tablename>` | `_com_mychurch_MyProjectName_Book`
     Class Namespace | `<reversed.domain>.<project>` | `com.mychurch.MyProjectName`
     Assemblies      | `<reversed.domain>.<project>.dll` | `com.mychurch.MyProjectName.dll`
-    Block Location  | `RockWeb/Plugins/<reversed_domain>/` | `RockWeb/Plugins/com_mychurch/`
+    Block Location  | `RockWeb/Plugins/<reversed_domain>/<project>/` | `RockWeb/Plugins/com_mychurch/MyProject/`
     Block Namespace | `RockWeb.Plugins.<reversed_domain>.<project>` | `RockWeb.Plugins.com_mychurch.MyProjectName`
     API path        | `api/<reversed.domain>/` | `api/com.mychurch/`
 
@@ -13,14 +13,14 @@ When you write custom stuff please adhere to the rules below to avoid collisions
 
 # Custom Tables
 
-Custom tables should be **prefixed with an underscore** followed by your reversed, lowercase domain name  --replacing all dots with underscores.
+Custom tables should be **prefixed with an underscore** followed by your reversed, lowercase domain name, then your ProjectName  --replacing all dots with underscores.
 
 # Custom Namespaces, Classes, & Assemblies
 
-Prefix your namespaces/classes, & assemblies with your reversed, lowercase domain name.
+Prefix your namespaces/classes & assemblies with your reversed, lowercase domain name, then your ProjectName
 
 ```csharp
-namespace com.mychurch.RockLibrary
+namespace com.mychurch.MyProjectName
 {
     public class Book
     {
@@ -30,7 +30,8 @@ namespace com.mychurch.RockLibrary
 
 # Custom Block Location
 
-Put custom blocks into the Plugins folder into a sub-folder named after your organization's domain name.
+Put custom blocks into the Plugins folder into a sub-folder named after your organization's domain name in 
+the format `RockWeb/Plugins/<reversed_domain>/<project>/`.  In the case of Blocks, your reversed domain should use an underscore instead of a dot.
 
 # Custom API
 
