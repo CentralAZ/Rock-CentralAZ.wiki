@@ -82,7 +82,7 @@ If everything looks good, you can commit your changes, merge into the develop br
 If you run into trouble during a git pull rebase it probably implies that someone else committed a migration before yours.  You should consider the following steps to undo/reorder your migration to come after the other new migrations.
 
    0. Determine if you should ignore (exclude from project) any new migrations that might be in your Rock.csproj file.  Resolve conflicts enough to be able to load the Rock project in Visual Studio.
-   1. Perform an `Update-Database TargetMigration:[THE_PREVIOUS_ONE]` to return to the migration prior to yours.
+   1. Perform an `Update-Database -TargetMigration:[THE_PREVIOUS_ONE]` to return to the migration prior to yours.
    2. Make a copy of you migration file (outside of your solution) and delete it.
    3. Re-include any migrations (if you excluded them in step 1) and run Update-Database.
    4. Recreate your migration using the procedure described in the earlier section.
