@@ -65,7 +65,7 @@ Review and use the following checklists.
 7. Run Update-Database to see if it worked.
 8. Verify everything by running Rock (F5) and checking every detail of your stuff.
 9. If it's not good, return to step 3 in the previous section; otherwise proceed to next step.
-10. Test your `Down()` migration by migrating back to the last migration that exists before your new migration.  Use the `Update-Database TargetMigration:[THE_PREVIOUS_ONE]`.  If that was successful, continue.
+10. Test your `Down()` migration by migrating back to the last migration that exists before your new migration.  Use the `Update-Database -TargetMigration:[THE_PREVIOUS_ONE]`.  If that was successful, continue.
 11. If applicable, add some data using your new blocks (if any) and re-test your `Down()` and your `Up()` migrations.  This could shake out a few more assumptions you've made about your migration.
 12. When everything is looking A-OK, proceed to the Commit/Push/Deploy section; otherwise go back to step 3 in the previous section.
 
