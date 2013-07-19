@@ -29,7 +29,7 @@ _The code-behind for the example Block (ExampleTimeBlock.ascx.cs):_
 
 ```csharp
 using System;
-using Rock.Cms;
+using Rock.Web.UI;
 
 namespace FakeCompany.Examples
 {
