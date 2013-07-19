@@ -90,13 +90,13 @@ _An example Theme Layout, Splash.aspx, which has a single Zone called "Content":
 
 Notice how that single `<Rock:Zone` with ID "Content" is defined in the layout.  Although not shown here, there is another kind of special control called `<Rock:PageTitle` that allows the page title to be set dynamically if needed.  Lastly, your layout can also use standard .NET master pages. They will work as you'd expect them to.
 
-The recommended folder structure for any custom themes you create should be similar to the default RockCMS theme which has four layouts (Default, Dialog, OneColumn, and Splash) as shown below.
+The recommended folder structure for any custom themes you create should be similar to the default RockChMS theme which has seven layouts (Default, Dialog, PersonDetail, PersonDetail2, Site, Splash, and TwoColumnLeft) as shown below.
 
-_Sample folder structure for the RockCMS theme:_
+_Sample folder structure for the RockChMS theme:_
 
 ```
 \---Themes
-    \---RockCMS
+    \---RockChMS
         +---Assets
         |   +---Fonts
         |   |       OpenSans-Regular-webfont.eot
@@ -104,35 +104,41 @@ _Sample folder structure for the RockCMS theme:_
         |   |       OpenSans-Regular-webfont.ttf
         |   |       OpenSans-Regular-webfont.woff
         |   |
-        |   +---Icons
-        |   |       apple-icon.png
-        |   |       favicon.ico
-        |   |
         |   +---Images
-        |   |       header-lock-un.png
-        |   |       header-lock.png
-        |   |       header-logo.png
+        |   |       header-texture.png
+        |   |       light-texture.png
         |   |
-        |   \---Mock-Images
-        |           staff-directory.png
+        |   +---Xslt
+        |           AttributeValues.xslt
+        |           AttributeValues_ValueFirst.xslt
+        |           SubPageNav.xslt
         |
         +---CSS
-        |       rock.css
+        |       kendo-theme.less
+        |       rock-boot.less
+        |       rock-boot-responsive.less
+        |       rock-bootstrap-variables.less
+        |       rock-global-variables.less
+        |       rock-theme.less
+        |       rock-theme-responsive.less
         |
         +---Layouts
         |       Default.aspx
         |       Dialog.aspx
         |       Dialog.master
         |       Dialog.master.cs
+        |       PersonDetail.aspx
+        |       PersonDetail2.aspx
         |       Site.Master
         |       Site.Master.cs
         |       Splash.aspx
+        |       TwoColumnLeft.aspx
         |
-        \---Scripts
+        +---Scripts
                 html5.js
 ```
 
-We recommend an Assets folder be used to store any fonts, icons and images your theme uses. Likewise, the CSS and Scripts folder would be used to store stylesheets and any JavaScripts (respectively).
+We recommend an Assets folder be used to store any fonts, icons and images your theme uses. Likewise, the CSS and Scripts folders would be used to store stylesheets and any JavaScripts (respectively).
 
 # Pages
 
