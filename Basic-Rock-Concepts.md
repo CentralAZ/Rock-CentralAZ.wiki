@@ -50,7 +50,7 @@ A Theme Layout is really just HTML. It's simply an ASP.NET Web Page (.aspx) that
 _An example Theme Layout, Splash.aspx, which has a single Zone called "Content":_
 
 ```aspx-cs
-<%@ Page Title="" ValidateRequest="false" Language="C#" AutoEventWireup="true" Inherits="Rock.Web.UI.Page" %>
+<%@ Page Title="" ValidateRequest="false" Language="C#" AutoEventWireup="true" Inherits="Rock.Web.UI.RockPage" %>
 
 <html>
 <head id="Head1" runat="server">
