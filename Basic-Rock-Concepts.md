@@ -58,19 +58,18 @@ _An example Theme Layout, Splash.aspx, which has a single Zone called "Content":
     <title></title>
     
     <!--[if lt IE 9]>
-        <script src="<%# ResolveUrl("~/Themes/RockCms/Scripts/html5.js") %>" ></script>
+        <script src="<%# ResolveUrl("~/Themes/RockChMS/Scripts/html5.js") %>" ></script>
     <![endif]-->
 
     <!-- Set the viewport width to device width for mobile -->
     <meta name="viewport" content="width=device-width" />
 
     <!-- Included CSS Files -->
-    <link rel="stylesheet" href="<%# ResolveUrl("~/CSS/base.css") %>">
-    <link rel="stylesheet" href="<%# ResolveUrl("~/CSS/cms-core.css") %>">
-    <link rel="stylesheet" href="<%# ResolveUrl("~/CSS/grid.css") %>">
-    <link rel="stylesheet" href="<%# ResolveUrl("~/Themes/RockCms/CSS/rock.css") %>">
+    <link rel="stylesheet/less" href="<%# ResolveUrl("~/CSS/rock-core.less") %>">
+    <link rel="stylesheet/less" href="<%# ResolveUrl("~/CSS/grid.less") %>">
+    <link rel="stylesheet/less" href="<%# ResolveUrl("~/Themes/RockChMS/CSS/rock-theme.less") %>">
 
-    <script src="<%# ResolveUrl("~/Scripts/jquery-1.8.0.min.js") %>" ></script>
+    <script src="<%# ResolveUrl("~/Scripts/jquery-1.8.3.min.js") %>" ></script>
     <script src="<%# ResolveUrl("~/Scripts/jquery-ui-1.8.23.custom.min.js") %>" ></script>
     <script src="<%# ResolveUrl("~/Scripts/bootstrap.min.js") %>" ></script>
 </head>
