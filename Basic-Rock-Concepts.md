@@ -45,7 +45,7 @@ namespace FakeCompany.Examples
 
 # Theme Layouts
 
-A Theme Layout is really just HTML. It's simply an ASP.NET Web Page (.aspx) that basically defines zero or more "Zones" where Blocks can reside, and it will also typically refer to css, javascript, and images. Theme Layouts can include just about anything you wish, but they must inherit from the Rock.Web.UI.Page class as shown in the following example.
+A Theme Layout is really just HTML. It's simply an ASP.NET Web Page (.aspx) that basically defines zero or more "Zones" where Blocks can reside, and it will also typically refer to css, javascript, and images. Theme Layouts can include just about anything you wish, but they must inherit from the Rock.Web.UI.RockPage class as shown in the following example.
 
 _An example Theme Layout, Splash.aspx, which has a single Zone called "Content":_
 
