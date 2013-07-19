@@ -25,7 +25,7 @@ _An example Block (ExampleTimeBlock.ascx):_
 The time is <asp:Literal ID="lTime" runat="server"></asp:Literal>
 ```
 
-_The code-behind for the example Block (ExampleCustomBlock.ascx.cs):_
+_The code-behind for the example Block (ExampleTimeBlock.ascx.cs):_
 
 ```csharp
 using System;
