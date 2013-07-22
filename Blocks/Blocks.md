@@ -47,7 +47,7 @@ The Rock framework gives you an amazingly easy way to have configuration setting
 
 When a Block class is decorated with one or more `Rock.Attribute` field attributes, administrator users can set values for each instance of the Block. (The framework automatically builds the UI that's needed for setting these values.)
 
-For example, the "Cache Duration" setting on the HtmlContent block is an `IntegerField` which used to let the administrator decide how many minutes to keep the block's html content data cached.  The administrator may want to cache some block instances for long periods while not caching other instances at all.  Block Attributes provide configuration flexibility.
+For example, the "Cache Duration" setting on the HtmlContent block is an `IntegerField` which lets the administrator decide how many minutes to keep the block's html content data cached.  The administrator may want to cache some block instances for long periods while not caching other instances at all.  Block Attributes provide configuration flexibility.
 
 ```c#
     using Rock.Attribute;
