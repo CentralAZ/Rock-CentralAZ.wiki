@@ -4,7 +4,11 @@
 
 * Default
 * Dialog
+* PersonDetail
+* PersonDetail2
+* Site
 * Splash
+* TwoColumnLeft
 
 ## Standard Conventions for Naming Zones in your Layouts
 
