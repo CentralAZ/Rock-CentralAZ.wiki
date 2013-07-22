@@ -54,14 +54,16 @@ You can create your own stuff as you wish, but if you want to play around with R
 
 Execute them in this order:
 
-1. Populate_Plethora_of_Person_wRandomNames.sql
-2. Populate_Groups.sql
-3. Populate_Three_Families.sql
-4. Populate_WorkflowTypeAndCategory.sql
-5. Populate_Checkin_Data.sql
-6. Populate_DataViewCategory.sql
-7. Populate_ReportCategory.sql
-8. Populate_MarketingCampaignAds.sql
-9. Populate_Financials.sql
+1.  Populate_Plethora_of_Person_wRandomNames.sql
+2.  Populate_Groups.sql
+3.  Populate_Three_Families.sql
+4.  Populate_WorkflowTypeAndCategory.sql
+5.  Populate_Checkin_Data_Basic.sql
+6.  Populate_DataViewCategory.sql
+7.  Populate_ReportCategory.sql
+8.  Populate_MarketingCampaignAds.sql
+9.  Populate_Financials.sql
+10. Populate_ImpliedRelationshipGroups.sql
+11. Populate_KnownRelationshipGroups.sql
 
 > **Note:** If you run these, a future database migration (Update-Database) may fail because it may not expect various data to exist in the db.  That just means you'll need to start with a fresh database when you run the migrations.
