@@ -29,8 +29,10 @@ Inheriting from RockBlock provides you with access to several important methods 
 
 * **CurrentPage** - The page the block is currently on.
 * **CurrentPageReference** - URL for the page where the current block is located.
-* **CurrentPersonId** - The currently authenticated (logged in) person.
-* **CurrentPerson** - The currently authenticated (logged in) person's ID.
+* **CurrentPerson** - The currently authenticated (logged in) person.
+* **CurrentPersonId** - The currently authenticated (logged in) person's ID.
+* **CurrentTheme** - The relative path to the current theme and layout folder.
+* **CurrentUser** - The currently authenticated (logged in) user.
 * **RootPath** - The root URL path to the Rock application.
 
 ### Methods
