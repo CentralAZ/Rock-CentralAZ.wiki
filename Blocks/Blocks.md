@@ -80,7 +80,7 @@ Each field type will generally have a name, description, default value, required
 
 ![ ](Attachments/Blocks/s_BlockProperties-explained.png)
 
-> NOTE: There is different kind of configurable property, called [[Global Attributes]], which are not block _instance_ specific but instead are used to store configurable values that can be shared and used in **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
+> NOTE: There is a different kind of configurable property, called [[Global Attributes]], which are not block _instance_ specific but instead are used to store configurable values that can be shared and used in **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
 
 ### Types of Block Attributes
 
