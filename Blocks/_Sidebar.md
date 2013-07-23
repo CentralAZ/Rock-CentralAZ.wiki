@@ -13,7 +13,7 @@
             * [CampusesField](Blocks#campusesfield)
             * [CategoryField](Blocks#categoryfield)
             * [ComponentField](Blocks#componentfield)
-            * [ComponentsField](Blocks#componentfields)
+            * [ComponentsField](Blocks#componentsfield)
             * [CustomCheckboxListField](Blocks#customcheckboxlistfield)
             * [CustomDropdownListField](Blocks#customdropdownlistfield)
             * [CustomRadioListField](Blocks#customradiolistfield)

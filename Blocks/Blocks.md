@@ -95,7 +95,7 @@ The following items below are the types of things that can be used as attributes
 * [CampusesField](Blocks#campusesfield)
 * [CategoryField](Blocks#categoryfield)
 * [ComponentField](Blocks#componentfield)
-* [ComponentsField](Blocks#componentfields)
+* [ComponentsField](Blocks#componentsfield)
 * [CustomCheckboxListField](Blocks#customcheckboxlistfield)
 * [CustomDropdownListField](Blocks#customdropdownlistfield)
 * [CustomRadioListField](Blocks#customradiolistfield)
