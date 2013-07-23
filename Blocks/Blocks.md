@@ -112,7 +112,7 @@ The following items below are the types of things that can be used as attributes
 AccountField creates an FinancialAccount picker which allows only a single item to be selected.
 
 ```csharp
-    [AccountsField( "Account", "The account that new pledges will be allocated toward", true, "", "", 0, "DefaultAccount" )]
+    [AccountField( "Account", "The account that new pledges will be allocated toward", true, "", "", 0, "DefaultAccount" )]
 ```
 
 ![ ](Attachments/Blocks/FieldAttributes/accountfield-example.png)
