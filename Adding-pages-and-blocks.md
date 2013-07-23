@@ -40,11 +40,9 @@ Let's move that new page underneath the Intranet -> Office Information menu stru
 
 Click the "Child Pages" icon in the toolbar again and then click the new Hello World Page.  This will navigate to the page.  Once on that page select the "Page Properties" icon ([[Attachments/Adding-Pages-and-Blocks/page-properties-icon.png]]) in the toolbar and in the window that pops up change the Parent Page to the one called "Office Information"
 
-> TODO: The following screenshot and companion text needs to be updated.  The text should read "Press the Select button.  When finished, press the Save button and then refresh the page in your browser."
-
 [[Attachments/Adding-Pages-and-Blocks/s_change-parent-page.png]]
 
-Press the Save button when finished and then refresh the page in your browser.
+Press the Select button.  When finished, press the Save button and then refresh the page in your browser.
 
 [[Attachments/Adding-Pages-and-Blocks/s_after-moving-page.png]]
 
