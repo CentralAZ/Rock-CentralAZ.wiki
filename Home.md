@@ -75,3 +75,5 @@ This section will inevitably be moved somewhere else, but in the mean time, here
 
 ### [[Reference]]
 A few things that are not covered in the documentation are here in the reference section.
+
+![](http://dev.sparkdevelopmentnetwork.com:8080/buildStatus/icon?job=RockChMS&.png)
