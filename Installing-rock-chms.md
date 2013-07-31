@@ -2,6 +2,9 @@ There are a few ways to "install" Rock, but these instructions are meant for the
 
 You'll also need to make sure you've met the [[requirements|Rock-Requirements]].  We also did a [[walk-through-presentation|http://refreshcache.github.com/presentations/2012/HTML/RC2012-NickA-RockDevWorkshop101/]] at RefreshCache 2012 that you may find useful.
 
+The current build status of Rock is: 
+[![Build Status](http://dev.sparkdevelopmentnetwork.com:8080/buildStatus/icon?job=RockChMS&.png)](http://dev.sparkdevelopmentnetwork.com:8080/job/RockChMS/) Proceed with caution if the build is currently "broken".
+
 ## Step 1
 Clone the [[Rock-ChMS|https://github.com/SparkDevNetwork/Rock-ChMS]] repo or download [the an older Rock website zip file here](https://github.com/SparkDevNetwork/Rock-ChMS/archive/develop.zip), and then unzip it.
 
