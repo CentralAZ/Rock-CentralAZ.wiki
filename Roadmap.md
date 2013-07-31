@@ -1,6 +1,6 @@
 Rock Minimal Functionality
 
-![](http://dev.sparkdevelopmentnetwork.com:8080/buildStatus/icon?job=RockChMS)
+![](http://dev.sparkdevelopmentnetwork.com:8080/buildStatus/icon?job=RockChMS&.png)
 
 * v0.1.0 ("atom" Dec 31)
     * ![done](Attachments/icons/checkmark.png) CMS capable of supporting the features below (no external
