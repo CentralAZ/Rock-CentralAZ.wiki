@@ -1,5 +1,7 @@
 Rock Minimal Requirements
 
+[![Build Status](http://dev.sparkdevelopmentnetwork.com:8080/buildStatus/icon?job=RockChMS)](http://dev.sparkdevelopmentnetwork.com:8080/job/RockChMS/)
+
 * v0.1.0 ("atom" Dec 31)
     * ![done](Attachments/icons/checkmark.png) CMS capable of supporting the features below (no external
      website)
