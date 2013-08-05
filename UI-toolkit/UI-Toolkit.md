@@ -184,7 +184,7 @@ When fetching the selected value using the `SelectedValue` property, if nothing 
 
 # `Rock:DataDropDownList`
 
-DataDropDownList generates a simple dropdown list .
+DataDropDownList generates a simple dropdown list.
 
 ![Rock:DataDropDownList](Attachments/UI-Toolkit/rock-datadropdownlist-example.png)
 
@@ -201,6 +201,10 @@ Your can bind to the DataDropDownList using the `BindToDefinedType()` method sho
         new Guid( Rock.SystemGuid.DefinedType.FINANCIAL_PLEDGE_FREQUENCY );
     ddlFrequencyType.BindToDefinedType( DefinedTypeCache.Read( frequencyTypeGuid ) );
 ```
+
+If you add an "optiongroup" attribute to your ListItems the DropDownList will render an optiongroup grouping for you:
+
+![Rock:DataDropDownList](Attachments/UI-Toolkit/rock-datadropdownlist2-example.png)
 
 
 # `Rock:DateTimePicker`
