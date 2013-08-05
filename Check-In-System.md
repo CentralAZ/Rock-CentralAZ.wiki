@@ -21,32 +21,31 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
     Search-->WF: ProcessActivity("Family Search")
     Search-->WF: SaveState()
     Search->-FamilySelect: redirect
-    FamilySelect-->WF: ProcessActivity("Person Search")
-    FamilySelect-->WF: SaveState
     FamilySelect->User: show families
     User->+FamilySelect: *select family
-    FamilySelect-->WF: SaveState()
+    FamilySelect-->WF: ProcessActivity("Person Search")
+    FamilySelect-->WF: SaveState
     FamilySelect->-PersonSelect: redirect
     PersonSelect->User: show family members
     User->+PersonSelect: *select person
     PersonSelect-->WF: SaveState()
     PersonSelect->-GroupTypeSelect: redirect
-    GroupTypeSelect->User: show group types (classes)
+    GroupTypeSelect->User: show the person's group types
     User->+GroupTypeSelect: *select group type
-    GroupTypeSelect-->WF: ProcessActivity("Location Search")
+    GroupTypeSelect-->WF: ProcessActivity("Group Search")
     GroupTypeSelect-->WF: SaveState()
-    GroupTypeSelect->-LocationTypeSelect: redirect
-    LocationSelect->User: show group type locations
-    User->+LocationSelect: *select location
-    LocationSelect-->WF: ProcessActivity("Group Search")
-    LocationSelect-->WF: SaveState()
-    LocationSelect->-GroupSelect: redirect
-    GroupSelect->User: show location's groups
+    GroupTypeSelect->-GroupSelect: redirect
+    GroupSelect->User: show group type's groups
     User->+GroupSelect: *select group
-    GroupSelect-->WF: ProcessActivity("Schedule Search")
+    GroupSelect-->WF: ProcessActivity("Location Search")
     GroupSelect-->WF: SaveState()
-    GroupSelect->-TimeSelect: redirect
-    TimeSelect->User: show times
+    GroupSelect->-LocationSelect: redirect
+    LocationSelect->User: show group's locations
+    User->+LocationSelect: *select location
+    LocationSelect-->WF: ProcessActivity("Schedule Search")
+    LocationSelect-->WF: SaveState()
+    LocationSelect->-TimeSelect: redirect
+    TimeSelect->User: show times/schedules
     User->+TimeSelect: *select time(s)
     TimeSelect-->WF: ProcessActivity("Save Attendance")
     TimeSelect-->WF: SaveState()
