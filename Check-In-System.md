@@ -67,8 +67,8 @@ Currently there are ten (10) standard Check-in Blocks (which inherit from `Check
 4. **FamilySelect** - lists all families found during the search
 5. **PersonSelect** - lists all people (family members & related for check-in) that can be checked-in
 6. **GroupTypeSelect** - lists all group types for the selected person
-7. **LocationSelect** - lists all locations for the selected group type.
-8. **GroupSelect** - lists all groups for the selected person, group type and location.
+7. **GroupSelect** - lists all groups for the selected person and group type.
+8. **LocationSelect** - lists all locations for the selected group.
 9. **TimeSelect** - lists all applicable times for which the person can be checked in.
 10. **Success** - a success screen and handles printing any needed labels; returns to Welcome page-block.
 
@@ -78,8 +78,8 @@ As seen in the diagram above, these six (6) _standard_ check-in workflow `Activi
 
 1. **[Family Search](Check-In-System#activity-family-search)** 
 2. **[Person Search](Check-In-System#activity-person-search)** 
-3. **[Location Search](Check-In-System#activity-location-search)** 
-4. **[Group Search](Check-In-System#activity-group-search)**
+3. **[Group Search](Check-In-System#activity-group-search)**
+4. **[Location Search](Check-In-System#activity-location-search)** 
 5. **[Schedule Search](Check-In-System#activity-schedule-search)** 
 6. **[Save Attendance](Check-In-System#activity-save-attendance)**
 
@@ -161,6 +161,13 @@ Actions:
 5. Remove Empty People - remove any person who does not have a group type associated with them
 6. Update Last Attended - sets the `LastCheckIn` value for each person.
 
+#### Activity: Group Search
+
+Actions:
+
+1. Load Groups
+2. Update Last Attended
+
 #### Activity: Location Search
 
 Actions:
@@ -168,13 +175,6 @@ Actions:
 1. Load Locations
 2. Filter Active Locations
 3. Update Last Attended
-
-#### Activity: Group Search
-
-Actions:
-
-1. Load Groups
-2. Update Last Attended
 
 #### Activity: Schedule Search
 
