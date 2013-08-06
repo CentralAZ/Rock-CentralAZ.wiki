@@ -56,6 +56,40 @@ So, how do we avoid this? There are a few ways that might work, but what's going
   qry = qry.Where( a => a.DateTime >= startDate && a.DateTime < endDate)
 ```
 
++ Specific Date (of a DateTime column)
+```csharp
+  
+  var qry = new MyService().Queryable();
+
+  DateTime startDate = DateTime.Parse("11/1/2012");
+ 
+  // for a little extra safety, since we are doing a Date comparison (not a DateTime comparison)
+  // get just the Date portion without the time (just in case)
+  startDate = startDate.Date;
+
+  // when querying for stuff that occurred on a specific date, when the data is a DateTime, 
+  // just add a day to the specific date to get records for the entire day
+
+  // calculate the query endDate before including it in the qry statement to avoid Linq error
+  DateTime endDate = startDate.AddDays(1); 
+
+  qry = qry.Where( a => a.DateTime >= startDate && a.DateTime < endDate)
+```
+
++ Specific Date (of a Date column)
+```csharp
+  
+  var qry = new MyService().Queryable();
+
+  DateTime specificDate = DateTime.Parse("11/1/2012");
+ 
+  // for a little extra safety, since we are doing a Date comparison (not a DateTime comparison)
+  // get just the Date portion without the time (just in case)
+  specificDate = specificDate.Date;
+
+  qry = qry.Where( a => a.LogDate == specificDate )
+```
+
 + Numeric range
 ```csharp
   
