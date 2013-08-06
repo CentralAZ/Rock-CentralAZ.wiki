@@ -21,5 +21,6 @@ VS didn't pick up these settings however, so I ended up starting my server from 
   - [[Visual Studio Tips and Tricks]]
   - [[How to make a Custom Rock Library Plugin]]
   - [[How to Maintain a RockWeb Environment for your Custom Rock Library Plugin Project(s)]]
+  - [[Date, Time, DateTime and Numeric comparison logic standards]]
 
 [[My Topic]] new topic
