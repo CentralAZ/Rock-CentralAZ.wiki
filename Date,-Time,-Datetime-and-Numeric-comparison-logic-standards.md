@@ -41,20 +41,35 @@ So, how do we avoid this? There are a few ways that might work, but what's going
   DateTime startDate = DateTime.Parse("11/1/2012");
   DateTime endDate = DateTime.Parse("11/2/2012");
  
+  // for a little extra safety, since we are doing a Date comparison (not a DateTime comparison)
+  // get just the Date portion without the time (just in case)
+  startDate = startDate.Date;
+  endDate = endDate.Date;
+
   // get the records equal to and greater than the StartDate, but add a whole day to 
   // the selected endDate since users will expect to see all the stuff that happened 
   // on the endDate up until the very end of that day.
-  
-  // for a little extra safety, since we are doing a Date comparison (not a DateTime comparison) get just the Date portion without the time (just in case)
-  startDate = startDate.Date;
 
   // calculate the query endDate before including it in the qry statement to avoid Linq error
-  endDate = endDate.Date.AddDays(1); 
+  endDate = endDate.AddDays(1); 
 
   qry = qry.Where( a => a.DateTime >= startDate && a.DateTime < endDate)
 ```
 
-+ Numeric/Currency range
++ Numeric range
+```csharp
+  
+  var qry = new MyService().Queryable();
+
+  int startValue = int.Parse("100");
+  int endValue = int.Parse("150");
+ 
+  // Unless the UI has some text that explicitly states how the values are going to be compared,
+  // simply get the records equal to and greater than the startValue and less than or equal to the endValue
+  // In other words, for integer comparison, do an "inclusive" compare
+
+  qry = qry.Where( a => a.Rating >= startValue && a.Rating <= endValue)
+```
 
 
 
