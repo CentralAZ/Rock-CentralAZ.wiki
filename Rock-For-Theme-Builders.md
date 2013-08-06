@@ -18,7 +18,8 @@ The standard layouts for external sites are listed below with the names of zones
 # XSLT Files
 XSLT files are used to define the markup of navigation menus and marketing ad promotion rotators / displays.  These files should all be stored in the folder `/Assets/Xslt` under the theme root. Common naming conventions should be used to allow theme changes without setting changes.  The standard XSLT file names are lised below.
 
-- PromotionRotator.xslt - used on the homepage to provide markup for a promotions rotator.
+- HomepagePromotionRotator.xslt - used on the homepage to provide markup for a promotions rotator.
+- HomepagePromotionList.xslt - used for sub-promotions or other lists of promotions.
 - PrimaryNavigation.xslt - provides the page's primary navigation on the page.
 - SubNavigation.xslt (optional) -  provides an optional sub navigation for a page
 
