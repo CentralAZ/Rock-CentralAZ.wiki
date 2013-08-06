@@ -39,7 +39,9 @@ There are some standard standard parameters used in Rock's XSLT transformation b
 
 - application_home - This parameter gives you the application path `/`, `/RockChMS/`, etc. so you can build relative URLS in your XSLT files. To use this parameter be sure you define it after the `xsl:output` tag.
 
-```<xsl:param name="application_path" />```
+```
+<xsl:param name="application_path" />
+```
 
 then later in your XSLT you can use it like
 
