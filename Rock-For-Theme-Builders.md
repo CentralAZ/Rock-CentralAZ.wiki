@@ -23,5 +23,30 @@ XSLT files are used to define the markup of navigation menus and marketing ad pr
 - PrimaryNavigation.xslt - provides the page's primary navigation on the page.
 - SubNavigation.xslt (optional) -  provides an optional sub navigation for a page
 
+> NOTE: For more tips on using XSLT files see the 'Working With XSLT' section below.
+
 ## Theme Paths
 When designing your themes it is important not to hard-code paths to assets in your block and page settings.  For example, if you need to reference an XSLT file in the navigation, it would be unwise to link to `~/Theme/<SpecificThemeName>/Assets/Xslt/PageNavigation.xslt`.  When the theme is changed you would need to go back and edit all of these settings.  Instead, use the *theme home notation* of `^/Assets/Xslt/PageNavigation.xslt` (this is currently a proposal). This matched with standard XSLT names enables fast and painless theme changing.
+
+#Working With XSLT
+
+XSLT (EXtensible Stylesheet Language Transformations) converts a XML file to HTML markup using a set of defined rules.  These rules are defined in an XSLT file on the server.  While there are several resources to learn XSLT the easiest way is to look at some samples to determine how they work.  You can find some good examples in Rock can be found in `Assets\Xslt\` and `Themes\GrayFrabric\Assets\Xslt`.
+
+There are a couple of tricks you should be aware of in working with XSLT in a Rock environment.
+
+## XSLT Parmameters
+There are some standard standard parameters used in Rock's XSLT transformation blocks.  Each is listed below:
+
+- application_home - This parameter gives you the application path `/`, `/RockChMS/`, etc. so you can build relative URLS in your XSLT files. To use this parameter be sure you define it after the `xsl:output` tag.
+
+```<xsl:param name="application_path" />```
+
+then later in your XSLT you can use it like
+
+``` 
+<img class="slider-shadow">
+   <xsl:attribute name="src">
+      <xsl:value-of select="$application_path"/>Themes/GrayFabric/Assets/Images/slider-shadow.png
+   </xsl:attribute>
+</img>
+```
