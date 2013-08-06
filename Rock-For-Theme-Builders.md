@@ -3,11 +3,12 @@ One of the design objectives for Rock was the ability to quickly and easily chan
 
 (rough notes to be fleshed out later)
 # Layout & Zone Names
-Layout names must be consistent so that themes all implement the same standard layouts. Within each them the names of the various zones must also be consistent so that the blocks from each page know where to load when the theme is changed.
+Layout names must be consistent so that themes all implement the same standard set of layouts. Within each theme the names of the various zones must also be consistent so that the blocks from each page know where to load when the theme is changed.
 
 The standard layouts for external sites are listed below with the names of zones internal to the layout:
 
-Homepage
+**Homepage**
+
 - Header
 - Navigation
 - PromotionRotator
@@ -15,10 +16,11 @@ Homepage
 - Footer
 
 # XSLT Files
-XSLT files are used to define the markup of navigation menus and marketing ad promotion rotators / displays.  These files should all be stored in the folder /Assets/Xslt under the them root. Common naming conventions should be used to allow theme changes without setting changes.  The standard XSLT file names are lised below.
+XSLT files are used to define the markup of navigation menus and marketing ad promotion rotators / displays.  These files should all be stored in the folder `/Assets/Xslt` under the theme root. Common naming conventions should be used to allow theme changes without setting changes.  The standard XSLT file names are lised below.
+
 - PromotionRotator.xslt - used on the homepage to provide markup for a promotions rotator.
 - PrimaryNavigation.xslt - provides the page's primary navigation on the page.
 - SubNavigation.xslt (optional) -  provides an optional sub navigation for a page
 
 # Theme Paths
-When designing your themes it is important not to hardcode paths to assets in your block and page settings.  For example if you need to link to a XSLT file in the navigation it would be unwise to link to ~/Theme/<SpecificThemeName>/Assets/Xslt/PageNavigation.xslt.  When the theme is changed you would need to go back and edit all of these settings.  Instead use the theme home notation of >/Assets/Xslt/PageNavigation.xslt (this is a proposal currently). This matched with standard XSLT names enable fast and painless theme changing.
+When designing your themes it is important not to hard-code paths to assets in your block and page settings.  For example, if you need to reference an XSLT file in the navigation, it would be unwise to link to `~/Theme/<SpecificThemeName>/Assets/Xslt/PageNavigation.xslt`.  When the theme is changed you would need to go back and edit all of these settings.  Instead, use the *theme home notation* of `~/Assets/Xslt/PageNavigation.xslt` (this is currently a proposal). This matched with standard XSLT names enables fast and painless theme changing.
