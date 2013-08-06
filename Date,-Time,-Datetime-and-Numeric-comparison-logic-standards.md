@@ -45,8 +45,11 @@ So, how do we avoid this? There are a few ways that might work, but what's going
   // the selected endDate since users will expect to see all the stuff that happened 
   // on the endDate up until the very end of that day.
   
+  // for a little extra safety, since we are doing a Date comparison (not a DateTime comparison) get just the Date portion without the time (just in case)
+  startDate = startDate.Date;
+
   // calculate the query endDate before including it in the qry statement to avoid Linq error
-  endDate = endDate.AddDays(1); 
+  endDate = endDate.Date.AddDays(1); 
 
   qry = qry.Where( a => a.DateTime >= startDate && a.DateTime < endDate)
 ```
