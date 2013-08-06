@@ -12,7 +12,7 @@ The standard layouts for external sites are listed below with the names of zones
 - Header
 - Navigation
 - PromotionRotator
-- SubPromotions
+- PromotionList
 - Footer
 
 # XSLT Files
