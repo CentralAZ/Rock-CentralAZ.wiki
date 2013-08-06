@@ -2,7 +2,7 @@
 When writing Linq (or SQL) queries where there is a Date, Time, Date/Time, or Numeric comparison involved, it's important to be consistent in how they are written.  For example, if the user wants to filter the a list of records using a Date/Time range, do you use ">=" and "<" or ">" and "<="? 
 
 ### Example of what can go wrong.
-Let's say the users wants to filter records "between 11/1/2012 01:00 pm and 11/2/2012 01:00 pm". How do we turn this into a query?
+Let's say a user wants to filter records "between 11/1/2012 01:00 pm and 11/2/2012 01:00 pm". How do we turn this into a query?
 
 ```csharp
   
@@ -15,7 +15,7 @@ Let's say the users wants to filter records "between 11/1/2012 01:00 pm and 11/2
   qry = qry.Where( a => a.DateTime >= startDateTime && a.DateTime <= endTimeTime)
 ```
 
-Most of the time, this will work, however, there is a small problem. The user exports this to Excel, then runs the query again, but for "between 11/2/2012 01:00 pm and 11/3/2012 01:00 pm".  The user exports this, and combines it to their previous export. It turns out that there are a couple of records with a datetime of "11/2/2012 01:00 pm" how up twice! Why is that? Isn't it extremely unlikely for something to happen at EXACTLY that time? You dig into it and it turns out even if the date/times are rounded a tiny bit (for example, to the nearest second).  OK, so that explains it.  We were pretty busy at 1pm. That could happen.
+Most of the time, this will work, however, there is a small problem. The user exports this to Excel, then runs the query again, but for "between 11/2/2012 01:00 pm and 11/3/2012 01:00 pm".  The user exports this, and combines it to their previous export. It turns out that there are a couple of records with a datetime of "11/2/2012 01:00 pm" show up twice! Why is that? Isn't it extremely unlikely for something to happen at EXACTLY that time? You dig into it and it turns out the date/times are rounded a tiny bit (for example, to the nearest second).  OK, so that explains it.  We were pretty busy at 1pm. That could happen.
 
 So, how do we avoid this? There are a few ways that might work, but what's going to work consistently?
 
