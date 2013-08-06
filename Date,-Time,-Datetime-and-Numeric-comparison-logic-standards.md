@@ -28,12 +28,28 @@ So, how do we avoid this? There are a few ways that might work, but what's going
 
   DateTime startDateTime = DateTime.Parse("11/1/2012 01:00 pm");
   DateTime endDateTime = DateTime.Parse("11/2/2012 01:00 pm");
-  
-  // Note: this doesn't always work! 
-  qry = qry.Where( a => a.DateTime >= startDateTime && a.DateTime <= endTimeTime)
+ 
+  // get the records equal to and greater than the StartDateTime, but just less than (but not equal) the EndDateTime
+  qry = qry.Where( a => a.DateTime >= startDateTime && a.DateTime < endTimeTime)
 ```
 
 + Date range
+```csharp
+  
+  var qry = new MyService().Queryable();
+
+  DateTime startDate = DateTime.Parse("11/1/2012");
+  DateTime endDate = DateTime.Parse("11/2/2012");
+ 
+  // get the records equal to and greater than the StartDate, but add a whole day to 
+  // the selected endDate since users will expect to see all the stuff that happened 
+  // on the endDate up until the very end of that day.
+  
+  // calculate the query endDate before including it in the qry statement to avoid Linq error
+  endDate = endDate.AddDays(1); 
+
+  qry = qry.Where( a => a.DateTime >= startDate && a.DateTime < endDate)
+```
 
 + Numeric/Currency range
 
