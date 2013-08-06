@@ -32,7 +32,7 @@ So read through the **About Rock** section and then down through to the **Rock D
 ### Rock Development 101 - Getting Started
 
 * [[Building Your First Custom Block|Building-your-first-custom-block]]
-* [[Creating a Website Theme|Creating a Theme]]
+* [[Creating a Website Theme|Rock-For-Theme-Builders]]
 * [[Creating a Check-in Theme]]
 
 ### Rock Development 202 - Additional Essentials
