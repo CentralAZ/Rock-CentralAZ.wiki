@@ -34,6 +34,11 @@ XSLT (EXtensible Stylesheet Language Transformations) converts a XML file to HTM
 
 There are a couple of tricks you should be aware of in working with XSLT in a Rock environment.
 
+## General Tips
+Below are some general tips to consider when developing XSLT files.
+
+- When working with XSLT it is often helpful to see the XML you are working with.  Most blocks that are designed for XSLT transformations should have a 'Debug' setting that will display the contents of the XML file to the webpage.
+
 ## XSLT Parmameters
 There are some standard standard parameters used in Rock's XSLT transformation blocks.  Each is listed below:
 
