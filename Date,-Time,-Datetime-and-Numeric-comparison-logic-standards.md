@@ -71,8 +71,34 @@ So, how do we avoid this? There are a few ways that might work, but what's going
   qry = qry.Where( a => a.Rating >= startValue && a.Rating <= endValue)
 ```
 
++ Time Range (when querying off of a Time column)
+```csharp
+  
+  var qry = new MyService().Queryable();
 
+  TimeSpan startime = TimeSpan.Parse("01:00 pm");
+  TimeSpan endTime = TimeSpan.Parse("02:00 pm");
+ 
+  // get the records equal to and greater than the startTime, but just less than (but not equal) the endTime
+  qry = qry.Where( a => a.Time >= startTime && a.Time < endTime)
+  
+```
 
++ Time Range (when querying off of a DateTime column)
+```csharp
+  
+  var qry = new MyService().Queryable();
+
+  TimeSpan startime = TimeSpan.Parse("01:00 pm");
+  TimeSpan endTime = TimeSpan.Parse("02:00 pm");
+
+  // we can't do DateTime.TimeOfDay in a queryable, so fetch it into a list first
+  var list = qry.ToList();
+ 
+  // get the records equal to and greater than the startTime, but just less than (but not equal) the endTime
+  list = list.Where( a => a.DateTime.TimeOfDay >= startTime && a.DateTime.TimeOfDay < endTime)
+  
+```
 
 
 
