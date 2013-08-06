@@ -35,3 +35,7 @@ Read the [[Git Branching Strategy]] page to follow our branching standard conven
 # JavaScript Best Practices
 
 Read the [[JavaScript Coding Standards]] page to get up to speed on what we like to see on the front-end.
+
+# Date, Time, Datetime and Numeric Comparison Logic
+
+Read the [[Date, Time, Datetime and Numeric Comparison Logic Standards]] for vital things you should be aware of when writing Linq/SQL code involving Date, Time, Date/Time, or Numeric comparisons.
