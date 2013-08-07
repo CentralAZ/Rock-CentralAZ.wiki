@@ -744,14 +744,14 @@ To display an image manually, perhaps in your `ShowEditDetails()` methods, simpl
     imgIconLarge.ImageId = category.IconLargeFileId;
 ```
 
-If you just want to display an image in a more read only fashion, perhaps in your `ShowDetails()` method, you can use the following approach using the [Image.ashx feature](Files-%26-Images) in Rock:
+If you just want to display an image in a more read only fashion, perhaps in your `ShowDetails()` method, you can use the following approach using the [GetImage.ashx feature](Files-%26-Images) in Rock:
 
 ```aspx-cs
     <asp:Literal ID="litImgHtml" runat="server" />
 ```
 
 ```csharp
-    litImgHtml.Text = string.Format( "<img src='{0}Image.ashx?id={1}&width=50&height=50'/>",
+    litImgHtml.Text = string.Format( "<img src='{0}GetImage.ashx?id={1}&width=50&height=50'/>",
         this.ResolveUrl("~"), entity.IconSmallFileId );
 ```
 
