@@ -120,3 +120,9 @@ See Marketing Campaign Ad blocks.
 [[Attachments/UI-Guidelines/s_Details-with-child-grid.png]]
 
 Place the initial list/grid in one block and use a secondary block for the details and its list/grid.  On the secondary block use a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
+
+# Field Guidelines
+
+* Description fields should always be populated with two-three lines of text.
+
+ 
