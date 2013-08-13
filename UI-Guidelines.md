@@ -123,6 +123,7 @@ Place the initial list/grid in one block and use a secondary block for the detai
 
 # Field Guidelines
 
-* Description fields should always be populated with two-three lines of text.
+* Description fields should always be created as textareas with 3 rows. When the description is displayed in a muti-column UI the description should span all columns and should be located at the top near the title. When directly under the title there is no need for the description to have a label of "Description".
+TODO: Add screenshot of example
 
  
