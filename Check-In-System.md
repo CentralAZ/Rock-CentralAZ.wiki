@@ -97,12 +97,12 @@ Actions:
 
 Actions:
 
-1. Find Family Members - family members are added to the `People` collection of the selected family in the `checkInState.CheckIn.Families` list.
-2. Find Relationships - adds people for whom family members have the 'CanCheckin' attribute.
-3. Load Group Types - for each _class_ (a `GroupType`) that the `checkInState.Kiosk` performs check-in for, it is added to each person's GroupTypes list in the selected family `People` collection of the selected family mentioned above.
-4. Filter by Age (GroupTypes)
-5. Remove Empty People - remove any person who does not have a group type associated with them
-6. Update Last Attended - sets the `LastCheckIn` value for each person.
+1. Find Family Members - family members are added to the `People` collection of the selected family in the `checkInState.CheckIn.Families` list
+2. Find Relationships - adds people for whom family members have the 'CanCheckin' attribute
+3. Load Group Types - for each GroupType that the `checkInState.Kiosk` performs check-in for, this action adds that GroupType to each person's list of GroupTypes
+4. Filter by Age - removes the GroupTypes from each family member that are not specific to their age
+5. Remove Empty People - remove any person who does not have a GroupType associated with them
+6. Update Last Attended - sets the `LastCheckIn` value for each person
 
 #### Activity: Group Search
 
