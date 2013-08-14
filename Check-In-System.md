@@ -93,7 +93,49 @@ Actions:
 
 1. Find Families - finds families that have the phone number matching what was searched.
 
-To get a better idea of how Actions inter-operate with the `CheckInState` object, let's examine the `Execute` method for the single Action for this Activity.  [Details on creating a custom Action](Check-In-System#custom-checkin-system-actions) are described below, so without getting into too much detail on what else is going on, you'll see on line 10 the phone number that was entered by a user (`checkInState.CheckIn.SearchValue`) is being used to find matching families.
+#### Activity: Person Search
+
+Actions:
+
+1. Find Family Members - family members are added to the `People` collection of the selected family in the `checkInState.CheckIn.Families` list.
+2. Find Relationships - adds people for whom family members have the 'CanCheckin' attribute.
+3. Load Group Types - for each _class_ (a `GroupType`) that the `checkInState.Kiosk` performs check-in for, it is added to each person's GroupTypes list in the selected family `People` collection of the selected family mentioned above.
+4. Filter by Age (GroupTypes)
+5. Remove Empty People - remove any person who does not have a group type associated with them
+6. Update Last Attended - sets the `LastCheckIn` value for each person.
+
+#### Activity: Group Search
+
+Actions:
+
+1. Load Groups
+2. Update Last Attended
+
+#### Activity: Location Search
+
+Actions:
+
+1. TBD-NEW:? Filter Groups by AbilityLevel (person may have changed their ability level prior to this)
+1. Load Locations
+2. Filter Active Locations
+3. Update Last Attended
+
+#### Activity: Schedule Search
+
+Actions:
+
+1. Load Schedules
+
+#### Activity: Save Attendance
+
+Actions:
+
+1. Save Attendance
+2. Create Labels
+
+### Workflow Actions Uncovered
+
+To get a better idea of how Actions inter-operate with the `CheckInState` object, let's examine the `Execute` method for the single "Find Families" Action of "Family Search" Activity.  [Details on creating a custom Action](Check-In-System#custom-checkin-system-actions) are described below, so without getting into too much detail on what else is going on, you'll see on line 10 the phone number that was entered by a user (`checkInState.CheckIn.SearchValue`) is being used to find matching families.
 
 ```csharp
 1:  var checkInState = GetCheckInState( action, out errorMessages );  
@@ -150,44 +192,6 @@ Lastly, on line 29, the updated checkInState is set into the current session's c
 
 This is the kind of thing that the `CheckInState` object is used for during a check-in session.
 
-#### Activity: Person Search
-
-Actions:
-
-1. Find Family Members - family members are added to the `People` collection of the selected family in the `checkInState.CheckIn.Families` list.
-2. Find Relationships - TBD
-3. Load Group Types - for each _class_ (a `GroupType`) that the `checkInState.Kiosk` performs check-in for, it is added to each person's GroupTypes list in the selected family `People` collection of the selected family mentioned above.
-4. Filter by Age
-5. Remove Empty People - remove any person who does not have a group type associated with them
-6. Update Last Attended - sets the `LastCheckIn` value for each person.
-
-#### Activity: Group Search
-
-Actions:
-
-1. Load Groups
-2. Update Last Attended
-
-#### Activity: Location Search
-
-Actions:
-
-1. Load Locations
-2. Filter Active Locations
-3. Update Last Attended
-
-#### Activity: Schedule Search
-
-Actions:
-
-1. Load Schedules
-
-#### Activity: Save Attendance
-
-Actions:
-
-1. Save Attendance
-2. Create Labels
 
 ## Custom CheckIn System Actions
 
@@ -292,23 +296,23 @@ With an auto (best match) centralized check-in system, you'll need to configure 
     1. Find Family Members
     2. Find Relationships
     3. Load Group Types
-    4. Filter by Age
-    5. Filter by Grade
+    4. Filter by Age (Group Types)
+    5. Filter by Grade (Group Types)
     6. Remove Empty People
     7. Update Last Attended
 
-3. Location Search - Actions:
+3. Group Search - Actions:
+   1. Load Groups
+   2. Update Last Attended
+
+4. Location Search - Actions:
+   1. Filter Groups by AbilityLevel (person may have changed their ability level prior to this)
    1. Load Locations
    1. Filter Active Locations
    1. Update Last Attended
-   1. Load Groups for All Locations
    1. Filter Location Groups by Special Needs
    1. Filter Location Groups by LastName
    1. Remove Empty Locations
-
-4. Group Search - Actions:
-   1. Load Groups
-   2. Update Last Attended
 
 5. Schedule Search - Actions:
    1. Load Schedules
