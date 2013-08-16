@@ -15,6 +15,18 @@ The color map below should be used to help reduce the number of colors used with
 [![Caption](Attachments/UI-Guidelines/s_colors.jpg)][img1]
 [img1]: Attachments/UI-Guidelines/colors.jpg
 
+# Formatted Titles
+To add a layer of design to pages Rock includes special styling for titles.  The default formatting of a title is to bold the first word and end the rest of the string with a light weight font.  To enable this titles must use the following markup:
+
+`<tag class="title"><span class="first-word">Hello</span> World!</tag>`
+(where `<tag>` is any HTML tag)
+
+To help ease the implementation of this standard a special extension method has been added to the c# String object called `.FormatAsHtmlTitle()`. This will add the `<span>` tags around the first word.
+
+This same markup is used in the Banner component also with `.banner` replacing `.title`.
+
+TODO: add sample image
+
 # Stacked vs Horizontal Fluid Layout
 
 There will be times when you need to provide administrators the ability to choose between a stacked layout and horizontal layout.  Since we're using Bootstrap, what this means is you'll want to allow the insertion of additional `row-fluid` divs in your markup so that instead of this...
