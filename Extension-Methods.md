@@ -59,6 +59,8 @@ Example
 
 ## String Extension Methods
 
+* `FormatAsHtmlTitle` - Adds special markup to allow well designed titles. Specifically wraps the first word of the string with `<span class='first-word'></span>`.
+
 * `Ellipsis(int)` - Truncates a string after a max length and adds ellipsis.  Truncation will occur at first space prior to maxLength.
 
 * `EscapeQuotes()` - turns `'` into `\\'` and turns `"` into `\\"`
