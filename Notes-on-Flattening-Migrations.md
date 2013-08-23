@@ -8,9 +8,16 @@ Here are some quick notes on a method to recreate migrations from scratch.
     -  First, create a new database and do Update-Database to get it updated with all the migrations. Let's name the database "RockChMS_Clean"
     -  Next, using Sql Server Management Studio, right click on your clean migrated database and choose Tasks | Generate Scripts. Do all the default settings on the wizard and you'll get a script that recreates the database, but with no data.  Use this to create an empty version of the Rock Database.  Edit the scripts so that the new database is named "RockChMS_Empty", and then execute it
 
-  - Use Data Compare and make the Source Database "RockChMS_Clean" and the Target Database "RockChMS_Empty". Follow all the steps in the wizard and you'll see a grid. At the top left of the grid you'll see a button "Generate Script..".  Click it.  You'll get a nice script that you can stitch into your new first Migration.  You will want to review and edit it.  There is probably at least some data you don't want.  For example, [Audit], [ExceptionLog].
+  - Use Data Compare and make the Source Database "RockChMS_Clean" and the Target Database "RockChMS_Empty".
+    - Follow all the steps in the wizard and you'll see a grid. 
+    - You will see a list of tables to generate scripts for. The ones that are checked are ones that have data in them.  We all of those except for a few, so uncheck these
+      -[_MigrationHistory]
+      -[Audit]
+      -[ExceptionLog]
 
-- Now, you can delete all the migrations, and start over with a brand new first migration.
+    - At the top left of the grid you'll see a button "Generate Script..".  Click it.  You'll get a nice script that you can stitch into your new first Migration.  
+
+- Now, back in Visual Studio, you can delete all the migrations in the Rock project, and start over with a brand new first migration.
 
 Notes about what should be in the first migration
 
