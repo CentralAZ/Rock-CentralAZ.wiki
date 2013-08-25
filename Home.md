@@ -1,6 +1,6 @@
 Welcome to **Rock ChMS** - the free (& free forever), open-source, extensible Church Management System.
 
-This wiki is the main source of documentation for **developers** working with (or contributing to) Rock.  If you're not a developer, we recommend you visit the [Spark Development Network website](http://www.sparkdevelopmentnetwork.com/).
+This wiki is the main source of documentation for **developers** working with or contributing to Rock.  If you're not a developer, we recommend you visit the [Spark Development Network website](http://www.sparkdevelopmentnetwork.com/).
 
 ### Where Do I Start?
 
