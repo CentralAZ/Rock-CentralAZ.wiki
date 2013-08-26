@@ -600,6 +600,7 @@ Blocks can communicate with each other through the sharing of objects.  The base
 ```
 
 Example Usage:
+> TODO: The following example refers to an old class name Rock.Models.Cms.Blog - need to update 
 
 ```c#
  // try loading the blog object from the page cache
