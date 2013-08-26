@@ -567,7 +567,7 @@ the `System.Web.UI.Control` object. For example:
 
 ## Adding References to the HTML Document Head
 
-When a block needs to add a reference into the page Head for another asset (JavaScript, CSS, etc.) it should use one of these methods (`AddCSSLink`, `AddScriptLink`, or `AddHtmlLink`) from the `Page` class.  The path should be relative to the layout template.
+When a block needs to add a reference into the page Head for another asset (JavaScript, CSS, etc.) it should use one of these methods (`AddCSSLink`, `AddScriptLink`, or `AddHtmlLink`) from the `RockPage` class.  The path should be relative to the layout template.
 
 ```csharp
     protected override void OnInit( EventArgs e )
