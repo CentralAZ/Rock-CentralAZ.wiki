@@ -636,7 +636,7 @@ Instead, you need to use a new service object as shown here:
 
 ## Liquid Markup and Text/Report Templating
 
-Rock includes [DotLiquid](http://dotliquidmarkup.org/) which makes it easy to merging field values into string templates.  That means you can store a template-string and Rock (using DotLiquid) can replace things like `{{ person.FullName }}`) with actual values of your object (such as "John Smith").
+Rock includes [DotLiquid](http://dotliquidmarkup.org/) which makes it easy to merge field values into string templates.  That means you can store a template-string and Rock (using DotLiquid) can replace things like `{{ person.FullName }}`) with actual values of your object (such as "John Smith").
 
 To tap into this feature, Rock includes an `string` extension method called `ResolveMergeFields()` so any string can easily be merged with a collection of objects.
 
