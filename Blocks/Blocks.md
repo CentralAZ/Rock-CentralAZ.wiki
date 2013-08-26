@@ -400,10 +400,6 @@ Example 2 - Defaults to the value of 0 and requires a number to be set.
 
 > TODO: This section needs some actual content.
 
-#### LocationField
-
-> TODO: This section needs some actual content.
-
 #### LinkedPage
 
 Similar to the DetailPage described above, this attribute renders dropdown list of pages. It lets the administrator wire up pages to your block that may be unknown to you (the developer) and is handy when your block has a relationship to something but does not handle the functionality for that thing.
@@ -413,6 +409,10 @@ Similar to the DetailPage described above, this attribute renders dropdown list 
 ```csharp
     [LinkedPage( "Calendar Page", "The page that holds the calendar for viewing upcoming events." )]
 ```
+
+#### LocationField
+
+> TODO: This section needs some actual content.
 
 #### MemoField
 
