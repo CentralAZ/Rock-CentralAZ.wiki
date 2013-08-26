@@ -100,7 +100,9 @@ The following items below are the types of things that can be used as attributes
 * [CustomDropdownListField](Blocks#customdropdownlistfield)
 * [CustomRadioListField](Blocks#customradiolistfield)
 * [DateField](Blocks#datefield)
+* [DateRangeField](Blocks#daterangefield)
 * [DecimalField](Blocks#decimalfield)
+* [DecimalRangeField](Blocks#decimalrangefield)
 * [DefinedValueField](Blocks#definedvaluefield)
 * [DetailPage](Blocks#detailpage)
 * [EmailTemplateField](Blocks#emailtemplatefield)
@@ -111,7 +113,9 @@ The following items below are the types of things that can be used as attributes
 * [GroupTypeField](Blocks#grouptypefield)
 * [GroupTypesField](Blocks#grouptypesfield)
 * [IntegerField](Blocks#integerfield)
+* [IntegerRangeField](Blocks#integerrangefield)
 * [LinkedPage](Blocks#linkedpage)
+* [LocationField](Blocks#locationfield)
 * [MemoField](Blocks#memofield)
 * [TextField](Blocks#textfield)
 * [WorkflowTypeField](Blocks#workflowtypefield)
@@ -292,7 +296,15 @@ This will create a calendar date picker for quickly selecting a particular date.
     var start = GetAttributeValue( "DefaultStartDate" );
 ```
 
+#### DateRangeField
+
+> TODO: This section needs some actual content.
+
 #### DecimalField
+
+> TODO: This section needs some actual content.
+
+#### DecimalRangeField
 
 > TODO: This section needs some actual content.
 
@@ -383,6 +395,14 @@ Example 2 - Defaults to the value of 0 and requires a number to be set.
 ```
 
 ![ ](Attachments/Blocks/FieldAttributes/integerfield-example2.png)
+
+#### IntegerRangeField
+
+> TODO: This section needs some actual content.
+
+#### LocationField
+
+> TODO: This section needs some actual content.
 
 #### LinkedPage
 
