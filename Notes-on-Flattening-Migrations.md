@@ -34,7 +34,4 @@ Notes about what should be in the first migration
 -  Any special Schema things that the Add-Migration did not figure out.
   - Computed Columns and Indexes that Add-Migration didn't figure out. There are some on [Person] and possibly others. HINT: Try running the migration and then using Schema Compare to see what needs to be put in manually.
 -  the results of the populate script
-
 -  To see an example of what the first migration should look like when you're done.  Open the Rock solution in visual studio and look at the first migration.
-
-
