@@ -10,7 +10,7 @@ Here are some quick notes on a method to recreate migrations from scratch.
 
   - Use Data Compare and make the Source Database **RockChMS_Clean** and the Target Database **RockChMS_Empty**.
     - Follow all the steps in the wizard and you'll see a grid. 
-    - You will see a list of tables to generate scripts for. The ones that are checked are ones that have data in them.  We all of those except for a few, so uncheck these
+    - You will see a list of tables to generate scripts for. The ones that are checked are ones that have data in them.  We need all of those except for a few, so uncheck these
 
       - **[_MigrationHistory]**
       - **[Audit]**
