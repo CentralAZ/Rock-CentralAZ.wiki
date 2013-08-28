@@ -2,6 +2,8 @@ Blocks are simply _instances_ of BlockTypes that can have configurable propertie
 
 Besides using the REST API, Blocks are the primary mechanism for accessing and changing all the data in Rock. They are the primary building blocks, and by creating and combining Blocks together on one or more pages, you can do just about anything you can imagine.
 
+You already created [an ultra-simple Hello World block][Building-your-first-custom-block], but let's continue with more details on how to really tap into the power of the RockBlock.
+
 # Developing Custom Blocks
 
 As mentioned in the [[Basic Rock Concepts]] section, Blocks should inherit from `Rock.Web.UI.RockBlock`.
@@ -23,7 +25,7 @@ namespace com.mychurch.Blocks
 
 ## RockBlock Class Methods and Properties
 
-Inheriting from RockBlock provides you with access to several important methods and properties.
+Inheriting from RockBlock provides you with access to several methods and properties.  You'll use these in your Block to do things like check security (to decide what the person can do and see) and get the configurable bits of your generic block to make super specific decisions.
 
 ### Properties
 
@@ -43,11 +45,11 @@ Inheriting from RockBlock provides you with access to several important methods 
 
 ## Block Field Attributes
 
-The Rock framework gives you an amazingly easy way to have configuration settings for the Blocks you develop with minimal coding.  This powerful feature lets you develop Blocks that are flexible, generic and configurable.  We call "Block Field Attributes" simply **Block Attributes**.
+The Rock framework gives you an amazingly easy way to have configuration settings for the Blocks you develop with minimal coding.  This powerful feature lets you develop Blocks that are flexible, generic and configurable.  We call these "Block Field Attributes" simply **Block Attributes**.
 
-When a Block class is decorated with one or more `Rock.Attribute` field attributes, administrator users can set values for each instance of the Block. (The framework automatically builds the UI that's needed for setting these values.)
+When a Block class is decorated with one or more `Rock.Attribute` field attributes, administrators can set values for _each instance_ of the Block. (The framework automatically builds the UI that's needed for setting these values.)
 
-For example, the "Cache Duration" setting on the HtmlContent block is an `IntegerField` which lets the administrator decide how many minutes to keep the block's html content data cached.  The administrator may want to cache some block instances for long periods while not caching other instances at all.  Block Attributes provide configuration flexibility.
+For example, let's say you wanted to let the administrator decide how many minutes to keep something cached.  Just add an `IntegerField` attribute:
 
 ```c#
     using Rock.Attribute;
@@ -60,15 +62,13 @@ For example, the "Cache Duration" setting on the HtmlContent block is an `Intege
 
 ![Rock's Framework UI allows admins to configure block attributes](Attachments/Blocks/s_BlockProperties.png)
 
-Based on the parameters in the declaration, the attribute can be ordered, named, categorized/grouped, described, required, and a default value can be provided.
-
-To retrieve the stored property value use the `GetAttributeValue( attributeName )` method.
+Then to retrieve the value for that attribute, use the `GetAttributeValue( attributeName )` method.
 
 ```c#
-    int pageId = Convert.ToInt32( GetAttributeValue( "RootPage") );
+    int duration = Convert.ToInt32( GetAttributeValue( "CacheDuration") );
 ```
 
-Each field type will generally have a name, description, default value, required, category, and order, but some types will have additional properties you can control.  You can provide these as named arguments which may make it a bit easier to read in your code.  Here are the parameters that are common to all field attribute types:
+Each field type will generally have a name, description, default value, required boolean, category, and order, but some types will have additional properties you can control.  You can provide these as named arguments which may make it a bit easier to read in your code.  Here are the parameters that are common to all field attribute types:
 
 * **name** - (string) This is the _title_ of the field which is shown to the administrator user.  This is different than the programmatic key you use when you call `GetAttributeValue( string )` described earlier. If you don't specify a key argument, by convention, the name (stripped of all spaces) is used as the key.
 * **description** - (string) This is the text that is shown in the help bubble.
@@ -84,7 +84,7 @@ Each field type will generally have a name, description, default value, required
 
 ### Types of Block Attributes
 
-The following items below are the types of things that can be used as attributes in your blocks.  Generally speaking, Rock renders some appropriate input UI along with the description you provide.
+The following are the types of attributes you can use on your block.
 
 * [AccountField](Blocks#accountfield)
 * [AccountsField](Blocks#accountsfield)
