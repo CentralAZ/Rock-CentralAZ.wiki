@@ -18,7 +18,7 @@ Here are some quick notes on a method to recreate migrations from scratch.
  
     - At the top left of the grid you'll see a button "Generate Script..".  Click it.  You'll get a nice script that contains a bunch of SQL that will help repopulate the database.  However, we'll need to edit it first:
     
-      - At the top of the script, remove everything until the end of the "ALTER TABLE ... DROP CONSTAINT .." lines.  Then, at the bottom of the script, remove all of the "ALTER TABLE ... ADD CONSTRAINT..." lines.  Those won't work because the constraint names might be different in the new database. 
+      - At the top of the script, remove everything until the end of the "ALTER TABLE ... DROP CONSTRAINT .." lines.  Then, at the bottom of the script, remove all of the "ALTER TABLE ... ADD CONSTRAINT..." lines, and also the "COMMIT TRANSACTION" line. The ALTER TABLE CONSTRAINTS won't work because the constraint names might be different in the new database, and we don't need to wrap this in a transaction. Entity Framework does that for us.
       - Next, go find the sql script called CodeGen_EnableDisableAllConstraints.sql. It is in our Dev Tools\Sql folder. Run that on the Rock database.  Copy and Paste the "DisableAllConstraints" code and insert it at the top of the Populate script.  Then, copy and paste the "EnableAllConstraints" code and insert it at the bottom of the populate script.
       - Now, paste this as the first thing in the populate script
 ```sql
