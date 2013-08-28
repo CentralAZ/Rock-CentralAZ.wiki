@@ -18,7 +18,7 @@ Here are some quick notes on a method to recreate migrations from scratch.
  
     - At the top left of the grid you'll see a button "Generate Script..".  Click it.  You'll get a nice script that contains a bunch of SQL that will help repopulate the database.  However, we'll need to edit it first:
     
-      - At the top of the script, remove everything until the end of the "ALTER TABLE ... DROP CONSTAINT .." lines.  Then, at the bottom of the script, remove all of the "ALTER TABLE ... ADD CONSTRAINT..." lines.  Those won't because the constraint names might be different in the new database. 
+      - At the top of the script, remove everything until the end of the "ALTER TABLE ... DROP CONSTAINT .." lines.  Then, at the bottom of the script, remove all of the "ALTER TABLE ... ADD CONSTRAINT..." lines.  Those won't work because the constraint names might be different in the new database. 
       - Next, go find the sql script called CodeGen_EnableDisableAllConstraints.sql. It is in our Dev Tools\Sql folder. Run that on the Rock database.  Copy and Paste the "DisableAllConstraints" code and insert it at the top of the Populate script.  Then, copy and paste the "EnableAllConstraints" code and insert it at the bottom of the populate script.
       - Now, paste this as the first thing in the populate script
 ```sql
@@ -34,5 +34,8 @@ Notes about what should be in the first migration
 -  Any special Schema things that the Add-Migration did not figure out.
   - Computed Columns.  HINT:  Look in the script that created the empty database
   - Indexes that Add-Migration didn't figure out. There are some on [Person] and possibly others.  You might have to review all the migrations that have the phrase "CREATE INDEX" in them to figure out what's missing.  Another idea is to try running the migration and then using Schema Compare to see what needs to be put in manually.  Maybe that could be the 2nd migration :)
+-  the results of the populate script
+
+-  To see an example of what the first migration should look like when you're done.  Open the Rock solution in visual studio and look at the first migration.
 
 
