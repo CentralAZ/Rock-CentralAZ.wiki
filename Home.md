@@ -6,14 +6,7 @@ This wiki is the main source of documentation for **developers** working with or
 
 To help you get started we've organized the developer sections into three levels:
 
-[![Dev 101](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/dev-level-1.png)][img1]
-[img1]: Home#rock-development-101---getting-started
-
-[![Dev 202](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/dev-level-2.png)][img2]
-[img2]: Home#rock-development-202---additional-essentials
-
-[![Dev 303](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/dev-level-3.png)][img3]
-[img3]: Home#rock-development-303---advanced-stuff
+[[Attachments/Home/dev-level123.png]]
 
 So read through the **About Rock** section and then down through to the **Rock Development 202** section.  You can then take a break and go develop something.  When you're ready you can come back and read the last sections.
 
@@ -29,13 +22,13 @@ So read through the **About Rock** section and then down through to the **Rock D
 * [[Installing Rock ChMS]]
 * [[Adding Pages and Blocks]]
 
-### Rock Development 101 - Getting Started
+### Development 101 - Getting Started
 
 * [[Building Your First Custom Block|Building-your-first-custom-block]]
 * [[Creating a Website Theme|Rock-For-Theme-Builders]]
 * [[Creating a Check-in Theme]]
 
-### Rock Development 202 - Additional Essentials
+### Development 202 - Additional Essentials
 * [[Blocks]]
 * [[UI Toolkit]]
 * [[Exception Handling]]
@@ -43,7 +36,7 @@ So read through the **About Rock** section and then down through to the **Rock D
 * [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
 * [[Coding Standards]]
 
-### Rock Development 303 - Advanced Stuff
+### Development 303 - Advanced Stuff
 * [[Workflow]]
 * [[Entities (General)|Entities-(General)]]
 * [[Entities (Specific)|Entities-(Specific)]]
