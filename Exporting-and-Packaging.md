@@ -1,4 +1,20 @@
-This is intended for internal use.  These are the notes for our plans regarding exporting pages, blocks, etc from Rock.  This is for [Trello card #34](https://trello.com/c/E1f4xPzx) and [Trello card #133](https://trello.com/c/lDmdempX).
+This is intended for internal use.  This page explains how official Rock-Update packages should be made and it also includes design notes and instructions regarding exporting pages, blocks, etc. from Rock.  This is for [Trello card #34](https://trello.com/c/E1f4xPzx) and [Trello card #133](https://trello.com/c/lDmdempX).
+
+## Packaging Official Rock Updates
+
+An official Rock udpate (v1.0.3 for example) will consist of two NuGet packages. One will have "RockChMS" as the Id, and the other will have a unique Id (such as RockUpdate-1-0-3).  The RockChMS package will simply have a dependency on the RockUpdate-* package, and the RockUpdate-* package will include any file items for that update/release/patch.
+
+_Why_, you ask?  Why not just put all those items into the RockChMS package?  Because NuGet will remove all the items contained in the previous RockChMS package when it adds the new RockChMS package.  Therefore each package would then need to include **every** Rock file/item, and it couldn't just include a diff of the files that have changed since the last release.  With our approach, the RockChMS package will have a dependency on one RockUpdate-* package and then that package will include a dependency on the prior RockUpdate-* packages.  You can see these relationships in the following diagram:
+
+[[Attachments/Exporting-and-Packaging/package-relationships.png]]
+
+### RockChMS Package MetaData
+
+TODO
+
+### RockUpdate Package MetaData
+
+TODO
 
 ## Simple "Throw Away" Packaging for Export/Import
 
