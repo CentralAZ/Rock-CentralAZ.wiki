@@ -467,7 +467,7 @@ But when you combine some of these concepts, it can get pretty confusing.
 }());
 
 // And here's the usage of our neatly encapsulated module.
-Rock.someModule.init({ 1, 'Foo' });
+Rock.someModule.init({ id: 1, name: 'Foo' });
 ```
 
 There are some libraries that can help clear up the confusion. Libraries like [Underscore](http://underscorejs.org/) have helper functions built in that will bind all the methods of an object in a predictable manner. This can help non-JS developers have a better handle on what's going on in their code, thereby lessening the amount of hair needlessly pulled out in frustration.
