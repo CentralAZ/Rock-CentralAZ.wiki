@@ -1057,6 +1057,29 @@ To **get** the selected person's id from the picker use the `PersonId` property,
     groupMember.PersonId = int.Parse( ppGroupMember.PersonId );
 ```
 
+# `Rock:PersonPickerSimple`
+
+Similar to the `Rock:PersonPicker`, this is used when you need a slightly simpler approach to picking an existing person.  It doesn't use a modal window and it's really just intended for those cases where you're just searching for and selecting a person.  You really won't be setting an initial value, just getting the one the user selects.
+
+```aspx-cs
+    <Rock:PersonPickerSimple ID="ppExistingPerson" runat="server" />
+```
+
+![Rock:PersonPickerSimple](Attachments/UI-Toolkit/rock-personpickersimple-example.png)
+
+![Rock:PersonPickerSimple1](Attachments/UI-Toolkit/rock-personpickersimple-example1.png)
+
+
+To **get** the selected person's id from the picker use the `PersonId` property, however please note that it's a nullable int.
+
+```csharp
+    int? personId = ppExistingPerson.PersonId;
+    if (personId.HasValue)
+    {
+        // now go do something with that personId
+```
+
+
 # `Rock:SecurityButton`
 
 This renders out a small image button that can be used to set security for your item.

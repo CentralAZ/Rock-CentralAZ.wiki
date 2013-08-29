@@ -34,6 +34,7 @@
 * [Rock:NumberBox](UI-Toolkit#rocknumberbox)
 * [Rock:PagePicker](UI-Toolkit#rockpagepicker)
 * [Rock:PersonPicker](UI-Toolkit#rockpersonpicker)
+* [Rock:PersonPickerSimple](UI-Toolkit#rockpersonpickersimple)
 * [Rock:SecurityButton](UI-Toolkit#rocksecuritybutton)
 * [Rock:Toggle](UI-Toolkit#rocktoggle)
 
