@@ -35,6 +35,39 @@ protected void OnLoad( EventArgs e )
 
 Under the covers, this method uses ASP.NET's built in `ScriptManager` control to handle registering all JavaScript with the current page, and will ensure the same script file does not get added to the DOM more than once.
 
+## Fetching global settings
+
+As you're writing any JavaScript code that will wind up being used on a `RockPage`, whether you're building a control or a block, you have access to store global/shared variables via the `Rock.settings` API. The settings module code can be found at `~/Scripts/Rock/settings.js`.
+
+As part of the `OnInit` event of `RockPage`, the `initialize` function of `Rock.settings` is called, exposing the `siteId`, `pageId`, `layout` and `baseUrl` settings:
+
+```javascript
+Rock.settings.initialize({
+    siteId: 0,
+    pageId: 0, 
+    layout: 'some layout',
+    baseUrl: '/' 
+});
+```
+
+Whenever you may need to access any of these properties within your JavaScript, you can access them by calling the `get` function:
+
+```javascript
+var pageId = Rock.settings.get('pageId');
+```
+
+In the event that you need to add or update a setting, you can call the `insert` function, passing in a key and value:
+
+```javascript
+Rock.settings.insert('favoriteColor', 'blue');
+```
+
+And finally, in the event that you need to remove any setting, the `remove` function is available:
+
+```javascript
+Rock.settings.remove('favoriteColor');
+```
+
 ## JS code style guide
 
 We try to adhere pretty closely to [Doug Crockford's JS style guide](http://javascript.crockford.com/code.html). We use `var` in front of all of our declarations, manually hoist our variables, and try to never use `eval`, etc.
