@@ -2,7 +2,7 @@ This is intended for internal use.  This page explains how official Rock-Update 
 
 ## Packaging Official Rock Updates
 
-An official Rock udpate (v1.0.3 for example) will consist of two NuGet packages. One will have "RockChMS" as the Id, and the other will have a unique Id (such as RockUpdate-1-0-3).  The RockChMS package will simply have a dependency on the RockUpdate-* package, and the RockUpdate-* package will include any file items for that update/release/patch.
+An official Rock udpate (v1.0.3 for example) will consist of two NuGet packages. One will have "`RockChMS`" as the Id, and the other will have a unique Id (such as `RockUpdate-1-0-3`).  The RockChMS package will simply have a dependency on the RockUpdate-* package, and the RockUpdate-* package will include any file items for that update/release/patch.
 
 _Why_, you ask?  Why not just put all those items into the RockChMS package?  Because NuGet will remove all the items contained in the previous RockChMS package when it adds the new RockChMS package.  Therefore each package would then need to include **every** Rock file/item, and it couldn't just include a diff of the files that have changed since the last release.  With our approach, the RockChMS package will have a dependency on one RockUpdate-* package and then that package will include a dependency on the prior RockUpdate-* packages.  You can see these relationships in the following diagram:
 
