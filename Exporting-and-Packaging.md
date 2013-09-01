@@ -6,15 +6,30 @@ An official Rock udpate (v1.0.3 for example) will consist of two NuGet packages.
 
 _Why_, you ask?  Why not just put all those items into the RockChMS package?  Because NuGet will remove all the items contained in the previous RockChMS package when it adds the new RockChMS package.  Therefore each package would then need to include **every** Rock file/item, and it couldn't just include a diff of the files that have changed since the last release.  With our approach, the RockChMS package will have a dependency on one RockUpdate-* package and then that package will include a dependency on the prior RockUpdate-* packages.  You can see these relationships in the following diagram:
 
-[[Attachments/Exporting-and-Packaging/package-relationships.png]]
+[[Attachments/Exporting-and-Packaging/rock-package-chain.png]]
+
+So, the NuGet package metadata for a couple of updates might look something like this:
+
+[![Caption](Attachments/Exporting-and-Packaging/s_rock-package-metadata.png)][img1]
+[img1]: Attachments/Exporting-and-Packaging/rock-package-metadata.png
+
+> NOTE: NuGet packages with the Id of "RockChMS" or RockUpdate*" will be hidden in any other locations that list Rock packages.
 
 ### RockChMS Package MetaData
 
-TODO
+**Id:** - This must always be "RockChMS"
+**Version:** - This is the [semantic version](http://semver.org/) of the release.
+**Title:** - This should be a friendly name for the release (if any; otherwise Rock ChMS will suffice).
+**Summary/Description:** - This will be displayed to the user so they can understand more about the release.
+**Release notes:** - These will be displayed immediately following the install (if successful).
+**Dependencies:** - This should refer to the corresponding RockUpdate* package.
 
 ### RockUpdate Package MetaData
 
-TODO
+**Id:** - This should be something that _starts with_ "RockUpdate".  The Id for each update should be unique unless you intend on it completely replacing the previous update.
+**Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding RockChMS package.
+**Title:** - unused.
+
 
 ## Simple "Throw Away" Packaging for Export/Import
 
