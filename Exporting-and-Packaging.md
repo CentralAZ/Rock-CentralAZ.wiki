@@ -2,18 +2,32 @@ This is intended for internal use.  This page explains how official Rock-Update 
 
 ## Packaging Official Rock Updates
 
-An official Rock udpate (v1.0.3 for example) will consist of two NuGet packages. One will have "`RockChMS`" as the Id, and the other will have a unique Id (such as `RockUpdate-1-0-3`).  The RockChMS package will simply have a dependency on the RockUpdate-* package, and the RockUpdate-* package will include any file items for that update/release/patch.
+An official Rock udpate (v1.0.3 for example) will consist of two NuGet packages. One will have "`RockChMS`" as the Id, and the other will have a unique Id (such as `RockUpdate-1-0-3`).  The RockChMS package will simply have a dependency on the `RockUpdate-`* package, and the `RockUpdate-`* package will include any file items for that update/release/patch.
 
-_Why_, you ask?  Why not just put all those items into the RockChMS package?  Because NuGet will remove all the items contained in the previous RockChMS package when it adds the new RockChMS package.  Therefore each package would then need to include **every** Rock file/item, and it couldn't just include a diff of the files that have changed since the last release.  With our approach, the RockChMS package will have a dependency on one RockUpdate-* package and then that package will include a dependency on the prior RockUpdate-* packages.  You can see these relationships in the following diagram:
+> NOTE: _Why_, you ask?  Why not just put all those items into the `RockChMS` package?  Because NuGet will remove all the items contained in the previous `RockChMS` package when it updates that package.  Therefore each package would then need to include **every** Rock file/item, and it couldn't just be a diff of the files that have changed since the last release.
+
+With our approach, the `RockChMS` package will have a dependency on one `RockUpdate-`* package and then _that_ package will include a dependency on the immediate/prior `RockUpdate-`* package.  You can see these relationships depicted in the following diagram:
 
 [[Attachments/Exporting-and-Packaging/rock-package-chain.png]]
+
+As time goes on, a Rock installation will be comprised of a single `RockChMS` package and all the delta/patch packages that lead up to that release.
 
 So, the NuGet package metadata for a couple of updates might look something like this:
 
 [![Caption](Attachments/Exporting-and-Packaging/s_rock-package-metadata.png)][img1]
 [img1]: Attachments/Exporting-and-Packaging/rock-package-metadata.png
 
+The RockUpdate **block** handles the update process.
+
 > NOTE: NuGet packages with the Id of "RockChMS" or RockUpdate*" will be hidden in any other locations that list Rock packages.
+
+
+### Major, Minor, Patch Release
+
+As mentioned in the [semantic versioning specification](http://semver.org), "patches" and "minor" releases should always be backward compatible.  A "major" release should only occur when Rock runs into the situation where backwards compatibility cannot be maintained.  Because of this, we need to put safe guards into the RockUpdate block to prevent a user simply from attempting to do a 'simple update' to a greater major version number (for example, from version 1.x.x to version 2.x.x or greater).
+
+There should be no problems using this RockUpdate block approach to upgrade any minor or patch release of Rock.
+
 
 ### RockChMS Package MetaData
 
