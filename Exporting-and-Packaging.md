@@ -31,18 +31,18 @@ There should be no problems using this RockUpdate block approach to upgrade any 
 
 ### RockChMS Package MetaData
 
-**Id:** - This must always be "RockChMS"
-**Version:** - This is the [semantic version](http://semver.org/) of the release.
-**Title:** - This should be a friendly name for the release (if any; otherwise Rock ChMS will suffice).
-**Summary/Description:** - This will be displayed to the user so they can understand more about the release.
-**Release notes:** - These will be displayed immediately following the install (if successful).
-**Dependencies:** - This should refer to the corresponding RockUpdate* package.
+* **Id:** - This must always be "RockChMS"
+* **Version:** - This is the [semantic version](http://semver.org/) of the release.
+* **Title:** - This should be a friendly name for the release (if any; otherwise Rock ChMS will suffice).
+* **Summary/Description:** - This will be displayed to the user so they can understand more about the release.
+* **Release notes:** - These will be displayed immediately following the install (if successful).
+* **Dependencies:** - This should refer to the corresponding RockUpdate* package.
 
 ### RockUpdate Package MetaData
 
-**Id:** - This should be something that _starts with_ "RockUpdate".  The Id for each update should be unique unless you intend on it completely replacing the previous update.
-**Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding RockChMS package.
-**Title:** - unused.
+* **Id:** - This should be something that _starts with_ "RockUpdate".  The Id for each update should be unique unless you intend on it completely replacing the previous update.
+* **Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding RockChMS package.
+* **Title:** - unused.
 
 
 ## Simple "Throw Away" Packaging for Export/Import
