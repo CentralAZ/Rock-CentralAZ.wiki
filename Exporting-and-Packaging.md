@@ -10,7 +10,7 @@ With our approach, the `RockChMS` package will have a dependency on one `RockUpd
 
 [[Attachments/Exporting-and-Packaging/rock-package-chain.png]]
 
-As time goes on, a Rock installation will be comprised of a single `RockChMS` package and all the delta/patch packages that lead up to that release.
+As time goes on, a Rock installation will be comprised of a single `RockChMS` package and all the delta/patch packages that lead up to that release.  Once installed the packages will be found inside the App_Data\packages folder (as defined in the `WebProjectManager` classes `GetWebRepositoryDirectory()` method.
 
 So, the NuGet package metadata for a couple of updates might look something like this:
 
@@ -19,7 +19,11 @@ So, the NuGet package metadata for a couple of updates might look something like
 
 The RockUpdate **block** handles the update process.
 
-> NOTE: NuGet packages with the Id of "RockChMS" or RockUpdate*" will be hidden in any other locations that list Rock packages.
+> NOTE: NuGet packages with the Id of "RockChMS" or RockUpdate*" will be hidden in any other locations that list Rock packages (such as the PluginManager block).
+
+
+Because Rock packages may occasionally contain embedded migrations inside the Rock.dll, it would be quite difficult to support a back-out or restore-to-previous-version type of system.
+
 
 
 ### Major, Minor, Patch Release
