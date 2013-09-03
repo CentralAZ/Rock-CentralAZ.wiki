@@ -21,9 +21,9 @@ The RockUpdate **block** handles the update process.
 
 > NOTE: NuGet packages with the Id of "RockChMS" or RockUpdate*" will be hidden in any other locations that list Rock packages (such as the PluginManager block).
 
+**Regarding Uninstall**
 
 Because Rock packages may occasionally contain embedded migrations inside the Rock.dll, it would be quite difficult to support a back-out or restore-to-previous-version type of system.
-
 
 
 ### Major, Minor, Patch Release
@@ -32,6 +32,11 @@ As mentioned in the [semantic versioning specification](http://semver.org), "pat
 
 There should be no problems using this RockUpdate block approach to upgrade any minor or patch release of Rock.
 
+The official "product version" of Rock should be noted inside the `AssemblyInfo.cs`.  This is the friendly name of the release/patch that the user sees on certain pages.
+
+```csharp
+    [assembly: AssemblyInformationalVersion( "Rock 0.0.1 alpha" )]
+```
 
 ### RockChMS Package MetaData
 
@@ -47,7 +52,7 @@ There should be no problems using this RockUpdate block approach to upgrade any 
 * **Id:** - This should be something that _starts with_ "RockUpdate".  The Id for each update should be unique unless you intend on it completely replacing the previous update.
 * **Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding RockChMS package.
 * **Title:** - unused.
-
+* **Package contents:** - the Rock.Version.DLL should always be included in the `lib` folder along with any other assemblies required with the release/patch.  All other content should be included under the NuGet `content` folder.
 
 ## Simple "Throw Away" Packaging for Export/Import
 
