@@ -31,17 +31,17 @@ So read through the **About Rock** section and then down through to the **Rock D
 ### Development 202 - Additional Essentials
 * [[Blocks]]
 * [[UI Toolkit]]
-* [[Exception Handling]]
 * [[UI Guidelines]]
 * [[Before you go too much farther - Naming Conventions|Naming-Conventions]]
 * [[Coding Standards]]
 
 ### Development 303 - Advanced Stuff
-* [[Workflow]]
 * [[Entities (General)|Entities-(General)]]
 * [[Entities (Specific)|Entities-(Specific)]]
-* [[Performance Related Considerations]]
 * [[Custom Field Attributes and FieldTypes]]
+* [[Exception Handling]]
+* [[Workflow]]
+* [[Performance Related Considerations]]
 * [[Extension Methods]]
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
