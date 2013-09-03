@@ -54,6 +54,19 @@ The official "product version" of Rock should be noted inside the `AssemblyInfo.
 * **Title:** - unused.
 * **Package contents:** - the Rock.Version.DLL should always be included in the `lib` folder along with any other assemblies required with the release/patch.  All other content should be included under the NuGet `content` folder.
 
+### Steps for Creating a Rock Update
+
+I believe these will be the high level steps we'll need to follow when creating an official update:
+
+1. git pull.
+2. update the Rock.Version assembly with the official version name/number.
+3. commit/tag the branch.
+4. get list of all files added/changed since last tag.
+5. create new nuget package with Id RockUpdate-#.#.# (or RockUpdate-#.#.#.#) with contents from previous step.
+6. create new version of `RockChMS` package with dependency on previous step's package Id.
+7. publish RockUpdate-#.#.# and then new version of RockChMS package to our 'update server' (currently http://quarry.rockchms.com/)
+
+
 ## Simple "Throw Away" Packaging for Export/Import
 
 A simple mechanism for exporting a page (and it's child pages) along with all the corresponding blocks will create a "throw away" package.  That package can then be imported into another page in Rock (on the same server or another Rock server). 
