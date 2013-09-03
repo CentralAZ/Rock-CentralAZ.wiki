@@ -47,7 +47,7 @@ The official "product version" of Rock should be noted inside the `AssemblyInfo.
 * **Release notes:** - These will be displayed immediately following the install (if successful).
 * **Dependencies:** - This should refer to the corresponding RockUpdate* package.
 
-### RockUpdate Package MetaData
+### RockUpdate Package MetaData & Package Contents
 
 * **Id:** - This should be something that _starts with_ "RockUpdate".  The Id for each update should be unique unless you intend on it completely replacing the previous update.
 * **Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding RockChMS package.
