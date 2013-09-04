@@ -1,10 +1,12 @@
 [HOME](Home) > [Rock 202](Home#rock-development-202---additional-essentials) > [**UI Toolkit**](UI-Toolkit)
 
 * [Rock:AccountPicker](UI-Toolkit#rockaccountpicker)
-* [Rock:AttributeEditor](UI-Toolkit#rockattributeeditor) 
+* [Rock:AttributeEditor](UI-Toolkit#rockattributeeditor)
+* [Rock:Badge](UI-Toolkit#rockbadge) 
 * [Rock:ButtonDropDownList](UI-Toolkit#rockbuttondropdownlist)
 * [Rock:CampusPicker](UI-Toolkit#rockcampuspicker)
 * [Rock:CategoryPicker](UI-Toolkit#rockcategorypicker)
+* [Rock:ConfirmPageUnload](UI-Toolkit#rockconfirmpageunload) 
 * [Rock:DataDropDownList](UI-Toolkit#rockdatadropdownlist)
 * [Rock:DateTimePicker](UI-Toolkit#rockdatetimepicker)
 * [Rock:FileUploader](UI-Toolkit#rockfileuploader)

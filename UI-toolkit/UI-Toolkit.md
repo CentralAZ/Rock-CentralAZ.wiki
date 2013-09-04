@@ -80,6 +80,17 @@ As shown in this example save handler code, you should pass an attribute to the 
 > NOTE: Take a look at the GroupTypeDetail.ascx.cs block to see a fully working implementation.
 
 
+# `Rock:Badge`
+
+A Badge creates a standard [Bootstrap badge](http://getbootstrap.com/2.3.2/components.html#labels-badges).  You control the type (ie, color) of the badge via the `BadgeType` property.
+
+![Rock:Badge](Attachments/UI-Toolkit/rock-badge-example.png)
+
+```aspx-cs
+    <Rock:Badge ID="badge" runat="server" BadgeType="Important" ToolTip="you have 6 unread messages">6</Rock:Badge>
+```
+
+
 # `Rock:ButtonDropDownList`
 
 ButtonDropDownList generates a nice, clean, [Bootstrap Button Dropdown Menu](http://twitter.github.com/bootstrap/components.html#buttonDropdowns).
@@ -180,6 +191,36 @@ You can also require a value be selected by setting `Required="true"`.
 ![Rock:CategoryPicker2](Attachments/UI-Toolkit/rock-categorypicker-example2.png)
 
 When fetching the selected value using the `SelectedValue` property, if nothing has been selected by the user the value will be `Rock.Constants.None.IdValue`.
+
+# `Rock:ConfirmPageUnload`
+
+Use this control when you want to ensure that the person intentionally wants to leave the page without saving any changes they have made.
+
+![Rock:ConfirmPageUnload](Attachments/UI-Toolkit/rock-confirmpageunload-example.png)
+
+```aspx-cs
+    <Rock:ConfirmPageUnload ID="confirmExit" runat="server" ConfirmationMessage="Changes have been made to this family that have not yet been saved." Enabled="false" />
+```
+
+> NOTE: You should enable the control (confirmExit.Enabled = true) whenever or wherever you know something has changed on the form.
+
+Then, you'll need to clear the confirmation on the client side of your "save" button similar to this:
+
+```aspx-cs
+    <asp:LinkButton ID="btnSave" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" OnClientClick="javascript:disableConfirmation();" />
+
+    <script>
+    // Need to set the value of the confirmation's rendered hidden field prior to postback,
+    // since the save is doing a Redirect and even though confirmation is disabled by the save,
+    // that information is not rendered when returning with a redirect.
+    // If validation fails during the save, the confirmation will be re-enabled (and rendered
+    // correctly without the redirect)
+    function disableConfirmation() {
+        $('#<%=confirmExit.ClientID%>').val('');
+    }
+    </script>
+```
+
 
 
 # `Rock:DataDropDownList`
@@ -455,7 +496,7 @@ There are a growing number of custom data-bound fields you can use inside a Rock
 
 ## Grid `Rock:BadgeField`
 
-The BadgeField will style your field's value into a standard [Bootstrap badge](http://twitter.github.com/bootstrap/components.html#labels-badges).
+The BadgeField will style your field's value into a standard [Bootstrap badge](http://getbootstrap.com/2.3.2/components.html#labels-badges).
 
 ```aspx-cs
     <Rock:BadgeField DataField="Blocks.Count" HeaderText="Flag Count"
