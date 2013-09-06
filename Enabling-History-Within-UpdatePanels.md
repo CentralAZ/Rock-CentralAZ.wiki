@@ -7,10 +7,10 @@ Using the steps below you can enable proper history navigation in your blocks.
 Follow the steps below to add history navigation to your blocks that use UpdatePanels to change their state.
 1. When you switch states in an UpdatePanel post-back, say from view to edit, note the state change in the ScriptManger's history using the code below:
     `this.AddHistory("state-index", "state-data", "state-title");`
-Where:
-* state-index: An index key to denote the state
-* state-data: A string of data that will be passed back to you on the state change.  This is often used in wizard like applications to pass back to you the state index of the wizard.
-* state-title: This string will become the page's title in the browser.
+    Where:
+    * state-index: An index key to denote the state
+    * state-data: A string of data that will be passed back to you on the state change.  This is often used in wizard like applications to pass back to you the state index of the wizard.
+    * state-title: This string will become the page's title in the browser.
 2. After adding the history events you will need to wire-up an event listener to respond to navigation changes. Do this will the following code:
 `if (page != null)
  {
