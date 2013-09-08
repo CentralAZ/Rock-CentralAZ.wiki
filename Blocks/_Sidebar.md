@@ -38,6 +38,7 @@
             * [TextField](Blocks#textfield)
             * [WorkflowTypeField](Blocks#workflowtypefield)
             * [Your Own Custom Field Attributes](Blocks#your-own-custom-field-attributes)
+        * [Saving Block Attribute Values](Blocks#saving-attribute-values)
     * [Other UI Components To Make Your Life Easier](Blocks#other-ui-components-to-make-your-life-easier)
     * [User Preferences](Blocks#user-preferences)
     * [Fetching Values from "QueryString"](Blocks#fetching-values-from-querystring)

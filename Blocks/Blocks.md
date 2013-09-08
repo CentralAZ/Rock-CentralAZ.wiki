@@ -456,6 +456,17 @@ Renders field for selecting a single defined workflow.
 
 By extending `Rock.Attribute.FieldAttribute`, custom field types can be created (that exist in other assemblies) and utilized in block properties.  See the [[Custom Field Attributes and FieldTypes]] for the details.
 
+### Saving Attribute Values
+
+Although it's a pretty rare need, sometimes you may be in a situation where your block is capturing some data and needs to store it in the block attribute value.  In these cases, after setting all your values using the `SetAttributeValue( string key, string value )` method, you will need to call the `SaveAttributeValues( int? personId )` as seen in this example:
+
+```csharp
+    SetAttributeValue( "XsltFilePath", tbXslt.Text );
+    SetAttributeValue( "PersonReport", cbPersonReport.Checked.ToString());
+    SetAttributeValue( "ShowColumns", ddlHideShow.SelectedValue );
+    SaveAttributeValues( CurrentPersonId );
+```
+
 ## Other UI Components To Make Your Life Easier
 
 Rock has tons of _other_ UI components you can use in your blocks.  Whereas the Block Attributes are primarily used by the administrators, these other UI components are intended to be used by the regular users of your blocks.  Be sure to read the [[UI Toolkit]] section for all the details.
