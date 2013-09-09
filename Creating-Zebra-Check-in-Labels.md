@@ -36,3 +36,16 @@ Follow the steps below to create a simple checkin label.  More advanced features
 7. Open Rock Check-in Label page ("Administration" -> "General Settings" -> "Check-in Labels"). 
 8. Add the check-in label. Once you upload the ZPL file you should see the merge field opens display with the two text fields you created. Link the "firstname" to the "First Name" merge field and delete the field that contains your church's name.
 
+# Additional Topics Coming
+
+1. How to upload and use different fonts
+2. The use of FontAwesome for adding badges to your labels
+3. How to add new merge field types
+4. How to add labels to your checkin configuration
+
+# Best Practices
+Creating labels is easy using the ZebraDesigner software.  Below are a few best practices to help you create the highest quality labels.
+
+* When working with images be sure to make the image the exact size you want on the label (do not stretch it larger or smaller).  The best way to achieve this is to create the label first in Photoshop.  Set your Photoshop file to be the same size in inches as your label with a DPI of 203.
+* Only use embedded printer fonts. These fonts are noted with a small printer icon in the ZebraDesigner font picker.  If you would like to use a different font be sure to upload it to the printer (note you will need to do this to each printer that will be used in the checkin process).
+* more to come... 
