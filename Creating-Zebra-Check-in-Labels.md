@@ -18,9 +18,9 @@ Follow the steps below to create a simple checkin label.  More advanced features
 1. Open ZebraDesigner
 2. Create a new blank label by selecting "File" -> "New" from the menu. Skip the "Select Stock" screen (not sure what this is used for, manual doesn't really say). One the "Page Size" screen enter the size of your labels (often 4x2). Select the print orientation of your label on the "Label Layout" screen (portrait). Finally, enter your label canvas width (4x2) and click "Finish".  You should now have a blank label.
 3. Add a text field to the label with the following: 
-    + Fixed Text
-    + Your church name
-    + Font set to Zebra and sized to 18pt
+    * Fixed Text
+    * Your church name
+    * Font set to Zebra and sized to 18pt
 4. Add an additional text field to the label with:
     + Variable Text
     + Font Zebra and sized to 24pt
