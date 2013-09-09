@@ -135,7 +135,7 @@ Actions:
 
 ### Workflow Actions Uncovered
 
-To get a better idea of how Actions inter-operate with the `CheckInState` object, let's examine the `Execute` method for the single "Find Families" Action of "Family Search" Activity.  [Details on creating a custom Action](Check-In-System#custom-checkin-system-actions) are described below, so without getting into too much detail on what else is going on, you'll see on line 10 the phone number that was entered by a user (`checkInState.CheckIn.SearchValue`) is being used to find matching families.
+To get a better idea of how Actions inter-operate with the `CheckInState` object, let's examine the `Execute` method for the single "Find Families" Action of "Family Search" Activity.  [Details on creating a custom Action](Check-In-System#developing-custom-check-in-system-actions) are described below, so without getting into too much detail on what else is going on, you'll see on line 10 the phone number that was entered by a user (`checkInState.CheckIn.SearchValue`) is being used to find matching families.
 
 ```csharp
 1:  var checkInState = GetCheckInState( action, out errorMessages );  
@@ -193,7 +193,7 @@ Lastly, on line 29, the updated checkInState is set into the current session's c
 This is the kind of thing that the `CheckInState` object is used for during a check-in session.
 
 
-## Custom CheckIn System Actions
+## Developing Custom Check-In System Actions
 
 Similar to what's described in the [Custom Workflow Actions](Workflow#custom-workflow-actions) section, custom check-in workflow Actions need to inherit from the `CheckInActionComponent` class and implement the required `Execute()` method to function properly with the check-in system.  This will give the Action access to the `CheckInState` instance which represents the state of a person checking in.  Inside the `Execute()` method of a custom check-in action you'd probably want to do something like this:
 
@@ -320,3 +320,8 @@ With an auto (best match) centralized check-in system, you'll need to configure 
 6. Save Attendance - Actions:
    1. Save Attendance
    2. Create Labels
+
+## Check-in Labels and Name Tags
+
+To understand how the check-in system labels and name-tags work, read the chapter on [Creating-Zebra-Check-in-Labels].
+
