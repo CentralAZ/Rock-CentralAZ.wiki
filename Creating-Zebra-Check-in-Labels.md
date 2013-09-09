@@ -13,6 +13,8 @@ ZebraDesigner is a WYSIWYG design tool for designing ZPL formated labels.  While
 5. Walk through the setup wizard.
 6. The ZebraDesigner is now installed.  You should now be able to open the program, select a default label and print it to the printer you configured.
 
+For more information consider reading the [ZebraDesign User Guide](http://www.zebra.com/content/dam/zebra/manuals/en-us/software/zebradesigner-pro-ug-en.pdf).
+
 # Creating Your First Basic Label
 Follow the steps below to create a simple checkin label.  More advanced features will be covered below.
 
