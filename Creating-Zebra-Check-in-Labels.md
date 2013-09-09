@@ -12,3 +12,26 @@ ZebraDesigner is a WYSIWYG design tool for designing ZPL formated labels.  While
 4. Ensure that the "Launch installation of Zebra Font Downloader Setup Wizard" is checked and click "Next".
 5. Walk through the setup wizard.
 6. The ZebraDesigner is now installed.  You should now be able to open the program, select a default label and print it to the printer you configured.
+
+# Creating Your First Basic Label
+Follow the steps below to create a simple checkin label.  More advanced features will be covered below.
+1. Open ZebraDesigner
+2. Create a new blank label by selecting "File" -> "New" from the menu. Skip the "Select Stock" screen (not sure what this is used for, manual doesn't really say). One the "Page Size" screen enter the size of your labels (often 4x2). Select the print orientation of your label on the "Label Layout" screen (portrait). Finally, enter your label canvas width (4x2) and click "Finish".  You should now have a blank label.
+3. Add a text field to the label with the following: 
+    * Fixed Text
+    * Your church name
+    * Font set to Zebra and sized to 18pt
+4. Add an additional text field to the label with:
+    * Variable Text
+    * Font Zebra and sized to 24pt
+    * Variable type "Keyboard input" from second screen
+    * Prompt of "First Name"
+    * Max size of 24
+    * Value is Required
+    * Format is "Alphanumeric"
+    * No Prefix or Suffix text
+5. Print your label to the printer to see the result.
+6. When complete create the ZPL file for the label by enabling "Print to File" on the print screen.  When the prompts come up for the variable data enter merge field names you'll use for Arena (e.g. 'firstname'). When you click "Print" the save dialog will be displayed.
+7. Open Rock Check-in Label page ("Administration" -> "General Settings" -> "Check-in Labels"). 
+8. Add the check-in label. Once you upload the ZPL file you should see the merge field opens display with the two text fields you created. Link the "firstname" to the "First Name" merge field and delete the field that contains your church's name.
+
