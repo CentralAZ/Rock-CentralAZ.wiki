@@ -321,7 +321,6 @@ With an auto (best match) centralized check-in system, you'll need to configure 
    1. Save Attendance
    2. Create Labels
 
-## Check-in Labels and Name Tags
+## Labels and Name Tags
 
-To understand how the check-in system labels and name-tags work, read the chapter on [Creating-Zebra-Check-in-Labels].
-
+To understand how the check-in system labels and name-tags work, read the chapter on [Creating Zebra Check in Labels](Creating-Zebra-Check-in-Labels).
