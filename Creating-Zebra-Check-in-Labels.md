@@ -22,14 +22,14 @@ Follow the steps below to create a simple checkin label.  More advanced features
     * Your church name
     * Font set to Zebra and sized to 18pt
 4. Add an additional text field to the label with:
-    + Variable Text
-    + Font Zebra and sized to 24pt
-    + Variable type "Keyboard input" from second screen
-    + Prompt of "First Name"
-    + Max size of 24
-    + Value is Required
-    + Format is "Alphanumeric"
-    + No Prefix or Suffix text
+    * Variable Text
+    * Font Zebra and sized to 24pt
+    * Variable type "Keyboard input" from second screen
+    * Prompt of "First Name"
+    * Max size of 24
+    * Value is Required
+    * Format is "Alphanumeric"
+    * No Prefix or Suffix text
 5. Print your label to the printer to see the result.
 6. When complete create the ZPL file for the label by enabling "Print to File" on the print screen.  When the prompts come up for the variable data enter merge field names you'll use for Arena (e.g. 'firstname'). When you click "Print" the save dialog will be displayed.
 7. Open Rock Check-in Label page ("Administration" -> "General Settings" -> "Check-in Labels"). 
