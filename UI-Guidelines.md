@@ -80,15 +80,26 @@ When using a [Rock Grid](UI-Toolkit#Rock:Grid) you should always display ALL ite
 
 Use a dropdown list instead of radio buttons when you want to give a choice such as (show all, show only active, show only inactive). 
 
-# UX Patterns
+# Screenflow Patterns
 
-## List-Detail Pattern
+## Grid-Edit
+
+A single page with a block that has a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
+
+## Grid To View-Edit w/Children
+ 
+[[Attachments/UI-Guidelines/s_Details-with-child-grid.png]]
+
+Place the initial list/grid in one block and use a secondary block for the details and its list/grid.  On the secondary block use a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
+
+## List-Detail (TBD)
 
 See CampusList and CampusDetail blocks.
 
 There is a very common list-to-view/edit pattern for many UI scenarios where you have a page with a list of items that are clickable.  Clicking on an item takes you to another page where a different block handles the view and edit of the item.
 
 [[Attachments/UI-Guidelines/s_list-detail-pattern.png]]
+
 
 ### Page Block Structure
 
@@ -126,12 +137,6 @@ See SiteList and SiteDetail example.
 ## Well Pattern
 
 See Marketing Campaign Ad blocks.
-
-## Grid > ItemDetails > Grid
- 
-[[Attachments/UI-Guidelines/s_Details-with-child-grid.png]]
-
-Place the initial list/grid in one block and use a secondary block for the details and its list/grid.  On the secondary block use a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
 
 # Field Guidelines
 
