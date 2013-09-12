@@ -3,9 +3,7 @@
 The core feature set of Rock's front-end functionality depend heavily upon a few common JavaScript libraries. These will be included on every page:
 
 * [jQuery](http://jquery.com/)
-* [jQuery UI](http://jqueryui.com/) *(may be subject to change)*
 * [Bootstrap](http://twitter.github.io/bootstrap/)
-* [Kendo UI](http://www.kendoui.com/)
 * [jQuery TinyScrollbar](http://baijs.nl/tinyscrollbar/)
 * [Bootbox](http://bootboxjs.com/)
 
