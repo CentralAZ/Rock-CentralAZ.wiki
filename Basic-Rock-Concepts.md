@@ -5,15 +5,15 @@ Rock is a fully extensible, modular, application framework upon which the Rock C
 
 # Rock Basics
 
-Rock is primarily made up of three parts: Theme Layouts, Pages, and Blocks. Themes have layouts that control the placement and definition of content areas called "Zones" and also include the pieces that define the styling. Pages will usually have several blocks on them.  And Blocks are the fundamental, functional code-parts that make up an application, widget, control, module -- or whatever you like to call them.  Blocks are the parts that expose all the other things (such as people, campuses, groups, prayer requests, marketing ads, etc.) in Rock.
+Rock is primarily made up of three parts: Theme Layouts, Pages, and Blocks. Themes give the pages structure and styling. They have "Layouts" that control the placement of content areas called "Zones". Pages will typically have several blocks that reside inside the zones.  And Blocks are the fundamental, functional code-parts that make up an application. Still confused? Don't worry we'll talk about each in more detail below.
 
 [[Attachments/Basic-Rock-Concepts/chip.png]]
 
-When combined, Pages, Layouts and Blocks allow you to compose a powerful application. In fact, the ChMS parts of Rock are built using these very things. We like to say "Rock is built on Rock".
+When combined, Pages, Layouts and Blocks allow you to compose powerful applications. In fact, the ChMS parts of Rock are built using these very things.
 
 # Blocks
 
-[[Blocks]] are usually small pieces of HTML and code (your custom ASP.NET User Controls) and are the fundamental, functional "building blocks" that make up your Plugin, widget, application or whatever you want to call it. They can include anything you want but they must inherit from the `Rock.Web.UI.RockBlock` class as shown in the following example which is using a Code Behind file.
+[[Blocks]] are usually small pieces of HTML and code (aka user-controls in ASP.NET speak) and are the fundamental, functional "building blocks" of your application. They can include anything you want but they must inherit from `Rock.Web.UI.RockBlock` as shown in the following example.
 
 _An example Block (ExampleTimeBlock.ascx):_
 
@@ -45,7 +45,7 @@ namespace FakeCompany.Examples
 
 # Theme Layouts
 
-A Theme Layout is really just HTML. It's simply an ASP.NET Web Page (.aspx) that basically defines zero or more "Zones" where Blocks can reside, and it will also typically refer to css, javascript, and images. Theme Layouts can include just about anything you wish, but they must inherit from the Rock.Web.UI.RockPage class as shown in the following example.
+A Theme Layout is really just HTML. It's simply an ASP.NET Web Page (.aspx) that basically defines zero or more "Zones" where Blocks can reside. Theme Layouts can include just about anything you wish, but they must inherit from the Rock.Web.UI.RockPage class as shown in the following example.
 
 _An example Theme Layout, Splash.aspx, which has a single Zone called "Content":_
 
@@ -141,6 +141,8 @@ We recommend an Assets folder be used to store any fonts, icons and images your 
 
 # Pages
 
-Ultimately, a page is what is displayed to Rock users.  A page will use a particular layout, and Blocks will be placed on that page directly or indirectly due to being placed into a layout zone.  See the [[Pages]] for more details.
+Ultimately, the "page" is what is displayed to Rock users.  A page will use a particular layout, and Blocks will be placed on that page directly or indirectly due to being placed into a layout zone.  See the [[Pages]] for more details.
 
 [[Attachments/Basic-Rock-Concepts/s_NewPage.png]]
+
+>NOTE: Unlike a static website, "pages" do not physically reside on the web server's filesystem. Pages only exist in the database as a virtual linkage of theme and blocks.
