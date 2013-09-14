@@ -24,7 +24,7 @@ So read through the **About Rock** section and then down through to the **Rock D
 
 ### Development 101 - Getting Started
 
-* [[Building Your First Custom Block|Building-your-first-custom-block]]
+* [[Building a Hello World Block|building-a-hello-world-block]]
 * [[Creating a Website Theme|Rock-For-Theme-Builders]]
 * [[Creating a Check-in Theme]]
 
