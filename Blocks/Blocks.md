@@ -1,4 +1,4 @@
-Blocks are simply _instances_ of BlockTypes that can have configurable properties (aka "Attributes"). Changing the values of those properties will typically change the behavior or default functionality of the Block.  For simplicity we'll refer to BlockTypes as "Blocks".
+Blocks are _instances_ of BlockTypes that can have configurable properties (aka "[Attributes](Blocks#block-field-attributes)"). Changing the values of those properties will typically change the behavior or default functionality of the Block.  For simplicity we'll refer to BlockTypes as "Blocks".
 
 Besides using the REST API, Blocks are the primary mechanism for accessing and changing all the data in Rock. They are the primary building blocks, and by creating and combining Blocks together on one or more pages, you can do just about anything you can imagine.
 
@@ -46,9 +46,9 @@ Inheriting from RockBlock provides you with access to several methods and proper
 
 ## Block Field Attributes
 
-The Rock framework gives you an amazingly easy way to have configuration settings for the Blocks you develop with minimal coding.  This powerful feature lets you develop Blocks that are flexible, generic and configurable.  We call these "Block Field Attributes" simply **Block Attributes**.
+The Rock framework gives you an amazingly easy way to have configuration settings for each Block you develop with minimal coding.  This powerful feature lets you develop Blocks that are flexible, generic and configurable.  We call these **Block Attributes**.
 
-When a Block class is decorated with one or more `Rock.Attribute` field attributes, administrators can set values for _each instance_ of the Block. (The framework automatically builds the UI that's needed for setting these values.)
+When a Block class is decorated with one or more `Rock.Attribute` field attributes, administrators can set values for _each instance_ of the Block. (The framework automatically builds the UI that's needed for setting the values.)
 
 For example, let's say you wanted to let the administrator decide how many minutes to keep something cached.  Just add an `IntegerField` attribute:
 
@@ -81,7 +81,7 @@ Each field type will generally have a name, description, default value, required
 
 ![ ](Attachments/Blocks/s_BlockProperties-explained.png)
 
-> NOTE: There is a different kind of configurable property, called [[Global Attributes]], which are not block _instance_ specific but instead are used to store configurable values that can be shared and used in **any and all** blocks and code ([[Scheduled Jobs]], [[Transactions]], etc.).  See the [[Global Attributes]] section for more information about these settings.
+> NOTE: There is a different kind of configurable property, called [[Global Attributes]], which are not block _instance_ specific but instead are used to store configurable, system-wide values that can be shared and used anywhere in Rock.  See the [[Global Attributes]] section for more information about these settings.
 
 ### Types of Block Attributes
 
@@ -168,7 +168,7 @@ You can get all the guids (strings) of the selected accounts using the `GetAttri
 
 #### BooleanField
 
-BooleanField will render a checkbox.
+The BooleanField will render a checkbox.
 
 Example 1 - a simple checkbox.
 
@@ -185,6 +185,18 @@ Example 2 - This will render a checkbox, which defaults to true (checked), withi
 ```
 
 ![ ](Attachments/Blocks/FieldAttributes/boolean-example2b.png)
+
+To get the value of the boolean use the `GetAttributeValue( string key )` passing in the attribute's "key".  Unless you specifically defined a key, it will be the name of your attribute with the spaces removed.
+
+```csharp
+   // using extension method to get the boolean value
+   bool useGlobalTags = GetAttributeValue( "Global Tags" ).FromTrueFalse();
+
+   // using standard ToBoolean conversion
+   bool showNotifications = Convert.ToBoolean( GetAttributeValue( "ShowNotification" ) );
+```
+
+> NOTE: We've created some useful [[Extensions Methods]], like the FromTrueFalse() shown above.
 
 #### CampusField
 
