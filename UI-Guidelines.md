@@ -27,47 +27,6 @@ This same markup is used in the Banner component also with `.banner` replacing `
 
 TODO: add sample image
 
-# Stacked vs Horizontal Fluid Layout
-
-There will be times when you need to provide administrators the ability to choose between a stacked layout and horizontal layout.  Since we're using Bootstrap, what this means is you'll want to allow the insertion of additional `row-fluid` divs in your markup so that instead of this...
-
-```aspx-cs
-    <div class="row-fluid">
-        <div class="span6">AAA</div>
-        <div class="span6">BBB</div>
-    </div>
-```
-
-[[Attachments/UI-Guidelines/s_horizontal-layout.png]]
-
- ...you actually need it to look like this (based on a "stacked" layout configuration):
-
-```aspx-cs
-    <div class="row-fluid">
-        <div class="span12">AAA</div>
-    </div>
-    <div class="row-fluid">
-        <div class="span12">BBB</div>
-    </div>
-```
-
-[[Attachments/UI-Guidelines/s_stacked-layout.png]]
-
-Assuming your block has a boolean Block Field Attribute called `UseStackedLayout`, you can achieve this with a little inline `if` trickery like this:
-
-```aspx-cs
-    <% var spanClass = ( UseStackedLayout ) ? "span12" : "span6"; %>
-
-    <div class="row-fluid">
-        <div class="<%= spanClass %>">AAA</div>
-    <% if (  UseStackedLayout ) { %>
-    </div>
-    <div class="row-fluid">
-    <% } %>
-        <div class="<%= spanClass %>">BBB</div>
-    </div>
-```
-
 # Form Field Labels and Placeholders
 
 Use left-aligned labels on top of form controls as shown in the [Boostrap Forms](http://twitter.github.com/bootstrap/base-css.html#forms) document.  When necessary for added syntactic sugar you can also include placeholder's to illustrate the desired input.
