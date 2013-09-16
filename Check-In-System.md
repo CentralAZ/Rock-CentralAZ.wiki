@@ -59,18 +59,19 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
 
 ### Standard Check-in Blocks
 
-Currently there are ten (10) standard Check-in Blocks (which inherit from `CheckInBlock`) that work together to create the check-in flow. They are logically ordered:
+Currently there are eleven (11) standard Check-in Blocks (which inherit from `CheckInBlock`) that work together to create the check-in flow. They are logically ordered:
 
 1. **Admin** - let's the admin choose an existing kiosk configuration and set of group types for which the kiosk will take attendance/check-in.
 2. **Welcome** - displays a start/welcome screen with button for performing phone search
 3. **Search** - a phone search screen
 4. **FamilySelect** - lists all families found during the search
 5. **PersonSelect** - lists all people (family members & related for check-in) that can be checked-in
-6. **GroupTypeSelect** - lists all group types for the selected person
-7. **GroupSelect** - lists all groups for the selected person and group type.
-8. **LocationSelect** - lists all locations for the selected group.
-9. **TimeSelect** - lists all applicable times for which the person can be checked in.
-10. **Success** - a success screen and handles printing any needed labels; returns to Welcome page-block.
+6. **AbilityLevelSelect** - lists possible ability levels to choose for selected person.
+7. **GroupTypeSelect** - lists all group types for the selected person
+8. **GroupSelect** - lists all groups for the selected person and group type.
+9. **LocationSelect** - lists all locations for the selected group.
+10. **TimeSelect** - lists all applicable times for which the person can be checked in.
+11. **Success** - a success screen and handles printing any needed labels; returns to Welcome page-block.
 
 ### Standard Check-in Workflow Activities & Actions
 
@@ -79,9 +80,10 @@ As seen in the diagram above, these six (6) _standard_ check-in workflow `Activi
 1. **[Family Search](Check-In-System#activity-family-search)** 
 2. **[Person Search](Check-In-System#activity-person-search)** 
 3. **[Group Search](Check-In-System#activity-group-search)**
-4. **[Location Search](Check-In-System#activity-location-search)** 
-5. **[Schedule Search](Check-In-System#activity-schedule-search)** 
-6. **[Save Attendance](Check-In-System#activity-save-attendance)**
+4. **[Ability Level Search](Check-In-System#ability-level-search)**
+5. **[Location Search](Check-In-System#activity-location-search)** 
+6. **[Schedule Search](Check-In-System#activity-schedule-search)** 
+7. **[Save Attendance](Check-In-System#activity-save-attendance)**
 
 Each Activity is comprised of a list of `Actions` -- and those actions are automatically fired when an Activity is invoked.
 
@@ -111,11 +113,16 @@ Actions:
 1. Load Groups
 2. Update Last Attended
 
+#### Activity: Ability Level Search
+
+Actions:
+
+1. Filter Groups by Ability Level (person may have changed their ability level prior to this)
+
 #### Activity: Location Search
 
 Actions:
 
-1. TBD-NEW:? Filter Groups by AbilityLevel (person may have changed their ability level prior to this)
 1. Load Locations
 2. Filter Active Locations
 3. Update Last Attended
