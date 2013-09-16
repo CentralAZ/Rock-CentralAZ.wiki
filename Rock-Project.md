@@ -47,7 +47,7 @@ These entities are the parts that make up the Congregation/Customer Relationship
 
 **Person** –  A person will generally have things like a `PhoneNumber`, `UserLogin`, etc. and be a `GroupMember` of a family (`Group`) as well as other types of groups. 
 
-**Group** – A group can be many things, but generally speaking, it's just about anything that has a collection of people (`GroupMember`) associated to it.  They are hierarchical (a group can belong to (nested under) another group or it can have groups that belong to it.  Typically a group will have a `Campus` and will also have one or more `Location`.  Its `GroupType` will control various aspects of it's functionality and behavior.
+**Group** – A group can be many things, but it's basically anything that has a collection of people (`GroupMember`) associated to it.  They are hierarchical (a group can belong to (nested under) another group or it can have groups that belong to it.  Typically a group will have a `Campus` and will also have one or more `Location`.  Its `GroupType` will control various aspects of it's functionality and behavior.
 
 **GroupType** – The group type specifies which GroupRoles are applicable and can also imply some other knowledge.  For example, a "Family" group type may have group roles such as "adult" and "child", while a "Security Roles" group type may imply that it's corresponding collection of related groups are actually security _roles_.  In the latter case, the members (`GroupMember`) of each group would indicate people who have that security role.
 
