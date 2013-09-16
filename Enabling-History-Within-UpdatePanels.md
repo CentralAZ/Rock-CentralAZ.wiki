@@ -17,6 +17,7 @@ Follow the steps below to add history navigation to your blocks that use UpdateP
 
 2. After adding the history events you will need to wire-up an event listener to respond to navigation changes. Do this will the following code:
 ```csharp
+RockPage page = Page as RockPage;
 if (page != null)
 {
     page.PageNavigate += page_PageNavigate;
