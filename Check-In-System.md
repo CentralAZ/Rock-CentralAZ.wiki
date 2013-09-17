@@ -11,6 +11,7 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
 
 >Editor Note: Do NOT delete this sequence diagram markup below because I'm still hopeful that Github's Gollumn will begin supporting them again.  In the mean time I'm manually using the tool at www.websequencediagrams.com to generate an image for the markup.
 
+
 {{{{{{ vs2010
     participant User
     Welcome-->WF: SaveState()
@@ -29,7 +30,12 @@ From a high level, the current-out-of-the-box flow for a _standard, successful_ 
     PersonSelect->User: show family members
     User->+PersonSelect: *select person
     PersonSelect-->WF: SaveState()
-    PersonSelect->-GroupTypeSelect: redirect
+   PersonSelect->-AbilityLevelSelect: redirect
+    AbilityLevelSelect->User: show the person's ability level options
+    User->+AbilityLevelSelect: *select ability level
+    AbilityLevelSelect-->WF: ProcessActivity("Ability Level Search")
+    AbilityLevelSelect-->WF: SaveState()
+    AbilityLevelSelect->-GroupTypeSelect: redirect
     GroupTypeSelect->User: show the person's group types
     User->+GroupTypeSelect: *select group type
     GroupTypeSelect-->WF: ProcessActivity("Group Search")
