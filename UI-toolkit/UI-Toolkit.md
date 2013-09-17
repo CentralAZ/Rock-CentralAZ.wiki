@@ -91,6 +91,20 @@ A Badge creates a standard [Bootstrap badge](http://getbootstrap.com/2.3.2/compo
 ```
 
 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# `Rock:BootstrapButton`
+
+Creates a [Bootstrap Button](http://getbootstrap.com/javascript/#buttons) which will disable itself upon click. (Useful for those cases when you really don't want the user to click more than once.)  You can control the text that is displayed once the button has been clicked via the `DataLoadingText` property.
+
+![Rock:BootstrapButton](Attachments/UI-Toolkit/rock-bootstrapbutton-example.png)
+
+```aspx-cs
+    <Rock:BootstrapButton CssClass="btn btn-primary" ID="lbSearch" runat="server"
+       OnClick="lbSearch_Click" Text="Search" DataLoadingText="Searching..." >
+    </Rock:BootstrapButton>
+```
+
+
 # `Rock:ButtonDropDownList`
 
 ButtonDropDownList generates a nice, clean, [Bootstrap Button Dropdown Menu](http://twitter.github.com/bootstrap/components.html#buttonDropdowns).

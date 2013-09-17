@@ -3,6 +3,7 @@
 * [Rock:AccountPicker](UI-Toolkit#rockaccountpicker)
 * [Rock:AttributeEditor](UI-Toolkit#rockattributeeditor)
 * [Rock:Badge](UI-Toolkit#rockbadge) 
+* [Rock:BootstrapButton](UI-Toolkit#rockbootstrapbutton)
 * [Rock:ButtonDropDownList](UI-Toolkit#rockbuttondropdownlist)
 * [Rock:CampusPicker](UI-Toolkit#rockcampuspicker)
 * [Rock:CategoryPicker](UI-Toolkit#rockcategorypicker)
