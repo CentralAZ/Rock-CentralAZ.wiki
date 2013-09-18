@@ -26,7 +26,7 @@ Follow the steps below to create a simple checkin label.  More advanced features
     * Font set to Zebra and sized to 18pt
 4. Add an additional text field to the label with:
     * Variable Text
-    * Font Zebra and sized to 24pt
+    * Font 'Zebra 0' and sized to 24pt
     * Variable type "Keyboard input" from second screen
     * Prompt of "First Name"
     * Max size of 24
@@ -35,7 +35,7 @@ Follow the steps below to create a simple checkin label.  More advanced features
     * No Prefix or Suffix text
 5. Print your label to the printer to see the result.
 6. Save your label as a .lbl file for future edits.
-6. When complete, create the ZPL file (aka PRN file) for the label by enabling "Print to File" on the print screen.  When the prompts come up for the variable data enter merge field names you'll use for Arena (e.g. 'firstname'). When you click "Print" the save dialog will be displayed.
+6. When complete, create the ZPL file (will export with the extension of .prn) for the label by enabling "Print to File" on the print screen.  When the prompts come up for the variable data enter merge field names you'll use for Arena (e.g. 'firstname'). When you click "Print" the save dialog will be displayed.
 7. Open Rock Check-in Label page ("Administration" -> "General Settings" -> "Check-in Labels"). 
 8. Add the check-in label. Once you upload the ZPL file you should see the merge field opens display with the two text fields you created. Link the "firstname" to the "First Name" merge field and delete the field that contains your church's name.
 
@@ -50,5 +50,5 @@ Follow the steps below to create a simple checkin label.  More advanced features
 Creating labels is easy using the ZebraDesigner software.  Below are a few best practices to help you create the highest quality labels.
 
 * When working with images be sure to make the image the exact size you want on the label (do not stretch it larger or smaller).  The best way to achieve this is to create the label first in Photoshop.  Set your Photoshop file to be the same size in inches as your label with a DPI of 203.
-* Only use embedded printer fonts. These fonts are noted with a small printer icon in the ZebraDesigner font picker.  If you would like to use a different font be sure to upload it to the printer (note you will need to do this to each printer that will be used in the checkin process).
+* Only use embedded printer fonts. These fonts are noted with a small printer icon in the ZebraDesigner font picker.  If you would like to use a different font be sure to upload it to the printer (note you will need to do this to each printer that will be used in the checkin process). Using normal TrueType fonts, noted with a 'TT' next to them will not work.
 * more to come... 
