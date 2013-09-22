@@ -22,7 +22,6 @@
             * [DecimalField](Blocks#decimalfield)
             * [DecimalRangeField](Blocks#decimalrangefield)
             * [DefinedValueField](Blocks#definedvaluefield)
-            * [DetailPage](Blocks#detailpage)
             * [EmailTemplateField](Blocks#emailtemplatefield)
             * [EntityTypeField](Blocks#entitytypefield)
             * [Field](Blocks#field)

@@ -105,7 +105,6 @@ The following are the types of attributes you can use on your block.
 * [DecimalField](Blocks#decimalfield)
 * [DecimalRangeField](Blocks#decimalrangefield)
 * [DefinedValueField](Blocks#definedvaluefield)
-* [DetailPage](Blocks#detailpage)
 * [EmailTemplateField](Blocks#emailtemplatefield)
 * [EntityTypeField](Blocks#entitytypefield)
 * [Field](Blocks#field)
@@ -332,17 +331,6 @@ This field will build a drop down selector listing all the values for the given 
 
 ![ ](Attachments/Blocks/FieldAttributes/definedvaluefield-example.png)
 
-#### DetailPage
-
-Use this Block attribute when you have a grid that needs to link to a page that handles the details for the grid's item as seen in the [[Grid -> Item Details|UI-Guidelines#Grid-ItemDetails]] UX pattern.  It currently renders as a dropdown list selector of pages.
-
-Example:
-
-```csharp
-    [DetailPage]
-```
-
-![ ](Attachments/Blocks/FieldAttributes/detailpagefield-example.png)
 
 #### EmailTemplateField
 
@@ -413,15 +401,23 @@ Example 2 - Defaults to the value of 0 and requires a number to be set.
 
 > TODO: This section needs some actual content.
 
+
 #### LinkedPage
 
-Similar to the DetailPage described above, this attribute renders dropdown list of pages. It lets the administrator wire up pages to your block that may be unknown to you (the developer) and is handy when your block has a relationship to something but does not handle the functionality for that thing.
-
-> Note: You can only use one LinkedPage attribute per block.
+This attribute renders dropdown list of pages. It lets the administrator wire up pages to your block that may be unknown to you (the developer) and is handy when your block has a relationship to something but does not handle the functionality for that thing.
 
 ```csharp
     [LinkedPage( "Calendar Page", "The page that holds the calendar for viewing upcoming events." )]
 ```
+
+![ ](Attachments/Blocks/FieldAttributes/detailpagefield-example.png)
+
+If you need to navigate to that page, you can do so with the `NavigateToLinkedPage()` method:
+
+```csharp
+    NavigateToLinkedPage( "CalendarPage", queryParams )
+```
+
 
 #### LocationField
 
