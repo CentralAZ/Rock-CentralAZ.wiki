@@ -32,9 +32,11 @@ Once you've refreshed the page in your browser you should see the new page liste
 
 [[Attachments/Adding-Pages-and-Blocks/s_home-page-with-new-page.png]]
 
-Notice that you can't click on your new page to view it.  This is because the default Rock menu uses a two level page structure to organize pages.  The third level is a clickable/viewable page.
+Notice that you can't click on your new page to view it.  This is because the default, internal Rock menu uses a **two level page structure** to organize pages.  The third level is a clickable/viewable page.
 
-Let's move that new page underneath the Intranet -> Office Information menu structure.
+So, let's **move this new page** underneath the Intranet -> Office Information menu structure.
+
+> NOTE: If you really insist on creating your own page menu hierarchy and your pages are not showing up, check the Page Properties's "Display Settings" tab for the first two page-levels. Under the Menu section make sure the "Show Child Pages" option is checked.
 
 ## Step 5 - Move the Page
 
