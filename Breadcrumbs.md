@@ -40,3 +40,8 @@ You can see this happening in the MarketingCampaignDetail block:
         }
 ```
 
+## Controlling Page Breadcrumbs Display Settings
+
+Breadcrumbs can be disabled on a page and you can also control other aspects of the breadcrumbs under the Page Properties -> Display Settings.
+
+![](Attachments/Breadcrumbs/s_page-properties.png)
