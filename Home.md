@@ -46,6 +46,7 @@ So read through the **About Rock** section and then down through to the **Rock D
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
 * [[Rock Security]]
+* [[Breadcrumbs]]
 * [[Check-In System]]
 
 ### [[Packaging Plugins & Themes]]
