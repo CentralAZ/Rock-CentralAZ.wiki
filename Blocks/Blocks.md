@@ -180,10 +180,20 @@ Example 1 - a simple checkbox.
 Example 2 - This will render a checkbox, which defaults to true (checked), within a grouping category called "Applies To" and with a helpful description.
 
 ```csharp
-    [BooleanField( "Global Tags", "Edit global tags (vs. personal tags)?", true, "Applies To" )]
+    [BooleanField( "Global Tags", "Edit global tags (vs. personal tags)?", true,
+      "Applies To" )]
 ```
 
 ![ ](Attachments/Blocks/FieldAttributes/boolean-example2b.png)
+
+Example 3 - This next example shows another feature of the BooleanField: true and false text. In this case, immediately following the key ("Grade") you can supply some text that represents when the boolean is `true` followed by the text that represents the `false` boolean value. 
+
+```csharp
+    [BooleanField( "Grade", "Require a grade for each child", "Don't require", "Should Grade be required for each child added?", false, "", 3 )]
+```
+
+> TODO: Find example that shows this in action
+![ ](Attachments/Blocks/FieldAttributes/boolean-example3.png)
 
 To get the value of the boolean use the `GetAttributeValue( string key )` passing in the attribute's "key".  Unless you specifically defined a key, it will be the name of your attribute with the spaces removed.
 
@@ -425,7 +435,19 @@ If you need to navigate to that page, you can do so with the `NavigateToLinkedPa
 
 #### MemoField
 
-> TODO: This section needs some actual content.
+The MemoField is basically a textarea; useful in those cases when you need several lines to show on screen.
+
+```csharp
+    [MemoField( "Success Header", "The text (HTML) to display at the top of the confirmation section?", true, @"
+<p>
+Thank-you for your generous contribution.  Your support is helping {{ OrganizationName }} actively 
+achieve our mission.  We are very grateful for your commitment. 
+</p>
+", "Text Options", 15 )]
+```
+
+![ ](Attachments/Blocks/FieldAttributes/memofield-example.png)
+
 
 #### TextField
 
