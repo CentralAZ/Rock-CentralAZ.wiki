@@ -1,11 +1,11 @@
 ## On Duplicate Detection
 
-In order to match a record:
+In order to match a "duplicate" person record:
 
 1. A name and email MUST be matched.
-2. Existing person details MUST NOT be exposed to the new person.
+2. Existing person details MUST NOT be exposed to the person who's creating the possible duplicate record.
 3. A new login ID MUST NOT be created for the new person.
 
 ## On Exposing Data Externally
 
-1. In order to search (and see) person data a person MUST login.
+1. In order to search (and see) person data, a the person MUST login.
