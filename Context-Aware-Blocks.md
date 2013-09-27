@@ -42,6 +42,9 @@ namespace Rock.Web.UI
 
 > In this case, user-admin configuration is unnecessary since the block only supports a single entity type.
 
+Whenever a context aware block is added to a page, the page also needs to know what page parameter to use for loading the context object.  After setting the block setting, you will also need to edit the page properties for the page which will now display a configuration field for each context object.
+
+
 ## Using the Context
 The page and framework are responsible for putting the necessary entities into the context when appropriate.
 
