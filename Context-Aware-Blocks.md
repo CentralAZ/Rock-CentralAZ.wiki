@@ -40,10 +40,11 @@ namespace Rock.Web.UI
     public class PersonBlock : RockBlock
 ```
 
-> In this case, user-admin configuration is unnecessary since the block only supports a single entity type.
+> In this case, user-admin configuration for the block is unnecessary since the block only supports a single entity type.
 
 Whenever a context aware block is added to a page, the page also needs to know what page parameter to use for loading the context object.  After setting the block setting, you will also need to edit the page properties for the page which will now display a configuration field for each context object.
 
+[[Attachments/Context-Aware-Blocks/Page-properties-config-context.png]]
 
 ## Using the Context
 The page and framework are responsible for putting the necessary entities into the context when appropriate.
