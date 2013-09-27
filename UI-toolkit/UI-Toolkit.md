@@ -1062,11 +1062,20 @@ To **get** the selected person's id from the picker use the `PersonId` property,
 Generates a standard Rock checkbox with optional "help" feature (`Help` property) that slides open when the user clicks the help icon.
  
 ```aspx-cs
-    <Rock:RockCheckBox ID="cbMenuChildPages" runat="server" Text="Show Child Pages"
-        Help="Should child pages be displayed in a menu?"/>
+    <Rock:RockCheckBox ID="RockCheckBox1" runat="server" Text="Show Child Pages"
+  Help="Should child pages be displayed in a menu?"/>
 ```
 
-![Rock:RockCheckBox](Attachments/UI-Toolkit/rock-labeledcheckbox-example.png)
+![Rock:RockCheckBox](Attachments/UI-Toolkit/rock-rockcheckbox-example.png)
+
+```aspx-cs
+    <Rock:RockCheckBox ID="RockCheckBox2" runat="server" Checked="true"
+    Label="Show in Navigation"
+    Help="Check the box to show in navigation controls such as TreeViews and Menus." />
+```
+
+![Rock:RockCheckBox](Attachments/UI-Toolkit/rock-rockcheckbox-example2.png)
+
 
 Use the `Checked` property to get or set a value indicating whether the RockCheckBox is checked.
 
