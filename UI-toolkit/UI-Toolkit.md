@@ -809,82 +809,6 @@ If you just want to display an image in a more read only fashion, perhaps in you
 ```
 
 
-# `Rock:LabeledCheckBox`
-
-Generates a standard Rock checkbox with optional "help" feature (`Help` property) that slides open when the user clicks the help icon.
- 
-```aspx-cs
-    <Rock:LabeledCheckBox ID="cbMenuChildPages" runat="server" Text="Show Child Pages"
-        Help="Should child pages be displayed in a menu?"/>
-```
-
-![Rock:LabeledCheckBox](Attachments/UI-Toolkit/rock-labeledcheckbox-example.png)
-
-Use the `Checked` property to get or set a value indicating whether the LabeledCheckBox is checked.
-
-
-# `Rock:LabeledCheckBoxList`
-
-This is a fairly straightforward type of CheckBoxList control -- except it adds the standard Rock `Help` and `Tip` properties.
-
-```aspx-cs
-    <Rock:LabeledCheckBoxList ID="cblGroupTypes" runat="server"
-        LabelText="Group Type(s)" DataTextField="Name" DataValueField="Id" 
-        Tip="Check one or more group types that the device is responsible for." 
-        Help="Lorem ipsum dolor sit amet, consectetuer adipiscing elit." />
-```
-
-![Rock:LabeledCheckBoxList](Attachments/UI-Toolkit/rock-labeledcheckboxlist-example2.png)
-
-You can data-bind the LabeledCheckBoxList as you would any typical control.  Be sure to specify which properties you want to use for the `DataTextField` and `DataValueField` in either the markup declaration or in the code behind.
-
-```csharp
-    cblGroupTypes.DataSource = kiosk.GetLocationGroupTypes();
-    cblGroupTypes.DataBind();
-```
-
-Since the `Items` property is simply a standard ListItemCollection of [ListItems](http://msdn.microsoft.com/en-us/library/system.web.ui.webcontrols.listitem.aspx) you can operate as you would with a normal CheckBoxList as shown in this example:
-
-```csharp
-    var groupTypeIds = new List<int>();
-    foreach(ListItem item in cblGroupTypes.Items)
-    {
-        if ( item.Selected )
-        {
-            groupTypeIds.Add( Int32.Parse( item.Value ) );
-        }
-     }
-```
-
-
-## Regarding DataBinding Rock *Lists
-
-The smart guys that created Rock made some things even easier for you.  Because they added a bunch of extension methods for the standard ListControl, you can now data-bind the *List type controls using these additional techniques...
-
-
-### BindToEnum( Type )
-
-Bind your list to an `enum` like this:
-
-```csharp
-    // example using the Gender enum
-    aListControl.BindToEnum( typeof( Rock.Model.Gender ) );
-```
-
-
-### BindToDefinedType( DefinedTypeCache )
-
-Bind your list to a [DefinedType](Defined-Types) that's in the `Rock.Web.Cache.DefinedTypeCache`:
-
-```csharp
-    // Grab the GUID for the Person Record Status DefinedType...
-    var guid = new Guid( Rock.SystemGuid.DefinedType.PERSON_RECORD_STATUS);
-
-    // Now grab it from the cache and bind a list to it...
-    aListControl.BindToDefinedType( DefinedTypeCache.Read( guid ) );
-```
-
-
 # `Rock:LabeledDropDownList`
 
 This is used to create a standard Rock drop down list.  Similar to the `DataDropDownList` and the `LabeledCheckBoxList` this is a fairly straightforward type of DropDownList control -- except it adds the standard Rock `Help` and `Tip` properties and gives you the additional databinding capabilities described earlier.
@@ -1131,6 +1055,82 @@ To **get** the selected person's id from the picker use the `PersonId` property,
     {
         // now go do something with that personId
 ```
+
+
+# `Rock:RockCheckBox`
+
+Generates a standard Rock checkbox with optional "help" feature (`Help` property) that slides open when the user clicks the help icon.
+ 
+```aspx-cs
+    <Rock:RockCheckBox ID="cbMenuChildPages" runat="server" Text="Show Child Pages"
+        Help="Should child pages be displayed in a menu?"/>
+```
+
+![Rock:RockCheckBox](Attachments/UI-Toolkit/rock-labeledcheckbox-example.png)
+
+Use the `Checked` property to get or set a value indicating whether the RockCheckBox is checked.
+
+
+# `Rock:RockCheckBoxList`
+
+This is a fairly straightforward CheckBoxList control -- except it adds the standard Rock `Help` and `Label` properties.
+
+```aspx-cs
+    <Rock:RockCheckBoxList ID="cblGroupTypes" runat="server"
+        Label="Group Type(s)" DataTextField="Name" DataValueField="Id" 
+        Help="Lorem ipsum dolor sit amet, consectetuer adipiscing elit." />
+```
+
+![Rock:LabeledCheckBoxList](Attachments/UI-Toolkit/rock-labeledcheckboxlist-example2.png)
+
+You can data-bind the RockCheckBoxList as you would any typical control.  Be sure to specify which properties you want to use for the `DataTextField` and `DataValueField` in either the markup declaration or in the code behind.
+
+```csharp
+    cblGroupTypes.DataSource = kiosk.GetLocationGroupTypes();
+    cblGroupTypes.DataBind();
+```
+
+Since the `Items` property is simply a standard ListItemCollection of [ListItems](http://msdn.microsoft.com/en-us/library/system.web.ui.webcontrols.listitem.aspx) you can operate as you would with a normal CheckBoxList as shown in this example:
+
+```csharp
+    var groupTypeIds = new List<int>();
+    foreach(ListItem item in cblGroupTypes.Items)
+    {
+        if ( item.Selected )
+        {
+            groupTypeIds.Add( Int32.Parse( item.Value ) );
+        }
+     }
+```
+
+
+## Regarding DataBinding Rock *Lists
+
+The smart guys that created Rock made some things even easier for you.  Because they added a bunch of extension methods for the standard ListControl, you can now data-bind the *List type controls using these additional techniques...
+
+
+### BindToEnum( Type )
+
+Bind your list to an `enum` like this:
+
+```csharp
+    // example using the Gender enum
+    aListControl.BindToEnum( typeof( Rock.Model.Gender ) );
+```
+
+
+### BindToDefinedType( DefinedTypeCache )
+
+Bind your list to a [DefinedType](Defined-Types) that's in the `Rock.Web.Cache.DefinedTypeCache`:
+
+```csharp
+    // Grab the GUID for the Person Record Status DefinedType...
+    var guid = new Guid( Rock.SystemGuid.DefinedType.PERSON_RECORD_STATUS);
+
+    // Now grab it from the cache and bind a list to it...
+    aListControl.BindToDefinedType( DefinedTypeCache.Read( guid ) );
+```
+
 
 
 # `Rock:SecurityButton`

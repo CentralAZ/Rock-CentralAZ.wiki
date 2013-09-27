@@ -25,8 +25,6 @@
  * [Grid Rock:ToggleField](UI-Toolkit#grid-rocktogglefield)
 * [Rock:GroupPicker](UI-Toolkit#rockgrouppicker)
 * [Rock:ImageUploader](UI-Toolkit#rockimageuploader)
-* [Rock:LabeledCheckBox](UI-Toolkit#rocklabeledcheckbox)
-* [Rock:LabeledCheckBoxList](UI-Toolkit#rocklabeledcheckboxlist)
 * [Rock:LabeledDropDownList](UI-Toolkit#rocklabeleddropdownlist)
 * [Rock:LabeledRadioButtonList](UI-Toolkit#rocklabeledradiobuttonlist)
 * [Rock:LabeledText](UI-Toolkit#rocklabeledtext)
@@ -38,6 +36,8 @@
 * [Rock:PagePicker](UI-Toolkit#rockpagepicker)
 * [Rock:PersonPicker](UI-Toolkit#rockpersonpicker)
 * [Rock:PersonPickerSimple](UI-Toolkit#rockpersonpickersimple)
+* [Rock:RockCheckBox](UI-Toolkit#rockrockcheckbox)
+* [Rock:RockCheckBoxList](UI-Toolkit#rockrockcheckboxlist)
 * [Rock:SecurityButton](UI-Toolkit#rocksecuritybutton)
 * [Rock:Toggle](UI-Toolkit#rocktoggle)
 
