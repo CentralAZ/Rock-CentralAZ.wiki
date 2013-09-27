@@ -412,13 +412,13 @@ OnApplyFilterClick="rFilter_ApplyFilterClick" OnDisplayFilterValue="rFilter_Disp
     PropertyName="TransactionDateTime" LabelText="From Date" />
 	<Rock:DateTimePicker ID="dtEndDate" runat="server"  SourceTypeName="Rock.Model.FinancialTransaction, Rock"
     PropertyName="TransactionDateTime" LabelText="To Date" />
-	<Rock:LabeledTextBox ID="txtFromAmount" runat="server" LabelText="From Amount"></Rock:LabeledTextBox>
-	<Rock:LabeledTextBox ID="txtToAmount" runat="server" LabelText="To Amount"></Rock:LabeledTextBox>
-	<Rock:LabeledTextBox ID="txtTransactionCode" runat="server" LabelText="Transaction Code"></Rock:LabeledTextBox>
-	<Rock:LabeledDropDownList ID="ddlFundType" runat="server" LabelText="Fund Type" />
-	<Rock:LabeledDropDownList ID="ddlCurrencyType" runat="server" LabelText="Currency Type" />
-	<Rock:LabeledDropDownList ID="ddlCreditCardType" runat="server" LabelText="Credit Card Type" />
-	<Rock:LabeledDropDownList ID="ddlSrcType" runat="server" LabelText="Source Type" />
+	<Rock:RockTextBox ID="txtFromAmount" runat="server" Label="From Amount"></Rock:RockTextBox>
+	<Rock:RockTextBox ID="txtToAmount" runat="server" Label="To Amount"></Rock:RockTextBox>
+	<Rock:RockTextBox ID="txtTransactionCode" runat="server" Label="Transaction Code"></Rock:RockTextBox>
+	<Rock:RockDropDownList ID="ddlFundType" runat="server" Label="Fund Type" />
+	<Rock:RockDropDownList ID="ddlCurrencyType" runat="server" Label="Currency Type" />
+	<Rock:RockDropDownList ID="ddlCreditCardType" runat="server" Label="Credit Card Type" />
+	<Rock:RockDropDownList ID="ddlSrcType" runat="server" Label="Source Type" />
 	</Rock:GridFilter>
 ```
 
@@ -809,78 +809,6 @@ If you just want to display an image in a more read only fashion, perhaps in you
 ```
 
 
-# `Rock:LabeledDropDownList`
-
-This is used to create a standard Rock drop down list.  Similar to the `DataDropDownList` and the `LabeledCheckBoxList` this is a fairly straightforward type of DropDownList control -- except it adds the standard Rock `Help` and `Tip` properties and gives you the additional databinding capabilities described earlier.
-
-```csharp
-    <Rock:LabeledDropDownList ID="aListControl" runat="server"
-      LabelText="Genders" ToolTip="Test tooltip"
-      Help="Test for the help text" Tip="This is the 'Tip' text."/>
-```
-
-```csharp
-    // Bind the labeled drop down to the Gender options:
-    aListControl.BindToEnum( typeof( Rock.Model.Gender ) );
-```
-
-![Rock:LabeledDropDownList](Attachments/UI-Toolkit/rock-labeleddropdownlist-example.png)
-
-
-# `Rock:LabeledRadioButtonList`
-
-Are you seeing a pattern yet?  This control will create a set of radio buttons. In addition to the databinding examples showed earlier with the other similar controls, here's another declarative approach which might make sense in certain situations.
-
-```aspx-cs
-    <Rock:LabeledRadioButtonList ID="rblUrgent" runat="server" LabelText="Urgent Status">
-        <asp:ListItem Text="all" Value="all" Selected="True"></asp:ListItem>
-        <asp:ListItem Text="only urgent" Value="urgent"></asp:ListItem>
-        <asp:ListItem Text="only non-urgent" Value="non-urgent"></asp:ListItem>
-    </Rock:LabeledRadioButtonList>
-```
-
-![Rock:LabeledRadioButtonList](Attachments/UI-Toolkit/rock-labeledradiobuttonlist-example.png)
-
-
-# `Rock:LabeledText`
-
-Have you got some text or html you want to 'label'?  If so, this is the for you.
-
-```aspx-cs
-    <Rock:LabeledText ID="lblSelectedItem1" runat="server" LabelText="Selected Item"
-        Text="<i class='icon-ok'></i> " />
-    <Rock:LabeledText ID="lblStatus" runat="server" LabelText="Status" />
-```
-
-![Rock:LabeledText](Attachments/UI-Toolkit/rock-labeledtext-example.png)
-
-
-# `Rock:LabeledTextBox`
-
-Similar to the LabeledText control, this one is used when you want a standard way to label your textboxes.
-
-```aspx-cs
-    <Rock:LabeledTextBox ID="tbName" runat="server" LabelText="File Name"
-      Placeholder="C:\tmp\file.txt"  />
-    <Rock:LabeledTextBox ID="tbQuery" runat="server" LabelText="Query"
-      TextMode="MultiLine" Rows="5" CssClass="input-xlarge" Help="Go ahead,
-      don't be shy.  Put all the helpful information you can think of in
-      here.  That's what it's here for.  If there is some question that the user
-      may not know what to type in here than this is your online documentation tool." />
-```
-
-![Rock:LabeledTextBox](Attachments/UI-Toolkit/rock-labeledtextbox-example.png)
-
-Use the `PrependText` and `AppendText` properties to put standard formatted text around your textbox:
-
-```aspx-cs
-     <Rock:LabeledTextBox ID="tbAppPrepend" runat="server" LabelText="Amount"
-        PrependText="$" AppendText="<i class='icon-ok-sign'></i>" Placeholder="0.00"  />
-```
-
-![Rock:LabeledTextBox2](Attachments/UI-Toolkit/rock-labeledtextbox-example2.png)
-
-
 # `Rock:ModalAlert`
 
 The ModalAlert will handle building a nice, standard Rock modal alert window that slides down when invoked with the `Show()` method.  You will probably want put this in your asp:UpdatePanel for the best effect.
@@ -1090,7 +1018,7 @@ This is a fairly straightforward CheckBoxList control -- except it adds the stan
         Help="Lorem ipsum dolor sit amet, consectetuer adipiscing elit." />
 ```
 
-![Rock:LabeledCheckBoxList](Attachments/UI-Toolkit/rock-labeledcheckboxlist-example2.png)
+![Rock:RockCheckBoxList](Attachments/UI-Toolkit/rock-labeledcheckboxlist-example2.png)
 
 You can data-bind the RockCheckBoxList as you would any typical control.  Be sure to specify which properties you want to use for the `DataTextField` and `DataValueField` in either the markup declaration or in the code behind.
 
@@ -1140,6 +1068,75 @@ Bind your list to a [DefinedType](Defined-Types) that's in the `Rock.Web.Cache.D
     aListControl.BindToDefinedType( DefinedTypeCache.Read( guid ) );
 ```
 
+# `Rock:RockDropDownList`
+
+This is used to create a standard Rock drop down list.  Similar to the `DataDropDownList` and the `RockCheckBoxList` this is a fairly straightforward type of DropDownList control -- except it adds the standard Rock `Help` and `Label` properties and gives you the additional databinding capabilities described earlier.
+
+```csharp
+    <Rock:RockDropDownList ID="aListControl" runat="server"
+      Label="Genders" Help="Test for the help text" />
+```
+
+```csharp
+    // Bind the drop down to the Gender options:
+    aListControl.BindToEnum( typeof( Rock.Model.Gender ) );
+```
+
+![Rock:RockDropDownList](Attachments/UI-Toolkit/rock-labeleddropdownlist-example.png)
+
+
+# `Rock:RockRadioButtonList`
+
+Are you seeing a pattern yet?  This control will create a set of radio buttons. In addition to the databinding examples showed earlier with the other similar controls, here's another declarative approach which might make sense in certain situations.
+
+```aspx-cs
+    <Rock:RockRadioButtonList ID="rblUrgent" runat="server" Label="Urgent Status">
+        <asp:ListItem Text="all" Value="all" Selected="True"></asp:ListItem>
+        <asp:ListItem Text="only urgent" Value="urgent"></asp:ListItem>
+        <asp:ListItem Text="only non-urgent" Value="non-urgent"></asp:ListItem>
+    </Rock:RockRadioButtonList>
+```
+
+![Rock:RockRadioButtonList](Attachments/UI-Toolkit/rock-labeledradiobuttonlist-example.png)
+
+
+# `Rock:RockLiteral`
+
+Have you got some text or html you want to 'label'?  If so, this is the for you.
+
+```aspx-cs
+    <Rock:RockLiteral ID="litSelectedItem1" runat="server" Label="Selected Item"
+        Text="<i class='icon-ok'></i> " />
+    <Rock:RockLiteral ID="litStatus" runat="server" Label="Status" />
+```
+
+![Rock:RockLiteral](Attachments/UI-Toolkit/rock-labeledtext-example.png)
+
+
+# `Rock:RockTextBox`
+
+Use this control for all your standard textboxes.
+
+```aspx-cs
+    <Rock:RockTextBox ID="tbName" runat="server" Label="File Name"
+      Placeholder="C:\tmp\file.txt"  />
+    <Rock:RockTextBox ID="tbQuery" runat="server" Label="Query"
+      TextMode="MultiLine" Rows="5" CssClass="input-xlarge" Help="Go ahead,
+      don't be shy.  Put all the helpful information you can think of in
+      here.  That's what it's here for.  If there is some question that the user
+      may not know what to type in here than this is your online documentation tool." />
+```
+
+![Rock:RockTextBox](Attachments/UI-Toolkit/rock-labeledtextbox-example.png)
+
+Use the `PrependText` and `AppendText` properties to put standard formatted text around your textbox:
+
+```aspx-cs
+     <Rock:RockTextBox ID="tbAppPrepend" runat="server" LabelText="Amount"
+        PrependText="$" AppendText="<i class='icon-ok-sign'></i>" Placeholder="0.00"  />
+```
+
+![Rock:RockTextBox2](Attachments/UI-Toolkit/rock-labeledtextbox-example2.png)
 
 
 # `Rock:SecurityButton`
