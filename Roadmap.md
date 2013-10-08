@@ -32,8 +32,8 @@ Rock Minimal Functionality
        * hardening: connection timeout, misc cleanup
     * ![done](Attachments/icons/checkmark.png) Multi-site capable (people / groups)
 * v0.3.0 ("sand")
-    * Pledge Administration
-    * Pledge public-facing (in progress)
+    * ![done](Attachments/icons/checkmark.png) Pledge Administration
+    * ![done](Attachments/icons/checkmark.png) Pledge public-facing
     * Stock/Basic public website theme (JO: mockup)
     * Communications via email (with plugin strategy for SMS, et al.)
     * Event registration (in crock pot)
@@ -41,7 +41,7 @@ Rock Minimal Functionality
     * Check entry (in progress)
     * Batch processing (matching to a person)
     * Ability to chart metrics (basic)
-    * Upgrade process (Nick: tbd)
+    * ![done](Attachments/icons/checkmark.png) Upgrade process
     * Prayer public-facing
 * v0.4.0 ("gravel")
     * phone system provider architecture (click to call, etc.)
