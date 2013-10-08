@@ -34,7 +34,7 @@ Rock Minimal Functionality
 * v0.3.0 ("sand")
     * ![done](Attachments/icons/checkmark.png) Pledge Administration
     * ![done](Attachments/icons/checkmark.png) Pledge public-facing
-    * Stock/Basic public website theme (JO: mockup)
+    * ![done](Attachments/icons/checkmark.png) Stock/Basic public website theme
     * Communications via email (with plugin strategy for SMS, et al.)
     * Event registration (in crock pot)
     * Basic giving (close)
