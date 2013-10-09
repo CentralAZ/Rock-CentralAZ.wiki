@@ -68,11 +68,11 @@ First, we want to create our own Rock-yourname.sln file by renaming the Rock.sln
 
 Now, from now on, open your 'Rock-yourname.sln' instead of 'Rock.sln' (it'll get confusing if you don't)
 
-## Adding Plugin-Projects
+### Adding Plugin-Projects
 
 If you're plugin requires that you write your own .dll, go ahead and add those projects to your 'Rock-yourname.sln'. Name them using the [[naming conventions]]. For example, 'com.yourdomain.PotluckDinner'
 
-## Adding Plugin Blocks
+### Adding Plugin Blocks
 
 Create your custom Rock blocks in RockWeb\Plugins\com_yourdomain\...
 
