@@ -46,9 +46,11 @@ With 'develop' as your active branch, Click 'Pull'. This will get the most recen
 
 ### Add the `upstream` repository (https://github.com/SparkDevNetwork/Rock-ChMS.git)
 
-  1.  Select Remote | Add..
-  2.  Set the 'Url or Path:' to `https://github.com/SparkDevNetwork/Rock-ChMS.git`
-  3.  Set 'Name:' to `upstream`
+  1. Select Remote | Add..
+  2. Set the 'Url or Path:' to `https://github.com/SparkDevNetwork/Rock-ChMS.git`
+  3. Set 'Name:' to `upstream`
+    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/add-upstream.png]]
+  4. Click Add
 
 ## Keep your fork up-to-date using SmartGit
 
@@ -97,7 +99,4 @@ In the `develop' branch
   4. Commit/Push to `origin`
 
 Note, if you are developing your plugin/block for a specific release of Rock vs just the latest from develop, the above instructions are pretty similar. Just work in the release branch (for example, Release 1.2) instead of develop. 
-
-[[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/add-upstream.png]]
-[[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/Smartgit-Open-Repository-Dialog.png]]
 
