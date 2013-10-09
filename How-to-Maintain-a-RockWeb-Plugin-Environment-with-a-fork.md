@@ -22,10 +22,14 @@ It almost seems too easy, doesn't it. So, why did we do that and what are each o
 
 ### Create a local clone of https://github.com/yourname/Rock-ChMS
 
-  1. Select File | Clone
-  2. Paste the https clone url (`https://github.com/*yourname*/Rock-ChMS.git`) into the Repository URL edit box
+  1. Select File | Clone 
+    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/smartgit-file-clone.png]]
+  2. Paste the https clone url (`https://github.com/yourname/Rock-ChMS.git`) into the Repository URL edit box
+    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/smartgit-clone-step2.png]]
   3. Press Next until you get to where you specify the Local Directory Path. Choose `c:\github\yourname\Rock-ChMS` and press Next
+    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/smartgit-clone-step4.png]] 
   4. When prompted to 'Open in new project', choose `Rock-ChMS-yourname` as the Project Name. Adding -yourname to the end is important (it'll prevent some confusion later)
+    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/smartgit-clone-step5.png]]
   5. Finish (this might take a while)
 
 ### Switch to the 'develop' branch  
@@ -92,6 +96,7 @@ In the `develop' branch
 
 Note, if you are developing your plugin/block for a specific release of Rock vs just the latest from develop, the above instructions are pretty similar. Just work in the release branch (for example, Release 1.2) instead of develop. 
 
-
-
-
+[[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/add-upstream.png]]
+[[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/Smartgit-Open-Repository-Dialog.png]]
+[[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch-2.png]]
+[[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch.png]]
