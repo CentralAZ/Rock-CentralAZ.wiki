@@ -24,7 +24,7 @@ It almost seems too easy, doesn't it. So, why did we do that and what are each o
 
   1. Select File | Clone
   2. Paste the https clone url (`https://github.com/*yourname*/Rock-ChMS.git`) into the Repository URL edit box
-  3. Press Next until you get to where you specific the Local Directory Path. Choose `c:\github\yourname\Rock-ChMS` and press Next
+  3. Press Next until you get to where you specify the Local Directory Path. Choose `c:\github\yourname\Rock-ChMS` and press Next
   4. When prompted to 'Open in new project', choose `Rock-ChMS-yourname` as the Project Name. Adding -yourname to the end is important (it'll prevent some confusion later)
   5. Finish (this might take a while)
 
@@ -79,7 +79,6 @@ Create your custom Rock blocks in RockWeb\Plugins\com_yourdomain\...
 ## Use SmartGit to keep your fork updated
 
 Now that you have your own fork, you can commit and push all of your changes up to your github fork (https://github.com/yourname/Rock-ChMS). Typically, the only stuff you would be changing is in your Plugin-Projects, RockWeb\Plugins, and maybe Themes.
-
 
 ## Summary
 That's about it! Now that you are set up, you'll mainly be doing this from day to day
