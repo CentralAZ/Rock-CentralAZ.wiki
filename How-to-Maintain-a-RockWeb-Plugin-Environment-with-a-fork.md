@@ -35,7 +35,9 @@ It almost seems too easy, doesn't it. So, why did we do that and what are each o
 ### Switch to the 'develop' branch  
 
   1. In 'Branches', right click on origin\develop and select 'switch branch'
+    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch.png]]
   2. Choose 'create local branch:' name it 'develop', and enable 'Track remote branch'.
+    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch-2.png]]
   3. Click switch
 
 ### Pull from 'origin (https://github.com/yourname/Rock-ChMS.git)'
@@ -98,5 +100,4 @@ Note, if you are developing your plugin/block for a specific release of Rock vs 
 
 [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/add-upstream.png]]
 [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/Smartgit-Open-Repository-Dialog.png]]
-[[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch-2.png]]
-[[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch.png]]
+
