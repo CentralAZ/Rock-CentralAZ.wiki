@@ -869,10 +869,10 @@ Use the `Show()` method to unhide the modal and then use the `Hide()` method whe
 
 # `Rock:NotificationBox`
 
-As seen in several blocks including the CampusDetail block, the NotificationBox displays a standard notice box that the user will not miss noticing.  Valid values for the `NotificationBoxType` property are "Info", "Warning", "Error" and "Success".  You can also optionally specify text for the `Heading` which will display as a sort of title for the notification box.
+As seen in several blocks including the CampusDetail block, the NotificationBox displays a standard notice box that the user will not miss noticing.  Valid values for the `NotificationBoxType` property are the standard Bootstrap 3 alert suffixes of "Success", "Info", "Warning" and "Danger".  You can also optionally specify text for the `Heading` which will display as a sort of title for the notification box.
 
 ```aspx-cs
-    <Rock:NotificationBox ID="nbEdit" runat="server" NotificationBoxType="Error"
+    <Rock:NotificationBox ID="nbEdit" runat="server" NotificationBoxType="Danger"
         Heading="Sorry..." />
     <Rock:NotificationBox ID="nbEditMode" runat="server" NotificationBoxType="Info" />
 ```
