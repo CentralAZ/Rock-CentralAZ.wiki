@@ -86,7 +86,7 @@ That's about it! Now that you are set up, you'll mainly be doing this from day t
 In the `develop' branch
 
   1. Pull/Fetch from `upstream`
-  2. Merge from `upstream\develop' into `Local\develop`
+  2. Merge from `upstream\develop` into `Local\develop`
   3. Code your Plugin Projects and Blocks
   4. Commit/Push to `origin`
 
