@@ -85,9 +85,10 @@ That's about it! Now that you are set up, you'll mainly be doing this from day t
 
 In the `develop' branch
 
-1) Pull/Fetch from `upstream`
-2) Code your Plugin Projects and Blocks
-3) Commit/Push to `origin`
+  1. Pull/Fetch from `upstream`
+  2. Merge from `upstream\develop' into `Local\develop`
+  3. Code your Plugin Projects and Blocks
+  4. Commit/Push to `origin`
 
 Note, if you are developing your plugin/block for a specific release of Rock vs just the latest from develop, the above instructions are pretty similar. Just work in the release branch (for example, Release 1.2) instead of develop. 
 
