@@ -82,7 +82,7 @@ As shown in this example save handler code, you should pass an attribute to the 
 
 # `Rock:Badge`
 
-A Badge creates a standard [Bootstrap badge](http://getbootstrap.com/2.3.2/components.html#labels-badges).  You control the type (ie, color) of the badge via the `BadgeType` property.
+This is a mostly standard [Bootstrap badge](http://getbootstrap.com/components/#badges).  We say mostly standard because we added the ability to control the color of the badge via the `BadgeType` property (danger, warning, success, info) similar to the old [Boostrap 2.3 labels and badges](http://getbootstrap.com/2.3.2/components.html#labels-badges).
 
 ![Rock:Badge](Attachments/UI-Toolkit/rock-badge-example.png)
 
