@@ -102,6 +102,12 @@ Creates a [Bootstrap Button](http://getbootstrap.com/javascript/#buttons) which 
       CssClass="btn btn-primary" OnClick="btnSave_Click" />
 ```
 
+You can also include font icons (such as the spinner) by including the correct markup in the `DataLoadingText` property:
+
+```aspx-cs
+   DataLoadingText="<i class='icon-spinner icon-spin icon-large'></i> Saving"
+```
+
 
 # `Rock:ButtonDropDownList`
 
