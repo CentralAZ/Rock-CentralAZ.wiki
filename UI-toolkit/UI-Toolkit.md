@@ -2,8 +2,6 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 
 ![alt text][logo]
 
-[logo]: Attachments/professor-chip-reference.png
-
 > NOTE: Just quickly scan through this page to familiarize yourself with all UI controls that are available and refer back to it later. 
 
 
