@@ -1,7 +1,5 @@
 Rock has a collection of fantastic UI controls that will help you develop blocks much quicker than if you had to write everything from scratch.  This toolkit is quickly becoming one of the coolest features for Rock developers.
 
-![alt text][logo]
-
 > NOTE: Just quickly scan through this page to familiarize yourself with all UI controls that are available and refer back to it later. 
 
 
