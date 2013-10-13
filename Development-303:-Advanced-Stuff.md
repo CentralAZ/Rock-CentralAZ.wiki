@@ -25,7 +25,7 @@ This last section has all the remaining details you should be familiar with.
 * [[Writing & Running Unit Tests]]
 * [[Other Coding Suggestions]]
 * [[Creating Rock Migrations]]
-* [[Packaging the Rock Core]]
+* [[Packaging Rock Core Updates]]
 
 ## Lastly...
 
