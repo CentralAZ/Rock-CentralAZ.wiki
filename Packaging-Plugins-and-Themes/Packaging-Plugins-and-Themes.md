@@ -4,7 +4,7 @@ Package your theme or plugin using the [NuGet Package Explorer](http://nuget.cod
 
 You will need your publish API key if you want to use the NuGet Package Explorer to publish directly to quarry.rockchms.com.  **Create an account on the quarry server and fetch your key from your profile page**.
 
-  [[Attachments/Packaging-plugins-and-themes/s_Your-API-Key.png]]
+![Your-API-Key](Attachments/Packaging-plugins-and-themes/s_Your-API-Key.png)
 
 ## Steps for Packaging a Theme
 
@@ -17,7 +17,7 @@ You will need your publish API key if you want to use the NuGet Package Explorer
 3. From the menu, select Content to add a 'Content Folder' and...
  * under the content folder, add folder called "Themes" (exactly named).
  * under Themes, add your custom theme folder (you can drag and drop it under the Themes folder you just created.)
-  [[Attachments/Packaging-plugins-and-themes/example.png]]
+  ![Theme Package Example](Attachments/Packaging-plugins-and-themes/example.png)
 
 4. Save the Metadata (.nuspec) and the package (.nupkg) files
 5. Publish the theme package file at [quarry.rockchms.com](http://quarry.rockchms.com)
@@ -45,11 +45,10 @@ As it turns out, creating a dataless Plugin package is nearly identical to creat
  * under that content folder, add a folder called "Plugins" (exactly named)
  * under that Plugins folder, add the name of your organization's domain (in reverse naming; org.company) as described in the [[Naming Conventions]]
  * under that folder, add your custom package's folder (you can drag-and-drop it in)
-  [[Attachments/Packaging-plugins-and-themes/example-package.png]]
+  ![Plugin Package Example](Attachments/Packaging-plugins-and-themes/example-plugin.png)
 
 4. Save the Metadata (.nuspec) and the package (.nupkg) files
 5. Publish the package file at [quarry.rockchms.com](http://quarry.rockchms.com)
 
 > **IMPORTANT**: If you ever create a new version of your package, 
 you **MUST** keep the same Id and then increment the version number as specified in the [Semantic Versioning](http://semver.org/) standard.
-
