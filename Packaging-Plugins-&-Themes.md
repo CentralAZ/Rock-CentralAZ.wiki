@@ -23,17 +23,17 @@ You will need your publish API key if you want to use the NuGet Package Explorer
 5. Publish the theme package file at [quarry.rockchms.com](http://quarry.rockchms.com)
 
 
-> IMPORTANT: If you ever create a new version of your package, 
+> **IMPORTANT**: If you ever create a new version of your package, 
 you **MUST** keep the same Id and then increment the version number as specified in the [Semantic Versioning](http://semver.org/) standard.
 
 
-## Packaging a Data-less Plugin
+## Steps for Packaging a Dataless Plugin
 
-A plugin is simply a collection of one or more blocks with corresponding image, css, and JavaScript assets.  There are two types of Plugins: one that has "data" _(think SQL)_ associated with it and the other which does not.  Data-less plugins can be shared today using Rock's Plugin Manager however plugins which need some persisted SQL data are not quite ready for use with Rock's Plugin Manager.
+A plugin is simply a collection of one or more blocks with corresponding image, css, and JavaScript assets.  There are two types of Plugins: one that has "data" _(think SQL)_ associated with it and the other which does not.  Dataless plugins can be shared today using Rock's Plugin Manager; however plugins which need some persisted SQL data are not quite ready for use with Rock's Plugin Manager.
 
-> We're working on a convention that will provide you (the plugin developer) a mechanism to automatically execute your SQL on install and upgrade, but we're just not ready yet.  The convention will probably include a "Migrations" folder with a `<version>` subfolder for each version of the plugin.  Example `Migrations\1.0.0\up.sql` and `Migrations\1.0.0\down.sql` Where the `up.sql` will be called when upgrading to that version and the `down.sql` will be called when removing that version.
+> We're working on a convention that will provide you (the plugin developer) a mechanism to automatically execute your SQL on install and upgrade, but we're just not ready yet.  The convention will probably include a "sql" folder with a `<version>` subfolder for each version of the plugin.  Example `sql\1.0.0\up.sql` and `sql\1.0.0\down.sql` Where the `up.sql` will be called when upgrading to that version and the `down.sql` will be called when removing that version.
 
-As it turns out, creating a data-less Plugin package is nearly identical to creating a Rock Theme.  The only real difference is in step 3 instead of a _Themes_ folder you will create a _Plugins_ folder under the content folder.  Under the Plugins folder you will create a custom folder to hold your blocks, assets, etc.
+As it turns out, creating a dataless Plugin package is nearly identical to creating a Rock Theme.  The only real difference is in step 3 instead of a _Themes_ folder you will create a _Plugins_ folder under the content folder.  Under the Plugins folder you will create a custom folder to hold your blocks, assets, etc.
 
 1. Start the NuGet Package Explorer(NPE) and select 'Create a new package'.
 2. Edit the Metadata and fill out:
@@ -50,6 +50,6 @@ As it turns out, creating a data-less Plugin package is nearly identical to crea
 4. Save the Metadata (.nuspec) and the package (.nupkg) files
 5. Publish the package file at [quarry.rockchms.com](http://quarry.rockchms.com)
 
-> IMPORTANT: If you ever create a new version of your package, 
+> **IMPORTANT**: If you ever create a new version of your package, 
 you **MUST** keep the same Id and then increment the version number as specified in the [Semantic Versioning](http://semver.org/) standard.
 
