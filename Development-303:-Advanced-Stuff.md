@@ -30,3 +30,7 @@ How to manually package your Rock Themes.
 
 ## [[Reference]]
 A few things that are not covered in the documentation are here in the reference section.
+
+## Lastly...
+
+In the spirit of Rock, this documentation is community driven. You're encouraged to get involved by contributing to the documentation (see [[Rock Wiki Guidelines]]). Go ahead and edit _existing_ pages as needed, but please add your _new, proposed_ topics to the [[proposed topics page]] and someone from the team will review and put them into the table of contents.
