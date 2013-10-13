@@ -5,9 +5,9 @@ This wiki is the main source of documentation for **developers** working with or
 ### Where Do I Start?
 
 [![AboutRock](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/section_01.png)](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/About-Rock)
-[![Dev101](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/section_02.png)](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/Development-101%3A-Getting-Started)
-[![Dev202](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/section_03.png)](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/Development-202%3A-Additional-Essentials)
-[![Dev303](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/section_04.png)](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/Development-303%3A-Advanced-Stuff)
+[![Dev101](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/section_02.png)](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/Development-101-Getting-Started)
+[![Dev202](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/section_03.png)](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/Development-202-Additional-Essentials)
+[![Dev303](https://raw.github.com/wiki/SparkDevNetwork/Rock-ChMS/Attachments/Home/section_04.png)](https://github.com/SparkDevNetwork/Rock-ChMS/wiki/Development-303-Advanced-Stuff)
 
 
 ### [[Rock Administration]]
