@@ -1,27 +1,30 @@
-For now, you can package your theme or plugin using the [NuGet Package Explorer](http://nuget.codeplex.com/downloads/get/clickOnce/NuGetPackageExplorer.application).
+Package your theme or plugin using the [NuGet Package Explorer](http://nuget.codeplex.com/downloads/get/clickOnce/NuGetPackageExplorer.application).
 
-## Packaging a Theme
+## Getting your Quarry Publish API Key
+
+You will need your publish API key if you want to use the NuGet Package Explorer to publish directly to quarry.rockchms.com.  **Create an account on the quarry server and fetch your key from your profile page**.
+
+  [[Attachments/Packaging-plugins-and-themes/s_Your-API-Key.png]]
+
+## Steps for Packaging a Theme
 
 1. Start the NuGet Package Explorer(NPE) and select 'Create a new package'.
 2. Edit the Metadata and fill out
  * the permanent **Id** for your package
  * **Version** (please use [Semantic Versioning](http://semver.org/))
- * the **Icon Url** should be a 128x128 jpg/png thumbnail representing your theme
+ * the **Icon Url** should be a 128x128 jpg/png thumbnail representing your package
  * your **Author** username, a **Description** and one or two appropriate Tags (use _theme_ since it's a theme)
 3. From the menu, select Content to add a 'Content Folder' and...
- * under the content folder, add a Themes folder.
+ * under the content folder, add folder called "Themes" (exactly named).
  * under Themes, add your custom theme folder (you can drag and drop it under the Themes folder you just created.)
   [[Attachments/Packaging-plugins-and-themes/example.png]]
 
 4. Save the Metadata (.nuspec) and the package (.nupkg) files
 5. Publish the theme package file at [quarry.rockchms.com](http://quarry.rockchms.com)
- * You will need your publish API key if you want to use the NuGet Package Explorer to publish directly to quarry.rockchms.com.  Create an account on the quarry server and fetch your key from your profile page.
-
-  [[Attachments/Packaging-plugins-and-themes/s_Your-API-Key.png]]
 
 
-> NOTE: If you create a new version of your package that you intend on publishing, 
-you MUST increment the version number as specified in the [Semantic Versioning](http://semver.org/) standard.
+> IMPORTANT: If you ever create a new version of your package, 
+you **MUST** keep the same Id and then increment the version number as specified in the [Semantic Versioning](http://semver.org/) standard.
 
 
 ## Packaging a Data-less Plugin
@@ -30,4 +33,23 @@ A plugin is simply a collection of one or more blocks with corresponding image, 
 
 > We're working on a convention that will provide you (the plugin developer) a mechanism to automatically execute your SQL on install and upgrade, but we're just not ready yet.  The convention will probably include a "Migrations" folder with a `<version>` subfolder for each version of the plugin.  Example `Migrations\1.0.0\up.sql` and `Migrations\1.0.0\down.sql` Where the `up.sql` will be called when upgrading to that version and the `down.sql` will be called when removing that version.
 
-As it turns out, creating a data-less Plugin package is nearly identical to creating a Rock Theme.  The only real difference is the _Icon Url_ would be a graphic representing your plugin (of course!) and instead of a _Themes_ folder you will create a _Plugins_ folder under the content folder from step 3 above.  Under the Plugins folder you will create a custom folder to hold your blocks, assets, etc.
+As it turns out, creating a data-less Plugin package is nearly identical to creating a Rock Theme.  The only real difference is in step 3 instead of a _Themes_ folder you will create a _Plugins_ folder under the content folder.  Under the Plugins folder you will create a custom folder to hold your blocks, assets, etc.
+
+1. Start the NuGet Package Explorer(NPE) and select 'Create a new package'.
+2. Edit the Metadata and fill out:
+ * the permanent **Id** for your package
+ * **Version** (please use [Semantic Versioning](http://semver.org/))
+ * the **Icon Url** should be a 128x128 jpg/png thumbnail representing your plugin
+ * your **Author** username, a **Description** and one or two appropriate tags
+3. From the menu, select Content to add a 'Content Folder' and...
+ * under that content folder, add a folder called "Plugins" (exactly named)
+ * under that Plugins folder, add the name of your organization's domain (in reverse naming; org.company) as described in the [[Naming Conventions]]
+ * under that folder, add your custom package's folder (you can drag-and-drop it in)
+  [[Attachments/Packaging-plugins-and-themes/example-package.png]]
+
+4. Save the Metadata (.nuspec) and the package (.nupkg) files
+5. Publish the package file at [quarry.rockchms.com](http://quarry.rockchms.com)
+
+> IMPORTANT: If you ever create a new version of your package, 
+you **MUST** keep the same Id and then increment the version number as specified in the [Semantic Versioning](http://semver.org/) standard.
+
