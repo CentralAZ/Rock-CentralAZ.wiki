@@ -6,7 +6,7 @@ The following are the adopted coding standards:
 
 * Follow items 1 through 11 in section **7. Naming Conventions and Standards**.
 
-* Regarding TAB vs Spaces, use 4 spaces instead of a tab. In Visual Studio, under Tools->Options, Text Editor, C#, Tabs, set your Tab size and Indent size to 4 and radio option to "Insert spaces".
+* Use **Spaces** not TABs.  Use 4 spaces instead of a tab. In Visual Studio, under Tools->Options, Text Editor, C#, Tabs, set your Tab size and Indent size to 4 and radio option to "Insert spaces".
 
   ![Tab Settings](Attachments/Coding-Standards/s_vs-tab-settings.png)
 
