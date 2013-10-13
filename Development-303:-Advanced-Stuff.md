@@ -12,6 +12,7 @@ This last section has all the remaining details you should be familiar with.
 * [[Rock Security]]
 * [[Breadcrumbs]]
 * [[Check-In System]]
+* [[Files & Images]]
 
 ## [[Packaging Plugins & Themes]]
 How to manually package your Rock Themes.
@@ -27,9 +28,6 @@ How to manually package your Rock Themes.
 * [[Other Coding Suggestions]]
 * [[Creating Rock Migrations]]
 * [[Exporting and Packaging]]
-
-## [[Reference]]
-A few things that are not covered in the documentation are here in the reference section.
 
 ## Lastly...
 
