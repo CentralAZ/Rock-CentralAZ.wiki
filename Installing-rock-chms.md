@@ -1,6 +1,6 @@
 There are a few ways to "install" Rock, but these instructions are meant for the developers.  At a later date we'll make everything much easier so even non-developers can kick Rock's tires.
 
-You'll also need to make sure you've met the [[requirements|Rock-Requirements]].  We also did a [[walk-through-presentation|http://refreshcache.github.com/presentations/2012/HTML/RC2012-NickA-RockDevWorkshop101/]] at RefreshCache 2012 that you may find useful.
+You'll also need to make sure you've met the [[requirements|Rock-Requirements]].  We also did a [[walk-through-presentation|http://refreshcache.github.com/presentations/2012/HTML/RC2012-NickA-RockDevWorkshop101/]] at RefreshCache 2012 which you may find useful.
 
 The current build status of Rock is: 
 [![Build Status](http://dev.sparkdevelopmentnetwork.com:8080/buildStatus/icon?job=RockChMS&.png)](http://dev.sparkdevelopmentnetwork.com:8080/job/RockChMS/) Proceed with caution if the build is currently "broken".
@@ -53,7 +53,7 @@ default administrator login (admin) and password (admin).
 
 # Play Data?
 
-You can create your own stuff as you wish, but if you want to play around with Rock using some fake test data there are some SQL scripts in the `Dev Tools\Sql` folder that you can run. They will populate various tables with data.  **WARNING**: Don't run them in your actual, production Rock database unless you want a real mess on your hands. 
+You can create your own stuff as you wish, but if you want to play around with Rock using some fake test data there are some SQL scripts in the `Dev Tools\Sql` folder that you can run. They will populate various tables with data.  **WARNING**: Don't run them in your _**production**_ Rock database unless you want a real mess on your hands. 
 
 Execute them in this order:
 
