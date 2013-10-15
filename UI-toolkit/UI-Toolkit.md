@@ -83,7 +83,7 @@ This is a mostly standard [Bootstrap badge](http://getbootstrap.com/components/#
 ![Rock:Badge](Attachments/UI-Toolkit/rock-badge-example.png)
 
 ```aspx-cs
-    <Rock:Badge ID="badge" runat="server" BadgeType="Important" ToolTip="you have 6 unread messages">6</Rock:Badge>
+    <Rock:Badge ID="badge" runat="server" BadgeType="Important" ToolTip="you have 6 unread messages" Text="6"></Rock:Badge>
 ```
 
 
@@ -766,6 +766,30 @@ You can also enable auto-postback of selection change by setting a handler for t
         int? groupId = gpGroup.SelectedValueAsInt();
 
         // ...
+```
+
+# `Rock:HighlightLabel`
+
+This creates a [Bootstrap Label](http://getbootstrap.com/components/#labels) but we've added a few additional custom `LabelType` options to control the color.
+
+![Rock:HighlightLabel](Attachments/UI-Toolkit/rock-highlightLabel-example.png)
+
+```aspx-cs
+  <Rock:HighlightLabel ID="hlDefault" runat="server" LabelType="Default" Text="Default" />
+  <Rock:HighlightLabel ID="hlPrimary" runat="server" LabelType="Primary" Text="Primary" />
+  <Rock:HighlightLabel ID="hlSuccess" runat="server" LabelType="Success" Text="Success" />
+  <Rock:HighlightLabel ID="hlInfo" runat="server" LabelType="Info" Text="Info" />
+  <Rock:HighlightLabel ID="hlWarning" runat="server" LabelType="Warning" Text="Warning" />
+  <Rock:HighlightLabel ID="hlDanger" runat="server" LabelType="Danger" Text="Danger" />
+  <Rock:HighlightLabel ID="hlCampus" runat="server" LabelType="Campus" Text="Campus" />
+  <Rock:HighlightLabel ID="hlType" runat="server" LabelType="Type" Text="Type" />
+  <Rock:HighlightLabel ID="hlCustom" runat="server" LabelType="Custom" CustomClass="danger" Text="Custom" />
+```
+
+While you can set the `Text` property to include HTML (such as font icons), you can also do this a little easier just by setting the `IconCssClass` property to the [Font Awesome icon css class name](http://fortawesome.github.io/Font-Awesome/cheatsheet/) you want to be displayed in the label.
+
+```aspx-cs
+  <Rock:HighlightLabel ID="HighlightLabel2" runat="server" LabelType="Danger" IconCssClass="icon-flag" Text="errors" />
 ```
 
 

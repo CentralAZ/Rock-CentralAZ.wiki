@@ -24,6 +24,7 @@
  * [Grid Rock:SecurityField](UI-Toolkit#grid-rocksecurityfield)
  * [Grid Rock:ToggleField](UI-Toolkit#grid-rocktogglefield)
 * [Rock:GroupPicker](UI-Toolkit#rockgrouppicker)
+* [Rock:HighlightLabel](UI-Toolkit#rockhighlightlabel)
 * [Rock:ImageUploader](UI-Toolkit#rockimageuploader)
 * [Rock:ModalAlert](UI-Toolkit#rockmodalalert)
 * [Rock:ModalDialog](UI-Toolkit#rockmodaldialog)
