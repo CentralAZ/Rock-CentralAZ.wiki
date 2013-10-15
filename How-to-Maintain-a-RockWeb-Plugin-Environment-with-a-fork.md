@@ -67,8 +67,11 @@ With 'develop' as your active branch, Click 'Pull'. This will get the most recen
 
 ### Merge from upstream/develop into Local/develop
 
-  1. In 'Branches', right click on `upstream\develop` then choose 'Merge to Working Tree'
-  2. Now review the changes, then click Commit, then Push
+  1. In 'Branches', right click on `upstream\develop`, choose 'Merge...'
+    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/upstream-merge.png]]
+    - then choose 'Merge to Working Tree'
+    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/upstream-merge-prompt.png]]
+  2. If there are any changes, review them, then click Commit, then Push
 
 Pretty easy, right?
 
