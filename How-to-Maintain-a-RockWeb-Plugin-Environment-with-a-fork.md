@@ -32,13 +32,14 @@ It almost seems too easy, doesn't it. So, why did we do that and what are each o
     - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/smartgit-clone-step5.png]]
   5. Finish (this might take a while)
 
-### Switch to the 'develop' branch  
+### Make sure you have a local 'develop' branch  
 
-  1. In 'Branches', right click on origin\develop and select 'switch branch'
-    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch.png]]
-  2. Choose 'create local branch:' name it 'develop', and enable 'Track remote branch'.
-    - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch-2.png]]
-  3. Click switch
+  1. Now, look in 'Branches' | 'Local Branches', make sure you have a 'develop' branch. SmartGit might have automatically did this already for you, but if it didn't, do the following
+    1. In 'Branches', right click on origin\develop and select 'switch branch'
+      - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch.png]]
+    2. Choose 'create local branch:' name it 'develop', and enable 'Track remote branch'.
+      - [[Attachments/How-to-Maintain-a-RockWeb-Plugin-Environment-with-a-fork/switch-branch-2.png]]
+    3. Click switch
 
 ### Pull from 'origin (https://github.com/yourname/Rock-ChMS.git)'
   
