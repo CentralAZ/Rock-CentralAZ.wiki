@@ -1,6 +1,6 @@
 Here are some guidelines on how to setup SQL Server for a Rock Development environment.  If you already have a SQL Server that you can use, you can skip over to [[Create SQL Server RockUser Login]].
 
-This is the first page you'll see after clicking setup on the CD.  Click on Installation and choose "New SQL Server stand-online installation..."
+This is the first page you'll see after starting setup.  Click on Installation and choose "New SQL Server stand-online installation..."
 
 ![Install](Attachments/Install-SQL-Server/Start-Install.png)
 
