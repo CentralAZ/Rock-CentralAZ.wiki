@@ -13,7 +13,7 @@ This last section has all the remaining details you should be familiar with.
 * [[Breadcrumbs]]
 * [[Check-In System]]
 * [[Files & Images]]
-* [[Packaging Plugins and Themes]] - How to manually package your Rock Themes.
+* [[Packaging Plugins and Themes]] - How to manually package your Rock Packages and Rock Themes.
 
 ## Internal Overview for Rock Core Developers
 * Solution Structure
