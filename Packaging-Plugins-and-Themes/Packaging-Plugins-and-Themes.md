@@ -26,6 +26,7 @@ You will need your publish API key if you want to use the NuGet Package Explorer
 > **IMPORTANT**: If you ever create a new version of your package, 
 you **MUST** keep the same Id and then increment the version number as specified in the [Semantic Versioning](http://semver.org/) standard.
 
+> NOTE: Full 'Nuspec' reference specification can be [seen on their docs site](http://docs.nuget.org/docs/reference/nuspec-reference).
 
 ## Steps for Packaging a Dataless Plugin
 
@@ -48,7 +49,8 @@ As it turns out, creating a dataless Plugin package is nearly identical to creat
   ![Plugin Package Example](Attachments/Packaging-plugins-and-themes/example-plugin.png)
 
 4. Save the Metadata (.nuspec) and the package (.nupkg) files
-5. Publish the package file at [quarry.rockchms.com](http://quarry.rockchms.com)
+5. Publish the package file at [quarry.rockchms.com](http://quarry.rockchms.com) or via the NPE using the File > Publish.
+   ![NPE Publish Dialogue](Attachments/Packaging-plugins-and-themes/npe-publish-package-example2.png)
 
 > **IMPORTANT**: If you ever create a new version of your package, 
 you **MUST** keep the same Id and then increment the version number as specified in the [Semantic Versioning](http://semver.org/) standard.
