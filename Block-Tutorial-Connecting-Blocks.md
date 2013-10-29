@@ -45,7 +45,7 @@ That was a bit too easy.  What will you do when there is no named route availabl
 
 [[Attachments/block-tutorial-fetching-data/block-properties-settings-linkedpage.png]]
 
-All you need to do in your `gPeople_RowSelected` handler code is call the `NavigateToLinkedPage()` method passing in the name of the query string parameter you want it to build along with the value for that parameter.
+All you need to do in your `gPeople_RowSelected` handler code is call the `NavigateToLinkedPage()` method while passing in the name of the query string parameter you want it to build along with the value for that parameter.
 
 It would look something like this:
 
@@ -53,7 +53,6 @@ It would look something like this:
     protected void gPeople_RowSelected( object sender, RowEventArgs e )
     {
         NavigateToLinkedPage( "RelatedPage", "PersonId", (int)e.RowKeyValues["Id"] );
-
     }
 ```
 
