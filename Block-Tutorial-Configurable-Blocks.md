@@ -38,7 +38,7 @@ Now all we need to do is get and use that value in our code...
 
 ## Step 2 - get and use the attribute value
 
-Now let's fetch the optional gender value using Rock's `GetAttributeValue()` method passing it our attribute's key, `GenderFilter`, which is the attribute name with any spaces removed. 
+Let's fetch the gender value using Rock's `GetAttributeValue()` method.  Just pass the attribute's key (`GenderFilter`) -- which is the attribute name with all spaces removed. 
 
 ```csharp
     protected void Page_Load( object sender, EventArgs e )
@@ -46,9 +46,7 @@ Now let's fetch the optional gender value using Rock's `GetAttributeValue()` met
         var genderValue = GetAttributeValue( "GenderFilter" );
 ```
 
-Now we can use that value (if it's set) to limit who is selected in our query.  Let's change our variables so that we can optionally perform the `Where()` clause and later call the `ToList()` method when we set the grid's data-source.
-
-We'll also use the handy `ConvertToEnum()` extension method to convert our `1` and `2` into a proper Gender enumeration. 
+Now we can use that value to limit what is found in our query.  Let's change our variables and only perform the `Where()` clause when necessary.  We'll call the `ToList()` method last, when we set the grid's data-source.
 
 ```csharp
         var query = new PersonService().Queryable();
@@ -63,7 +61,7 @@ We'll also use the handy `ConvertToEnum()` extension method to convert our `1` a
         gPeople.DataBind();
 ```
 
-> NOTE: The `using Rock;` gives you access to all of Rock's useful extension methods.
+> See the use of the handy `ConvertToEnum()` extension method to convert our `1` and `2` string values into a proper Gender enumeration?  The `using Rock;` gives you access to all of Rock's useful extension methods.
 
 
 ## Final Code
