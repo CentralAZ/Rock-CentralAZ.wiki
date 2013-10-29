@@ -48,7 +48,7 @@ namespace com.CodersForChrist.Tutorials
 
 ## Step 3a - markup
 
-Let's make this block get a list of all people in the database.  Before we add the code to do that, let's add a Rock:Grid control so we have a place to put the list of people.  Add this to the *.ascx file:
+Let's make this block get a list of all people in the database.  Before we add the code to do that, let's add a [[Rock:Grid|UI-Toolkit#rockgrid]] UI control so we have a place to put the list of people.  Add this to the *.ascx file:
 
 ```aspx-cs
 <Rock:Grid ID="gPeople" runat="server" AllowSorting="true">
@@ -63,9 +63,12 @@ This grid has two columns.  One for the person's first name and one for their la
 
 ## Step 3b - code behind
 
-Now we can add some code into the Page_Load method to go and fetch the people data.  We'll use a new PersonService() to get a list of people and then set that list of items to the data-source of our people grid:
+Now we can add some code into the Page_Load method to go and fetch the people data.  We'll use a new `PersonService()` to get a list of people and then set that list of items to the data-source of our people grid:
 
 ```csharp
+   using Rock.Model;
+   //...
+
     protected void Page_Load( object sender, EventArgs e )
     {
             var items = new PersonService().Queryable().ToList();
