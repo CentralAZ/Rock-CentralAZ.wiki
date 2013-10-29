@@ -37,13 +37,14 @@ That was a bit too easy.  What will you do when there is no named route availabl
 
 ## Blocks Connect to Other Blocks
 
-[[Attachments/block-tutorial-fetching-data/blocks-connect.png]] It's an extremely common situation to link your block to another page where a _somewhat related_ block lives.  If you add the `LinkedPage` attribute to your block, the administrator can wire up the page at run-time.
+[[Attachments/block-tutorial-fetching-data/blocks-connect.png|align=right|float]] It's an extremely common situation to link your block to another page where a _somewhat related_ block lives.  If you add the `LinkedPage` attribute to your block, the administrator can wire up the page at run-time.
 
 ```csharp
     [LinkedPage( "Related Page", Order = 0 ) ]
 ```
 
 [[Attachments/block-tutorial-fetching-data/block-properties-settings-linkedpage.png]]
+
 
 All you need to do in your `gPeople_RowSelected` handler code is call the `NavigateToLinkedPage()` method while passing in the name of the query string parameter you want it to build along with the value for that parameter.
 
@@ -57,5 +58,4 @@ It would look something like this:
 ```
 
 ...and Rock will build a redirect link in the form of `.../page/[id-of-related-page]?PersonId=[id-of-selected-person]` (ex. http://mydomain.com/page/168?PersonId=3)
-
 
