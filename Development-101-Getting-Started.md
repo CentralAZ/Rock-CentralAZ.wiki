@@ -2,8 +2,10 @@ Check these tutorials first.  When you're finished with the tutorials, if you're
 
 ## Tutorials
 * [[#1 Building a Hello World Block|building-a-hello-world-block]]
-* [[#2 Fetching Data Block|block-tutorial-fetching-data]]
-* [[#3 Enabling Features Based on Viewer|tutorial-enabling-features]]
+* [[#2 Fetching Data Block|block-tutorial-fetching-data]] (part 1)
+* [[#3 Configurable Blocks|block-tutorial-configurable-blocks]] (part 2)
+* [[#4 Connecting Blocks|block-tutorial-connecting-blocks]] (part 3)
+* [[#5 Enabling Features Based on Viewer|tutorial-enabling-features]]
 
 ## Creating Themes
 * [[Creating a Website Theme|Rock-For-Theme-Builders]]
