@@ -8,7 +8,7 @@ Now we have a grid with potentially millions of records.  That's great but what 
    var items = new PersonService().Queryable().Where( p => p.Gender == Gender.Male ).ToList();
 ```
 
-But it might make more sense to make the gender a _configurable_ setting for this block.  This is where Block Attributes come in handy.  Block Attributes are one of Rock's amazingly powerful features.
+...but it might make more sense to make the gender a _configurable_ setting for this block.  This is where Block Attributes come in handy.  Block Attributes are one of Rock's amazingly powerful features.
 
 ## Step 1 - add an attribute
 
