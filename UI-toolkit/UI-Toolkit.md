@@ -9,7 +9,7 @@ Rock has a collection of fantastic UI controls that will help you develop blocks
 This is a control for picking a financial account (fund) from hierarchy of Financial Account entities.
 
 ```aspx-cs
-    <Rock:AccountPicker ID="apFund" runat="server" LabelText="Fund" Required="True" />
+    <Rock:AccountPicker ID="apFund" runat="server" Label="Fund" Required="True" />
 ```
 
 ![Rock:AccountPicker](Attachments/UI-Toolkit/rock-fundpicker-example.png)
@@ -188,7 +188,7 @@ To set the selected items, use the `SelectedCampusIds` property setting it to a 
 This gives your users the ability to select a category from a tree style view of categories.
 
 ```aspx-cs
-    <Rock:CategoryPicker ID="cpCategory" runat="server" LabelText="Parent Category" />
+    <Rock:CategoryPicker ID="cpCategory" runat="server" Label="Parent Category" />
 ```
 
 ![Rock:CategoryPicker](Attachments/UI-Toolkit/rock-categorypicker-example.png)
@@ -198,7 +198,7 @@ When using the category picker with an entity that has a category, specify the e
 You can also require a value be selected by setting `Required="true"`.
 
 ```aspx-cs
-    <Rock:CategoryPicker ID="cpCategory" runat="server" LabelText="Category"
+    <Rock:CategoryPicker ID="cpCategory" runat="server" Label="Category"
         Required="true" CategoryEntityTypeName="Rock.Model.PrayerRequest"/>
 ```
 
@@ -267,7 +267,7 @@ If you add an "optiongroup" attribute to your ListItems the DropDownList will re
 This is a standard element for picking a valid date or date time.
 
 ```aspx-cs
-    <Rock:DateTimePicker ID="dpStartDate" runat="server" LabelText="Start Date"
+    <Rock:DateTimePicker ID="dpStartDate" runat="server" Label="Start Date"
         DatePickerType="Date" Required="true" />
 ```
 
@@ -299,7 +299,7 @@ As soon as the user selects the file, it's automatically uploaded and stored in 
 ![Rock:FileUploader2](Attachments/UI-Toolkit/rock-fileuploader-example2.png)
 
 ```aspx-cs
-    <Rock:FileUploader ID="fsFile" runat="server" LabelText="Upload New File"
+    <Rock:FileUploader ID="fsFile" runat="server" Label="Upload New File"
         OnFileUploaded="fsFile_FileUploaded"
  />
 ```
@@ -411,9 +411,9 @@ _An excerpt from the `Financial.ascx` block._
 <Rock:GridFilter ID="rFilter" runat="server" 
 OnApplyFilterClick="rFilter_ApplyFilterClick" OnDisplayFilterValue="rFilter_DisplayFilterValue">
   <Rock:DateTimePicker ID="dtStartDate" runat="server" SourceTypeName="Rock.Model.FinancialTransaction, Rock"
-    PropertyName="TransactionDateTime" LabelText="From Date" />
+    PropertyName="TransactionDateTime" Label="From Date" />
 	<Rock:DateTimePicker ID="dtEndDate" runat="server"  SourceTypeName="Rock.Model.FinancialTransaction, Rock"
-    PropertyName="TransactionDateTime" LabelText="To Date" />
+    PropertyName="TransactionDateTime" Label="To Date" />
 	<Rock:RockTextBox ID="txtFromAmount" runat="server" Label="From Amount"></Rock:RockTextBox>
 	<Rock:RockTextBox ID="txtToAmount" runat="server" Label="To Amount"></Rock:RockTextBox>
 	<Rock:RockTextBox ID="txtTransactionCode" runat="server" Label="Transaction Code"></Rock:RockTextBox>
@@ -740,7 +740,7 @@ By default the field will use the `switch-mini` CSS style, but you can override 
 This control gives you a simple mechanism for picking a group from the list of groups in Rock.
 
 ```aspx-cs
-   <Rock:GroupPicker ID="gpGroup" runat="server" Required="false" LabelText="Parent Group"
+   <Rock:GroupPicker ID="gpGroup" runat="server" Required="false" Label="Parent Group"
      OnSelectItem="gpGroup_SelectedIndexChanged"/>
 ```
 
@@ -798,7 +798,7 @@ While you can set the `Text` property to include HTML (such as font icons), you 
 This is a widget for selecting (simple one step uploading) and/or displaying an existing image from Rock.  It uses the [Kendo Upload](http://docs.kendoui.com/api/web/upload) technology.
 
 ```aspx-cs
-    <Rock:ImageUploader ID="imgIconSmall" runat="server" LabelText="Small Icon Image" />
+    <Rock:ImageUploader ID="imgIconSmall" runat="server" Label="Small Icon Image" />
 ```
 
 ![Rock:ImageUploader](Attachments/UI-Toolkit/rock-imageselector-example1.png)
@@ -866,7 +866,7 @@ This modal is useful when you really need to get the user's attention and have t
               CssClass="alert alert-error" />
             <fieldset>
                 <legend>Can I get your name?</legend>
-                <Rock:LabeledTextBox ID="tbMdName" runat="server" LabelText="Full Name"
+                <Rock:LabeledTextBox ID="tbMdName" runat="server" Label="Full Name"
                     Placeholder="John Smith" />
             </fieldset>
         </Content>
@@ -926,7 +926,7 @@ This will create a entry field that that accepts a whole number that must be les
  
 ```aspx-cs
     <Rock:NumberBox runat="server" ID="tbCode" CssClass="input-mini"
-        LabelText="Pin" MaxLength="3" MinimumValue="0" MaximumValue="100" />
+        Label="Pin" MaxLength="3" MinimumValue="0" MaximumValue="100" />
 ```
 
 ![Rock:NumberBox](Attachments/UI-Toolkit/rock-numberbox-example.png)
@@ -937,7 +937,7 @@ This will create a entry field that that accepts a whole number that must be les
 The PagePicker provides a mechanism to select an existing page.  For example, the SiteDetail block uses this to let you choose the default home page for the site being edited.  You can also use the `Required` property to require the user to set a value.  If you set the `Enabled` property to false, the picker will become read-only.
 
 ```aspx-cs
-    <Rock:PagePicker ID="ppDefaultPage" runat="server" LabelText="Default Page"
+    <Rock:PagePicker ID="ppDefaultPage" runat="server" Label="Default Page"
       Required="true"/>
 ```
 
@@ -961,7 +961,7 @@ Use the `SelectedValue` property to **get** the string (int) or SelectedValueAsI
 This is used when you need a quick, consistent way to allow the user to select a person from Rock. You can use the `Required` property to require the user to set a value.  Setting the `Enabled` property to false it will make the picker read-only.
 
 ```aspx-cs
-    <Rock:PersonPicker runat="server" ID="ppGroupMember" LabelText="Person"
+    <Rock:PersonPicker runat="server" ID="ppGroupMember" Label="Person"
       Required="true"/>
 ```
 
@@ -1158,7 +1158,7 @@ Use this control for all your standard textboxes.
 Use the `PrependText` and `AppendText` properties to put standard formatted text around your textbox:
 
 ```aspx-cs
-     <Rock:RockTextBox ID="tbAppPrepend" runat="server" LabelText="Amount"
+     <Rock:RockTextBox ID="tbAppPrepend" runat="server" Label="Amount"
         PrependText="$" AppendText="<i class='icon-ok-sign'></i>" Placeholder="0.00"  />
 ```
 
@@ -1204,7 +1204,7 @@ In your block's `OnInit()` method you need to set the `EntityType` property of t
 This is similar to the Grid's ToggleField, but it can be used standalone in your block.
 
 ```aspx-cs
-    <Rock:Toggle ID="tShowPreview" runat="server" LabelText="Show Preview?"
+    <Rock:Toggle ID="tShowPreview" runat="server" Label="Show Preview?"
         OnText="Yes" OffText="No" Checked="true"
         Help="If set to yes, a preview will be shown immediately as you 
           update your criteria." />
