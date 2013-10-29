@@ -2,7 +2,7 @@ Check these tutorials first.  When you're finished with the tutorials, if you're
 
 ## Tutorials
 * [[#1 Building a Hello World Block|building-a-hello-world-block]]
-* [[#2 Fetching Data Block|block-tutorial-fetching-data-block]]
+* [[#2 Fetching Data Block|block-tutorial-fetching-data]]
 * [[#3 Enabling Features Based on Viewer|tutorial-enabling-features]]
 
 ## Creating Themes
