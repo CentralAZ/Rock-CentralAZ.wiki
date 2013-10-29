@@ -28,12 +28,12 @@ Edit the `HelloWorldFetchingData.ascx.cs` file and add a `CustomRadioListField` 
 
 > NOTE: The `using Rock.Attribute;` gives you access to all the different block field attributes in Rock.
 
-Adding that line optionally allows the administrator who puts the block on a page to pick either `Male` or `Female` in the block property settings.  It's optional because we set the `required` parameter to `false`.  Clicking the "Block Configuration" icon ([[Attachments/Adding-Pages-and-Blocks/block-configuration-icon.png]]) would now show you an additional setting:
+Adding that line optionally allows the administrator who puts the block on a page to pick either `Male` or `Female` in the block property settings.  It's optional because we set the `required` parameter to `false`.  Clicking the "Block Configuration" icon ([[Attachments/Adding-Pages-and-Blocks/block-configuration-icon.png]]) in the Admin Toolbar will now show you an additional setting for your block:
 
 [[Attachments/block-tutorial-fetching-data/block-properties-settings.png]]
 
 
-Now all we need to do is get and use that value...
+Now all we need to do is get and use that value in our code...
 
 
 ## Step 2 - get and use the attribute value
