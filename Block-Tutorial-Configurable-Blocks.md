@@ -1,4 +1,4 @@
-This tutorial continues from from the [[second tutorial|Block-Tutorial-Fetching-Data]] and shows you how to make a block configurable using [[Block Attributes|Blocks#block-field-attributes]].
+This tutorial continues from the [[second tutorial|Block-Tutorial-Fetching-Data]] and shows you how to make a block configurable using [[Block Attributes|Blocks#block-field-attributes]].
 
 ## Reviewing Your Options
 
