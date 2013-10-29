@@ -2,9 +2,9 @@ Now let's walk through an complete example so you can see how easy it is to crea
 
 ## Step 1
 
-Create a "MyStuff" folder under the Plugins folder, then right click it and select "Add New Item". Next choose "Web User Control", uncheck the "Place code in separate file" checkbox and give it the name `HelloWorld.ascx`.
+Create a "com.`mydomain`" folder under the Plugins folder, then right click it and select "Add New Item". Next choose "Web User Control", uncheck the "Place code in separate file" checkbox and give it the name `HelloWorld.ascx`.
 
-> TODO: Update screenshot to show proper filepath (i.e. C:\Misc\Rock-ChMS\RockWeb\Plugins\MyStuff\)
+> TODO: Update screenshot to show proper filepath (i.e. C:\Misc\Rock-ChMS\RockWeb\Plugins\com.`mydomain`\)
 
 [[Attachments/Building-your-first-custom-block/AddWebUserControl.png|frame|alt=Figure: Choose Web User Control and name it HelloWorld.ascx]]
 
