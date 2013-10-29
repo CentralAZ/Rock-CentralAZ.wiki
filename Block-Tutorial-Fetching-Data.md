@@ -4,7 +4,7 @@ This tutorial takes what you learned in the [[first tutorial|building-a-hello-wo
 
 Let's create a new block but this time let's keep the code (.ascx.cs) separated from the markup (.ascx). Select your "com.`mydomain`" folder under the Plugins folder and then right click it and select "Add New Item". Next choose "Web User Control" and make sure the checkbox for "Place code in separate file" is checked and name it `HelloWorldFetchingData.ascx`.
 
-[[Attachments/Block-Tutorial-Fetching-Data/s_AddWebUserControl2.png]]
+[[Attachments/block-tutorial-fetching-data/s_AddWebUserControl2.png]]
 
 ## Step 2a
 
@@ -83,6 +83,6 @@ Now we can add some code into the Page_Load method to go and fetch the people da
 
 If you add that block to a page (see the [[first tutorial|building-a-hello-world-block]] if you forgot) you should see a grid with all your people listed.
 
-[[Attachments/Block-Tutorial-Fetching-Data/fetching-data-person-grid.png]]
+[[Attachments/block-tutorial-fetching-data/fetching-data-person-grid.png]]
 
 >NOTE: If you don't see anyone listed, you might want to add some fake people data to your database. The dev team included a SQL script in the `Dev Tools\Sql` folder called `Populate_Plethora_of_Person_wRandomNames.sql` which will create 100k random people in your database. **WARNING** - Make sure you don't accidentally run this in a real server!
