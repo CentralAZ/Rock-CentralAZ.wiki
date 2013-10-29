@@ -12,7 +12,7 @@ But it might make more sense to make the gender a _configurable_ setting for thi
 
 ## Step 1 - add an attribute
 
-Edit the `HelloWorldFetchingData.ascx.cs` file and add a `CustomRadioListField attribute just above the class definition like this:
+Edit the `HelloWorldFetchingData.ascx.cs` file and add a `CustomRadioListField` attribute just above the class definition like this:
 
 ```csharp
 
