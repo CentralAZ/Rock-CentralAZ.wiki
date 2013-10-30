@@ -14,6 +14,7 @@ This last section has all the remaining details you should be familiar with.
 * [[Check-In System]]
 * [[Files & Images]]
 * [[Packaging Plugins and Themes]] - How to manually package your Rock Packages and Rock Themes.
+* [[RockTree jQuery Extension]]
 
 ## Internal Overview for Rock Core Developers
 * Solution Structure
