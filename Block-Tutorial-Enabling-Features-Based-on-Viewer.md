@@ -1,12 +1,12 @@
-This continues the [[fourth tutorial|block-tutorial-connecting-blocks]] to show you how use security/permission checking to control access to features of your block.
+This continues from the [[fourth tutorial|block-tutorial-connecting-blocks]] to show you how use authorization checking to control access to your block's features.
 
 ## Let Editors Edit
 
-It would be nice if [[our block|block-tutorial-connecting-blocks]] exposed an "Add" button on the grid when the person viewing it is authorized to edit.  Using one of Rock's [[built in authorization checks|Blocks#securing-access]] makes this easy.
+It would be nice if [[our block|block-tutorial-connecting-blocks]] exposed an "Add" button on the grid, but only when the person viewing it is "authorized".  This is easy to do using one of Rock's [[built in authorization checks|Blocks#securing-access]].
 
-## Step 1 - check their authorization
+## Step 1 - check the user's authorization
 
-Use the `IsUserAuthorized()` method passing it the name of an action.  If it returns true, we can set the grid's Action bar to show the "add" button.
+Use the `IsUserAuthorized()` method by passing it the name of an action.  If it returns true, we can set the grid's Action bar to show the "add" button.
 
 ```csharp
         protected void Page_Load( object sender, EventArgs e )
@@ -51,7 +51,9 @@ Let's also clean up our code and move the authorization checks into the `OnInit(
         }
 ```
 
-Once again, we can rely on a built-in, named route which handles adding new people/families in Rock.
+> NOTE: For details about using [["Page_Load (OnLoad) vs OnInit" read the Performance Considerations|Blocks#oninit-vs-onload]] in the Blocks documentation.
+
+Once again, we can rely on a built-in, named route which handles adding new people/families.
 
 Lastly, for best practice sake, we'll move our grid data binding code into it's own method and then only call it when the page is not undergoing a post-back.
 
