@@ -326,7 +326,45 @@ If you're expecting images to be uploaded, check out the [Rock:ImageUploader](UI
 # `Rock:Grid`
 The Rock Grid makes it a breeze to quickly display your entity lists. (Note: use an `IList`, not `IQueryable`, for your DataSource.)
 
+```aspx-cs
+        <Rock:Grid ID="gSites" runat="server" AllowSorting="true" OnRowSelected="gSites_Edit">
+            <Columns>
+                <asp:BoundField DataField="Name" HeaderText="Name" SortExpression="Name" />
+                <asp:BoundField HeaderText="Description" DataField="Description"
+                    SortExpression="Description" />
+                <asp:TemplateField HeaderText="Domain(s)">
+                    <ItemTemplate><%# GetDomains( (int)Eval("Id") ) %></ItemTemplate>
+                </asp:TemplateField>
+                <asp:BoundField HeaderText="Theme" DataField="Theme" SortExpression="Theme" />
+                <asp:BoundField HeaderText="Default Page" DataField="DefaultPageRoute"
+                    SortExpression="DefaultPageRoute" />
+                <Rock:BoolField DataField="IsSystem" HeaderText="System" SortExpression="IsSystem" />
+                <Rock:SecurityField TitleField="Name" />
+                <Rock:DeleteField OnClick="gSites_Delete" />
+            </Columns>
+        </Rock:Grid>
+```
+
 ![Rock Grid](Attachments/UI-Toolkit/rock-grid.png)
+
+## Enabling Row Hover Description
+
+If you have a description for each row item but you don't want to add it as a column (perhaps because it's too long and would overrun the row), you can use the `DescriptionField` property of the grid.
+
+Consider this example from the GroupTypeList block.  The `DescriptionField` property will bind to the  data-source's `Description` property for each GroupType.
+
+```aspx-cs
+        <Rock:Grid ID="gGroupType" runat="server" DescriptionField="Description">
+            <Columns>
+                ...
+            </Columns>
+        </Rock:Grid>
+```
+
+When the user hovers over a row, the description is displayed:
+
+![](Attachments/UI-Toolkit/rock-grid-descriptionfield-example.png)
+
 
 
 ## Add `<new>`
@@ -520,7 +558,7 @@ The BadgeField will style your field's value into a standard [Bootstrap badge](h
 
 ![Rock:BadgeField](Attachments/UI-Toolkit/s_rock-grid-badge-field-example.png)
 
-You can easily control the badge color (BadgeType) based on the field's value by setting an appropriate *Min and/or *Max value (int) for the Success, Warning, Important, and Info properties as shown above.  If you need more control you can also implement a handler for `OnSetBadgeType` to do something like this:
+You can control the badge color (BadgeType) based on the field's value by setting an appropriate *Min and/or *Max value (int) for the Success, Warning, Important, and Info properties as shown above.  If you need more control you can also implement a handler for `OnSetBadgeType` to do something like this:
 
 ```csharp
     protected void Blocks_SetBadgeType( object sender, BadgeRowEventArgs e )
@@ -544,7 +582,7 @@ You can easily control the badge color (BadgeType) based on the field's value by
 
 ## Grid `Rock:BoolField`
 
-The BoolField simply displays a checkmark (a Bootstrap "ok" icon glyph) when your Boolean value is `true` and displays nothing if it is `false`.
+The BoolField displays a check-mark (a Bootstrap "ok" icon glyph) when your Boolean value is `true` and displays nothing if it is `false`.
 
 ```aspx-cs
     <Rock:BoolField DataField="IsSystem" HeaderText="System" SortExpression="IsSystem" />
