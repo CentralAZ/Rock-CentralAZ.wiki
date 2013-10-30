@@ -538,7 +538,7 @@ where action is one of "View", "Edit", or "Administrate" as seen here:
 
     if ( IsUserAuthorized( "Edit" ) || IsUserAuthorized( "Administrate" ) )
     {
-        rGrid.Actions.IsAddEnabled = true;
+        rGrid.Actions.ShowAdd = true;
         ...
 ```
 
