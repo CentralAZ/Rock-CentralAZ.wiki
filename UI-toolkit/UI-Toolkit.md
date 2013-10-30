@@ -368,13 +368,13 @@ When the user hovers over a row, the description is displayed:
 
 
 ## Add `<new>`
-Set the Grid's `Actions.IsAddEnabled` to true to enable the Add icon on the grid toolbar. Add your custom handler to the grid's `Actions.AddClick` handler as shown in the example below.
+Set the Grid's `Actions.ShowAdd` to true to enable the Add icon on the grid toolbar. Add your custom handler to the grid's `Actions.AddClick` handler as shown in the example below.
 
 
 ## Export to Excel
 This generates a native XLSX file.  If the grid's `Caption` property is set it will be used for the filename.  There is a property on the grid `ShowActionExcelExport` that allows the developer to disable the display of the icon.
 
-Set the Grid's `Actions.IsExcelExportEnabled` to false to prevent the default Export to Excel functionality.
+Set the Grid's `Actions.ShowExcelExport` to false to prevent the default Export to Excel functionality.
 
 
 ## Reordering
@@ -385,7 +385,7 @@ protected override void OnInit( EventArgs e )
 {
     // ...
     gMyGrid.GridReorder += gMyGrid_GridReorder;
-    gMyGrid.Actions.IsAddEnabled = true;
+    gMyGrid.Actions.ShowAdd = true;
     gMyGrid.Actions.AddClick += gMyGrid_Add;
 }
 
