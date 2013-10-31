@@ -140,3 +140,23 @@ RockTree emits some helpful DOM events that will allow custom code to respond to
 | `rockTree:rendered`  | This event is fired when the tree has finished rendering to the DOM. For best results, bind listeners for this event **before** initializing RockTree. |
 | `rockTree:expand`    | This event is fired when a tree node is expanded. Listeners for this event can be bound at any time. |
 | `rockTree:collapse`  | This event is fired when a tree node is collapsed. Listeners for this event can be bound at any time. |
+
+```javascript
+$('#some-element')
+    .on('rockTree:dataBound', function () {
+        console.log('data bound!');
+    })
+    .on('rockTree:rendered', function () {
+        console.log('rendered!');
+    })
+    .on('rockTree:selected', function (e, id) {
+        console.log('the node with the id "' + id + '" has been selected');
+    })
+    .on('rockTree:expand', function () {
+        console.log('expanded!');
+    })
+    .on('rockTree:collapse', function () {
+        console.log('collapsed!');
+    })
+    .rockTree();
+```
