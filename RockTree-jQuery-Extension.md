@@ -14,6 +14,7 @@ $('#some-element').rockTree();
 | `selectedIds` | `array`   | Represents the set of Ids or Guids that should be pre-selected after the tree's data is loaded.|
 | `expandedIds` | `array`   | Represents the set of Ids or Guids of tree nodes that should be pre-fetched and expanded after the tree's data is loaded. |
 | `restUrl`     | `string` | The REST endpoint that the tree will use to fetch data from. |
+| `restParams`  | `string` | Additional query string parameters to be passed along with each request. |
 | `local`       | `array`  | Represents a hierarchical data structure that RockTree will attempt to map into its internal data set. |
 | `multiselect` | `bool`   | Determines whether or not more than one tree node can be selected at a time. |
 | `loadingHtml` | `string` | Represents the HTML that will be rendered when a node's content is being loaded remotely. |
@@ -22,5 +23,7 @@ $('#some-element').rockTree();
 | `onSelected`  | `array`  | An array of event names that will be triggered by the RockTree instance's `$el` property when a node is selected. |
 
 ### Local or Remote data
+
+RockTree will attempt to load data from any URL you point at it.
 
 ### Events
