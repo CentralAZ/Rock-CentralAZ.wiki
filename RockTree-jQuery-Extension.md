@@ -18,6 +18,8 @@ $('#some-element').rockTree();
 | `multiselect` | `bool`   | Determines whether or not more than one tree node can be selected at a time. |
 | `loadingHtml` | `string` | Represents the HTML that will be rendered when a node's content is being loaded remotely. |
 | `iconClasses` | `object` | A hash of class names. Valid properties are `branchOpen`, `branchClosed` and `leaf`. |
+| `mapping`     | `object` | A hash including an array of properties to include in the tree markup as `data-*` attributes called `include` and a function called `mapData` that can be overridden to provide custom data mapping functionality. |
+| `onSelected`  | `array`  | An array of event names that will be triggered by the RockTree instance's `$el` property when a node is selected. |
 
 ### Local or Remote data
 
