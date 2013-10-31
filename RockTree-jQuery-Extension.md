@@ -83,6 +83,20 @@ Finally, if no remote or local option is configured, RockTree will attempt to de
 </script>
 ```
 
+### Custom Icons
+
+The icons used in RockTree can be overridden by defining the `iconClasses` config option.
+
+```javascript
+$('#some-element').rockTree({
+    iconClasses: {
+        branchOpen: 'icon-minus-sign',
+        branchClosed: 'icon-plus-sign',
+        leaf: 'icon-ok'
+    } 
+});
+```
+
 ### Custom Mapping
 
 If the `mapping.mapData` config option is overridden, a custom mapping rules can be supplied. Note that this function will need to be recursive.
