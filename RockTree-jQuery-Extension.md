@@ -8,6 +8,10 @@ $('#some-element').rockTree();
 
 ### Options
 
+| Setting Name | Data Type | Description |
+|--------------|-----------|-------------|
+| **id**       | `string`  | Represents the numeric Id or Guid of a node. This option will be used in combination with the `restUrl` option to pre-fetch data. |
+
 * **id**: `string` Represents the numeric Id or Guid of a node. This option will be used in combination with the `restUrl` option to pre-fetch data.
 * **selectedIds**: `array` Represents the set of Ids or Guids that should be pre-selected after the tree's data is loaded.
 * **expandedIds**: `array` Represents the set of Ids or Guids of tree nodes that should be pre-fetched and expanded after the tree's data is loaded.
