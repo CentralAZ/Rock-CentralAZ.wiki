@@ -32,6 +32,31 @@ $('#some-element').rockTree({
     restUrl: '/api/groups',
     restParams: '?groupType=1'
 });
+
+Alternatively, RockTree can be initialized with an array of objects if local data is being supplied.
+
+```javascript
+$('#some-element').rockTree({
+    local: [
+        {
+            id: 1,
+            name: 'George',
+            hasChildren: false
+        },
+        {
+            id: 2,
+            name: 'Samuel',
+            hasChildren: true,
+            children: [
+                {
+                    id: 3,
+                    name: 'Joey',
+                    hasChildren: false
+                }
+            ]
+        }
+    ]
+});
 ```
 
 ### Events
