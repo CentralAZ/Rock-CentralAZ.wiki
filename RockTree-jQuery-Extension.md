@@ -32,6 +32,7 @@ $('#some-element').rockTree({
     restUrl: '/api/groups',
     restParams: '?groupType=1'
 });
+```
 
 Alternatively, RockTree can be initialized with an array of objects if local data is being supplied.
 
