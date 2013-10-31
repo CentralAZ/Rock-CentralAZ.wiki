@@ -69,7 +69,7 @@ Finally, if no remote or local option is configured, RockTree will attempt to de
         <li data-id="2">
             Samuel
             <ul>
-                <li data-id="3">Joey</li>
+                <li data-id="3" data-parent-id="2">Joey</li>
             </ul>
         </li>
     </ul>
@@ -80,6 +80,37 @@ Finally, if no remote or local option is configured, RockTree will attempt to de
         $('#some-element').rockTree();
     });
 </script>
+```
+
+### Custom Mapping
+
+If the `mapping.mapData` config option is overridden, a custom mapping rules can be supplied. Note that this function will need to be recursive.
+
+```javascript
+var mapTheData = function (array) {
+    return $.map(array, function (item) {
+        var node = {
+            id: item.Guid,
+            name: item.Title,
+            iconCssClass: item.CssClass,
+            parentId: item.ParentId,
+            hasChildren: item.HasChildren
+            isCategory: item.IsCategory
+        };
+
+        if (item.Children && typeof item.Children.length === 'number') {
+            node.children = mapTheData(item.Children);
+        }
+
+        return node;
+};
+
+$('#some-element').rockTree({
+    mapping: {
+        include: [ isCategory ],
+        mapData: mapTheData
+    }
+});
 ```
 
 ### Events
