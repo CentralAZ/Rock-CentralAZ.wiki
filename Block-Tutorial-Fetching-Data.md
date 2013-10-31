@@ -2,7 +2,7 @@ This tutorial takes what you learned in the [[first tutorial|building-a-hello-wo
 
 ## Step 1
 
-Let's create a new block but this time let's keep the code (.ascx.cs) separated from the markup (.ascx). Select your "com.`mydomain`" folder under the Plugins folder and then right click it and select "Add New Item". Next choose "Web User Control" and make sure the checkbox for "Place code in separate file" is checked and name it `HelloWorldFetchingData.ascx`.
+Let's create a new block but this time let's keep the code (.ascx.cs) separate from the markup (.ascx). Select your "com.`mydomain`" folder under the Plugins folder and then right click it and select "Add New Item". Next choose "Web User Control" and make sure the checkbox for "Place code in separate file" is checked and name it `HelloWorldFetchingData.ascx`.
 
 [[Attachments/block-tutorial-fetching-data/s_AddWebUserControl2.png]]
 
