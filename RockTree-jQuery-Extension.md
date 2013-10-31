@@ -17,9 +17,9 @@ $('#some-element').rockTree();
 | `restParams`  | `string` | `null`         | Additional query string parameters to be passed along with each request. |
 | `local`       | `array`  | `null`         | Represents a hierarchical data structure that RockTree will attempt to map into its internal data set. |
 | `multiselect` | `bool`   | `false`        | Determines whether or not more than one tree node can be selected at a time. |
-| `loadingHtml` | `string` | `'<span class="rock-tree-loading"><i class="icon-refresh icon-spin"></i></span>'`             | Represents the HTML that will be rendered when a node's content is being loaded remotely. |
-| `iconClasses` | `object` | `{ branchOpen: 'icon-folder-open', branchClosed: 'icon-folder-closed', leaf: '' }`| A hash of class names. Valid properties are `branchOpen`, `branchClosed` and `leaf`. |
-| `mapping`     | `object` | `{ include: [], mapData: _mapArrayDefault }` | A hash including an array of properties to include in the tree markup as `data-*` attributes called `include` and a function called `mapData` that can be overridden to provide custom data mapping functionality. |
+| `loadingHtml` | `string` | Spinner icon   | Represents the HTML that will be rendered when a node's content is being loaded remotely. |
+| `iconClasses` | `object` | Folder icons   | A hash of class names. Valid properties are `branchOpen`, `branchClosed` and `leaf`. |
+| `mapping`     | `object` |                | A hash including an array of properties to include in the tree markup as `data-*` attributes called `include` and a function called `mapData` that can be overridden to provide custom data mapping functionality. |
 | `onSelected`  | `array`  | `null`        | An array of event names that will be triggered by the RockTree instance's `$el` property when a node is selected. |
 
 ### Local or Remote data
