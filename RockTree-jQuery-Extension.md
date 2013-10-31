@@ -130,3 +130,13 @@ $('#some-element').rockTree({
 ```
 
 ### Events
+
+RockTree emits some helpful DOM events that will allow custom code to respond to what's going on with the tree.
+
+| Event Name           | Description |
+|----------------------|-------------|
+| `rockTree:selected`  | This event is fired after a node has been selected on the tree. The `id` of the node is passed along as a parameter. Listeners for this event can be bound at any time. |
+| `rockTree:dataBound` | This event is fired as soon as data local or remote data is bound to the tree. For best results, bind listeners for this event **before** initializing RockTree. |
+| `rockTree:rendered`  | This event is fired when the tree has finished rendering to the DOM. For best results, bind listeners for this event **before** initializing RockTree. |
+| `rockTree:expand`    | This event is fired when a tree node is expanded. Listeners for this event can be bound at any time. |
+| `rockTree:collapse`  | This event is fired when a tree node is collapsed. Listeners for this event can be bound at any time. |
