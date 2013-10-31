@@ -2,8 +2,21 @@ RockTree is a jQuery TreeView plugin written specifically for RockChMS. We could
 
 ### Basic Usage
 
+Getting started with RockTree looks a lot like any other jQuery plugin you may have worked with before.
+
 ```javascript
 $('#some-element').rockTree();
+```
+
+Additionally, you can get to the underlying object instance by getting the element's data. This allows developers to access RockTree's methods and properties, such as `selectedIds`.
+
+```javascript
+$('#some-button').click(function () {
+    var rockTree = $('#some-element').data('rockTree'),
+        idString = rockTree.selectedIds.join(',');
+    $('#some-hidden-field').val(idString);
+    return true;
+});
 ```
 
 ### Options
