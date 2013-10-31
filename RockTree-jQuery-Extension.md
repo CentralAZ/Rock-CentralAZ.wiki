@@ -103,6 +103,7 @@ var mapTheData = function (array) {
         }
 
         return node;
+    });
 };
 
 $('#some-element').rockTree({
