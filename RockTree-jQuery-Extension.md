@@ -107,7 +107,7 @@ var mapTheData = function (array) {
 
 $('#some-element').rockTree({
     mapping: {
-        include: [ isCategory ],
+        include: [ 'isCategory' ],
         mapData: mapTheData
     }
 });
