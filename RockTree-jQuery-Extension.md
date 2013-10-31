@@ -52,6 +52,7 @@ $('#some-element').rockTree({
                 {
                     id: 3,
                     name: 'Joey',
+                    parentId: 2,
                     hasChildren: false
                 }
             ]
