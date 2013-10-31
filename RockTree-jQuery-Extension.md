@@ -60,4 +60,26 @@ $('#some-element').rockTree({
 });
 ```
 
+Finally, if no remote or local option is configured, RockTree will attempt to derive its data from the inner HTML of the element it's initialized on.
+
+```html
+<div id="some-element">
+    <ul>
+        <li data-id="1">George</li>
+        <li data-id="2">
+            Samuel
+            <ul>
+                <li data-id="3">Joey</li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $('#some-element').rockTree();
+    });
+</script>
+```
+
 ### Events
