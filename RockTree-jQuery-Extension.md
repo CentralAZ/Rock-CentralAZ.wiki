@@ -24,6 +24,14 @@ $('#some-element').rockTree();
 
 ### Local or Remote data
 
-RockTree will attempt to load data from any URL you point at it.
+RockTree will attempt to load data from any REST endpoint it is configured to point to. Based on the `restUrl`, the `id` and the `restParams` options, RockTree will construct a URL and fire a `GET` request.
+
+```javascript
+$('#some-element').rockTree({
+    id: 1,
+    restUrl: '/api/groups',
+    restParams: '?groupType=1'
+});
+```
 
 ### Events
