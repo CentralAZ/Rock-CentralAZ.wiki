@@ -8,19 +8,19 @@ $('#some-element').rockTree();
 
 ### Options
 
-| Setting Name  | Data Type | Description |
-|---------------|:---------:|-------------|
-| `id`          | `string`  | Represents the numeric Id or Guid of a node. This option will be used in combination with the `restUrl` option to pre-fetch data. |
-| `selectedIds` | `array`   | Represents the set of Ids or Guids that should be pre-selected after the tree's data is loaded.|
-| `expandedIds` | `array`   | Represents the set of Ids or Guids of tree nodes that should be pre-fetched and expanded after the tree's data is loaded. |
-| `restUrl`     | `string` | The REST endpoint that the tree will use to fetch data from. |
-| `restParams`  | `string` | Additional query string parameters to be passed along with each request. |
-| `local`       | `array`  | Represents a hierarchical data structure that RockTree will attempt to map into its internal data set. |
-| `multiselect` | `bool`   | Determines whether or not more than one tree node can be selected at a time. |
-| `loadingHtml` | `string` | Represents the HTML that will be rendered when a node's content is being loaded remotely. |
-| `iconClasses` | `object` | A hash of class names. Valid properties are `branchOpen`, `branchClosed` and `leaf`. |
-| `mapping`     | `object` | A hash including an array of properties to include in the tree markup as `data-*` attributes called `include` and a function called `mapData` that can be overridden to provide custom data mapping functionality. |
-| `onSelected`  | `array`  | An array of event names that will be triggered by the RockTree instance's `$el` property when a node is selected. |
+| Setting Name  | Data Type | Default Value | Description |
+|---------------|:---------:|---------------|-------------|
+| `id`          | `string`  | `0`           | Represents the numeric Id or Guid of a node. This option will be used in combination with the `restUrl` option to pre-fetch data. |
+| `selectedIds` | `array`   | `null`        | Represents the set of Ids or Guids that should be pre-selected after the tree's data is loaded.|
+| `expandedIds` | `array`   | `null`        | Represents the set of Ids or Guids of tree nodes that should be pre-fetched and expanded after the tree's data is loaded. |
+| `restUrl`     | `string` | `null`         | The REST endpoint that the tree will use to fetch data from. |
+| `restParams`  | `string` | `null`         | Additional query string parameters to be passed along with each request. |
+| `local`       | `array`  | `null`         | Represents a hierarchical data structure that RockTree will attempt to map into its internal data set. |
+| `multiselect` | `bool`   | `false`        | Determines whether or not more than one tree node can be selected at a time. |
+| `loadingHtml` | `string` | `'<span class="rock-tree-loading"><i class="icon-refresh icon-spin"></i></span>'`             | Represents the HTML that will be rendered when a node's content is being loaded remotely. |
+| `iconClasses` | `object` | `{ branchOpen: 'icon-folder-open', branchClosed: 'icon-folder-closed', leaf: '' }`| A hash of class names. Valid properties are `branchOpen`, `branchClosed` and `leaf`. |
+| `mapping`     | `object` | `{ include: [], mapData: _mapArrayDefault }` | A hash including an array of properties to include in the tree markup as `data-*` attributes called `include` and a function called `mapData` that can be overridden to provide custom data mapping functionality. |
+| `onSelected`  | `array`  | `null`        | An array of event names that will be triggered by the RockTree instance's `$el` property when a node is selected. |
 
 ### Local or Remote data
 
