@@ -82,8 +82,8 @@ Now we can add some code into the Page_Load method to go and fetch the people da
 
 ## Go Look
 
-If you add that block to a page (see the [[first tutorial|building-a-hello-world-block]] if you forgot) you should see a grid with all your people listed.
+Add the block to a page (see the [[first tutorial|building-a-hello-world-block]] if you forgot how to do that) and you should see a grid with all your people listed.
 
 [[Attachments/block-tutorial-fetching-data/fetching-data-person-grid.png]]
 
->NOTE: If you don't see anyone listed, you might want to add some fake people data to your database. The dev team included a SQL script in the `Dev Tools\Sql` folder called `Populate_Plethora_of_Person_wRandomNames.sql` which will create 100k random people in your database. **WARNING** - Make sure you don't accidentally run this in a real server!
+>NOTE: If you don't see anyone listed, you should add some fake people data to your database. The dev team included a SQL script in the `Dev Tools\Sql` folder called `Populate_Plethora_of_Person_wRandomNames.sql` which will create 100k random people in your database.
