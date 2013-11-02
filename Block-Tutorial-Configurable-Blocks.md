@@ -2,7 +2,7 @@ This tutorial continues from the [[second tutorial|Block-Tutorial-Fetching-Data]
 
 ## Reviewing Your Options
 
-Now we have a grid with potentially millions of records.  That's great but what if we want it to list onlt males?  Well, you could hardcode that logic into a `Where` clause like this:
+Now we have a grid with potentially millions of records.  That's great but what if we want it to list only males?  Well, you could hardcode that logic into a `Where` clause like this:
 
 ```csharp
    var items = new PersonService().Queryable().Where( p => p.Gender == Gender.Male ).ToList();
