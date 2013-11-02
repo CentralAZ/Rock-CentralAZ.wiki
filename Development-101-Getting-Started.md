@@ -1,4 +1,4 @@
-Check these tutorials first.  When you're finished with the tutorials, if you're not interested in creating Themes you can skip to the [[Development 202|Development-202-Additional-Essentials]] section.
+Check these tutorials first.  When you're finished with these, skip to the [[Development 202|Development-202-Additional-Essentials]] section if you're not interested in creating Themes.
 
 ## Block Tutorials
 * [[#1 Building a Hello World Block|building-a-hello-world-block]]
