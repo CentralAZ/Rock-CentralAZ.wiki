@@ -1,4 +1,4 @@
-Welcome to **Rock ChMS** - the open-source, extensible Church Management System which is currently in alpha development with a planned beta in January. 
+**Rock ChMS** is the open-source, extensible Church Management System which is currently in alpha development with a planned beta in January. 
 
 This wiki is the main source of documentation for **developers** working with or contributing to Rock.  If you're not a developer, we recommend you visit the [Spark Development Network website](http://www.sparkdevelopmentnetwork.com/).
 
