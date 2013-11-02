@@ -2,7 +2,7 @@ This tutorial continues from the [[second tutorial|Block-Tutorial-Fetching-Data]
 
 ## Reviewing Your Options
 
-Now we have a grid with potentially millions of records.  That's great but what if we want that list to only show male gender people?  Well, you could hard code that logic into a `Where` clause like this:
+Now we have a grid with potentially millions of records.  That's great but what if we want it to list onlt males?  Well, you could hardcode that logic into a `Where` clause like this:
 
 ```csharp
    var items = new PersonService().Queryable().Where( p => p.Gender == Gender.Male ).ToList();
@@ -10,7 +10,7 @@ Now we have a grid with potentially millions of records.  That's great but what 
 
 ...but it might make more sense to make the gender a _configurable_ setting for this block.  This is where Block Attributes come in handy.  Block Attributes are one of Rock's amazingly powerful features.
 
-## Step 1 - add an attribute
+## Step 1 - Add an Attribute
 
 Edit the `HelloWorldFetchingData.ascx.cs` file and add a `CustomRadioListField` attribute just above the class definition like this:
 
@@ -28,7 +28,7 @@ Edit the `HelloWorldFetchingData.ascx.cs` file and add a `CustomRadioListField` 
 
 > NOTE: The `using Rock.Attribute;` gives you access to all the different block field attributes in Rock.
 
-Adding that line optionally allows the administrator who puts the block on a page to pick either `Male` or `Female` in the block property settings.  It's optional because we set the `required` parameter to `false`.  Clicking the "Block Configuration" icon ([[Attachments/Adding-Pages-and-Blocks/block-configuration-icon.png]]) in the Admin Toolbar will now show you an additional setting for your block:
+Adding that line allows the administrator to optionally pick either `Male` or `Female` in the block property settings.  It's optional because we set the `required` parameter to `false`.  Clicking the Block Configuration icon ([[Attachments/Adding-Pages-and-Blocks/block-configuration-icon.png]]) in the Admin Toolbar followed by the Block Properties slide-out icon will now show you an additional setting for your block:
 
 [[Attachments/block-tutorial-fetching-data/block-properties-settings.png]]
 
@@ -36,9 +36,9 @@ Adding that line optionally allows the administrator who puts the block on a pag
 Now all we need to do is get and use that value in our code...
 
 
-## Step 2 - get and use the attribute value
+## Step 2 - Get and Use the Attribute Value
 
-Let's fetch the gender value using Rock's `GetAttributeValue()` method.  Just pass the attribute's key (`GenderFilter`) -- which is the attribute name with all spaces removed. 
+Fetch the gender value using Rock's `GetAttributeValue()` method.  Just pass the attribute's key, `GenderFilter`, -- it's the attribute name with all spaces removed. 
 
 ```csharp
     protected void Page_Load( object sender, EventArgs e )
@@ -46,7 +46,7 @@ Let's fetch the gender value using Rock's `GetAttributeValue()` method.  Just pa
         var genderValue = GetAttributeValue( "GenderFilter" );
 ```
 
-Now we can use that value to limit what is found in our query.  Let's change our variables and only perform the `Where()` clause when necessary.  We'll call the `ToList()` method last, when we set the grid's data-source.
+Now we can use that value to limit our query.  Let's change our variables a bit and only perform the `Where()` clause when necessary.  We'll call the `ToList()` method last, when we set the grid's data-source.
 
 ```csharp
         var query = new PersonService().Queryable();
@@ -61,12 +61,12 @@ Now we can use that value to limit what is found in our query.  Let's change our
         gPeople.DataBind();
 ```
 
-> See the use of the handy `ConvertToEnum()` extension method to convert our `1` and `2` string values into a proper Gender enumeration?  The `using Rock;` gives you access to all of Rock's useful extension methods.
+> Notice the use of the handy `ConvertToEnum()` extension method to convert our `1` and `2` string values into a proper Gender enumeration?  The `using Rock;` gives you access to all of Rock's useful extension methods.
 
 
 ## Final Code
 
-When finished your entire *.cs file should look something like this:
+When finished, your entire *.cs file should look something like this:
 
 ```csharp
 using System;
@@ -101,12 +101,12 @@ namespace com.CodersForChrist.Tutorials
 }
 ```
 
-Now depending on how you set the block property attribute you'll see different results.
+Depending how you set the block property attribute, you'll see different results.
 
-When the block is set to Male...
+When the block is set to Male:
 
 [[Attachments/block-tutorial-fetching-data/fetching-data-person-grid-males.png]]
 
-When the block is set to Female...
+When the block is set to Female:
 
 [[Attachments/block-tutorial-fetching-data/fetching-data-person-grid-females.png]]
