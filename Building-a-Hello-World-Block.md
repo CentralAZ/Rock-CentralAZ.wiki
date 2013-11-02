@@ -1,4 +1,4 @@
-Now let's walk through an complete example so you can see how easy it is to create a simple block and add it into an existing page.
+Let's walk through an example to see how easy it is to create a simple block and add it into a page.
 
 ## Step 1
 
