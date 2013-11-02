@@ -22,7 +22,7 @@ _The complete HelloWorld.ascx block:_
 
 ## Step 3
 
-Open Rock ChMS (in Visual Studio press F5) and log in as an Administrator. Next, navigate to a test page and then choose the "Page Zones" icon (<i class="icon-columns"></i>) from the toolbar in the bottom right corner. This is how you add Blocks to the Zones on a page. Select the Content zone's Zone Blocks as shown here:
+Open Rock ChMS (in Visual Studio press F5) and log in as an Administrator. Next, navigate to a test page and then choose the "Page Zones" icon (<i class="gl-columns"></i>[[Attachments/Adding-Pages-and-Blocks/page-zones-icon.png]]) from the toolbar in the bottom right corner. This is how you add Blocks to the Zones on a page. Select the Content zone's Zone Blocks as shown here:
 
 [[Attachments/Building-your-first-custom-block/EditAZonesBlocks.png|frame|alt=Figure: Editing the zones on a page]]
 
@@ -31,7 +31,7 @@ Open Rock ChMS (in Visual Studio press F5) and log in as an Administrator. Next,
 Select the Add New button from the dialog box that appears. Doing this will list all registered blocks and register any new blocks, including the new HelloWorld block you just created.
 [[Attachments/Building-your-first-custom-block/AddBlockToAZone.png|frame|alt=Figure: Adding a block to a page zone]]
 
-Select your HelloWorld block Type from the dropdown list, give it a name on this page, then press Save then Done.
+Select your HelloWorld block type from the dropdown list, give it a name on this page, then press Save then Done.
 
 [[Attachments/Building-your-first-custom-block/AddBlockToAZone2.png|frame|alt=Figure: Adding a block to a page zone]]
 
