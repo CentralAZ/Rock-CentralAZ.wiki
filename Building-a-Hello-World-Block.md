@@ -22,20 +22,20 @@ _The complete HelloWorld.ascx block:_
 
 ## Step 3
 
-Now open Rock ChMS (in Visual Studio press F5) and login as an Administrator. Next, navigate to a test page and then choose the "Page Zones" icon (<i class="icon-columns"></i>) from the toolbar in the bottom right corner. This is how you add Blocks to the Zones on a page. Select the Content zone's Zone Blocks as shown here:
+Open Rock ChMS (in Visual Studio press F5) and log in as an Administrator. Next, navigate to a test page and then choose the "Page Zones" icon (<i class="icon-columns"></i>) from the toolbar in the bottom right corner. This is how you add Blocks to the Zones on a page. Select the Content zone's Zone Blocks as shown here:
 
 [[Attachments/Building-your-first-custom-block/EditAZonesBlocks.png|frame|alt=Figure: Editing the zones on a page]]
 
 ## Step 4
 
-Select the Add New button from the dialog box that appears. Doing this will search for all registered blocks and also will register any new blocks, including the new HelloWorld block you just created.
+Select the Add New button from the dialog box that appears. Doing this will list all registered blocks and register any new blocks, including the new HelloWorld block you just created.
 [[Attachments/Building-your-first-custom-block/AddBlockToAZone.png|frame|alt=Figure: Adding a block to a page zone]]
 
-Select your HelloWorld block Type from the dropdown list, give it a name on this page, then press Save.  Once saved, press Done.
+Select your HelloWorld block Type from the dropdown list, give it a name on this page, then press Save then Done.
 
 [[Attachments/Building-your-first-custom-block/AddBlockToAZone2.png|frame|alt=Figure: Adding a block to a page zone]]
 
 ## Done!
 
-Once the page is refreshed, you will see an instance of your block on the page.
+Once the page is refreshed, an instance of your block will appear on the page.
 [[Attachments/Building-your-first-custom-block/HelloWorldFinalStep.png|frame|alt=Figure: A page showing an instance of your HelloWorld block]]
