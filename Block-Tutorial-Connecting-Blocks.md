@@ -6,7 +6,7 @@ This tutorial continues from the [[third tutorial|Block-Tutorial-Configurable-Bl
 
 It would be nice if [[our block|Block-Tutorial-Configurable-Blocks]] took you to the person's details when their name was clicked, right?  This is quite easy to do.  Let's just wire up our block so that it goes to the correct page when someone clicks on a particular row.
 
-## Step 1 - add an event handler to the grid
+## Step 1 - Add an Event Handler to the Grid
 
 Add a event named "gPeople_RowSelected" for the `OnRowSelected` property of the grid.  We also need to let the grid know that the `Id` property represents the key/identifier for the item in each row.  We do this by adding `DataKeyNames="Id"` to the grid's markup.  We will use the row's key value when we handle the OnRowSelected event in our code.
 
@@ -15,9 +15,9 @@ Add a event named "gPeople_RowSelected" for the `OnRowSelected` property of the 
    OnRowSelected="gPeople_RowSelected" DataKeyNames="Id">
 ```
 
-## Step 2 - handle that event in code
+## Step 2 - Handle That Event in Code
 
-Now we can write the code to do something when a particular row is clicked.  Since Rock already has a page (and a named route) for viewing a person's details, all we need to do is grab the person's Id (for the selected row) and redirect to the route (which is "~/Person/{0}").  Edit the *.cs file and add this event handler:
+Now we can write the code to do something when a particular row is clicked.  Since Rock already has a page (and a named route "~/Person/{0}") for viewing a person's details, all we need to do is grab the person's Id (for the selected row) and redirect to the route.  Edit the *.cs file and add this event handler:
 
 ```csharp
     protected void gPeople_RowSelected( object sender, RowEventArgs e )
@@ -33,7 +33,7 @@ Now we can write the code to do something when a particular row is clicked.  Sin
 
 That's all there is to it!
 
-That was a bit too easy.  What will you do when there is no _named route_ available?  Let's try a different, configuration based approach that you might need to use in those cases.
+That was a bit too easy.  What will you do when there is no _named route_ available?  Let's try a different, _configuration_ based approach for those cases.
 
 
 ## Blocks Connect to Other Blocks
