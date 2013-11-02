@@ -47,7 +47,7 @@ namespace com.CodersForChrist.Tutorials
 
 > NOTE: You'll need to add the line `using Rock.Web.UI;` for Visual Studio to resolve the RockBlock class.
 
-## Step 3a - markup
+## Step 3a - Markup
 
 Let's make this block get a list of all people in the database.  Before we add the code to do that, let's add a [[Rock:Grid|UI-Toolkit#rockgrid]] UI control so we have a place to put the list of people.  Add this to the *.ascx file:
 
@@ -62,7 +62,7 @@ Let's make this block get a list of all people in the database.  Before we add t
 
 This grid has two columns.  One for the person's first name and one for their last name.
 
-## Step 3b - code behind
+## Step 3b - Code-behind
 
 Now we can add some code into the Page_Load method to go and fetch the people data.  We'll use a new `PersonService()` to get a list of people and then set that list of items to the data-source of our people grid:
 
