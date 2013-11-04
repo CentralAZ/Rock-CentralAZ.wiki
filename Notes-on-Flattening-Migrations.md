@@ -31,6 +31,7 @@ DECLARE @pv binary(16)
 Notes about what should be in the first migration
 
 -  the result of "Add-Migration CreateDatabase" (your new first migration)
+-  the storedprocs, functions, etc that are in Rock-ChMS\database
 -  Any special Schema things that the Add-Migration did not figure out.
   - Computed Columns and Indexes that Add-Migration didn't figure out. There are some on [Person] and possibly others. HINT: Try running the migration and then using Schema Compare to see what needs to be put in manually.
 -  the results of the populate script
