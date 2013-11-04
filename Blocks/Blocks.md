@@ -561,8 +561,29 @@ NOTE: You will need to include `using Rock.Security;` in your block.  Once you d
 When validating a user's input, you'll need to provide some feedback to let them know when they've entered something incorrectly.  Use a `ValidationSummary` control at the top of an edit panel with the Bootstrap standard class:
 
 ```aspx-cs
-    <asp:ValidationSummary ID="ValidationSummary1" runat="server" CssClass="alert alert-error" />
+    <asp:ValidationSummary ID="ValidationSummary1" runat="server" CssClass="alert alert-danger" />
 ```
+
+The `RockBlock` base class will automatically add a `ValidationGroup` property unique to each block instance for any RockControls, Validators, ValidationSummary controls, and Buttons that you have on your block.  If one of these has already had a ValidationGroup declared, the `RockBlock` will update it so that it is prefixed with it's unique ValidationGroup name.  
+
+Because of this, you should only have to add a ValidationGroup to any areas of your block that are validated separately from the main block (i.e. Modal Dialogs, or Panels that are shown and hidden).
+
+> NOTE: See the GroupTypeDetail block for a good example of how to use validation group for modal dialogs.
+
+Also, while the ASP.NET validators will perform client-side validation, any validation done by Entity Framework (i.e. data annotations and the DataValidator used by the `DataTextBox`, and `DataDropDownList` controls) is only done server-side.  So if you are validating input from a ModalDialog, you may need to handle keeping that dialog shown through a postback so that the validation summary can be displayed to the user.
+
+### Preventing Validation
+
+You can prevent a button, link, etc. from causing validation by setting the `CausesValidation` property to false:
+
+```aspx-cs
+<asp:LinkButton ID="btnCancel" runat="server" Text="Cancel" 
+  CssClass="btn btn-link" CausesValidation="false" OnClick="btnCancel_Click" />
+```
+
+You'll usually want to do this on cancel buttons, etc.
+
+### Example
 
 It will look something like this when the user runs into trouble with their input:
 
