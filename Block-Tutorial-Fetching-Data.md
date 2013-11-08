@@ -45,7 +45,7 @@ namespace com.CodersForChrist.Tutorials
 }
 ```
 
-> NOTE: You'll need to add the line `using Rock.Web.UI;` for Visual Studio to resolve the RockBlock class.
+> NOTE: Add the line `using Rock.Web.UI;` for Visual Studio to resolve the RockBlock class.
 
 ## Step 3a - Markup
 
@@ -78,12 +78,10 @@ Now we can add some code into the Page_Load method to go and fetch the people da
     }
 ```
 
-> NOTE: Don't forget to call the grid's DataBind() method because that's the magic that actually binds our data source to the grid.
-
 ## Go Look
 
 Add the block to a page (see the [[first tutorial|building-a-hello-world-block]] if you forgot how to do that) and you should see a grid with all your people listed.
 
 [[Attachments/block-tutorial-fetching-data/fetching-data-person-grid.png]]
 
->NOTE: If you don't see anyone listed, you should add some fake people data to your database. The dev team included a SQL script in the `Dev Tools\Sql` folder called `Populate_Plethora_of_Person_wRandomNames.sql` which will create 100k random people in your database.
+>NOTE: Don't see anyone listed? Try adding some fake people data to your database. The dev team included a SQL script in the `Dev Tools\Sql` folder called `Populate_Plethora_of_Person_wRandomNames.sql` which will create 100k random people in your database.
