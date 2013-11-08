@@ -1,4 +1,4 @@
-This tutorial takes what you learned in the [[first tutorial|building-a-hello-world-block]] a bit further and shows you how to fetch and display some data from Rock.
+This tutorial takes what you learned in the [[first tutorial|building-a-hello-world-block]] a bit further and shows you how to fetch some data from Rock.
 
 ## Step 1
 
