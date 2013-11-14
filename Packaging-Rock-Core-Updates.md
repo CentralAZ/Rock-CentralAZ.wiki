@@ -1,16 +1,17 @@
 This is intended for internal use.  This page explains how official Rock-Update packages should be made and it also includes design notes and instructions regarding exporting pages, blocks, etc. from Rock.  This is for [Trello card #34](https://trello.com/c/E1f4xPzx) and [Trello card #133](https://trello.com/c/lDmdempX).
 
-## Packaging Official Rock Updates
 
-An official Rock update (v1.0.3 for example) will consist of two NuGet packages. One will have "`RockChMS`" as the Id, and the other will have a unique Id (such as `RockUpdate-1-0-3`).  The RockChMS package will simply have a dependency on the `RockUpdate-`* package, and the `RockUpdate-`* package _contents_ will include any file items for that update/release/patch.
+## Packaging Design Overview
 
-> _Why_, you ask?  Why not just put all those items into the `RockChMS` package?  Because NuGet will remove all the items contained in a previous package's contents when it updates a package.  Therefore each package would then need to include **every** Rock file/item, and it couldn't just be a diff of the files that have changed since the last release.  This is also why each update package must be uniquely named (Id).
+An official Rock update (v1.0.3 for example) will consist of two NuGet packages. One will have "`RockChMS`" as the Id, and the other will have a unique Id (such as `RockUpdate-1-0-3`).  The `RockChMS` package will simply have a _dependency_ on the `RockUpdate-`* package, and the `RockUpdate-`* package _contents_ will include any changed file items for that update/release/patch.
 
-With our approach, the `RockChMS` package will have a dependency on one `RockUpdate-`* package and then _that_ package will include a dependency on the immediate/prior `RockUpdate-`* package, all the way back to the first update.  You can see these relationships depicted in the following diagram:
+> _Why_, you ask?  Why not just put all those items into one single `RockChMS` package?  This is because NuGet will remove all the items contained in the previous package's contents when it updates the package.  Each package would then need to include **every** Rock file/item and the patch too large. We wanted a patch to be a small delta of only the files that have changed since the last release.  Incidentally this is also why each update package must be uniquely named (Id).
+
+With our approach, the `RockChMS` package will have a dependency on one `RockUpdate-`* package and then _that_ package will include a dependency on the immediate/prior `RockUpdate-`* package (recursively, all the way back to the first update.  You can see these relationships depicted in the following diagram:
 
 [[Attachments/Exporting-and-Packaging/rock-package-chain.png]]
 
-As time goes on, a Rock installation will be comprised of a single `RockChMS` package and all the delta/patch packages that lead up to that release.  Once installed the packages will be found inside the App_Data\packages folder (as defined in the `WebProjectManager` classes `GetWebRepositoryDirectory()` method.
+As time goes on, a Rock installation will be comprised of a single `RockChMS` package and all the delta/patch packages (`RockUpdate-1-0-0`, `RockUpdate-1-0-1`, `RockUpdate-1-0-2`, etc.) that lead up to that release.  Once installed the packages will be found inside the App_Data\packages folder (as defined in the `WebProjectManager` classes `GetWebRepositoryDirectory()` method.
 
 So, the NuGet package metadata for a couple of updates might look something like this:
 
@@ -28,15 +29,17 @@ Because Rock packages may occasionally contain embedded migrations inside the Ro
 
 ### Major, Minor, Patch Release
 
-As mentioned in the [semantic versioning specification](http://semver.org), "patches" and "minor" releases should always be backward compatible.  A "major" release should only occur when Rock runs into the situation where backwards compatibility cannot be maintained.  Because of this, we need to put safe guards into the RockUpdate block to prevent a user simply from attempting to do a 'simple update' to a greater major version number (for example, from version 1.x.x to version 2.x.x or greater).
+As mentioned in the [semantic versioning specification](http://semver.org), "patches" and "minor" releases should always be backward compatible.  A "major" release should only occur when Rock runs into the situation where backwards compatibility cannot be maintained.  Because of this, **we need to put safe guards into the RockUpdate block** to prevent a user simply from attempting to do a 'simple update' to a greater major version number (for example, from version 1.x.x to version 2.x.x or greater).
 
 There should be no problems using this RockUpdate block approach to upgrade any minor or patch release of Rock.
 
-The official "product version" of Rock should be noted inside the `AssemblyInfo.cs`.  This is the friendly name of the release/patch that the user sees on certain pages.
+The official "product version fullname" of Rock is noted inside the `AssemblyInfo.cs`.  This is the friendly name of the release/patch that the user sees on certain pages and can be obtained by calling the Rock.Version's `GetRockProductVersionFullName()` method.
 
 ```csharp
-    [assembly: AssemblyInformationalVersion( "Rock 0.0.1 alpha" )]
+    [assembly: AssemblyInformationalVersion( "Rock Humphreys 0.1.0 (alpha)" )]
 ```
+
+To get only the official version number call the Rock.Version's `GetRockProductVersionNumber()` method.
 
 ### RockChMS Package MetaData
 
@@ -58,10 +61,10 @@ The official "product version" of Rock should be noted inside the `AssemblyInfo.
 
 I believe these will be the high level steps we'll need to follow when creating an official update:
 
-1. git pull.
-2. update the Rock.Version assembly with the official version name/number.
-3. commit/tag the branch.
-4. get list of all files added/changed since last tag.
-5. create new nuget package with Id RockUpdate-#.#.# (or RockUpdate-#.#.#.#) with contents from previous step.
-6. create new version of `RockChMS` package with dependency on previous step's package Id.
-7. publish RockUpdate-#.#.# and then new version of RockChMS package to our 'update server' (currently http://quarry.rockchms.com/)
+1. Git pull.
+2. Update the Rock.Version assembly with the official version name/number.  This can be done by running the the Rock.Version project in "Release" configuration along with the BuildServer=true parameter.  This is also done by our Jenkins build server.
+3. Commit/tag the branch. (pending further analysis).
+4. Get list of all files added/changed since last tag. This is something that the RockPackageBuilder project will do.
+5. Create new nuget package with Id RockUpdate-#.#.# (or RockUpdate-#.#.#.# for alpha/beta releases) with contents from previous step. This is something that the RockPackageBuilder project will do.
+6. Create new version of `RockChMS` package with dependency on previous step's package Id.  This is something that the RockPackageBuilder project will do.
+7. Publish RockUpdate-#.#.# and then new version of RockChMS package to our 'update server'
