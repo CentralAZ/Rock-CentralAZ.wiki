@@ -1,6 +1,6 @@
 As described in the [Block Attributes](Blocks#block-attributes) section of the [[Blocks]] page, you can add these to your Blocks to make them flexible, generic and configurable.
 
-Example
+For example, if you add this to your block:
 
 ```c#
     using Rock.Attribute;
@@ -11,6 +11,8 @@ Example
         // ...
 ```
 
+Rock will creates the UI (in the Block Properties found under the Block Configuration toolbar) that allows people with the 'Administrate' role-action to set the value.
+
 ![Rock creates the UI to allow people with the 'Administrate' role-action to set block attribute values](Attachments/Blocks/s_BlockProperties.png)
 
 Use the `GetAttributeValue( attributeName )` method to get an attribute's value. 
@@ -18,6 +20,8 @@ Use the `GetAttributeValue( attributeName )` method to get an attribute's value.
 ```c#
     int duration = Convert.ToInt32( GetAttributeValue( "CacheDuration") );
 ```
+
+## Properties
 
 Each attribute field type will generally have a name, description, default value, a 'required' boolean, category, and order, but some types will have additional properties you can control.  You can provide these as named arguments which may make it a bit easier to read in your code.  Here are the parameters that are common to all field attribute types:
 
