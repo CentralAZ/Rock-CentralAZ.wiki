@@ -52,7 +52,7 @@ When a Block class is decorated with one or more `Rock.Attribute` field attribut
 
 For example, let's say you wanted to let the administrator decide how many minutes to keep something cached.  Just add an `IntegerField` attribute:
 
-```c#
+```csharp
     using Rock.Attribute;
 
     [IntegerField( "Cache Duration", "Number of seconds to cache the content.", false, 0 )]
@@ -63,17 +63,62 @@ For example, let's say you wanted to let the administrator decide how many minut
 
 ![Rock's Framework UI allows admins to configure block attributes](Attachments/Blocks/s_BlockProperties.png)
 
-Then to retrieve the value for that attribute, use the `GetAttributeValue( attributeName )` method.
+Then you use the `GetAttributeValue( attributeName )` method to get the value.
 
-```c#
+```csharp
     int duration = Convert.ToInt32( GetAttributeValue( "CacheDuration") );
 ```
 
 > NOTE: You can learn much more about [[Block Attributes]] and get a full list of each available type over on the [[Block Attributes]] page.
 
+
 ## Adding Items to the Block Configuration Slide-Out Bar
 
-TODO
+You can insert your own controls into the slide-out bar that opens when you click on the Block Configuration toolbar by overriding the `GetAdministrateControls()` method.  This is how the HtmlContent block is able to put the edit pencil into that bar.
+
+![the HtmlContent block administration control bar](Attachments/Blocks/administration-controls.png)
+
+This example code from the HtmlContent block illustrates the details:
+
+```csharp
+        public override List<Control> GetAdministrateControls( bool canConfig, bool canEdit )
+        {
+            List<Control> configControls = new List<Control>();
+
+            // add edit icon to config controls if user has edit permission
+            if ( canConfig || canEdit )
+            {
+                LinkButton lbEdit = new LinkButton();
+                lbEdit.CssClass = "edit";
+                lbEdit.ToolTip = "Edit HTML";
+                lbEdit.Click += new EventHandler( lbEdit_Click );
+                configControls.Add( lbEdit );
+                HtmlGenericControl iEdit = new HtmlGenericControl( "i" );
+                lbEdit.Controls.Add( iEdit );
+                lbEdit.CausesValidation = false;
+                iEdit.Attributes.Add("class", "fa fa-pencil-square-o");
+
+                ScriptManager.GetCurrent( this.Page ).RegisterAsyncPostBackControl( lbEdit );
+            }
+
+            configControls.AddRange( base.GetAdministrateControls( canConfig, canEdit ) );
+
+            return configControls;
+        }
+```
+
+In a nutshell, here's what's going on:
+
+ 1. Create an empty list of controls.
+ 2. Use the canConfig and canEdit boolean flags to decide if you want to add your items
+ 3. Create an appropriate control with an event handler
+ 4. Add it to the list of controls
+ 5. Register the control with the script manager
+ 6. IMPORTANT: add the standard set of controlls by calling the base.GetAdministrateControls() method (unless you decide it's not appropriate for your block).
+ 7. Return the list of controls.
+
+That's all there is to it.
+
 
 ## Other UI Components To Make Your Life Easier
 
@@ -107,7 +152,7 @@ We're only guessing, but your custom block is probably going to need some data f
 Securing functionality access within your block is easy to do.  To test whether the current user (if there is one) is allowed to perform the requested action just use the `IsUserAuthorized (string action)` method
 where action is one of "View", "Edit", or "Administrate" as seen here:
 
-```c#
+```csharp
 
     if ( ! IsUserAuthorized( "View" ) )
     {
@@ -122,7 +167,7 @@ where action is one of "View", "Edit", or "Administrate" as seen here:
 
 If you need to define additional custom action names to control your custom functionality, you can simply decorate your block with `[AdditionalActions()]` like this:
 
-```c#
+```csharp
     [AdditionalActions( new string[] { "Approve" } )]
 ```
 
@@ -195,7 +240,7 @@ Markup:
 
 Code Behind:
 
-```c#
+```csharp
  myImg.ImageUrl = CurrentTheme + "/Images/avatar.gif";
 ```
 
@@ -222,7 +267,7 @@ When a block needs to add a reference into the page Head for another asset (Java
 
 Example AddHtmlLink Usage:
 
-```c#
+```csharp
  System.Web.UI.HtmlControls.HtmlLink rssLink = new System.Web.UI.HtmlControls.HtmlLink();
  rssLink.Attributes.Add( "type", "application/rss+xml");
  rssLink.Attributes.Add( "rel", "alternate" );
@@ -235,7 +280,7 @@ Example AddHtmlLink Usage:
 
 Blocks can communicate with each other through the sharing of objects.  The base `Block` class has a CurrentPage object that is a reference to the current Cms `Page` object. This object has two methods for saving and retrieving shared objects specific to current page request. Within your block, you can call:
 
-```c#
+```csharp
    CurrentPage.SaveSharedItem( string key, object item )`
    CurrentPage.GetSharedItem( string key )
 ```
@@ -243,7 +288,7 @@ Blocks can communicate with each other through the sharing of objects.  The base
 Example Usage:
 > TODO: The following example refers to an old class name Rock.Models.Cms.Blog - need to update 
 
-```c#
+```csharp
  // try loading the blog object from the page cache
  Rock.Models.Cms.Blog blog = CurrentPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
  
@@ -350,7 +395,7 @@ Please read [this article on Understanding ViewState](http://weblogs.asp.net/inf
 
 To cache methods (`AddCacheItem()`, `GetCacheItem()`, `FlushCacheItem()`) can be used to cache custom data across requests. By default the item's cache key will be unique to the block but if caching several items in your block you can specify your own custom keys for each item.
 
-```c#
+```csharp
     // Store into cache
     int cacheDuration = 0;
     if ( Int32.TryParse( GetAttributeValue( "CacheDuration" ), out cacheDuration ) && cacheDuration > 0 )
