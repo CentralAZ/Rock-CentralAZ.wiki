@@ -3,7 +3,7 @@
         * [Properties](Blocks#properties)
         * [Methods](Blocks#methods)
     * [Block Attributes](Blocks#block-attributes)
-    * [Adding Items to the Block Configuration Slide-Out Bar](Blocks#adding-items-to-the-block-configuration-slide--out bar)
+    * [Adding Items to the Block Configuration Slide-Out Bar](Blocks#adding-items-to-the-block-configuration-slide-out-bar)
     * [Other UI Components To Make Your Life Easier](Blocks#other-ui-components-to-make-your-life-easier)
     * [User Preferences](Blocks#user-preferences)
     * [Fetching Values from "QueryString"](Blocks#fetching-values-from-querystring)
