@@ -11,7 +11,7 @@ For example, if you add this to your block:
         // ...
 ```
 
-Rock will creates the UI (in the Block Properties found under the Block Configuration toolbar) that allows people with the 'Administrate' role-action to set the value.
+Rock will create the UI (in the Block Properties found under the Block Configuration toolbar) that allows people with the 'Administrate' role-action to set the value.
 
 ![Rock creates the UI to allow people with the 'Administrate' role-action to set block attribute values](Attachments/Blocks/s_BlockProperties.png)
 
