@@ -1,4 +1,4 @@
-This tutorial continues from the [[second tutorial|Block-Tutorial-Fetching-Data]] and shows you how to make a block configurable using [[Block Attributes|Blocks#block-field-attributes]].
+This tutorial continues from the [[second tutorial|Block-Tutorial-Fetching-Data]] and shows you how to make a block configurable using [[Block Attributes|Blocks#block-attributes]].
 
 ## Reviewing Your Options
 
@@ -26,7 +26,7 @@ Edit the `HelloWorldFetchingData.ascx.cs` file and add a `CustomRadioListField` 
     {
 ```
 
-> NOTE: The `using Rock.Attribute;` gives you access to all the different block field attributes in Rock.
+> NOTE: The `using Rock.Attribute;` gives you access to all the different block attributes in Rock.
 
 Adding that line allows the administrator to optionally pick either `Male` or `Female` in the block property settings.  It's optional because we set the `required` parameter to `false`.  Clicking the Block Configuration icon ([[Attachments/Adding-Pages-and-Blocks/block-configuration-icon.png]]) in the Admin Toolbar followed by the Block Properties slide-out icon will now show you an additional setting for your block:
 

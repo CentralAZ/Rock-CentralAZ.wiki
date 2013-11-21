@@ -40,7 +40,7 @@ Lastly, add any new entity configurations into the `ContextHelper.AddConfigurati
 
 As you've already seen above, Rock uses certain standard and custom .NET [attributes](http://msdn.microsoft.com/en-us/library/z0w1kczw.aspx) to infer things about classes and/or their properties. Besides the standard data annotation attributes used by EF and Rock validation (see Validation section below) the following is a list of custom attributes and what effect they have in Rock.
 
-> NOTE: Rock [[Blocks]] also use decorator attributes to denote BlockType Field Attributes.  See the "Block Field Attributes" section in the [[Blocks]] for details.
+> NOTE: Rock [[Blocks]] also use decorator attributes to denote BlockType Field Attributes.  See the "Block Attributes" section in the [[Blocks]] for details.
 
 ### [NotAudited]
 

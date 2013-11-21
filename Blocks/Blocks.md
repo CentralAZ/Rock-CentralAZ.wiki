@@ -1,4 +1,4 @@
-Blocks are _instances_ of BlockTypes that can have configurable properties (aka "[Attributes](Blocks#block-field-attributes)"). Changing the values of those properties will typically change the behavior or default functionality of the Block.  For simplicity we'll refer to BlockTypes as "Blocks".
+Blocks are _instances_ of BlockTypes that can have configurable properties (aka "[Attributes](Blocks#block-attributes)"). Changing the values of those properties will typically change the behavior or default functionality of the Block.  For simplicity we'll refer to BlockTypes as "Blocks".
 
 Besides using the REST API, Blocks are the primary mechanism for accessing and changing all the data in Rock. They are the primary building blocks, and by creating and combining Blocks together on one or more pages, you can do just about anything you can imagine.
 
@@ -40,7 +40,7 @@ Inheriting from RockBlock provides you with access to several methods and proper
 
 ### Methods
 
-* **GetAttributeValue( string name )** - Gets the value for the given attribute name. This is covered in greater detail in the next section called [Block Field Attributes](Blocks#block-field-attributes).
+* **GetAttributeValue( string name )** - Gets the value for the given attribute name. This is covered in greater detail in the next section called [Block Attributes](Blocks#block-attributes).
 * **IsUserAuthorized( string action )** - Checks if the CurrentPerson is authorized to perform the requested action name.  See [Securing Access](Blocks#securing-access) below for details.
 * **NavigateToParentPage()** - will redirect the user to the "parent" page of the current block.
 

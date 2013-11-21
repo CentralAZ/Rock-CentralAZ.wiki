@@ -24,7 +24,7 @@ namespace RockWeb.Blocks.Core
     public partial class AttributeCategoryView : RockBlock
 ```
 
-Then, when you _add an instance of your block to a page_, the framework will automatically add a [[Block Field Attribute|Blocks#Block-Field-Attributes]] in order to allow the user-admin to set the _type of entity_ that is providing context.
+Then, when you _add an instance of your block to a page_, the framework will automatically add a [[Block Attribute|Blocks#block-attributes]] in order to allow the user-admin to set the _type of entity_ that is providing context.
 
 [[Attachments/Context-Aware-Blocks/Block-properties-config-context.png]]
 
