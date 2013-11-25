@@ -65,8 +65,7 @@ When you're using a control in your block or other code, name them with the pref
     Repeater             | rpt        | rptCompletedPledges 
     Table                | tbl        |                     
     TextBox              | txt        | tbNewNote           
-    UpdatePanel          | up         | upSettings          
-    UpdatePanel          | pnl        | upSettings          
+    UpdatePanel          | up         | upSettings               
     ValidationSummary    | val        | valSummaryTop       
 
 
