@@ -29,13 +29,16 @@ Here are some quick notes on a method to recreate migrations from scratch.
 DECLARE @pv binary(16)
 ```
 
-- Now, back in Visual Studio, you can delete all the migrations in the Rock project, and start over with a brand new first migration.
+- Now, back in Visual Studio, do the following
+  - delete all the migrations in the Rock.Migrations project
+  - make sure your web.ConnectionStrings.sql RockContext is pointing to a database that doesn't exist (we want Add-Migration to create a new database, etc
+  - in PackageManagerConsole run "Add-Migration CreateDatabase" 
 
-Notes about what should be in the first migration
-
--  the result of "Add-Migration CreateDatabase" (your new first migration)
--  the storedprocs, functions, etc that are in Rock-ChMS\database
--  Any special Schema things that the Add-Migration did not figure out.
-  - Computed Columns and Indexes that Add-Migration didn't figure out. There are some on [Person] and possibly others. HINT: Try running the migration and then using Schema Compare to see what needs to be put in manually.
--  the results of the populate script
--  To see an example of what the first migration should look like when you're done.  Open the Rock solution in visual studio and look at the first migration.
+Then edit the first migration making sure that it includes
+  -  the result of "Add-Migration CreateDatabase" (your new first migration)
+  -  the storedprocs, functions, etc that are in Rock-ChMS\database
+  -  Any special Schema things that the Add-Migration did not figure out.
+    - Computed Columns and Indexes that Add-Migration didn't figure out. There are some on [Person] and possibly others. HINT: Try running the migration and then using Schema Compare to see what needs to be put in manually.
+  -  the results of the populate script
+  
+-  To see an example of what the first migration should look like when you're done, look in GitHub history to see what the FirstMigration has looked like before
