@@ -33,6 +33,7 @@ DECLARE @pv binary(16)
   - delete all the migrations in the Rock.Migrations project
   - make sure your web.ConnectionStrings.sql RockContext is pointing to a database that doesn't exist (we want Add-Migration to create a new database, etc
   - in PackageManagerConsole run "Add-Migration CreateDatabase" 
+  - Remove the guts of CreateDatabase.Down()
 
 Then edit the first migration making sure that it includes
   -  the result of "Add-Migration CreateDatabase" (your new first migration)
