@@ -9,7 +9,10 @@ Here are some quick notes on a method to recreate migrations from scratch.
     -  Next, using Sql Server Management Studio, right click on your clean migrated database and choose Tasks | Generate Scripts. Do all the default settings on the wizard and you'll get a script that recreates the database, but with no data.  Use this to create an empty version of the Rock Database.  Edit the scripts so that the new database is named **RockChMS_Empty**, and then execute it
 
   - Use Data Compare and make the Source Database **RockChMS_Clean** and the Target Database **RockChMS_Empty**.
-    - Follow all the steps in the wizard and you'll see a grid. 
+    - Follow all the steps in the wizard and you'll see a grid that looks like this
+[[Attachments/Notes-on-Flattening-Migrations/grid.png]]
+
+
     - You will see a list of tables to generate scripts for. The ones that are checked are ones that have data in them.  We need all of those except for a few, so uncheck these
 
       - **[_MigrationHistory]**
