@@ -37,6 +37,39 @@ the format `RockWeb/Plugins/<reversed_domain>/<project>/`.  In the case of Block
 
 When developing custom API extensions, developers must use a folder convention `api/<com.domain>/` (such as `api/com.ccvonline/`) to avoid collisions with other custom developer APIs.
 
+# Standard Control Variable Naming 
+
+When you're using a control in your block or other code, name them with the prefixes noted here:
+
+    Type                 | Prefix     | Example
+    -------------------- | ---------- | ----------------------------
+    Button               | btn        | btnSendLogin        
+    CheckBox             | cb         | cbUnlisted          
+    CheckBoxList         | cbl        |                     
+    DataPager            | dp         |                     
+    DropDownList         | ddl        |                     
+    FileUpload           | fu         |                     
+    HiddenField          | hf         | hfValue             
+    HyperLink            | hl         |                     
+    Image                | img        |                     
+    ImageButton          | ib         |                     
+    Label                | lbl        | lblApprovedByPerson 
+    LinkButton           | lb         | lbLoginLogout       
+    ListView             | lv         |                     
+    Literal              | l          | lPostText           
+    ModalPopupExtender   | mpe        |                     
+    Panel                | pnl        | pnlValue            
+    PlaceHolder          | ph         | phSuccess           
+    PostBackTrigger      | lb         |                     
+    RadioButtonList      | rbl        |                     
+    Repeater             | rpt        | rptCompletedPledges 
+    Table                | tbl        |                     
+    TextBox              | txt        | tbNewNote           
+    UpdatePanel          | up         | upSettings          
+    UpdatePanel          | pnl        | upSettings          
+    ValidationSummary    | val        | valSummaryTop       
+
+
 # Standard Field/Property Naming
 
 If you really want to make the core team happy, you can follow these naming conventions on your entity property/fields:
