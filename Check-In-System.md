@@ -293,7 +293,7 @@ Here's a diagram depicting all the significant layers and properties of the Chec
 
 So what if you want to change the flow of the check-in process?  For this you will need to...
 
-1. Be sure to run the play-data scripts mentioned on the [Installing Rock - Play Data](Installing-rock-chms#play-data) page.  Namely the `Populate_Three_Families.sql` and the `Populate_Checkin_Data.sql` scripts.
+1. Be sure to run the play-data scripts mentioned on the [Installing Rock - Play Data](Installing-rock-chms#play-data) page.  Namely the `Populate_Three_Families.sql` script.
 2. TODO
 
 >TODO: Complete this section with additional guidance.
