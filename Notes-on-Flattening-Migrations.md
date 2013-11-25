@@ -39,7 +39,7 @@ Then edit the first migration making sure that it includes
   -  the result of "Add-Migration CreateDatabase" (your new first migration)
   -  the storedprocs, functions, etc that are in Rock-ChMS\database
   -  Any special Schema things that the Add-Migration did not figure out.
-    - Computed Columns and Indexes that Add-Migration didn't figure out. There are some on [Person] and possibly others. HINT: Try running the migration and then using Schema Compare to see what needs to be put in manually.
+    - Computed Columns and Indexes that Add-Migration didn't figure out. There are some on [Person] and possibly others. HINT: Try running the migration and then using Schema Compare to see what needs to be put in manually. NOTE! Make sure that the computed column is deleted before trying to create it. The CreateTable probably created the computed column as a regular field.
   -  the results of the populate script
   
 -  To see an example of what the first migration should look like when you're done, look in GitHub history to see what the FirstMigration has looked like before
