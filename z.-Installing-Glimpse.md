@@ -1,7 +1,6 @@
 ## Warning
 
-> WARNING!
-Before you do any of this, please start a new local branch or get ready to discard everything afterwards, since Glimpse is going to make a little mess everywhere and is not good about cleaning up after itself when it's uninstalled.
+> WARNING - Before you do any of this, please start a new local branch or get ready to discard everything afterwards, since Glimpse is going to make a little mess everywhere and is not good about cleaning up after itself when it's uninstalled.
 
 ## Steps
 
