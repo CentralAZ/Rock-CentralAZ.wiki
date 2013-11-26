@@ -60,8 +60,6 @@ Execute them in this order:
 1.  Populate_Plethora_of_Person_wRandomNames.sql
 2.  Populate_Groups.sql
 3.  Populate_Three_Families.sql
-4.  Populate_WorkflowTypeAndCategory.sql
-5.  Populate_Checkin_Data_Basic.sql
 6.  Populate_DataViewCategory.sql
 7.  Populate_ReportCategory.sql
 8.  Populate_MarketingCampaignAds.sql
