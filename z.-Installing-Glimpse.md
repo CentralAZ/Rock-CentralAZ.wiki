@@ -1,12 +1,9 @@
+## Warning
+
 > WARNING!
-
-h2. Warning
-
 Before you do any of this, please start a new local branch or get ready to discard everything afterwards, since Glimpse is going to make a little mess everywhere and is not good about cleaning up after itself when it's uninstalled.
 
-> WARNING!
-
-h2. Steps
+## Steps
 
 1. Open the Package Manager Console
 1. Set the default project to RockWeb
