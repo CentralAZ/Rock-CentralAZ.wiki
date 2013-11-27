@@ -132,7 +132,7 @@ When you're using a control in your block or other code, name them with the pref
                TimePicker                | `timep`        | timepStartTime               
                Toggle                    | `tgl`          |                              
                UpdatePanel               | `upnl`         | upnlSettings                 
-               ValidationSummary         | `vals`         | valsSummaryTop               
+               ValidationSummary         | `val`          | valSummaryTop               
                Xml                       | `xml`          | xmlContent                   
 
 
