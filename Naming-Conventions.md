@@ -41,32 +41,99 @@ When developing custom API extensions, developers must use a folder convention `
 
 When you're using a control in your block or other code, name them with the prefixes noted here:
 
-    Type                 | Prefix     | Example
-    -------------------- | ---------- | ----------------------------
-    Button               | btn        | btnSendLogin        
-    CheckBox             | cb         | cbUnlisted          
-    CheckBoxList         | cbl        |                     
-    DataPager            | dp         |                     
-    DropDownList         | ddl        |                     
-    FileUpload           | fu         |                     
-    HiddenField          | hf         | hfValue             
-    HyperLink            | hl         |                     
-    Image                | img        |                     
-    ImageButton          | ib         |                     
-    Label                | lbl        | lblApprovedByPerson 
-    LinkButton           | lb         | lbLoginLogout       
-    ListView             | lv         |                     
-    Literal              | l          | lPostText           
-    ModalPopupExtender   | mpe        |                     
-    Panel                | pnl        | pnlValue            
-    PlaceHolder          | ph         | phSuccess           
-    PostBackTrigger      | lb         |                     
-    RadioButtonList      | rbl        |                     
-    Repeater             | rpt        | rptCompletedPledges 
-    Table                | tbl        |                     
-    TextBox              | txt        | tbNewNote           
-    UpdatePanel          | up         | upSettings               
-    ValidationSummary    | val        | valSummaryTop       
+               Control Type              | Prefix         | Example                      
+               ------------------------- | -------------- | ---------------------------- 
+               AccountPicker             | `acctp`        |                              
+               AttributeEditor           | `edt`          | edtGroupMemberAttributes     
+               Badge                     | `badge`        | badgeNotice                  
+               BinaryFilePicker          | `bfp`          |                              
+               BinaryFileTypePicker      | `bftp`         |                              
+               BirthdayPicker            | `bdayp`        |                              
+               BootstrapButton           | `bbtn`         | bbtnSearch                   
+               Button                    | `btn`          | btnSendLogin                 
+               ButtonDropDownList        | `bddl`         |                              
+               CampusesPicker            | `mcamp`        |                              
+               CampusPicker              | `camp`         |                              
+               CategoryPicker            | `catp`         | catpCategory                 
+               CheckBox                  | `cb`           | cbUnlisted                   
+               CheckBoxList              | `cbl`          |                              
+               CodeEditor                | `ce`           |                              
+               CompareValidator          | `coval`        |                              
+               ComponentPicker           | `comp`         |                              
+               ConfirmPageUnload         | `conpu`        |                              
+               CustomValidator           | `cval`         |                              
+               DataDropDownList          | `ddl`          | ddlDataView                  
+               DataPager                 | `dpgr`         |                              
+               DataTextBox               | `dtb`          | dtbDescription               
+               DatePicker                | `dp`           | dpAnniversaryDate            
+               DateRangePicker           | `drp`          |                              
+               DateTimePicker            | `dtp`          | dtpFutureSendAt              
+               DropDownList              | `ddl`          |                              
+               EntityTypePicker          | `etp`          |                              
+               FieldTypeList             | `ftl`          |                              
+               FileUpload                | `fup`          |                              
+               FileUploader              | `fupr`         |                              
+               GeoPicker                 | `geop`         |                              
+               Grid                      | `g`            | gMembers                     
+               GridFilter                | `gf`           | gfSettings                   
+               GroupPicker               | `gp`           |                              
+               GroupRolePicker           | `grp`          |                              
+               GroupTypePicker           | `gtp`          |                              
+               HelpBlock                 | `hb`           |                              
+               HiddenField               | `hf`           | hfValue                      
+               HighlightLabel            | `hlbl`         | hlblUrgent                   
+               HtmlEditor                | `html`         |                              
+               HyperLink                 | `hl`           |                              
+               Image                     | `img`          |                              
+               ImageButton               | `imb`          |                              
+               ImageUploader             | `imgup`        | imgupPhoto                   
+               Label                     | `lbl`          | lblApprovedByPerson          
+               LinkButton                | `lb`           | lbLoginLogout                
+               ListView                  | `lv`           |                              
+               Literal                   | `l`            | lPostText                    
+               LocationItemPicker        | `locip`        |                              
+               LocationPicker            | `locp`         |                              
+               MergeFieldPicker          | `mfp`          |                              
+               ModalAlert                | `ma`           | maDeleteWarning              
+               ModalDialog               | `md`           | mdPreview                    
+               ModalPopupExtender        | `mpe`          |                              
+               MonthDayPicker            | `mdp`          |                              
+               MonthYearPicker           | `myp`          |                              
+               NewFamilyMembers          | `nfm`          | nfmMembers                   
+               NoteEditor                | `note`         | noteComments                 
+               NotificationBox           | `nb`           | nbError                      
+               NumberBox                 | `numb`         |                              
+               NumberRangeEditor         | `nre`          |                              
+               PagePicker                | `pagep`        | pagepRedirectTo              
+               Panel                     | `pnl`          | pnlValue                     
+               PanelWidget               | `pnlw`         | pnlwDisplay                  
+               PersonPicker              | `pp`           | ppGroupMemberPerson          
+               PersonPicker2             | `pp2`          |                              
+               PersonProfileBadgeList    | `badgel`       |                              
+               PlaceHolder               | `ph`           | phSuccess                    
+               PostBackTrigger           | `trgr`         |                              
+               RadioButtonList           | `rbl`          |                              
+               Repeater                  | `rpt`          | rptCompletedPledges          
+               RockBulletedList          | `blst`         |                              
+               RockCheckBox              | `cb`           | cbValue                      
+               RockCheckBoxList          | `cbl`          |                              
+               RockControlWrapper        | `wrap`         |                              
+               RockDropDownList          | `ddl`          | ddlGender                    
+               RockLiteral               | `l`            |                              
+               RockRadioButtonList       | `rbl`          | rblStatus                    
+               RockTextBox               | `tb`           | tbEmail                      
+               ScheduleBuilder           | `schedb`       |                              
+               SecurityButton            | `sbtn`         |                              
+               StateDropDownList         | `statep`       |                              
+               Table                     | `tbl`          |                              
+               TagList                   | `tagl`         |                              
+               TermDescription           | `termd`        | termdTransactionCode         
+               TextBox                   | `tb`           | tbNewNote                    
+               TimePicker                | `timep`        | timepStartTime               
+               Toggle                    | `tgl`          |                              
+               UpdatePanel               | `upnl`         | upnlSettings                 
+               ValidationSummary         | `vals`         | valsSummaryTop               
+               Xml                       | `xml`          | xmlContent                   
 
 
 # Standard Field/Property Naming
