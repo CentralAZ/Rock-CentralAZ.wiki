@@ -8,7 +8,7 @@ When you write custom extensions please adhere to the rules below to avoid colli
     Block Location  | `RockWeb/Plugins/<reversed_domain>/<project>/` | `RockWeb/Plugins/com_mychurch/MyProject/`
     Block Namespace | `RockWeb.Plugins.<reversed_domain>.<project>`  | `RockWeb.Plugins.com_mychurch.MyProjectName`
     API path        | `api/<reversed.domain>/`   | `api/com.mychurch/`
-    Global Attributes | `com.mychurch.<variable> | `com.mychurch.AmazingWidgetFoo`
+    Global Attributes | `com.mychurch.<variable>` | `com.mychurch.AmazingWidgetFoo`
 
 *Note that for Blocks, the Reversed Domain uses an Underscore instead of a Dot. This is intentional to help prevent namespace resolution conflicts.
 
