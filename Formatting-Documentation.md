@@ -256,6 +256,6 @@ Remember this attribute can be on any element.
 
 The CSS/Javascript on the page will simply change the background color of these items to a subtle highlight color so show the update.
 
-To date this has been prototype and it looks like it will work well. 
+We need to be really selective on what we mark with the update attribute.  A simple wording change or typo fix would obviously confuse or irritate a user.  Only moderate to significant changes should be called out.  When trying to decide think "Would a user say, 'Oh cool, that's new!'?".  If not, move along, there is nothing to label here.
 
->Note: The actual value of the update (e.g. 1.1.1) might need to change.  Something we still need to discuss.
+>Note: The actual value of the update (e.g. 1.1.1) might need to change.  Something we still need to discuss. To date this has been prototype and it looks like it will work well.
