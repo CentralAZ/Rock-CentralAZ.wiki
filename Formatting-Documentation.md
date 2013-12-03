@@ -161,7 +161,7 @@ Video, why not!  The syntax below will allow us to show the video in mediums whe
 ```
 Notice the versioning in the poster element.
 
-Note: The syntax on this one might need to change a bit.  We'll know more when we get to compiling our first PDF document with a video in it.  Cant' wait, can you?
+>Note: The syntax on this one might need to change a bit.  We'll know more when we get to compiling our first PDF document with a video in it.  Cant' wait, can you?
 
 ### Data List
 Yeah not much exciting here... but, it is supporting in styling.
@@ -192,4 +192,70 @@ Bet we'll have some of these... no?
     <pre data-type="programlisting" data-code-language="<python, csharp, html, aspx>">print "Hello World"</pre>
 </div>
 ```
-Note: Again, this markup might have to change.
+>Note: Again, this markup might have to change.
+
+# Versioning
+Rock will not stand still.  It will grow and evolve. This means our documentation will have to evolve with it.  Below are topics that address how we'll make sure our documentation not only stays current but also works to enhance our updates.
+
+## How To Version
+As new versions of Rock are released the manuals will be versioned with them.  For each minor version a new set of documents will be produced.  This will be done by cloning the previous versions document in both the database (document and chapters) and filesystem (images).
+
+## Tracking Updates
+OK, so we have our documents and McKinley 1.0 is out the door. Then 2.0 is released.  Obviously, the manuals will need to change to reflect all of the new goodies.  But, if I'm a good user and have read all of the manuals to date I'm probably not looking forward to trying to find out what might have changed since the last version.  Talk about being punished for being good... Fear not truth and justice will not allow a good person to be punished. 
+
+We have two ways to help the user understand what has been updated. Lets look at each...
+
+### Update Summaries
+Each document will provide a brief summary of the changes in the manual for a specific version. (TODO: figure out where these summaries are stored).  These summaries should take the format of:
+
+```html
+<div data-type="update-summary" data-update-tag="0.5.0">
+    <p>Here is a list of updates in version 0.5.0:</p>
+    <ul>
+        <li>Update 1</li>
+        <li>Update 2</li>
+        <li>Update 3</li>
+    </ul>
+</div>
+```
+
+So you're probably thinking... boy that's innovative... but read on... By default these summaries won't be shown (hang on...). Instead each document will have a dropdown box in the upper right corner labeled "Show Updates Since".  When they pick a previous version it will show the summaries that are newer than the selected version. 
+
+Oh... it get's better...
+
+### Update Highlighting
+When the user selects a previous version from the dropdown the document will also highlight each area of the document that has changed since the selected version.  How does it know what changed?  You're going to tell it.
+
+When a section, table, paragraph, or any HTML element has been significantly updated you will need to mark that fact with the `data-update-tag` attribute.
+
+```html
+<section data-type="sect1" data-update-tag="1.1.1">
+    ...
+</section>
+```
+
+The version value is the version that the change was made in. You might be thinking, "What if it was changed in both version 1.1.1 and 1.1.2? Multiple versions are allowed in this attribute.
+
+```html
+<section data-type="sect1" data-update-tag="1.1.1 1.1.2">
+    ...
+</section>
+```
+
+Remember this attribute can be on any element.
+
+```html
+<figure data-update-tag="1.1.1">
+    ...                
+</figure>
+
+<p data-update-tag="1.1.1"> ... </p>
+
+<span data-update-tag="1.1.1"> ... </span>
+```
+
+The CSS/Javascript on the page will simply change the background color of these items to a subtle highlight color so show the update.
+
+To date this has been prototype and it looks like it will work well. 
+
+>Note: The actual value of the update (e.g. 1.1.1) might need to change.  Something we still need to discuss.
