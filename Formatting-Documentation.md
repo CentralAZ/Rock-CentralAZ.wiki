@@ -197,6 +197,8 @@ Bet we'll have some of these... no?
 # Versioning
 Rock will not stand still.  It will grow and evolve. This means our documentation will have to evolve with it.  Below are topics that address how we'll make sure our documentation not only stays current but also works to enhance our updates.
 
+> Note: Versioning is not a part of the HTMLBook standard.  If it doesn't work, well we can't blame them..., but it will work, and it will be AWESOME!
+
 ## How To Version
 As new versions of Rock are released the manuals will be versioned with them.  For each minor version a new set of documents will be produced.  This will be done by cloning the previous versions document in both the database (document and chapters) and filesystem (images).
 
