@@ -715,7 +715,7 @@ You will need to implement a `GridReorder` handler to deal with the reorder acti
     void rGrid_GridReorder( object sender, GridReorderEventArgs e )
     {
         var pageService = new Rock.Model.PageService();
-        var parentPageId = CurrentPage.ParentPageId;
+        var parentPageId = PageCache.Read(RockPage.PageId).ParentPageId;
 
         // get the list of pages
         var pagesList = pageService.GetByParentPageId( parentPageId ).ToList();
