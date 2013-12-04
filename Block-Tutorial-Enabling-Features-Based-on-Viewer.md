@@ -21,7 +21,7 @@ Use the `IsUserAuthorized()` method by passing it the name of an action.  If it 
 
 `IsUserAuthorized` automatically uses the person who's currently logged in (a.k.a. `CurrentPerson`) and checks the internal permissions for the person, their roles, and the **current block instance**.  This means different _instances_ of your block can each have their own security/permission settings.
 
-> NOTE: If it makes more sense for your block's authorization checks to always be based on _the page_ where it lives, you can use a page authorization check method such as `CurrentPage.IsAuthorized( "Edit" , CurrentPerson )`.
+> NOTE: If it makes more sense for your block's authorization checks to always be based on _the page_ where it lives, you can use a page authorization check method such as `RockPage.IsAuthorized( "Edit" , CurrentPerson )`.
 
 Assuming you've got the correct permissions, the end result is a grid with the standard Add button on the bottom.
 
