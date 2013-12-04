@@ -30,19 +30,27 @@ Inheriting from RockBlock provides you with access to several methods and proper
 
 ### Properties
 
-* **CurrentPage** - The page the block is currently on.
+* **RockPage** - The page the block is currently on.
+* **BlockId** - The Id of the current block.
 * **CurrentPageReference** - URL for the page where the current block is located.
 * **CurrentPerson** - The currently authenticated (logged in) person.
 * **CurrentPersonId** - The currently authenticated (logged in) person's ID.
 * **CurrentTheme** - The relative path to the current theme and layout folder.
 * **CurrentUser** - The currently authenticated (logged in) user.
 * **RootPath** - The root URL path to the Rock application.
+* **BlockValidationGroup** - The unique validation group that the framework assigned to all the controls on the block
+* **BreadCrumbs** - The breadcrumbs created by the page.  A block can add additional breadcrumbs
+* **RootPath** - The fully qualified path to the root of the website running Rock
 
 ### Methods
 
 * **GetAttributeValue( string name )** - Gets the value for the given attribute name. This is covered in greater detail in the next section called [Block Attributes](Blocks#block-attributes).
 * **IsUserAuthorized( string action )** - Checks if the CurrentPerson is authorized to perform the requested action name.  See [Securing Access](Blocks#securing-access) below for details.
 * **NavigateToParentPage()** - will redirect the user to the "parent" page of the current block.
+* **PageParameter(string name)** - Checks the page route parameters and query string parameters for a parameter with the given name and returns the value if found.
+* **LinkedPageUrl(string attributeKey, Dictionary<string, string> queryParams)** - Returns the a url to use to navigate to a page specified in a LinkedPage attribute of the block.
+* **NavigateToLinkedPage(string attributeKey, Dictionary<string, string> queryParams)** - Redirects user to a page specified in a LinkedPage attribute of the block.
+* **NavigateToParentPage(dictionary<string, string> queryString)** - Redirects user to the current page's parent page.
 
 ## Block Attributes
 
