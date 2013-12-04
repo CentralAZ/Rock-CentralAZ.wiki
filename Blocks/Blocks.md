@@ -238,25 +238,24 @@ If your custom block is a "Detail" block then you should also implement the `IDe
 As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.  See the [List Detail Pattern](UI-Guidelines#list-detail-pattern) in the UI Guidelines section for more details about this pattern.
 
 ## Relative Paths
-Both the BlockType and the [[Page]] entities have a public `CurrentTheme` property that can be used in either a block or template file to get the resolved path to the current theme folder. Here's an example of how to use this property:
+The RockBlock, RockPage, and RockMasterPage objects all have a public `ResolveRockUrl(string url)` method that can be used in either a block or template file to get the resolved path to the current theme or application root folder. This method will first replace all instances of '~~/' with the path to the current theme's root folder, and then replace all instances of '~/' with the path to the current application root folder. Here's an example of how to use this property to reference a resource that is in the theme folder:
 
 Markup:
 
 ```aspx-cs
- <img src="<%= CurrentTheme %>/Images/avatar.gif">
+ <img src='<%= ResolveRockUrl("~~/Images/avatar.gif") %>'>
 ```
 
 Code Behind:
 
 ```csharp
- myImg.ImageUrl = CurrentTheme + "/Images/avatar.gif";
+ myImg.ImageUrl = ResolveRockUrl(~~"/Images/avatar.gif");
 ```
 
-If trying to reference a resource that is not in the theme folder, you can use the `ResolveUrl()` method of
-the `System.Web.UI.Control` object. For example:
+Here's an example of how to use this property to reference a resource that is not in the theme folder:
 
 ```aspx-cs
- <link type="text/css" rel="stylesheet" href='<%# ResolveUrl("~/CSS/reset-core.css") %>' />
+ <link type="text/css" rel="stylesheet" href='<%# ResolveRockUrl("~/CSS/reset-core.css") %>' />
 ```
 
 ## Adding References to the HTML Document Head
@@ -268,8 +267,8 @@ When a block needs to add a reference into the page Head for another asset (Java
     {
         base.OnInit( e );
 
-        RockPage.AddCSSLink( this.Page, "~/css/bootstrap-switch.css" );
-        RockPage.AddScriptLink( this.Page, "~/scripts/jquery.switch.js" );
+        RockPage.AddCSSLink( "~/css/bootstrap-switch.css" );
+        RockPage.AddScriptLink( "~/scripts/jquery.switch.js" );
 ```
 
 
@@ -281,16 +280,16 @@ Example AddHtmlLink Usage:
  rssLink.Attributes.Add( "rel", "alternate" );
  rssLink.Attributes.Add( "href", blog.PublicFeedAddress );
  rssLink.Attributes.Add( "title", "RSS" );
- CurrentPage.AddHtmlLink( this.Page, rssLink );
+ RockPage.AddHtmlLink( rssLink );
 ```
 
 ## Sharing Objects Between Blocks
 
-Blocks can communicate with each other through the sharing of objects.  The base `Block` class has a CurrentPage object that is a reference to the current Cms `Page` object. This object has two methods for saving and retrieving shared objects specific to current page request. Within your block, you can call:
+Blocks can communicate with each other through the sharing of objects.  The base `RockBlock` class has a RockPage object that has two methods for saving and retrieving shared objects specific to current page request. Within your block, you can call:
 
 ```csharp
-   CurrentPage.SaveSharedItem( string key, object item )`
-   CurrentPage.GetSharedItem( string key )
+   RockPage.SaveSharedItem( string key, object item )`
+   RockPage.GetSharedItem( string key )
 ```
 
 Example Usage:
@@ -298,12 +297,12 @@ Example Usage:
 
 ```csharp
  // try loading the blog object from the page cache
- Rock.Models.Cms.Blog blog = CurrentPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
+ Rock.Models.Cms.Blog blog = RockPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
  
  if ( blog == null )
  {
      blog = blogService.GetBlog( blogId );
-     CurrentPage.SaveSharedItem( "blog", blog );
+     RockPage.SaveSharedItem( "blog", blog );
  }
 ```
 
