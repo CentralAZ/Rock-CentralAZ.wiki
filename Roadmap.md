@@ -14,7 +14,7 @@ Rock Minimal Functionality
     * ![done](Attachments/icons/checkmark.png) Integrated task scheduler (Quartz)
     * ![done](Attachments/icons/checkmark.png) Web API
     * ![done](Attachments/icons/checkmark.png) Installer (basic)
-* v0.0.2 - Humphreys 0.2 (alpha)
+* v0.0.2 - Humphreys 0.2 (alpha) 12/5/2013
     * ![done](Attachments/icons/checkmark.png) Workflow engine
     * ![done](Attachments/icons/checkmark.png) Workflow UI 
     * ![done](Attachments/icons/checkmark.png) CMS capabilities to support Spark Website
