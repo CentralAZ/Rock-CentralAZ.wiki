@@ -2,9 +2,9 @@ When you write custom extensions please adhere to the rules below to avoid colli
 
     Component/Item         | Rule                                            | Example
     ---------------------- | ----------------------------------------------- | -------------------
-    Tables            | `_<reversed_domain>_<project>_<tablename>` | `_com_mychurch_MyProjectName_Book`
-    Stored Procedures | `_<reversed_domain>_sp<project|component>` | `_com_mychurch_spWidgetGet`
-    User Functions    | `_<reversed_domain>_unf<project|component>` | `_com_mychurch_unfWidgetCalc`
+    Tables            | `_<reversed_domain>_<project>_<tablename>`    | `_com_mychurch_MyProjectName_Book`
+    Stored Procedures | `_<reversed_domain>_sp<project or component>` | `_com_mychurch_spWidgetGet`
+    User Functions    | `_<reversed_domain>_unf<project or component>` | `_com_mychurch_unfWidgetCalc`
     Class Namespace   | `<reversed.domain>.<project>`     | `com.mychurch.MyProjectName`
     Assemblies        | `<reversed.domain>.<project>.dll` | `com.mychurch.MyProjectName.dll`
     Block Location    | `RockWeb/Plugins/<reversed_domain>/<project>/` | `RockWeb/Plugins/com_mychurch/MyProject/`
