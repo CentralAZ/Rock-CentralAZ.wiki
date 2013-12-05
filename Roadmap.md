@@ -2,7 +2,7 @@ Rock Minimal Functionality
 
 ![](http://dev.sparkdevelopmentnetwork.com:8080/buildStatus/icon?job=RockChMS&.png)
 
-* v0.1.0 ("atom" Dec 31)
+* v0.0.1 ("atom" Dec 31 2012)
     * ![done](Attachments/icons/checkmark.png) CMS capable of supporting the features below (no external
      website)
     * Add / Edit / Search for a person
@@ -14,7 +14,7 @@ Rock Minimal Functionality
     * ![done](Attachments/icons/checkmark.png) Integrated task scheduler (Quartz)
     * ![done](Attachments/icons/checkmark.png) Web API
     * ![done](Attachments/icons/checkmark.png) Installer (basic)
-* v0.2.0 ("silt")
+* v0.0.2 - Humphreys 0.2 (alpha)
     * ![done](Attachments/icons/checkmark.png) Workflow engine
     * ![done](Attachments/icons/checkmark.png) Workflow UI 
     * ![done](Attachments/icons/checkmark.png) CMS capabilities to support Spark Website
@@ -31,7 +31,7 @@ Rock Minimal Functionality
        * ![done](Attachments/icons/checkmark.png) Check-in label printing from iPad
        * hardening: connection timeout, misc cleanup
     * ![done](Attachments/icons/checkmark.png) Multi-site capable (people / groups)
-* v0.3.0 ("sand")
+* v0.0.3 - Humphreys 0.3 (alpha)
     * ![done](Attachments/icons/checkmark.png) Pledge Administration
     * ![done](Attachments/icons/checkmark.png) Pledge public-facing
     * ![done](Attachments/icons/checkmark.png) Stock/Basic public website theme
@@ -43,13 +43,19 @@ Rock Minimal Functionality
     * Ability to chart metrics (basic)
     * ![done](Attachments/icons/checkmark.png) Upgrade process
     * Prayer public-facing
-* v0.4.0 ("gravel")
+* v0.0.4 - Humphreys 0.4 (alpha)
     * phone system provider architecture (click to call, etc.)
-* v0.5.0 ("pebble")
-* v0.6.0 ("stone")
-* v0.9.0 (official beta release scheduled for Jan 2014)
+* v0.0.5 - Humphreys 0.5 (alpha)
+* v0.0.6 - Humphreys 0.6 (alpha)
+* ... etc ...
+* v1.0.7 - McKinley 0.7 (beta) (official beta release scheduled for Jan 2014)
     * Rock "Spaces" (in crock pot)
-* v1.0.0 ("rock") - This version would be released 3-6 months after v0.9 so that we can make any needed refactoring changes which might make it impossible to maintain backwards compatibility with the v0.* releases.  Once v1.0.0 is released it is our intention to maintain compatibility with all future v1.* releases as per Rule #4 in [Semantic Versioning](http://semver.org/).
+* v1.1.0 - McKinley 1.0 - This version would be released 3-6 months after v0.7 so that we can make any needed refactoring changes which might make it impossible to maintain backwards compatibility with the v0.* releases.  Once v1.0.0 is released it is our intention to maintain compatibility with all future v1.* releases as per Rule #4 in [Semantic Versioning](http://semver.org/).
+* v1.1.1 0 McKinley 1.1 (patches)
+* v1.1.2 0 McKinley 1.2 (patches)
+* v1.1.3 0 McKinley 1.3 (patches)
+* v1.1.4 0 McKinley 1.4 (patches)
+
 
 > We respect the work of community and third party developers.  We will maintain a consistent and trustworthy API.  Developers can rest assured knowing that their work will function between major releases or Rock.
 
@@ -58,6 +64,6 @@ Rock Minimal Functionality
 * Group Sync'ing (with Dataview capability)
 * Mailing labels
 * Mail merging (letters, etc)
-* Precising formatting reports (ala contributinon statements)
+* Precising formatting reports (ala contribution statements)
 
  
