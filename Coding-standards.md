@@ -59,7 +59,7 @@ Controls and Blocks:
 	Fields                |
 	Properties            |
 	Base Control Methods  | The overrides of the base RockBlock methods (i.e. OnInit, OnLoad)
-	Events
-	Methods
-	Event Handlers
+	Events                |
+	Methods               |
+	Event Handlers        |
 	
