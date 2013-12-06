@@ -3,8 +3,8 @@ When you write custom extensions please adhere to the rules below to avoid colli
     Component/Item         | Rule                                            | Example
     ---------------------- | ----------------------------------------------- | -------------------
     Tables            | `_<reversed_domain>_<project>_<tablename>`    | `_com_mychurch_MyProjectName_Book`
-    Stored Procedures | `_<reversed_domain>_sp<project or component>` | `_com_mychurch_spWidgetGet`
-    User Functions    | `_<reversed_domain>_unf<project or component>` | `_com_mychurch_unfWidgetCalc`
+    Stored Procedures | `_<reversed_domain>_sp<project and/or component>` | `_com_mychurch_spWidgetGet`
+    User Functions    | `_<reversed_domain>_unf<project and/or component>` | `_com_mychurch_unfWidgetCalc`
     Class Namespace   | `<reversed.domain>.<project>`     | `com.mychurch.MyProjectName`
     Assemblies        | `<reversed.domain>.<project>.dll` | `com.mychurch.MyProjectName.dll`
     Block Location    | `RockWeb/Plugins/<reversed_domain>/<project>/` | `RockWeb/Plugins/com_mychurch/MyProject/`
@@ -53,8 +53,8 @@ When you're using a control in your block or other code, name them with the pref
                BinaryFilePicker          | `bfp`          |                              
                BinaryFileTypePicker      | `bftp`         |                              
                BirthdayPicker            | `bdayp`        |                              
-               BootstrapButton           | `bbtn`         | bbtnSearch                   
-               Button                    | `btn`          | btnSendLogin                 
+               **BootstrapButton**           | `bbtn`         | bbtnSearch                   
+               **Button**                    | `btn`          | btnSendLogin                 
                ButtonDropDownList        | `bddl`         |                              
                CampusesPicker            | `mcamp`        |                              
                CampusPicker              | `camp`         |                              
@@ -66,7 +66,7 @@ When you're using a control in your block or other code, name them with the pref
                ComponentPicker           | `comp`         |                              
                ConfirmPageUnload         | `conpu`        |                              
                CustomValidator           | `cval`         |                              
-               DataDropDownList          | `ddl`          | ddlDataView                  
+               **DataDropDownList**          | `ddl`          | ddlDataView                  
                DataPager                 | `dpgr`         |                              
                DataTextBox               | `dtb`          | dtbDescription               
                DatePicker                | `dp`           | dpAnniversaryDate            
@@ -78,38 +78,38 @@ When you're using a control in your block or other code, name them with the pref
                FileUpload                | `fup`          |                              
                FileUploader              | `fupr`         |                              
                GeoPicker                 | `geop`         |                              
-               Grid                      | `g`            | gMembers                     
-               GridFilter                | `gf`           | gfSettings                   
+               **Grid**                      | `g`            | gMembers                     
+               **GridFilter**                | `gf`           | gfSettings                   
                GroupPicker               | `gp`           |                              
                GroupRolePicker           | `grp`          |                              
                GroupTypePicker           | `gtp`          |                              
                HelpBlock                 | `hb`           |                              
-               HiddenField               | `hf`           | hfValue                      
-               HighlightLabel            | `hlbl`         | hlblUrgent                   
+               **HiddenField**               | `hf`           | hfValue                      
+               **HighlightLabel**            | `hlbl`         | hlblUrgent                   
                HtmlEditor                | `html`         |                              
                HyperLink                 | `hl`           |                              
                Image                     | `img`          |                              
                ImageButton               | `imb`          |                              
                ImageUploader             | `imgup`        | imgupPhoto                   
-               Label                     | `lbl`          | lblApprovedByPerson          
-               LinkButton                | `lb`           | lbLoginLogout                
+               **Label**                     | `lbl`          | lblApprovedByPerson          
+               **LinkButton**                | `lb`           | lbLoginLogout                
                ListView                  | `lv`           |                              
-               Literal                   | `l`            | lPostText                    
+               **Literal**                   | `l`            | lPostText                    
                LocationItemPicker        | `locip`        |                              
                LocationPicker            | `locp`         |                              
                MergeFieldPicker          | `mfp`          |                              
-               ModalAlert                | `ma`           | maDeleteWarning              
+               **ModalAlert**                | `ma`           | maDeleteWarning              
                ModalDialog               | `md`           | mdPreview                    
                ModalPopupExtender        | `mpe`          |                              
                MonthDayPicker            | `mdp`          |                              
                MonthYearPicker           | `myp`          |                              
                NewFamilyMembers          | `nfm`          | nfmMembers                   
                NoteEditor                | `note`         | noteComments                 
-               NotificationBox           | `nb`           | nbError                      
+               **NotificationBox**           | `nb`           | nbError                      
                NumberBox                 | `numb`         |                              
                NumberRangeEditor         | `nre`          |                              
                PagePicker                | `pagep`        | pagepRedirectTo              
-               Panel                     | `pnl`          | pnlValue                     
+               **Panel**                     | `pnl`          | pnlValue                     
                PanelWidget               | `pnlw`         | pnlwDisplay                  
                PersonPicker              | `pp`           | ppGroupMemberPerson          
                PersonPicker2             | `pp2`          |                              
@@ -117,15 +117,15 @@ When you're using a control in your block or other code, name them with the pref
                PlaceHolder               | `ph`           | phSuccess                    
                PostBackTrigger           | `trgr`         |                              
                RadioButtonList           | `rbl`          |                              
-               Repeater                  | `rpt`          | rptCompletedPledges          
+               **Repeater**                  | `rpt`          | rptCompletedPledges          
                RockBulletedList          | `blst`         |                              
-               RockCheckBox              | `cb`           | cbValue                      
+               **RockCheckBox**              | `cb`           | cbValue                      
                RockCheckBoxList          | `cbl`          |                              
                RockControlWrapper        | `wrap`         |                              
-               RockDropDownList          | `ddl`          | ddlGender                    
+               **RockDropDownList**          | `ddl`          | ddlGender                    
                RockLiteral               | `l`            |                              
-               RockRadioButtonList       | `rbl`          | rblStatus                    
-               RockTextBox               | `tb`           | tbEmail                      
+               **RockRadioButtonList**       | `rbl`          | rblStatus                    
+               **RockTextBox**               | `tb`           | tbEmail                      
                ScheduleBuilder           | `schedb`       |                              
                SecurityButton            | `sbtn`         |                              
                StateDropDownList         | `statep`       |                              
@@ -135,10 +135,11 @@ When you're using a control in your block or other code, name them with the pref
                TextBox                   | `tb`           | tbNewNote                    
                TimePicker                | `timep`        | timepStartTime               
                Toggle                    | `tgl`          |                              
-               UpdatePanel               | `upnl`         | upnlSettings                 
+               **UpdatePanel**               | `upnl`         | upnlSettings                 
                ValidationSummary         | `val`          | valSummaryTop               
                Xml                       | `xml`          | xmlContent                   
 
+> Bold items are the most frequently used controls.
 
 # Standard Field/Property Naming
 
