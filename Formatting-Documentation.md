@@ -88,10 +88,10 @@ Feel free to add the following markup elements to your chapters. This is a subse
 Often it will be helpful to be able to link directly to a chapter, section or even a figure in the documentation.  Our book assembly scripts will auto-magically insert HTML named anchor tags for you for each chapter and section you create. If you think it would be helpful to add links to additional items, like a helpful diagram, you can add them with the markup below.
 
 ```html
-<a name="link-name" data-summary="summary of what the link is used for..."></a>
+<a name="link-name"></a>
 ```
 
-The text in the `data-summary` will not be seen by the reader. Instead it will be used to help list out all of the possible anchors so that authors know all of the possible entry points into a document.
+>Note: these additional named anchors will not generate any UI in the text to notify the reader that they exist. It is up to the author to distribute them to those who may want to use them.
 
 ### Images / Figures
 Use the markup below it insert images to your chapter.  Note the use of a versioned filepath.  This will allow the same figure to have a different image across versions.  More on versions below.
