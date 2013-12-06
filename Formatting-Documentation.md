@@ -26,18 +26,21 @@ Each book will belong to a category (Installation, Daily Usage, Administration, 
 Below is the 'stub' markup for a simple chapter that has two sections.
 
 ```html
-<section data-type="chapter" id="sample-chapter">           
+<section data-type="chapter" id="sample-chapter">
+     <a name="chapter-name" data-summary="summary of what the link is used for..."></a>           
      <p>
          Chapter intro text...
      </p>
 
      <!-- Sections are the primary unit of the chapter -->
      <section data-type="sect1">
+         <a name="section-name" data-summary="summary of what the link is used for..."></a>
          <h1>Section 1</h1>
          <p>Now is the time for all good men...</p>
      </section>
 
      <section data-type="sect1">
+         <a name="section-name" data-summary="summary of what the link is used for..."></a>
          <h1>Section 2</h1>
          <p>Now is the time for all good women...</p>
      </section>
@@ -52,16 +55,18 @@ Yes, sections can have sub sections.  Before you add one though really think thr
 ```html
 <!-- First Level -->
 <section data-type="sect1">
-
+    <a name="section-name" data-summary="summary of what the link is used for..."></a>
     <p>Now is the time for all good men...</p>
 
     <!-- Second Level -->
-    <section data-type="sect2">
+    <section data-type="sect2"> 
+        <a name="section-name" data-summary="summary of what the link is used for..."></a>
         <h2>Sub Heading</h2>
         <p>I just had to have a sub-section..</p>
 
         <!-- Third Level -->
         <section data-type="sect3">
+            <a name="section-name" data-summary="summary of what the link is used for..."></a>
             <h3>Sub Sub Heading</h3>
             <p>Seriously, just because you can doesn't mean you should...</p>
         </section>
@@ -85,7 +90,7 @@ Note that when you add sub sections (limited to five levels in HTMLBook) your he
 Feel free to add the following markup elements to your chapters. This is a subset of the items in the HTMLBook standard, but they should meet all of your needs.  If not feel free to check the [HTMLBook Spec](https://github.com/oreillymedia/HTMLBook/blob/master/specification.asciidoc). If you do feel like an element should be added please talk with the Spark Team so we can ensure the proper styling will be applied for each medium (HTML, PDF, etc.)
 
 ### Deep Links
-Often it will be helpful to be able to link directly to a chapter, section or even a figure in the documentation.  Our book assembly scripts will auto-magically insert HTML named anchor tags for you for each chapter and section you create. If you think it would be helpful to add links to additional items, like a helpful diagram, you can add them with the markup below.
+In order to allow linking to specific content within a manual it is required to add a named anchor to each chapter and section you create. You may also wish to add additional links to elements you think might be especially interesting.  Use the markup below to create these links
 
 ```html
 <a name="link-name" data-summary="summary of what the link is used for..."></a>
