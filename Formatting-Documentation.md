@@ -89,7 +89,7 @@ Often it will be helpful to be able to link directly to a chapter, section or ev
 
 ```html
 <a name="link-name" data-summary="summary of what the link is used for..."></a>
-``` 
+```
 
 The text in the `data-summary` will not be seen by the reader. Instead it will be used to help list out all of the possible anchors so that authors know all of the possible entry points into a document.
 
