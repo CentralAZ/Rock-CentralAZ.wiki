@@ -108,6 +108,8 @@ Use the markup below it insert images to your chapter.  Note the use of a versio
 </figure>
 ```
 
+You might be asking where you should put your images.  We will be storing the images on our Azure file storage account.  Please ask for an account if you need access.  We highly recommend [CloudXplorer](http://clumsyleaf.com/products/cloudxplorer) `$$$` or [Azure Storage Explorer](http://azurestorageexplorer.codeplex.com/) `free` for moving your files to Azure.
+
 ### Table
 This is just your standard HTML syntax.
 
