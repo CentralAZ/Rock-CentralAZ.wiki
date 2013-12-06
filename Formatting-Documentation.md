@@ -26,20 +26,9 @@ Each book will belong to a category (Installation, Daily Usage, Administration, 
 Below is the 'stub' markup for a simple chapter that has two sections.
 
 ```html
-<section data-type="chapter" id="sample-chapter">
-    <a name="sample-chapter" data-summary="this will be used to dynamically create a listing 
-    of all deep links available in a book with a quick summary of what they link to. This will be 
-    helpful for creating cross links"></a>
-            
-     <!-- Chapter Introduction
-     Hopefully most chapters won't have introductions. Instead they should hop right in
-     to explaining the topic at hand.  When needed though here it is. -->
-
-     <h1>Welcome</h1>
+<section data-type="chapter" id="sample-chapter">           
      <p>
-         Rock provides a wealth of tools when it comes to reporting.  Each is a balance
-         of simplicity and power. We'll walk you through each tool quickly to give you
-         a basic understanding of what's available and the job each is best suited to.
+         Chapter intro text...
      </p>
 
      <!-- Sections are the primary unit of the chapter -->
@@ -49,7 +38,6 @@ Below is the 'stub' markup for a simple chapter that has two sections.
      </section>
 
      <section data-type="sect1">
-         <a name="sample-chapter_section-name" data-summary="summary..."></a>
          <h1>Section 2</h1>
          <p>Now is the time for all good women...</p>
      </section>
@@ -64,8 +52,7 @@ Yes, sections can have sub sections.  Before you add one though really think thr
 ```html
 <!-- First Level -->
 <section data-type="sect1">
-    <a name="sample-chapter_section-name" data-summary="summary..."></a>
-    <h1>Section 1</h1>
+
     <p>Now is the time for all good men...</p>
 
     <!-- Second Level -->
@@ -97,19 +84,27 @@ Note that when you add sub sections (limited to five levels in HTMLBook) your he
 ## Common Elements
 Feel free to add the following markup elements to your chapters. This is a subset of the items in the HTMLBook standard, but they should meet all of your needs.  If not feel free to check the [HTMLBook Spec](https://github.com/oreillymedia/HTMLBook/blob/master/specification.asciidoc). If you do feel like an element should be added please talk with the Spark Team so we can ensure the proper styling will be applied for each medium (HTML, PDF, etc.)
 
+### Deep Links
+Often it will be helpful to be able to link directly to a chapter, section or even a figure in the documentation.  Our book assembly scripts will auto-magically insert HTML named anchor tags for you for each chapter and section you create. If you think it would be helpful to add links to additional items, like a helpful diagram, you can add them with the markup below.
+
+```html
+<a name="link-name" data-summary="summary of what the link is used for..."></a>
+``` 
+
+The text in the `data-summary` will not be seen by the reader. Instead it will be used to help list out all of the possible anchors so that authors know all of the possible entry points into a document.
+
 ### Images / Figures
 Use the markup below it insert images to your chapter.  Note the use of a versioned filepath.  This will allow the same figure to have a different image across versions.  More on versions below.
 
 ```html
 <figure>
     <figcaption>Here Are Your Tools</figcaption>
-    <img src=">>/1/0/7/images/chart-of-tools.jpg" alt="Chart of available tools" />
+    <img src="{ImagePath}/1/1.0.0/images/chart-of-tools.jpg" alt="Chart of available tools" />
                     
     <!-- link is:
-         >> - will be substituted by code to the base path of where on the server the content lives
+         {ImagePath} - will be substituted by code to the base path to the images
          1 - the document id
-         0 - the major version
-         7 - the minor version    -->
+         1.0.0 - the semantic version   -->
 </figure>
 ```
 
@@ -193,6 +188,22 @@ Bet we'll have some of these... no?
 </div>
 ```
 >Note: Again, this markup might have to change.
+
+### Action Labels
+When writing technical documentation it is often necessary to encourage the user to take certain actions like pressing a button or navigating a menu structure. To help with the aesthetics of these actions we have defined the following  inline styles for specific actions (please let us know if additional ones would be helpful).
+
+```html
+<!-- A native OS button press (used primarily for setting up Rock) -->
+Press <span data-action="action-os-button">OK</span> when complete...
+
+<!-- A Rock specific button press (used in the Rock webapp) -->
+Press the <span data-action="action-rock-button">Done</span> button to save your work...
+
+<!-- Navigating a user through down a menu structure path -->
+To add a person to a new security role go to <span data-action="action-navigation">Administration > General Settings > Security Roles</span> ...
+```
+
+> Note: Be careful when considering adding actions.  Ask yourself is telling the user this step really necessary, or are they able to intuitively figure it out. We do not want our documentation to become a long list of "Push this... Then Push That... Finally Click This".
 
 # Versioning
 Rock will not stand still.  It will grow and evolve. This means our documentation will have to evolve with it.  Below are topics that address how we'll make sure our documentation not only stays current but also works to enhance our updates.
