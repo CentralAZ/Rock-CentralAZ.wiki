@@ -43,7 +43,7 @@ Read the [[Date, Time, Datetime and Numeric Comparison Logic Standards]] for vit
 
 Code regions should be used to organize code.  Models, controls, and blocks should use the following standard region names.  Additional code regions can be used inside these standard region names
 
-## Models
+### Models
 
     Region Name		      | Description
 	----------------------| ------------------------------------------
@@ -52,7 +52,7 @@ Code regions should be used to organize code.  Models, controls, and blocks shou
 	Public Methods        |
 	Entity Configuration  | The class used to specify Entity Framework mapping configuration for the entity
 	
-## Controls and Blocks
+### Controls and Blocks
 
     Region Name           | Description
 	----------------------| ------------------------------------------
