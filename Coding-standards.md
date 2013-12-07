@@ -41,25 +41,25 @@ Read the [[Date, Time, Datetime and Numeric Comparison Logic Standards]] for vit
 
 # Code Regions
 
-Code regions should be used to organize code.  Models, controls, and blocks should use the following standard region names.  Additional code regions can be used inside these standard region names
+Code regions (`#region X` and `#endregion`) should be used to organize code.  Models, controls, and blocks should use the following standard region names.  Additional code regions can be used inside these standard region names
 
 ### Models
 
-    Region Name		      | Description
-	----------------------| ------------------------------------------
-	Entity Properties     | All the properties that should be mapped to a database field
-	Virtual Properties    | Non-mapped properties
-	Public Methods        |
-	Entity Configuration  | The class used to specify Entity Framework mapping configuration for the entity
+  Region Name	        | Description                                
+  --------------------- | ------------------------------------------ 
+  Entity Properties     | All the properties that should be mapped to a database field 
+  Virtual Properties    | Non-mapped properties
+  Public Methods        |
+  Entity Configuration  | The class used to specify Entity Framework mapping configuration for the entity
 	
 ### Controls and Blocks
 
-    Region Name           | Description
-	----------------------| ------------------------------------------
-	Fields                |
-	Properties            |
-	Base Control Methods  | The overrides of the base RockBlock methods (i.e. OnInit, OnLoad)
-	Events                |
-	Methods               |
-	Event Handlers        |
+   Region Name           | Description
+   ----------------------| ------------------------------------------
+   Fields                |
+   Properties            |
+   Base Control Methods  | The overrides of the base RockBlock methods (i.e. OnInit, OnLoad)
+   Events                |
+   Methods               |
+   Event Handlers        |
 	
