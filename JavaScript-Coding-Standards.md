@@ -21,13 +21,13 @@ bundles.Add( new ScriptBundle( "~/bundles/RockLibs" ).Include(
 
 ## Adding JS files to the page
 
-If you're developing a block, and you need to register a JavaScript on the page in a way that will ensure that it does not get added more than once, we've exposed a method call on the `CurrentPage` object that will allow you to register your external JS file without worrying about collisions.
+If you're developing a block, and you need to register a JavaScript on the page in a way that will ensure that it does not get added more than once, we've exposed a method call on the `RockPage` object that will allow you to register your external JS file without worrying about collisions.
 
 ```csharp
 protected void OnLoad( EventArgs e )
 {
     base.OnLoad( e );
-    this.CurrentPage.AddScriptLink( this.Page, "~/Scripts/path-to-your-file.js" );
+    this.RockPage.AddScriptLink( this.Page, "~/Scripts/path-to-your-file.js" );
 }
 ```
 
