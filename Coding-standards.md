@@ -63,3 +63,6 @@ Code regions (`#region X` and `#endregion`) should be used to organize code.  Mo
    Methods               |
    Event Handlers        |
 	
+### [[Naming Conventions]] 
+
+Be sure to keep the [[Naming Conventions]] page handy when you are writing new entities and blocks.
