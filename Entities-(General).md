@@ -88,10 +88,13 @@ Decorating a property of your Entity with `[Previewable]` will inform Rock that 
 
 # Security
 
-Rock supports a flexible security system that can be used for both object level security and/or entity-type based security.  The framework security works like this:
+Rock supports a flexible security system that can be used for both object level security and/or entity-type based security.  The framework's security can be thought to work like this:
 
-1. First, authorization is checked for the particular entity _instance_. (This is commonly called object security).  
+1. First, authorization is checked for the particular entity _instance_.  
 2. **_If_** no authorization rules/records were found, then the entity's `ParentAuthority` property is used to check for authorization.
+
+Let's consider the 'page security' example to help illustrate this mechanism.  When determining whether or not a person has access to view a page, the page's security is checked, followed by it's parent page (which is a page's 'ParentAuthority`), etc. up to the root page.  However if a page does not have a parent page (ie, a root-level page) the `Page` entity class defines the `ParentAuthority` as the page's `Layout.Site`.
+
 
 ## ParentAuthority
 
@@ -114,6 +117,25 @@ By overriding the `ParentAuthority` in your Entity class, you can control what w
     }
 ```
 
+
+Similarly, as mentioned above, the `Page` class defines the `ParentAuthority` as the page's `Layout.Site` if it has no parent page:
+
+```csharp
+    public override Security.ISecured ParentAuthority
+    {
+        get
+        {
+            return ( this.ParentPage != null )
+            {
+                return this.ParentPage;
+            }
+            else
+            {
+                return this.Layout.Site;
+            }
+        }
+    }
+```
 
 
 # Validation
