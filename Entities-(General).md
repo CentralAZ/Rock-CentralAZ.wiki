@@ -51,10 +51,13 @@ Any property that will be frequently used as a searches (LINQ queries) should be
 A property that holds the value of a particular DefinedType's DefinedValue should be decorated with the `[DefinedValue( guid definedTypeGuid )]` as seen in this example from the FinancialPledge class:
 
 ```csharp
-        [DataMember]
-        [DefinedValue( SystemGuid.DefinedType.FINANCIAL_FREQUENCY )]
-        public int? PledgeFrequencyValueId { get; set; }
+   [DataMember]
+   [DefinedValue( SystemGuid.DefinedType.FINANCIAL_FREQUENCY )]
+   public int? PledgeFrequencyValueId { get; set; }
 ```
+
+> TODO Explain the reasons.  I know it has something to do with DataViews but I'm not sure what. I did find something in the ReportDetail block but I'm not certain.
+
 
 ### [NotAudited]
 
