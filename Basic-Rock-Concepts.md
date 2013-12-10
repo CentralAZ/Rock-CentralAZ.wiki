@@ -85,13 +85,13 @@ An example Theme Layout called Simple.aspx, which has a single Zone called "Main
 </html>
 ```
 
-Notice how that single `<Rock:Zone` with Name "Main" is defined in the layout.  Although not shown here, there is another kind of special control called `<Rock:PageTitle` that allows the page title to be set dynamically if needed.  Lastly, your layout can also use standard .NET master pages. They will work as you'd expect them to.
+Notice how that single `<Rock:Zone` with Name "Main" is defined in the layout. Lastly, your layout can also use standard .NET master pages. They will work as you'd expect them to.
 
 More details about these things be found on the [[Creating a Theme]] page.
 
 # Pages
 
-Ultimately, the "page" is what is displayed to Rock users.  A page will use a particular layout, and Blocks will be placed on that page directly or indirectly due to being placed into a layout zone.  See the [[Pages]] for more details.
+Ultimately, the "page" is what is displayed to Rock users. A page will use a particular layout, and Blocks will be placed on that page directly or indirectly due to being placed into a layout zone. See the [[Pages]] for more details.
 
 [[Attachments/Basic-Rock-Concepts/s_NewPage.png]]
 
