@@ -2,18 +2,77 @@
 
 ## Standard Conventions for Naming Layouts
 
-* Default
 * Dialog
-* PersonDetail
-* PersonDetail2
-* Site
-* Splash
-* TwoColumnLeft
+* Error
+* FullWidth
+* Homepage
+* LeftSidebar
+* RightSidebar
+* ThreeColumn
 
 ## Standard Conventions for Naming Zones in your Layouts
 
-* Main
-* Sidebar
 * Header
+* Navigation
+* Feature
+* SubFeature
+* Main
+* Section-A
+* Section-B
+* Section-C
+* Section-D
+* Sidebar-1
+* Sidebar-2
 * Footer
-* Masthead
+* Sidebar
+* Login
+
+![External Theme Layouts](Attachments/Creating-a-Theme/external-theme-layouts.png)
+
+
+## Standard Folder Structure
+
+The recommended folder structure for any custom themes you create should be similar to the default **Stark** theme which has seven layouts (Dialog, Error, FullWidth, Homepage, LeftSidebar, RightSidebar, and ThreeColumn) as shown below.
+
+_Sample folder structure for the Stark theme:_
+
+```
+\---Themes
+    \---Stark
+        +---Assets
+        |   +---Fonts
+        |   |       OpenSans-Regular-webfont.eot
+        |   |       OpenSans-Regular-webfont.svg
+        |   |       ...etc...
+        |   |
+        |   +---Images
+        |   |       header-texture.png
+        |   |       light-texture.png
+        |   |
+        |   +---Liquid
+        |   |       _PageNav.liquid
+        |   |
+        |   +---Scripts
+        |           your-theme-library.js
+        |    
+        +---Layouts
+        |       Dialog.aspx
+        |       Dialog.master
+        |       Error.aspx
+        |       Error.aspx.cs
+        |       FullWidth.aspx
+        |       Homepage.aspx
+        |       LeftSidebar.aspx
+        |       RightSidebar.aspx
+        |       Site.Master
+        |       ThreeColumn.aspx
+        |
+        +---Styles
+                _variables.less
+                bootstrap.css
+                boostrap.less
+                theme.css
+                theme.less
+```
+
+We recommend an `Assets` folder be used to store any fonts, icons, images, and scripts your theme uses. Likewise, the Styles folders would be used to store your theme's stylesheets.
