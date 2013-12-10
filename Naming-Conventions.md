@@ -184,9 +184,9 @@ If you really want to make the core team happy, you can follow these naming conv
     PhoneNumber       | PhoneNumber           | nvarchar(20)   | string       | store unformatted, no spaces, no dashes, no parentheses
     PhoneNumberExtension | [PhoneNumber]Extension | nvarchar(20) | string     | store unformatted, no spaces, no dashes, no parentheses
     PrimaryKey        | Id                    | int            | int          | 
-    ForeignKey        | `[optional]`+`<ParentTableName>`+Id | int | int       | 
-    DefinedValue Foreign Key | `<DefinedType.Name>`+ValueId |  |              | 
-    BinaryFile Foreign Key   | `[optional]`+FileId          |  |              | 
+    ForeignKey        | `[optional]`+`<ParentTableName>`+Id | int | int       | ex. see Note's NoteTypeId
+    DefinedValue Foreign Key | `<DefinedType.Name>`+ValueId |  |              | a ref to a DefinedValue of a DefinedType
+    BinaryFile Foreign Key   | `[optional]`+FileId          |  |              | ex. Page's IconFileId
 
 
 # Utility Class Naming Conventions
