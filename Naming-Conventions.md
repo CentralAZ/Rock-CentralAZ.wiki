@@ -1,5 +1,7 @@
 When you write custom extensions please adhere to the rules below to avoid collisions with other developer's stuff.  We've decided to standardize on using your church or organizations's domain name as the main naming prefix.
 
+## Quick Reference
+
     Component/Item         | Rule                                            | Example
     ---------------------- | ----------------------------------------------- | -------------------
     Tables            | `_<reversed_domain>_<project>_<tablename>`    | `_com_mychurch_MyProjectName_Book`
@@ -11,7 +13,7 @@ When you write custom extensions please adhere to the rules below to avoid colli
     Block Namespace   | `RockWeb.Plugins.<reversed_domain>.<project>`  | `RockWeb.Plugins.com_mychurch.MyProjectName`
     API path          | `api/<reversed.domain>/`   | `api/com.mychurch/`
     Global Attributes | `com.mychurch.<variable>` | `com.mychurch.AmazingWidgetFoo`
-
+    Private Class Property  | `_<property>` | `_fooId`
 
 *Note that for Blocks, the Reversed Domain uses an Underscore instead of a Dot. This is intentional to help prevent namespace resolution conflicts.
 
@@ -30,6 +32,17 @@ namespace com.mychurch.MyProjectName
     {
         public int Id { get; set; }
         // ...
+```
+
+Private class properties should be **prefixed with an underscore** as illustrated here.
+
+```csharp
+   #region Fields
+
+   private int? _fooId;
+   private Note _note;
+
+   #endregion
 ```
 
 # Custom Block Location
