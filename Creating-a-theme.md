@@ -2,6 +2,8 @@
 
 ## Standard Conventions for Naming Layouts
 
+A theme should have these which has seven standard layouts (Dialog, Error, FullWidth, Homepage, LeftSidebar, RightSidebar, and ThreeColumn) as shown below.
+
 * Dialog
 * Error
 * FullWidth
@@ -11,6 +13,8 @@
 * ThreeColumn
 
 ## Standard Conventions for Naming Zones in your Layouts
+
+To make life easier for Rock administrators everywhere, use these same Zone names in your layouts.  This will make it a breeze to change from one theme to another.
 
 * Header
 * Navigation
@@ -32,9 +36,7 @@
 
 ## Standard Folder Structure
 
-The recommended folder structure for any custom themes you create should be similar to the default **Stark** theme which has seven layouts (Dialog, Error, FullWidth, Homepage, LeftSidebar, RightSidebar, and ThreeColumn) as shown below.
-
-_Sample folder structure for the Stark theme:_
+The recommended folder structure for any custom themes you create should be similar to the default **Stark** theme.
 
 ```
 \---Themes
