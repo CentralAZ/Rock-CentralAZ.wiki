@@ -977,16 +977,19 @@ Set the `Text` property and Rock will do the rest.  This also comes in handy whe
 
 # `Rock:NumberBox`
 
-This will create a entry field that that accepts a whole number that must be less than the defined max length and fall within the min and max values:
+This will create a entry field that that accepts a number that must be less than the specified `MaxLength` property and fall within the `MinimumValue` and `MaximumValue` as shown here:
  
 ```aspx-cs
-    <Rock:NumberBox runat="server" ID="tbCode" CssClass="input-mini"
-        Label="Pin" MaxLength="3" MinimumValue="0" MaximumValue="100" />
+  <Rock:NumberBox runat="server" ID="tbCode" CssClass="input-mini"
+    NumberType="Integer"
+    Label="Pin" MaxLength="3" MinimumValue="0" MaximumValue="100" />
 ```
 
 ![Rock:NumberBox](Attachments/UI-Toolkit/rock-numberbox-example.png)
 
-And because it inherits from the [Rock:RockTextBox](UI-Toolkit#rockrocktextbox) you can also use the `PrependText` and `AppendText` properties to include text at the start and end of the field.
+To force only whole numbers to be entered, you must specify `NumberType` with a value of `Integer`.
+
+And because it inherits from the [Rock:RockTextBox](UI-Toolkit#rockrocktextbox) you can also use the `PrependText` and `AppendText` properties to include some text at the start and end of the field.
 
 > TODO Put example here
 
