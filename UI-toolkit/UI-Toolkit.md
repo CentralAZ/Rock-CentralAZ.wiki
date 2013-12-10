@@ -107,7 +107,7 @@ You can also include font icons (such as the spinner) by including the correct m
 
 # `Rock:ButtonDropDownList`
 
-ButtonDropDownList generates a nice, clean, [Bootstrap Button Dropdown Menu](http://twitter.github.com/bootstrap/components.html#buttonDropdowns).
+ButtonDropDownList generates a nice, clean, [Bootstrap Button Dropdown Menu](http://getbootstrap.com/components/#btn-dropdowns).
 
 ![Rock:ButtonDropDownList](Attachments/UI-Toolkit/rock-buttonddropdownlist-example.png)
 
@@ -432,7 +432,7 @@ You also need to implement a `GridRebind` handler for data rebinding:
 
 ### Full / Light Theme
 
-In addition to the three classes (`grid-table`, `table-bordered`, and `table-striped`; see [Bootstrap Base CSS Tables](http://twitter.github.com/bootstrap/base-css.html#tables)) used to style the Grid,  there are two other classes (`table-full` and `table-light`) which are used based on the grid's (`DisplayType`). Setting the `DisplayType` property of the grid to "Light" will create a simplified grid without a heavy header or footer.
+In addition to the three classes (`grid-table`, `table-bordered`, and `table-striped`; see [Bootstrap Base CSS Tables](http://getbootstrap.com/css/#tables)) used to style the Grid,  there are two other classes (`table-full` and `table-light`) which are used based on the grid's (`DisplayType`). Setting the `DisplayType` property of the grid to "Light" will create a simplified grid without a heavy header or footer.
 
 ```aspx-cs
     <Rock:Grid ID="gMarketingCampaignAudiencesPrimary" runat="server" DisplayType="Light">
