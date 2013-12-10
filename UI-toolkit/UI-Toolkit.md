@@ -891,7 +891,7 @@ If you just want to display an image in a more read only fashion, perhaps in you
 The ModalAlert will handle building a nice, standard Rock modal alert window that slides down when invoked with the `Show()` method.  You will probably want put this in your asp:UpdatePanel for the best effect.
 
 ```aspx-cs
-    <Rock:ModalAlert ID="mdWarning" runat="server" />
+    <Rock:ModalAlert ID="maWarning" runat="server" />
 ```
 
 ![Rock:ModalAlert](Attachments/UI-Toolkit/rock-modalalert-example.png)
@@ -900,9 +900,11 @@ When needed, you show the modal window using `Show( string, ModalAlertType )`.  
 
 ```csharp
     string errorMessage = "Ouch!  That kinda hurts.";
-    mdWarning.Show( errorMessage, ModalAlertType.Warning );
+    maWarning.Show( errorMessage, ModalAlertType.Warning );
     return;
 ```
+
+> Remember: Use that same friendly, cool (but not cheeky) 'voice' in your the text for your alerts, notifications and modals.
 
 
 # `Rock:ModalDialog`
@@ -910,8 +912,8 @@ When needed, you show the modal window using `Show( string, ModalAlertType )`.  
 This modal is useful when you really need to get the user's attention and have them supply some data or answer a question before continuing. You'll typically include some stuff inside the `<Content>...</Content>` of the Rock:ModalDialog. A Save and Cancel button will be provided on the modal, but you'll need to set up a handler for the `OnSaveClick` property.
 
 ```aspx-cs
-    <Rock:ModalDialog ID="modalBox" runat="server" Title="One More Thing..."
-        OnSaveClick="modalBox_SaveClick">
+    <Rock:ModalDialog ID="mdDialog" runat="server" Title="One More Thing..."
+        OnSaveClick="mdDialog_SaveClick">
         <Content>
             <asp:ValidationSummary ID="valSummaryValue" runat="server"
               CssClass="alert alert-error" />
@@ -929,24 +931,24 @@ This modal is useful when you really need to get the user's attention and have t
 Use the `Show()` method to unhide the modal and then use the `Hide()` method when finished.
 
 ```csharp
-    protected void ModalDialog_mdFireButton_Click( object sender, EventArgs e )
+    protected void SomeWhere_mdFireButton_Click( object sender, EventArgs e )
     {
         // somewhere in your code you've handled some kind of user action
         // and now you need to show your modal dialog box...
         modalBox.Show();
     }
 
-    protected void modalBox_SaveClick( object sender, EventArgs e )
+    protected void mdDialog_SaveClick( object sender, EventArgs e )
     {
         // Do what you need to do and then Hide if all went well.
-        modalBox.Hide();
+        mdDialog.Hide();
     }
 ```
 
 
 # `Rock:NotificationBox`
 
-As seen in several blocks including the CampusDetail block, the NotificationBox displays a standard notice box that the user will not miss noticing.  Valid values for the `NotificationBoxType` property are the standard Bootstrap 3 alert suffixes of "Success", "Info", "Warning" and "Danger".  You can also optionally specify text for the `Heading` which will display as a sort of title for the notification box.
+As seen in several blocks including the CampusDetail block, the NotificationBox displays a standard notice box that the user will not miss noticing.  Valid values for the `NotificationBoxType` property are the standard Bootstrap 3 alert suffixes of "Success", "Info", "Warning" and "Danger".  Specify text for the `Heading` property which will display as a sort of 'title' for the notification box.
 
 ```aspx-cs
     <Rock:NotificationBox ID="nbEdit" runat="server" NotificationBoxType="Danger"
@@ -956,7 +958,7 @@ As seen in several blocks including the CampusDetail block, the NotificationBox 
 
 ![Rock:NotificationBox](Attachments/UI-Toolkit/rock-notificationbox-example.png)
 
-Just set the `Text` property and Rock will do the hard work.  This also comes in handy when combined with some standard messages found in the `EditModeMessage` enum:
+Set the `Text` property and Rock will do the rest.  This also comes in handy when combined with some standard messages found in the `EditModeMessage` enum:
 
 ```csharp
     if ( ! IsUserAuthorized( "Edit" ) )
@@ -969,6 +971,8 @@ Just set the `Text` property and Rock will do the hard work.  This also comes in
         nbEditMode.Text = EditModeMessage.ReadOnlySystem( Campus.FriendlyTypeName );
     }
 ```
+
+> Remember: Use that same friendly, cool (but not cheeky) 'voice' in your the text for your alerts, notifications and dialog windows.
 
 
 # `Rock:NumberBox`
