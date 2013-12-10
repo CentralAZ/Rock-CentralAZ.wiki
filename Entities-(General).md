@@ -42,6 +42,10 @@ As you've already seen above, Rock uses certain standard and custom .NET [attrib
 
 > NOTE: Rock [[Blocks]] also use decorator attributes to denote BlockType Field Attributes.  See the "Block Attributes" section in the [[Blocks]] for details.
 
+### [AlternateKey]
+
+Any property that will be frequently used as a searches (LINQ queries) should be decorated with `[AlternateKey]`.  It will be used by the migration code generator to create an index for that entity's table column.
+
 ### [NotAudited]
 
 If decorated on the entire class, no object instance changes will be recorded to the Audit table (entity).  If decorated on a property, then changes to that property will not be recorded when other changes are detected on instances of an object.
