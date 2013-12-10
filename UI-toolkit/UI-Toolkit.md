@@ -262,6 +262,19 @@ If you add an "optiongroup" attribute to your ListItems the DropDownList will re
 ![Rock:DataDropDownList](Attachments/UI-Toolkit/rock-datadropdownlist2-example.png)
 
 
+# `Rock:DataTextBox`
+
+This control renders a label, text box, and data-validation control.
+
+```csharp
+  <Rock:DataTextBox ID="tbSourceSQL" runat="server" LabelText="Source SQL"
+      SourceTypeName="Rock.Model.Metric, Rock" TextMode="MultiLine" Rows="3"
+      PropertyName="SourceSQL" />   
+```
+
+And because it inherits from the [Rock:RockTextBox](UI-Toolkit#rockrocktextbox) you can also use the `PrependText` and `AppendText` properties to include text at the start and end of the field.
+
+
 # `Rock:DateTimePicker`
 
 This is a standard element for picking a valid date or date time.
@@ -969,7 +982,11 @@ This will create a entry field that that accepts a whole number that must be les
 
 ![Rock:NumberBox](Attachments/UI-Toolkit/rock-numberbox-example.png)
 
+And because it inherits from the [Rock:RockTextBox](UI-Toolkit#rockrocktextbox) you can also use the `PrependText` and `AppendText` properties to include text at the start and end of the field.
 
+> TODO Put example here
+
+ 
 # `Rock:PagePicker`
 
 The PagePicker provides a mechanism to select an existing page.  For example, the SiteDetail block uses this to let you choose the default home page for the site being edited.  You can also use the `Required` property to require the user to set a value.  If you set the `Enabled` property to false, the picker will become read-only.

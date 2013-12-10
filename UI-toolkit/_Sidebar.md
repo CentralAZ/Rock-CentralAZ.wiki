@@ -9,6 +9,7 @@
 * [Rock:CategoryPicker](UI-Toolkit#rockcategorypicker)
 * [Rock:ConfirmPageUnload](UI-Toolkit#rockconfirmpageunload) 
 * [Rock:DataDropDownList](UI-Toolkit#rockdatadropdownlist)
+* [Rock:DataTextBox](UI-Toolkit#rockdatatextbox)
 * [Rock:DateTimePicker](UI-Toolkit#rockdatetimepicker)
 * [Rock:FileUploader](UI-Toolkit#rockfileuploader)
 * [Rock:Grid](UI-Toolkit#rockgrid)
