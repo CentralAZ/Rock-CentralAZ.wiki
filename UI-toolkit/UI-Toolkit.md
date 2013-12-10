@@ -882,7 +882,7 @@ If you just want to display an image in a more read only fashion, perhaps in you
 
 ```csharp
     litImgHtml.Text = string.Format( "<img src='{0}GetImage.ashx?id={1}&width=50&height=50'/>",
-        this.ResolveUrl("~"), entity.IconSmallFileId );
+        this.ResolveRockUrl( "~" ), entity.IconSmallFileId );
 ```
 
 
