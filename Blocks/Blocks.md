@@ -30,7 +30,7 @@ Inheriting from RockBlock provides you with access to several methods and proper
 
 ### Properties
 
-* **RockPage** - The page the block is currently on.
+* **RockPage** - The page the block is currently on.  More good details about what you can do with it can be found in the [RockPage](Pages) section. 
 * **BlockId** - The Id of the current block.
 * **CurrentPageReference** - URL for the page where the current block is located.
 * **CurrentPerson** - The currently authenticated (logged in) person.
@@ -39,7 +39,7 @@ Inheriting from RockBlock provides you with access to several methods and proper
 * **CurrentUser** - The currently authenticated (logged in) user.
 * **RootPath** - The root URL path to the Rock application.
 * **BlockValidationGroup** - The unique validation group that the framework assigned to all the controls on the block
-* **BreadCrumbs** - The breadcrumbs created by the page.  A block can add additional breadcrumbs
+* **BreadCrumbs** - The [[Breadcrumbs]] created by the page.  A block can add additional breadcrumbs as described on the [[Breadcrumbs]] section.
 * **RootPath** - The fully qualified path to the root of the website running Rock
 
 ### Methods
@@ -238,24 +238,24 @@ If your custom block is a "Detail" block then you should also implement the `IDe
 As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.  See the [List Detail Pattern](UI-Guidelines#list-detail-pattern) in the UI Guidelines section for more details about this pattern.
 
 ## Relative Paths
-The RockBlock, RockPage, and RockMasterPage objects all have a public `ResolveRockUrl(string url)` method that can be used in either a block or template file to get the resolved path to the current theme or application root folder. This method will first replace all instances of '~~/' with the path to the current theme's root folder, and then replace all instances of '~/' with the path to the current application root folder. Here's an example of how to use this property to reference a resource that is in the theme folder:
+The RockBlock, RockPage, and RockMasterPage objects all have a public `ResolveRockUrl(string url)` method that can be used in either a block or template file to get the resolved path to the current theme or application root folder. This method will first replace all instances of `~~/` with the path to the current theme's root folder, and then replace all instances of `~/` with the path to the current application root folder. Here's an example of how to use this property to reference a resource that is in the theme folder:
 
 Markup:
 
 ```aspx-cs
- <img src='<%= ResolveRockUrl("~~/Images/avatar.gif") %>'>
+ <img src='<%= ResolveRockUrl( "~~/Images/avatar.gif" ) %>'>
 ```
 
 Code Behind:
 
 ```csharp
- myImg.ImageUrl = ResolveRockUrl(~~"/Images/avatar.gif");
+ myImg.ImageUrl = ResolveRockUrl( "~~/Images/avatar.gif" );
 ```
 
 Here's an example of how to use this property to reference a resource that is not in the theme folder:
 
 ```aspx-cs
- <link type="text/css" rel="stylesheet" href='<%# ResolveRockUrl("~/CSS/reset-core.css") %>' />
+ <link type="text/css" rel="stylesheet" href='<%# ResolveRockUrl("~/Styles/reset-core.css") %>' />
 ```
 
 ## Adding References to the HTML Document Head
@@ -293,11 +293,10 @@ Blocks can communicate with each other through the sharing of objects.  The base
 ```
 
 Example Usage:
-> TODO: The following example refers to an old class name Rock.Models.Cms.Blog - need to update 
 
 ```csharp
  // try loading the blog object from the page cache
- Rock.Models.Cms.Blog blog = RockPage.GetSharedItem( "blog" ) as Rock.Models.Cms.Blog;
+ MyBlog blog = RockPage.GetSharedItem( "blog" ) as MyBlog;
  
  if ( blog == null )
  {
@@ -306,7 +305,7 @@ Example Usage:
  }
 ```
 
->It's worth noting that the order in which loaded blocks modify these shared objects cannot be guaranteed without further preparation and coordination.
+> It's worth noting that the **order** in which loaded blocks modify these shared objects **cannot be guaranteed **without further preparation and coordination.
 
 ## Caution When Saving Then Attempting to View Data
 
