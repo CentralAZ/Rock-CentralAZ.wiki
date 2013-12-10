@@ -1,4 +1,4 @@
-When you write custom extensions please adhere to the rules below to avoid collisions with other developer's stuff.  We've decided to standardize on using your church or organizations's domain name as the main naming prefix.
+Besides what was covered in the [[Coding Standards]] section, when you write custom extensions please adhere to the rules below to avoid collisions with other developer's stuff.  We've decided to standardize on using your church or organizations's domain name as the main naming prefix.
 
 ## Quick Reference
 
