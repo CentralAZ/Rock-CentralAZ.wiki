@@ -45,99 +45,49 @@ namespace FakeCompany.Examples
 
 # Theme Layouts
 
-A Theme Layout is really just HTML. It's simply an ASP.NET Web Page (.aspx) that basically defines zero or more "Zones" where Blocks can reside. Theme Layouts can include just about anything you wish, but they must inherit from the Rock.Web.UI.RockPage class as shown in the following example.
+A Theme Layout is really just HTML. It's simply an ASP.NET Web Page (.aspx) that basically defines zero or more "Zones" where Blocks can reside. Theme Layouts can include just about anything you wish, but they must inherit from the `Rock.Web.UI.RockPage` class (or `Rock.Web.UI.RockMasterPage` for `.master` pages) as shown in the following example.
 
-_An example Theme Layout, Splash.aspx, which has a single Zone called "Content":_
+An example Theme Layout called Simple.aspx, which has a single Zone called "Main":
 
 ```aspx-cs
-<%@ Page Title="" ValidateRequest="false" Language="C#" AutoEventWireup="true" Inherits="Rock.Web.UI.RockPage" %>
+<%@ Page ValidateRequest="false" Language="C#" AutoEventWireup="true" Inherits="Rock.Web.UI.RockPage" %>
 
 <html>
 <head id="Head1" runat="server">
     <meta charset="utf-8">
-    <title></title>
+    <title>Simple</title>
     
-    <!--[if lt IE 9]>
-        <script src="<%# ResolveUrl("~/Themes/RockChMS/Scripts/html5.js") %>" ></script>
-    <![endif]-->
+    <script src="<%# ResolveRockUrl("~/Scripts/modernizr.js") %>" ></script>
 
     <!-- Set the viewport width to device width for mobile -->
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Included CSS Files -->
-    <link rel="stylesheet/less" href="<%# ResolveUrl("~/CSS/rock-core.less") %>">
-    <link rel="stylesheet/less" href="<%# ResolveUrl("~/CSS/grid.less") %>">
-    <link rel="stylesheet/less" href="<%# ResolveUrl("~/Themes/RockChMS/CSS/rock-theme.less") %>">
+    <!-- Included Theme CSS Files -->
+    <link rel="stylesheet" href="<%# ResolveRockUrl("~~/Styles/bootstrap.css") %>"/>
+    <link rel="stylesheet" href="<%# ResolveRockUrl("~~/Styles/theme.css") %>" />
 
-    <script src="<%# ResolveUrl("~/Scripts/jquery-1.8.3.min.js") %>" ></script>
-    <script src="<%# ResolveUrl("~/Scripts/jquery-ui-1.8.23.custom.min.js") %>" ></script>
-    <script src="<%# ResolveUrl("~/Scripts/bootstrap.min.js") %>" ></script>
+    <!-- Included Rock standard Icon -->
+    <link rel="shortcut icon" href="<%# ResolveRockUrl("~/Assets/Icons/favicon.ico") %>">
+
 </head>
 <body id="splash">
     <form id="form1" runat="server">
-            <div id="content">
-                <h1>Rock ChMS</h1>
-                
-                <div id="content-box" class="group">
-                    <Rock:Zone ID="Content" runat="server" />
+	<main class="container">
+            <h1>Rock ChMS</h1>
+             <div class="row">
+                <div class="col-md-12">
+                    <Rock:Zone Name="Main" runat="server" />
                 </div>
             </div>
+        </main>
     </form>
 </body>
 </html>
 ```
 
-Notice how that single `<Rock:Zone` with ID "Content" is defined in the layout.  Although not shown here, there is another kind of special control called `<Rock:PageTitle` that allows the page title to be set dynamically if needed.  Lastly, your layout can also use standard .NET master pages. They will work as you'd expect them to.
+Notice how that single `<Rock:Zone` with Name "Main" is defined in the layout.  Although not shown here, there is another kind of special control called `<Rock:PageTitle` that allows the page title to be set dynamically if needed.  Lastly, your layout can also use standard .NET master pages. They will work as you'd expect them to.
 
-The recommended folder structure for any custom themes you create should be similar to the default RockChMS theme which has seven layouts (Default, Dialog, PersonDetail, PersonDetail2, Site, Splash, and TwoColumnLeft) as shown below.
-
-_Sample folder structure for the RockChMS theme:_
-
-```
-\---Themes
-    \---RockChMS
-        +---Assets
-        |   +---Fonts
-        |   |       OpenSans-Regular-webfont.eot
-        |   |       OpenSans-Regular-webfont.svg
-        |   |       OpenSans-Regular-webfont.ttf
-        |   |       OpenSans-Regular-webfont.woff
-        |   |
-        |   +---Images
-        |   |       header-texture.png
-        |   |       light-texture.png
-        |   |
-        |   +---Xslt
-        |           AttributeValues.xslt
-        |           AttributeValues_ValueFirst.xslt
-        |           SubPageNav.xslt
-        |
-        +---CSS
-        |       kendo-theme.less
-        |       rock-boot.less
-        |       rock-boot-responsive.less
-        |       rock-bootstrap-variables.less
-        |       rock-global-variables.less
-        |       rock-theme.less
-        |       rock-theme-responsive.less
-        |
-        +---Layouts
-        |       Default.aspx
-        |       Dialog.aspx
-        |       Dialog.master
-        |       Dialog.master.cs
-        |       PersonDetail.aspx
-        |       PersonDetail2.aspx
-        |       Site.Master
-        |       Site.Master.cs
-        |       Splash.aspx
-        |       TwoColumnLeft.aspx
-        |
-        +---Scripts
-                html5.js
-```
-
-We recommend an Assets folder be used to store any fonts, icons and images your theme uses. Likewise, the CSS and Scripts folders would be used to store stylesheets and any JavaScripts (respectively).
+More details about these things be found on the [[Creating a Theme]] page.
 
 # Pages
 
