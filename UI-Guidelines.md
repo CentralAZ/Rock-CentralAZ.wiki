@@ -2,7 +2,7 @@ Consistency within the Rock UI is critical. We'd like to keep a consistent look 
 
 ## Rock CSS(Bootstrap)
 
-Rock uses the Twitter Bootstrap CSS Framework (currently version 3.0) as a starting point for all style guidelines. Always start with the [Bootstrap documentation](http://twitter.github.com/bootstrap/) when deciding how to write your HTML markup and which CSS class names to use.
+Rock uses the Twitter Bootstrap CSS Framework (currently version 3.0) as a starting point for all style guidelines. Always start with the [Bootstrap documentation](http://getbootstrap.com/css/) when deciding how to write your HTML markup and which CSS class names to use.
 
 * Use appropriate Bootstrap CSS classnames whenever possible.  This will make it easier for others to apply their own styles to your custom [[Blocks]] and will make your Blocks fit in nicely with existing and third party Rock [Themes](Rock-For-Theme-Builders).
 * The internal theme for Rock uses the responsive rows in Twitter Bootstrap. Be sure to use the '.row' class on row divs.
@@ -29,7 +29,7 @@ TODO: add sample image
 
 ## Form Field Labels and Placeholders
 
-Use left-aligned labels on top of form controls as shown in the [Boostrap Forms](http://twitter.github.com/bootstrap/base-css.html#forms) document.  When necessary for added syntactic sugar you can also include placeholder's to illustrate the desired input.
+Use left-aligned labels on top of form controls as shown in the [Boostrap Forms](http://getbootstrap.com/css/#forms) document.  When necessary for added syntactic sugar you can also include placeholder's to illustrate the desired input.
 
 [[Attachments/UI-Guidelines/s_form-labels.png]]
 
