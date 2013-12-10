@@ -38,13 +38,32 @@ Lastly, add any new entity configurations into the `ContextHelper.AddConfigurati
 
 ## Class Decorator Attributes
 
-As you've already seen above, Rock uses certain standard and custom .NET [attributes](http://msdn.microsoft.com/en-us/library/z0w1kczw.aspx) to infer things about classes and/or their properties. Besides the standard data annotation attributes used by EF and Rock validation (see Validation section below) the following is a list of custom attributes and what effect they have in Rock.
+As you've already seen above, Rock uses certain standard and custom .NET [attributes](http://msdn.microsoft.com/en-us/library/z0w1kczw.aspx) to infer things about classes and/or their properties. Besides the [standard Code First data annotation](http://msdn.microsoft.com/en-us/data/jj591583) attributes used by EF and Rock validation (see Validation section below) the following is a list of custom attributes and what effect they have in Rock.  You can read more about the new [EF6 Custom Code Conventions](http://msdn.microsoft.com/en-us/data/jj819164#introducing) functionality.
 
 > NOTE: Rock [[Blocks]] also use decorator attributes to denote BlockType Field Attributes.  See the "Block Attributes" section in the [[Blocks]] for details.
 
 ### [AlternateKey]
 
 Any property that will be frequently used as a searches (LINQ queries) should be decorated with `[AlternateKey]`.  It will be used by the migration code generator to create an index for that entity's table column.
+
+### [DatabaseGenerated]
+
+If a property is being computed in the database, then you don't want Entity Framework to try to update those columns.  In these cases, use the `DatabaseGenerated` annotation to flag those properties in your class along with the Computed enum as seen in this example:
+
+```csharp
+  [DataMember]
+  [DatabaseGenerated( DatabaseGeneratedOption.Computed )]
+  [Previewable]
+  [MergeField]
+  public string FirstName
+  {
+      get
+      {
+          return string.IsNullOrEmpty( NickName ) ? GivenName : NickName;
+      }
+  }
+```
+
 
 ### [DefinedValue]
 
@@ -57,6 +76,11 @@ A property that holds the value of a particular DefinedType's DefinedValue shoul
 ```
 
 > TODO Explain the reasons.  I know it has something to do with DataViews but I'm not sure what. I did find something in the ReportDetail block but I'm not certain.
+
+
+### [MergeField]
+
+TODO Explain what and why.
 
 
 ### [NotAudited]
