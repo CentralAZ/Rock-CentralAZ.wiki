@@ -1,6 +1,6 @@
 Consistency within the Rock UI is critical. We'd like to keep a consistent look and feel in custom Rock Blocks as much as possible.  The guidelines and standards below have been put in place to help provide patterns for developers to use as they add new features to the system.
 
-# Rock CSS(Bootstrap)
+## Rock CSS(Bootstrap)
 
 Rock uses the Twitter Bootstrap CSS Framework (currently version 3.0) as a starting point for all style guidelines. Always start with the [Bootstrap documentation](http://twitter.github.com/bootstrap/) when deciding how to write your HTML markup and which CSS class names to use.
 
@@ -9,13 +9,13 @@ Rock uses the Twitter Bootstrap CSS Framework (currently version 3.0) as a start
 
 > NOTE: We are not using Bootstrap's Tooltip component and are instead using [Tooltipster](http://calebjacob.com/tooltipster/).
 
-# Rock UI Colors
+## Rock UI Colors
 The color map below should be used to help reduce the number of colors used within the UI. If you need to implement a new UI widget consider pulling from one of the colors in the image below.
 
 [![Caption](Attachments/UI-Guidelines/s_colors.jpg)][img1]
 [img1]: Attachments/UI-Guidelines/colors.jpg
 
-# Formatted Titles
+## Formatted Titles
 To add a layer of design to pages Rock includes special styling for titles.  The default formatting of a title is to bold the first word and end the rest of the string with a light weight font.  To enable this titles must use the following markup:
 
 `<tag class="title"><span class="first-word">Hello</span> World!</tag>`
@@ -27,31 +27,31 @@ This same markup is used in the Banner component also with `.banner` replacing `
 
 TODO: add sample image
 
-# Form Field Labels and Placeholders
+## Form Field Labels and Placeholders
 
 Use left-aligned labels on top of form controls as shown in the [Boostrap Forms](http://twitter.github.com/bootstrap/base-css.html#forms) document.  When necessary for added syntactic sugar you can also include placeholder's to illustrate the desired input.
 
 [[Attachments/UI-Guidelines/s_form-labels.png]]
 
-# Rock:Grid Filtering
+## Rock:Grid Filtering
 
 When using a [Rock Grid](UI-Toolkit#Rock:Grid) you should always display ALL items initially by default until the user has set [user preferences](User-Preferences) using the grid filter.
 
 Use a dropdown list instead of radio buttons when you want to give a choice such as (show all, show only active, show only inactive). 
 
-# Screenflow Patterns
+## Screenflow Patterns
 
-## Grid-Edit
+### Grid-Edit
 
 A single page with a block that has a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
 
-## Grid To View-Edit w/Children
+### Grid To View-Edit w/Children
  
 [[Attachments/UI-Guidelines/s_Details-with-child-grid.png]]
 
 Place the initial list/grid in one block and use a secondary block for the details and its list/grid.  On the secondary block use a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
 
-## List-Detail (TBD)
+### List-Detail (TBD)
 
 See CampusList and CampusDetail blocks.
 
@@ -60,7 +60,7 @@ There is a very common list-to-view/edit pattern for many UI scenarios where you
 [[Attachments/UI-Guidelines/s_list-detail-pattern.png]]
 
 
-### Page Block Structure
+#### Page Block Structure
 
 The typical page and block structure for this pattern will be the following -- a page which has the _List_ block and a child page that has the _Detail_ block.
 
@@ -72,7 +72,7 @@ The typical page and block structure for this pattern will be the following -- a
             \---<Item>Detail.ascx BlockType
 ```
 
-### List Block
+#### List Block
 
 The list is built by a &lt;Item&gt;List block that has a [DetailPage attribute](Blocks#detailpage) which is set by the administrator. Clicking on an item should take you to the page with the detail block.  Use the `NavigateToDetailPage( string itemKey, int itemKeyValue)` method.
 
@@ -81,7 +81,7 @@ The list is built by a &lt;Item&gt;List block that has a [DetailPage attribute](
 * **itemKey** - (string) This is item's querystring key (example: "siteId")
 * **itemKeyValue** - (int) The item's Id (use 0 to represent the need to create a new item).
 
-### Detail Block
+#### Detail Block
 
 This block should handle both view and edit for the item via two panels wrapped in a standard  [[UpdatePanel|http://www.asp.net/ajax/documentation/live/overview/UpdatePanelOverview.aspx]].
 
@@ -89,17 +89,16 @@ Initially a 'detail view' of the item is shown.  If the current person is author
 
 When appropriate, to return back to the parent page with the list use the `NavigateToParentPage()` method.
 
-## Read Only Pattern
+### Read Only Pattern
 
 See SiteList and SiteDetail example. 
 
-## Well Pattern
+### Well Pattern
 
 See Marketing Campaign Ad blocks.
 
-# Field Guidelines
+## Field Guidelines
 
 * Description fields should always be created as textareas with 3 rows. When the description is displayed in a muti-column UI the description should span all columns and should be located at the top near the title. When directly under the title there is no need for the description to have a label of "Description".
 TODO: Add screenshot of example
 
- 
