@@ -39,7 +39,66 @@ When using a [Rock Grid](UI-Toolkit#Rock:Grid) you should always display ALL ite
 
 Use a dropdown list instead of radio buttons when you want to give a choice such as (show all, show only active, show only inactive). 
 
+## Block Patterns
+
+Most blocks will fall into one of the standard patterns below.  
+
+### Edit Details
+
+An pseudo example showing the common elements of the 'edit details' pattern.
+
+```aspx-cs
+<asp:UpdatePanel ID="upPanel" runat="server">
+    <ContentTemplate>
+        <asp:Panel ID="pnlDetails" runat="server" Visible="false">
+
+            <asp:HiddenField ID="hfBlockTypeId" runat="server" />
+
+            <div class="banner">
+                <h1><asp:Literal ID="lActionTitle" runat="server" /></h1>
+
+                <Rock:HighlightLabel ID="hlInactive" runat="server" LabelType="Danger" Text="Inactive" />
+                <Rock:HighlightLabel ID="hlType" runat="server" LabelType="Type" />
+                <Rock:HighlightLabel ID="hlCampus" runat="server" LabelType="Campus" />
+
+            </div>
+
+            <asp:ValidationSummary ID="valSummaryTop" runat="server" HeaderText="Please Correct the Following" CssClass="alert alert-danger" />
+            <Rock:NotificationBox ID="nbWarningMessage" runat="server" NotificationBoxType="Warning" />
+
+            <fieldset>
+                <Rock:NotificationBox ID="nbEditModeMessage" runat="server" NotificationBoxType="Info" />
+
+                <Rock:DataTextBox ID="tbName" runat="server" SourceTypeName="Rock.Model.BlockType, Rock" PropertyName="Name" Label="Name" />
+                <Rock:DataTextBox ID="tbDescription" runat="server" SourceTypeName="Rock.Model.BlockType, Rock" PropertyName="Description" TextMode="MultiLine" Rows="4" />
+                <Rock:DataTextBox ID="tbPath" runat="server" SourceTypeName="Rock.Model.BlockType, Rock" PropertyName="Path" CssClass="input-xlarge" />
+                <Rock:RockLiteral ID="lblStatus" runat="server" Label="Status" />
+                <Rock:RockBulletedList ID="lstPages" runat="server" Label="Pages that use this block type"/>
+            </fieldset>
+
+            <div class="actions">
+                <asp:LinkButton ID="btnSave" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
+                <asp:LinkButton ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-link" CausesValidation="false" OnClick="btnCancel_Click" />
+            </div>
+        </asp:Panel>
+    </ContentTemplate>
+</asp:UpdatePanel>
+```
+
+[[Attachments/UI-Guidelines/s_edit-details.png]]
+
+1. The 'banner' should contain the non-view action being performed along with the entity's name and icon. It should be in a 'thick/thin' style using the `.FormatAsHtmlTitle()` string extension method.
+2. If the item is specific to a campus note the campus in the header.
+3. The qualifier, usually the entity type or category, should be in the banner as a `Rock:HighlightLabel`.
+4. Active status should be shown if 'Inactive' and it should be the far right label.
+5. Validation or notification blocks should be below the description. The tone of the text should be pleasant and conversational.
+6. The fields to be edited/listed should be placed within a `fieldset` tag.
+7. The action buttons should be in a `div` tag with a css class of `actions`.
+
+
 ## Screenflow Patterns
+
+These 'screenflow patterns' are examples of common _designs_ for the _navigation-relationships between one or more blocks_.  Use these patterns below to help you decide which one to follow for your custom block development.
 
 ### Grid-Edit
 
@@ -101,4 +160,3 @@ See Marketing Campaign Ad blocks.
 
 * Description fields should always be created as textareas with 3 rows. When the description is displayed in a muti-column UI the description should span all columns and should be located at the top near the title. When directly under the title there is no need for the description to have a label of "Description".
 TODO: Add screenshot of example
-
