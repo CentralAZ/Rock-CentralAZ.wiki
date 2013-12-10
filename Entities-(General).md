@@ -46,6 +46,16 @@ As you've already seen above, Rock uses certain standard and custom .NET [attrib
 
 Any property that will be frequently used as a searches (LINQ queries) should be decorated with `[AlternateKey]`.  It will be used by the migration code generator to create an index for that entity's table column.
 
+### [DefinedValue]
+
+A property that holds the value of a particular DefinedType's DefinedValue should be decorated with the `[DefinedValue( guid definedTypeGuid )]` as seen in this example from the FinancialPledge class:
+
+```csharp
+        [DataMember]
+        [DefinedValue( SystemGuid.DefinedType.FINANCIAL_FREQUENCY )]
+        public int? PledgeFrequencyValueId { get; set; }
+```
+
 ### [NotAudited]
 
 If decorated on the entire class, no object instance changes will be recorded to the Audit table (entity).  If decorated on a property, then changes to that property will not be recorded when other changes are detected on instances of an object.
