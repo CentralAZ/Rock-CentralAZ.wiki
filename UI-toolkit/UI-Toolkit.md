@@ -266,7 +266,7 @@ If you add an "optiongroup" attribute to your ListItems the DropDownList will re
 
 This control renders a label, text box, and data-validation control.
 
-```csharp
+```aspx-cs
   <Rock:DataTextBox ID="tbSourceSQL" runat="server" LabelText="Source SQL"
       SourceTypeName="Rock.Model.Metric, Rock" TextMode="MultiLine" Rows="3"
       PropertyName="SourceSQL" />   
@@ -1157,7 +1157,7 @@ Bind your list to a [DefinedType](Defined-Types) that's in the `Rock.Web.Cache.D
 
 This is used to create a standard Rock drop down list.  Similar to the `DataDropDownList` and the `RockCheckBoxList` this is a fairly straightforward type of DropDownList control -- except it adds the standard Rock `Help` and `Label` properties and gives you the additional databinding capabilities described earlier.
 
-```csharp
+```aspx-cs
     <Rock:RockDropDownList ID="aListControl" runat="server"
       Label="Genders" Help="Test for the help text" />
 ```
