@@ -214,7 +214,7 @@ You can prevent a button, link, etc. from causing validation by setting the `Cau
 
 You'll usually want to do this on cancel buttons, etc.
 
-### Example
+#### Example
 
 It will look something like this when the user runs into trouble with their input:
 
@@ -236,6 +236,20 @@ If your custom block is a "Detail" block then you should also implement the `IDe
 ```
 
 As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.  See the [List Detail Pattern](UI-Guidelines#list-detail-pattern) in the UI Guidelines section for more details about this pattern.
+
+## Regarding External Facing Blocks
+
+### Anti-Cross Site Scripting
+
+Any blocks you create that are intended for use by the public (or even authenticated users) should be considered for hostile input such as cross-site scripting (XSS) attacks or other HTML/javascript injection attempts.  Therefore, always minimally scrub the input by HtmlEncoding it with `HttpUtility.HtmlEncode( string input )` or by using an AntiXSS library.
+
+### Bad Input
+
+Users will inadvertently make mistakes when filling out forms.  Remember to:
+
+* `Trim()` white spaces when appropriate since users frequently will include them in their cut-and-paste text.
+* Always validate things like email address, phone numbers, etc. before you let them into an entity (and the database).
+
 
 ## Relative Paths
 The RockBlock, RockPage, and RockMasterPage objects all have a public `ResolveRockUrl(string url)` method that can be used in either a block or template file to get the resolved path to the current theme or application root folder. This method will first replace all instances of `~~/` with the path to the current theme's root folder, and then replace all instances of `~/` with the path to the current application root folder. Here's an example of how to use this property to reference a resource that is in the theme folder:
