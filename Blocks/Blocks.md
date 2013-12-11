@@ -226,16 +226,6 @@ The standard data field controls (DataTextBox, DataDropDownList, etc.) in your [
 
 If using a custom or regular input control, be sure to follow the [Bootstrap documentation on Form control Validation states](http://twitter.github.com/bootstrap/base-css.html#forms).
 
-## Implementing IDetailBlock
-
-If your custom block is a "Detail" block then you should also implement the `IDetailBlock` interface.
-
-```csharp
-    public partial class PledgeDetail : RockBlock, IDetailBlock
-    {
-```
-
-As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.  See the [List Detail Pattern](UI-Guidelines#list-detail-pattern) in the UI Guidelines section for more details about this pattern.
 
 ## Regarding External Facing Blocks
 
@@ -249,6 +239,18 @@ Users will inadvertently make mistakes when filling out forms.  Remember to:
 
 * `Trim()` white spaces when appropriate since users frequently will include them in their cut-and-paste text.
 * Always validate things like email address, phone numbers, etc. before you let them into an entity (and the database).
+
+
+## Implementing IDetailBlock
+
+If your custom block is a "Detail" block then you should also implement the `IDetailBlock` interface.
+
+```csharp
+    public partial class PledgeDetail : RockBlock, IDetailBlock
+    {
+```
+
+As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.  See the [List Detail Pattern](UI-Guidelines#list-detail-pattern) in the UI Guidelines section for more details about this pattern.
 
 
 ## Relative Paths

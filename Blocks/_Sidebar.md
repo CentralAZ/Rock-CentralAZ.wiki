@@ -10,6 +10,7 @@
     * [Securing Access](Blocks#securing-access)
         * [Standard Security Action Meanings](Blocks#standard-security-action-meanings)
     * [Validation](Blocks#validation)
+    * [Regarding External Facing Blocks](Blocks#regarding-external-facing-blocks)
     * [Implementing IDetailBlock](Blocks#implementing-idetailblock)
     * [Relative Paths](Blocks#relative-paths)
     * [Adding References to the HTML Document Head](Blocks#adding-references-to-the-html-document-head)
