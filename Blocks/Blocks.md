@@ -374,11 +374,13 @@ See http://wiki.shopify.com/UsingLiquid and http://dotliquidmarkup.org/ for addi
 The standard location for all custom blocks is in the Plugins folder. Create your own folder under the Plugins folder to hold any custom blocks created by your team.  Put your javascripts in a `Scripts` folder and your CSS stylesheets in a `Styles` folder.
 
 ```
-+---Plugins
+RockWeb
+\---Plugins
     \---com_mychurch
         +---MyProject
         |   |   Widget.ascx
         |   |
+        |   +---Assets
         |   +---Scripts
         |   |       widget.js
         |   |
@@ -391,6 +393,7 @@ The standard location for all custom blocks is in the Plugins folder. Create you
 ```
 
 Share your common styles and scripts across all your projects by putting them into a `Styles` and `Scripts` folder at your domain root folder.
+
 
 ## Implementing IDetailBlock
 
