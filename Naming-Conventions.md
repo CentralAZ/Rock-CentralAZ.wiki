@@ -17,9 +17,11 @@ Besides what was covered in the [[Coding Standards]] section, when you write cus
 
 *Note that for Blocks, the Reversed Domain uses an Underscore instead of a Dot. This is intentional to help prevent namespace resolution conflicts.
 
+
 # Custom Tables
 
 Custom tables should be **prefixed with an underscore** followed by your reversed, lowercase domain name, then your ProjectName  --replacing all dots with underscores.
+
 
 # Custom Namespaces, Classes, & Assemblies
 
@@ -45,10 +47,32 @@ Private class properties should be **prefixed with an underscore** as illustrate
    #endregion
 ```
 
+
 # Custom Block Location
 
 Put custom blocks into the Plugins folder into a sub-folder named after your organization's domain name in 
 the format `RockWeb/Plugins/<reversed_domain>/<project>/`.  In the case of Blocks, your reversed domain should use an underscore instead of a dot.
+
+```
+RockWeb
+\---Plugins
+    \---com_mychurch
+        +---MyProject
+        |   |   Widget.ascx
+        |   |
+        |   +---Assets
+        |   +---Scripts
+        |   |       widget.js
+        |   |
+        |   \---Styles
+        |           widget.css
+        |
+        +---Scripts
+        \---Styles
+                myshared.css
+```
+
+
 
 # Custom API
 
