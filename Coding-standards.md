@@ -45,23 +45,23 @@ Code regions (`#region X` and `#endregion`) should be used to organize code.  Mo
 
 ### Models
 
-  Region Name	        | Description                                
-  --------------------- | ------------------------------------------ 
-  Entity Properties     | All the properties that should be mapped to a database field 
-  Virtual Properties    | Non-mapped properties
-  Public Methods        |
-  Entity Configuration  | The class used to specify Entity Framework mapping configuration for the entity
+  Region Name	                  | Description                                
+  ------------------------------- | ------------------------------------------ 
+  `#region Entity Properties`     | All the properties that should be mapped to a database field 
+  `#region Virtual Properties`    | Non-mapped properties
+  `#region Public Methods`        |
+  `#region Entity Configuration`  | The class used to specify Entity Framework mapping configuration for the entity
 	
 ### Controls and Blocks
 
-   Region Name           | Description
-   ----------------------| ------------------------------------------
-   Fields                |
-   Properties            |
-   Base Control Methods  | The overrides of the base RockBlock methods (i.e. OnInit, OnLoad)
-   Events                |
-   Methods               |
-   Event Handlers        |
+   Region Name                    | Description
+   -------------------------------| ------------------------------------------
+   `#region Fields`               | Private variables
+   `#region Properties`           |  Public properties
+   `#region Base Control Methods` |  The overrides of the base RockBlock methods (i.e. OnInit, OnLoad)
+   `#region Events`               | 
+   `#region Methods`              |  Your helper functional methods (like BindGrid(), etc.)
+   `#region Event Handlers`       |  Handlers called by the controls on your block.
 	
 # [[Naming Conventions]] 
 
