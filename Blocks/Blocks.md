@@ -241,18 +241,6 @@ Users will inadvertently make mistakes when filling out forms.  Remember to:
 * Always validate things like email address, phone numbers, etc. before you let them into an entity (and the database).
 
 
-## Implementing IDetailBlock
-
-If your custom block is a "Detail" block then you should also implement the `IDetailBlock` interface.
-
-```csharp
-    public partial class PledgeDetail : RockBlock, IDetailBlock
-    {
-```
-
-As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.  See the [List Detail Pattern](UI-Guidelines#list-detail-pattern) in the UI Guidelines section for more details about this pattern.
-
-
 ## Relative Paths
 The RockBlock, RockPage, and RockMasterPage objects all have a public `ResolveRockUrl(string url)` method that can be used in either a block or template file to get the resolved path to the current theme or application root folder. This method will first replace all instances of `~~/` with the path to the current theme's root folder, and then replace all instances of `~/` with the path to the current application root folder. Here's an example of how to use this property to reference a resource that is in the theme folder:
 
@@ -380,16 +368,37 @@ Here is an example string template from the check-in system that will be merged 
 See http://wiki.shopify.com/UsingLiquid and http://dotliquidmarkup.org/ for additional reference information.
 
 ## Filesystem Location
-The standard location for all custom blocks is in the Plugins folder. Create your own folder under the Plugins folder to hold any custom blocks created by your team:
+The standard location for all custom blocks is in the Plugins folder. Create your own folder under the Plugins folder to hold any custom blocks created by your team.  Put your javascripts in a `Scripts` folder and your CSS stylesheets in a `Styles` folder.
 
 ```
 +---Plugins
-    \---FakeCompany.com
-        \---TimeClock
-            \---Blocks
-                    ExampleTimeBlock.ascx
-                    ExampleTimeBlock.ascx.cs
+    \---com_mychurch
+        +---MyProject
+        |   |   Widget.ascx
+        |   |
+        |   +---Scripts
+        |   |       widget.js
+        |   |
+        |   \---Styles
+        |           widget.css
+        |
+        +---Scripts
+        \---Styles
+                myshared.css
 ```
+
+Share your common styles and scripts across all your projects by putting them into a `Styles` and `Scripts` folder at your domain root folder.
+
+## Implementing IDetailBlock
+
+If your custom block is a "Detail" block then you should also implement the `IDetailBlock` interface.
+
+```csharp
+    public partial class PledgeDetail : RockBlock, IDetailBlock
+    {
+```
+
+As seen in the above code example, we're encouraging the use of a `ShowDetail( string parameter, int value )` method when appropriate to to handle the displaying of the detail of your block's 'item'.  This method is required if your block implements the IDetailBlock interface.  See the [List Detail Pattern](UI-Guidelines#list-detail-pattern) in the UI Guidelines section for more details about this pattern.
 
 # Performance Considerations
 
