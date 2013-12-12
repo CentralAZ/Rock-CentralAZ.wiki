@@ -24,6 +24,9 @@ namespace com.mychurch.Blocks
     {
 ```
 
+> Note: We have an entire page describing [[Naming Conventions]] that were created to prevent various collisions between your stuff and everyone else's stuff.
+
+
 ## RockBlock Class Methods and Properties
 
 Inheriting from RockBlock provides you with access to several methods and properties.  You'll use these in your Block to do things like check security (to decide what the person can do and see) and get the configurable bits of your generic block to make super specific decisions.
