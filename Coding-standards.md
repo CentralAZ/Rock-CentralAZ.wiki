@@ -56,13 +56,34 @@ Code regions (`#region X` and `#endregion`) should be used to organize code.  Mo
 
    Region Name                    | Description
    -------------------------------| ------------------------------------------
-   `#region Fields`               | Private variables
-   `#region Properties`           |  Public properties
+   `#region Fields`               |  Private variables
+   `#region Properties`           |  Public/Protected properties
    `#region Base Control Methods` |  The overrides of the base RockBlock methods (i.e. OnInit, OnLoad)
-   `#region Events`               | 
+   `#region Events`               |  Handlers called by the controls on your block.
    `#region Methods`              |  Your helper functional methods (like BindGrid(), etc.)
-   `#region Event Handlers`       |  Handlers called by the controls on your block.
 	
+> You can create additional sub regions as needed if you have a complicated block.
+
+### SQL Coding Standards
+
+* Capitalize reserved words
+* Main keywords on new line
+* Use brackets around table and column names
+* Use proper capitalization for table and column names
+
+Example
+
+```sql
+    INSERT INTO [AttributeValue] ([IsSystem], [AttributeId], [EntityId], [Order], [Value], [Guid])
+    SELECT 1, @AttributeId, B.[Id], 0, '290C53DC-0960-484C-B314-8301882A454C', NEWID()
+    FROM [Block] B
+    INNER JOIN [Layout] L 
+	    ON L.[Id] = B.[LayoutId] 
+	    AND L.[SiteId] = @RockSiteId
+    WHERE [BlockTypeId] = @BlockTypeID
+```
+
+
 # [[Naming Conventions]] 
 
 Be sure to keep the [[Naming Conventions]] page handy when you are writing new entities and blocks.
