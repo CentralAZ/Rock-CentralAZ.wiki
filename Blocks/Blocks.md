@@ -234,7 +234,8 @@ If using a custom or regular input control, be sure to follow the [Bootstrap doc
 
 ### Anti-Cross Site Scripting
 
-Any blocks you create that are intended for use by the public (or even authenticated users) should be considered for hostile input such as cross-site scripting (XSS) attacks or other HTML/javascript injection attempts.  Therefore, always minimally scrub the input by HtmlEncoding it with `HttpUtility.HtmlEncode( string input )` or by using an AntiXSS library.
+Any blocks you create that are intended for use by the public (or even authenticated users) should be considered for hostile input such as cross-site scripting (XSS) attacks or other HTML/javascript injection attempts.  Therefore, always minimally encode or scrub what the user entered _when displaying it_ by using `HttpUtility.HtmlEncode( string )` or `Microsoft.Security.Application.Sanitizer.GetSafeHtmlFragment( string )` or by using another AntiXSS library.
+
 
 ### Bad Input
 
