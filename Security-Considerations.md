@@ -24,3 +24,22 @@ The following table illustrates the effect using each approach:
 -----------------       | ------------------------         | -----------------------
  `Not "Good"          ` | `Not &quot;Good&quot;` (Not &quot;Good&quot;) | `Not &amp;quot;Good&amp;quot;` (Not &amp;quot;Good&amp;quot;)
 
+
+Also note that depending on how you bind your data to controls, you may need to encode like so:
+
+```aspx-cs
+<!--  OK  -->
+<asp:Repeater ID="rptTest1" runat="server">
+  <ItemTemplate>
+    <%#Server.HtmlEncode((string)Eval("FieldName"))%>
+  </ItemTemplate>
+</asp:Repeater>
+
+<!-- Also OK -->
+<asp:Repeater ID="rptTest2" runat="server">
+    <ItemTemplate>
+      <asp:TextBox ID="txtFieldName" Text='<%# Bind("FieldName") %>'
+        runat="server"></asp:TextBox>
+    </ItemTemplate>
+  </asp:Repeater>
+```
