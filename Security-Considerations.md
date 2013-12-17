@@ -6,7 +6,7 @@ According to [MSDN best practices](http://msdn.microsoft.com/en-us/security/aa97
 
 > A. No, encoding should be performed just before the input is sent to the browser and if input is encoded using HtmlEncode then it cannot be used in other contexts such as JavaScript or Url etc.
 
-Therefore, depending on the scenario, either scrub using `Microsoft.Security.Application.Sanitizer.GetSafeHtmlFragment( string )` or encode using `HttpUtility.HtmlEncode( string )` after retrieving data from an Entity.
+Therefore, depending on the scenario, either scrub using `Microsoft.Security.Application.Sanitizer.GetSafeHtmlFragment( string )` or encode using `HttpUtility.HtmlEncode( string )` **after retrieving data from an Entity**.
 
 The following table illustrates the effect using each approach:
 
