@@ -55,7 +55,7 @@ To get only the official version number call the Rock.Version's `GetRockProductV
 * **Id:** - This should be something that _starts with_ "RockUpdate".  The Id for each update should be unique unless you intend on it completely replacing the previous update.
 * **Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding RockChMS package.
 * **Title:** - unused.
-* **Package contents:** - the Rock.Version.DLL should always be included in the `lib` folder along with any other assemblies required with the release/patch.  All other content should be included under the NuGet `content` folder.
+* **Package contents:** - the Rock.Version.DLL should always be included in the `lib` folder along with any other assemblies required with the release/patch.  All other content should be included under the NuGet `content` folder.  Any files that are to be deleted must be listed in a file called `App_Data\deletefile.lst`.  After installing, the RockUpdate block will remove each file listed in that file.
 
 ### Steps for Creating a Rock Update
 
