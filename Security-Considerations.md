@@ -1,5 +1,11 @@
 When can you trust what someone enters into the text fields of your Blocks?  Almost never.  For the most part, you really need to concern yourself with those blocks that will be on the external website.  These blocks will be under attack and nefarious script-kiddies will be attempting to inject HTML and other cross-script code (XSS) to cause maximum havoc. Want to understand XSS more? Read [this article](https://www.acunetix.com/websitesecurity/xss/).
 
+> ***
+> "Many times the hacker will use the ‘comments’ feature of your web page to insert a comment that contains a script. Every user who views that comment will download the script which will execute on his browser, causing undesirable behaviour."
+>
+> from _**Cross Site Scripting – XSS – The Underestimated Exploit**_
+> ***
+
 This is such a serious threat that [Google will pay you $7k](http://www.infosecurity-magazine.com/view/32833/google-targets-crosssite-scripting-by-more-than-doubling-bug-bounties/) if you find one in their code.
 
 Now that you understand the serious nature of the problem, continue reading to find out what you need to do.
