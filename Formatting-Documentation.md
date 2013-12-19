@@ -110,6 +110,9 @@ Use the markup below it insert images to your chapter.  Note the use of a versio
 
 You might be asking where you should put your images.  We will be storing the images on our Azure file storage account.  Please ask for an account if you need access.  We highly recommend [CloudXplorer](http://clumsyleaf.com/products/cloudxplorer) `$$$` or [Azure Storage Explorer](http://azurestorageexplorer.codeplex.com/) `free` for moving your files to Azure.
 
+####Screenshots
+In an effort to make screenshots as consistent as possible please take all screenshots at a browser resolution of 1280x960.  When appropriate be user that the logged in user has the name of `Alisha Marble`.  Also please ensure that the Admin Bar (at the bottom) is hidden. This may mean that you need to hide it by editing in in page CSS. 
+
 ### Table
 This is just your standard HTML syntax.
 
