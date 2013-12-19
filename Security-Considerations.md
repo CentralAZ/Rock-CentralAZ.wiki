@@ -1,3 +1,9 @@
+When can you trust what someone enters into the text fields of your Blocks?  Almost never.  For the most part, you really need to concern yourself with those blocks that will be on the external website.  These blocks will be under attack and nefarious script-kiddies will be attempting to inject HTML and other cross-script code (XSS) to cause maximum havoc. Want to understand XSS more? Read [this article](https://www.acunetix.com/websitesecurity/xss/).
+
+This is such a serious threat that [Google will pay you $7k](http://www.infosecurity-magazine.com/view/32833/google-targets-crosssite-scripting-by-more-than-doubling-bug-bounties/) if you find one in their code.
+
+Now that you understand the serious nature of the problem, continue reading to find out what you need to do.
+
 ## Regarding AntiXSS Efforts
 
 According to [MSDN best practices](http://msdn.microsoft.com/en-us/security/aa973814.aspx), encoding should only happen just prior to being sent to the browser:
