@@ -113,6 +113,14 @@ You might be asking where you should put your images.  We will be storing the im
 ####Screenshots
 In an effort to make screenshots as consistent as possible please take all screenshots at a browser resolution of 1280x960.  When appropriate be user that the logged in user has the name of `Alisha Marble`.  Also please ensure that the Admin Bar (at the bottom) is hidden. This may mean that you need to hide it by editing in in page CSS. 
 
+Also, if your screenshot is going to data shown be sure to use the official test data:
+* Rock Solid Church
+* 3120 W Cholla St Phoenix, AZ 85029
+* (623) 555-2444
+* info@rocksolidchurchdemo.com
+* www.rocksolidchurchdemo.com
+* Demo user record `Ted Decker`
+
 ### Table
 This is just your standard HTML syntax.
 
