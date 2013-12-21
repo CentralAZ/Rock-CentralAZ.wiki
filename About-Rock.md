@@ -3,5 +3,5 @@ In this section we'll explain the basic parts of Rock, how to install it, and ho
 * [[Basic Rock Concepts]]
 * [[Rock Requirements]]
 * [[Install Sql Server]]
-* [[Installing Rock ChMS]]
+* [[Installing Rock|Installing Rock ChMS]]
 * [[Adding Pages and Blocks]]
