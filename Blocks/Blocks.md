@@ -24,12 +24,12 @@ namespace com.mychurch.Blocks
     {
 ```
 
-> Note: We have an entire page describing [[Naming Conventions]] that were created to prevent various collisions between your stuff and everyone else's stuff.
+> Note: Read the [[Naming Conventions]] to avoid collisions between your stuff and everyone else's stuff.
 
 
 ## RockBlock Class Methods and Properties
 
-Inheriting from RockBlock provides you with access to several methods and properties.  You'll use these in your Block to do things like check security (to decide what the person can do and see) and get the configurable bits of your generic block to make super specific decisions.
+Inheriting from RockBlock gives your block access to important methods and properties.
 
 ### Properties
 
@@ -57,9 +57,9 @@ Inheriting from RockBlock provides you with access to several methods and proper
 
 ## Block Attributes
 
-The Rock framework gives you an amazingly easy way to have configuration settings for each Block you develop with minimal coding.  This powerful feature lets you develop Blocks that are flexible, generic and configurable.  We call these **[[Block Attributes]]**.
+The Rock framework gives you an amazingly easy way to have _configuration settings _for each Block you develop with minimal coding.  This feature lets you develop Blocks that are flexible, generic and configurable.  We call these **[[Block Attributes]]**.
 
-When a Block class is decorated with one or more `Rock.Attribute` field attributes, administrators can set values for _each instance_ of the Block. (The framework automatically builds the UI that's needed for setting the values.)
+When a Block class is decorated with one or more `Rock.Attribute` field attributes, administrators can set values for _each instance_ of the Block. (The framework automatically builds the admin UI for setting the attribute values.)
 
 For example, let's say you wanted to let the administrator decide how many minutes to keep something cached.  Just add an `IntegerField` attribute:
 
