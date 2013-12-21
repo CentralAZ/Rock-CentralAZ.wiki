@@ -3,15 +3,15 @@ This is intended for internal use.  This page explains how official Rock-Update 
 
 ## Packaging Design Overview
 
-An official Rock update (v1.0.3 for example) will consist of two NuGet packages. One will have "`RockChMS`" as the Id, and the other will have a unique Id (such as `RockUpdate-1-0-3`).  The `RockChMS` package will simply have a _dependency_ on the `RockUpdate-`* package, and the `RockUpdate-`* package _contents_ will include any changed file items for that update/release/patch.
+An official Rock update (v1.0.3 for example) will consist of two NuGet packages. One will have "`Rock`" as the Id, and the other will have a unique Id (such as `RockUpdate-1-0-3`).  The `Rock` package will simply have a _dependency_ on the `RockUpdate-`* package, and the `RockUpdate-`* package _contents_ will include any changed file items for that update/release/patch.
 
-> _Why_, you ask?  Why not just put all those items into one single `RockChMS` package?  This is because NuGet will remove all the items contained in the previous package's contents when it updates the package.  Each package would then need to include **every** Rock file/item and the patch too large. We wanted a patch to be a small delta of only the files that have changed since the last release.  Incidentally this is also why each update package must be uniquely named (Id).
+> _Why_, you ask?  Why not just put all those items into one single `Rock` package?  This is because NuGet will remove all the items contained in the previous package's contents when it updates the package.  Each package would then need to include **every** Rock file/item and the patch too large. We wanted a patch to be a small delta of only the files that have changed since the last release.  Incidentally this is also why each update package must be uniquely named (Id).
 
-With our approach, the `RockChMS` package will have a dependency on one `RockUpdate-`* package and then _that_ package will include a dependency on the immediate/prior `RockUpdate-`* package (recursively, all the way back to the first update.  You can see these relationships depicted in the following diagram:
+With our approach, the `Rock` package will have a dependency on one `RockUpdate-`* package and then _that_ package will include a dependency on the immediate/prior `RockUpdate-`* package (recursively, all the way back to the first update.  You can see these relationships depicted in the following diagram:
 
 [[Attachments/Exporting-and-Packaging/rock-package-chain.png]]
 
-As time goes on, a Rock installation will be comprised of a single `RockChMS` package and all the delta/patch packages (`RockUpdate-1-0-0`, `RockUpdate-1-0-1`, `RockUpdate-1-0-2`, etc.) that lead up to that release.  Once installed the packages will be found inside the App_Data\packages folder (as defined in the `WebProjectManager` classes `GetWebRepositoryDirectory()` method.
+As time goes on, a Rock installation will be comprised of a single `Rock` package and all the delta/patch packages (`RockUpdate-1-0-0`, `RockUpdate-1-0-1`, `RockUpdate-1-0-2`, etc.) that lead up to that release.  Once installed the packages will be found inside the App_Data\packages folder (as defined in the `WebProjectManager` classes `GetWebRepositoryDirectory()` method.
 
 So, the NuGet package metadata for a couple of updates might look something like this:
 
@@ -20,7 +20,7 @@ So, the NuGet package metadata for a couple of updates might look something like
 
 The RockUpdate **block** handles the update process.
 
-> NOTE: NuGet packages with the Id of "RockChMS" or RockUpdate*" will be hidden in any other locations that list Rock packages (such as the PluginManager block).
+> NOTE: NuGet packages with the Id of "Rock" or RockUpdate*" will be hidden in any other locations that list Rock packages (such as the PluginManager block).
 
 **Regarding Uninstall**
 
@@ -41,11 +41,11 @@ The official "product version fullname" of Rock is noted inside the `AssemblyInf
 
 To get only the official version number call the Rock.Version's `GetRockProductVersionNumber()` method.
 
-### RockChMS Package MetaData
+### Rock Package MetaData
 
-* **Id:** - This must always be "RockChMS"
+* **Id:** - This must always be "Rock"
 * **Version:** - This is the [semantic version](http://semver.org/) of the release.
-* **Title:** - This should be a friendly name for the release (if any; otherwise Rock ChMS will suffice).
+* **Title:** - This should be a friendly name for the release (if any; otherwise Rock Update will suffice).
 * **Summary/Description:** - This will be displayed to the user so they can understand more about the release.
 * **Release notes:** - These will be displayed immediately following the install (if successful).
 * **Dependencies:** - This should refer to the corresponding RockUpdate* package.
@@ -53,7 +53,7 @@ To get only the official version number call the Rock.Version's `GetRockProductV
 ### RockUpdate Package MetaData & Package Contents
 
 * **Id:** - This should be something that _starts with_ "RockUpdate".  The Id for each update should be unique unless you intend on it completely replacing the previous update.
-* **Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding RockChMS package.
+* **Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding Rock package.
 * **Title:** - unused.
 * **Package contents:** - the Rock.Version.DLL should always be included in the `lib` folder along with any other assemblies required with the release/patch.  All other content should be included under the NuGet `content` folder.  Any files that are to be deleted must be listed in a file called `App_Data\deletefile.lst`.  After installing, the RockUpdate block will remove each file listed in that file.
 
@@ -66,5 +66,5 @@ I believe these will be the high level steps we'll need to follow when creating 
 3. Commit/tag the branch. (pending further analysis).
 4. Get list of all files added/changed since last tag. This is something that the RockPackageBuilder project will do.
 5. Create new nuget package with Id RockUpdate-#.#.# (or RockUpdate-#.#.#.# for alpha/beta releases) with contents from previous step. This is something that the RockPackageBuilder project will do.
-6. Create new version of `RockChMS` package with dependency on previous step's package Id.  This is something that the RockPackageBuilder project will do.
-7. Publish RockUpdate-#.#.# and then new version of RockChMS package to our 'update server'
+6. Create new version of `Rock` package with dependency on previous step's package Id.  This is something that the RockPackageBuilder project will do.
+7. Publish RockUpdate-#.#.# and then new version of Rock package to our 'update server'
