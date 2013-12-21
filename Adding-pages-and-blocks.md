@@ -4,7 +4,7 @@ Now that you know what Pages and Blocks are, let's do something simple.  Let's a
 
 ## Step 1
 
-Open your Rock ChMS website and login as an Administrator. You should see the admin toolbar in the bottom right corner of the page.
+Open your Rock website and login as an Administrator. You should see the admin toolbar in the bottom right corner of the page.
 
 [[Attachments/Adding-Pages-and-Blocks/admin-toolbar.png]]
 
