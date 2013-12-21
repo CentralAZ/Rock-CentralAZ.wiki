@@ -4,7 +4,7 @@ Let's walk through an example to see how easy it is to create a simple block and
 
 Create a "com.`mydomain`" folder under the Plugins folder, then right click it and select "Add New Item". Next choose "Web User Control", uncheck the "Place code in separate file" checkbox and give it the name `HelloWorld.ascx`.
 
-> TODO: Update screenshot to show proper filepath (i.e. C:\Misc\Rock-ChMS\RockWeb\Plugins\com.`mydomain`\)
+> TODO: Update screenshot to show proper filepath (i.e. C:\Misc\Rock\RockWeb\Plugins\com.`mydomain`\)
 
 [[Attachments/Building-your-first-custom-block/AddWebUserControl.png|frame|alt=Figure: Choose Web User Control and name it HelloWorld.ascx]]
 
@@ -22,7 +22,7 @@ _The complete HelloWorld.ascx block:_
 
 ## Step 3
 
-Open Rock ChMS (in Visual Studio press F5) and log in as an Administrator. Next, navigate to a test page and then choose the "Page Zones" icon (<i class="gl-columns"></i>[[Attachments/Adding-Pages-and-Blocks/page-zones-icon.png]]) from the toolbar in the bottom right corner. This is how you add Blocks to the Zones on a page. Select the Content zone's Zone Blocks as shown here:
+Open Rock (in Visual Studio press F5) and log in as an Administrator. Next, navigate to a test page and then choose the "Page Zones" icon (<i class="gl-columns"></i>[[Attachments/Adding-Pages-and-Blocks/page-zones-icon.png]]) from the toolbar in the bottom right corner. This is how you add Blocks to the Zones on a page. Select the Content zone's Zone Blocks as shown here:
 
 [[Attachments/Building-your-first-custom-block/EditAZonesBlocks.png|frame|alt=Figure: Editing the zones on a page]]
 
