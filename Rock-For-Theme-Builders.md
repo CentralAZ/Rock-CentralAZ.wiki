@@ -42,7 +42,7 @@ Below are some general tips to consider when developing XSLT files.
 ## XSLT Parmameters
 There are some standard standard parameters used in Rock's XSLT transformation blocks.  Each is listed below:
 
-- application_home - This parameter gives you the application path `/`, `/RockChMS/`, etc. so you can build relative URLS in your XSLT files. To use this parameter be sure you define it after the `xsl:output` tag.
+- application_home - This parameter gives you the application path `/`, `/Rock/`, etc. so you can build relative URLS in your XSLT files. To use this parameter be sure you define it after the `xsl:output` tag.
 
 ```
 <xsl:param name="application_path" />
