@@ -1,3 +1,18 @@
+## When Building JS "Hooks"
+
+When you write JavaScript/jQuery selectors, wherever possible, always avoid using CSS classnames in your selectors.  This will make your code less susceptible to breaking in the event that the classnames are changed.
+
+```js
+   // OK
+   $item = $('#hfItemId_' + this.options.controlId);
+
+  // Avoid this:
+   $item = $('.btn');
+```
+
+Also, use the jQuery [`closest( selector )`](http://api.jquery.com/closest/) and [`find( selector )`](http://api.jquery.com/find/) when looking for a matching item in the ancestors and descendants.
+
+
 ## Supported JS libraries
 
 The core feature set of Rock's front-end functionality depend heavily upon a few common JavaScript libraries. These will be included on every page:
