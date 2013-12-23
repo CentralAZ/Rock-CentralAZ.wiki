@@ -59,12 +59,30 @@ To get only the official version number call the Rock.Version's `GetRockProductV
 
 ### Steps for Creating a Rock Update
 
-I believe these will be the high level steps we'll need to follow when creating an official update:
+These are the steps we'll follow when creating an official update:
 
-1. Git pull.
-2. Update the Rock.Version assembly with the official version name/number.  This can be done by running the the Rock.Version project in "Release" configuration along with the BuildServer=true parameter.  This is also done by our Jenkins build server.
-3. Commit/tag the branch. (pending further analysis).
-4. Get list of all files added/changed since last tag. This is something that the RockPackageBuilder project will do.
-5. Create new nuget package with Id RockUpdate-#.#.# (or RockUpdate-#.#.#.# for alpha/beta releases) with contents from previous step. This is something that the RockPackageBuilder project will do.
-6. Create new version of `Rock` package with dependency on previous step's package Id.  This is something that the RockPackageBuilder project will do.
-7. Publish RockUpdate-#.#.# and then new version of Rock package to our 'update server'
+1. Merge-Master (David) Role
+   1. David will increment the `AssemblyVersion` and `AssemblyFileVersion` version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest project properties `AssemblyInfo.cs` then commit.
+   2. David will merge the develop (or other appropriate branch) into the master branch.
+   3. David will tag the release as 'X.Y.Z'.
+2. Package-Master (anyone) Role
+   1. **Git pull** and **switch to master**.
+   2. Verify that the version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest projects are correct.
+  3. **Build the Rock** solution with **RELEASE** (_not Debug_) configuration.
+  4. Open the RockPackageBuilder:
+      1. **Set the version number** in the SEMANTIC_VERSION_NUMBER static variable.
+      2. **Set the SHA** of the last package update in the LAST_PACKAGE_COMMIT_SHA static variable.
+      2. Verify the repoPath option is your current build folder.
+      3. Verify the packageFolder option is your local NuGet repository (preferably where you put the last update package).
+  5. **Run the RockPackageBuilder** -- it will get list of all files added/changed/deleted since last tag and...
+      1. it builds new nuget package (Id: RockUpdate-X-Y-Z) with a dependency to the last RockUpdate
+      2. it build a Rock package (Id: Rock) with a dependency to the current RockUpdate-X-Y-Z package.
+  6. Open the Rock.#.#.#.nupkg:
+      1.  **Edit the release notes**.
+      2.  **Edit the title, description and summary**.
+      3.  Verify it has a dependency to the current RockUpdate package.
+  7. Open the RockUpdate-X-Y-Z.x.y.z.nupkg:
+      1.  Verify it has a dependency to the previous RockUpdate package.
+  7. When ready, **publish** both the new Rock and RockUpdate packages to the update.rockrms.com NuGet repository (on MyGet).
+
+At a future date, our 'nightly' or 'weekly' build process will do auto-increment of the build number before building a package.  Jenkins will build the the Rock.Version project in "Release" configuration along with the BuildServer=true parameter to make that happen.
