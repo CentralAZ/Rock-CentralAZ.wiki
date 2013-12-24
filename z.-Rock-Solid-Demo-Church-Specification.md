@@ -13,10 +13,15 @@ Families should pattern blended situations with a couple of kids in both familie
 
 
 ## Phone Numbers
-These can be initially randomly generated using (480) (602) (623) 555 - #### (excluding 623-555-2444 since this is the demo church phone number).
+These can be initially randomly generated using (480)|(602)|(623) 555 - #### (excluding those listed below and 623-555-2444 since this is the demo church phone number).
+
++ Rock Solid Church: 623-555-2444
++ Ted Decker: 623-555-3322
+
 
 ## Addresses
-Demo church address:  3120 W Cholla St, Phoenix, AZ 85029 (the school CCV first started in).  The phone number of the church is (623) 555-2444.
++ Rock Solid Church:  3120 W Cholla St, Phoenix, AZ 85029 (the school CCV first started in).
++ Ted Decker: 11624 N 31st Dr, Phoenix, AZ 85029
 
 We don’t have any other addresses, but we want the families to live around the demo church address. Jon’s been getting a few sample addresses by going to Google maps and picking locations. It will reverse geo-code you an
 address.  You may want to start creating an address list with several near the church and less and less as you go out.  This would pattern a real church.
@@ -31,6 +36,6 @@ This part is a bit sketchy…  We need 16 weeks of attendance data for families.
 ## Other stuff (future TODO)
 + After check-in I think giving data would be next. Need something similar to map out different levels of giving.
 
-+ Next up would be group data.  Need 10-15 “bible study groups”.
++ Next up would be group data.  Need 10-15 "bible study groups".
 
-+ More than anything we should make sure that our data tells stories.  You might even make some notes that we should read to get some of the backstory of the individuals.
++ More than anything we should make sure that our data tells stories.  You might even make some notes that we should read to get some of the back-story of the individuals.
