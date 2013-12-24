@@ -23,6 +23,15 @@ These can be initially randomly generated using (480)|(602)|(623) 555 - #### (ex
 + Rock Solid Church:  3120 W Cholla St, Phoenix, AZ 85029 (the school CCV first started in).
 + Ted Decker: 11624 N 31st Dr, Phoenix, AZ 85029
 
+Ted Decker's local Bible study group member addresses:
++ Jack Harper:   11609 N 31st Ln, Phoenix, AZ 85029 33° 35.544', -112° 7.617'
++ William Jones: 3029 W Lupine Ave, Phoenix, AZ 85029 33° 35.461', -112° 7.483'
++ Dale Tucker: 3009 W Lupine Ave, Phoenix, AZ 85029 33° 35.458', -112° 7.432'
++ Brian & Becky Peterson: 3028 W Lupine Ave, Phoenix, AZ 85029 33° 35.478', -112° 7.479'
++ James & Nancy Sweeney: 11428 N 30th Ave, Phoenix, AZ 85029 33° 35.426', -112° 7.423'
++ Robert & Sheryl Tennant: 11462 N 30th Ln, Phoenix, AZ 85029 33° 35.486', -112° 7.503'
+
+
 We don’t have any other addresses, but we want the families to live around the demo church address. Jon’s been getting a few sample addresses by going to Google maps and picking locations. It will reverse geo-code you an
 address.  You may want to start creating an address list with several near the church and less and less as you go out.  This would pattern a real church.
 
