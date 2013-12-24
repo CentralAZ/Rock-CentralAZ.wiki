@@ -22,8 +22,10 @@ These can be initially randomly generated using (480)|(602)|(623) 555 - #### (ex
 ## Addresses
 + Rock Solid Church:  3120 W Cholla St, Phoenix, AZ 85029 (the school CCV first started in).
 + Ted Decker: 11624 N 31st Dr, Phoenix, AZ 85029
++ Alisha & Bill Marble: 3002 W Lupine Ave, Phoenix, AZ 85029 33° 35.478', -112° 7.419'
 
-Ted Decker's local Bible study group member addresses:
+
+Alisha & Bill Marble's local Bible study group member addresses:
 + Jack Harper:   11609 N 31st Ln, Phoenix, AZ 85029 33° 35.544', -112° 7.617'
 + William Jones: 3029 W Lupine Ave, Phoenix, AZ 85029 33° 35.461', -112° 7.483'
 + Dale Tucker: 3009 W Lupine Ave, Phoenix, AZ 85029 33° 35.458', -112° 7.432'
