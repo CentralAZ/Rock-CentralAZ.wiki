@@ -27,7 +27,7 @@ The following table illustrates the effect using each approach:
  `<b>bold</b>`          | `<b>bold</b>`                | `                  `          | `&lt;b&gt;bold&lt;/b&gt;`
  `Hi, I'm Joe.        ` | `Hi, I'm Joe.              ` | `Hi, I'm Joe.              `  | `Hi, I&#39;m Joe.    `
  `It's "Good" & safe  ` | `It's "Good" &amp; safe`     | `It's "Good" & safe`          | `It&#39;s &quot;Good&quot; &amp; safe` 
- `<img src="foo">     ` | `<img srce="foo" />`         | `                          `  | `&lt;img src=&quot;foo&quot;&gt;` 
+ `<img src="foo">     ` | `<img src="foo" />`         | `                          `  | `&lt;img src=&quot;foo&quot;&gt;` 
  `<script>alert('bad')</script>` | `          `        | `          `                  | `&lt;script&gt;alert(&#39;bad&#39;)&lt;/script&gt;`
  `<div onclick="alert('xss')">Clickable Content</div>` | `<div>Clickable Content</div>` | `                  ` | `&lt;div onclick=&quot;alert(&#39;xss&#39;)&quot;&gt;Clickable Content&lt;/div&gt;`
 
