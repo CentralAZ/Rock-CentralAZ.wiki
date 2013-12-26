@@ -18,17 +18,19 @@ According to [MSDN best practices](http://msdn.microsoft.com/en-us/security/aa97
 
 > A. No, encoding should be performed just before the input is sent to the browser and if input is encoded using HtmlEncode then it cannot be used in other contexts such as JavaScript or Url etc.
 
-Therefore, depending on the scenario, either scrub using `Microsoft.Security.Application.Sanitizer.GetSafeHtmlFragment( string )` or encode using `HttpUtility.HtmlEncode( string )` **after retrieving data from an Entity**.
+Therefore, depending on the scenario, either scrub using the `SanitizeHtml(bool strict)` string extension method or encode using `HttpUtility.HtmlEncode( string )` **after retrieving data from an Entity**.
 
 The following table illustrates the effect using each approach:
 
-  Input                 | GetSafeHtmlFragment          |  HtmlEncode               
------------------       | ------------------------     | -----------------------
- `<b>bold</b>`          | bold                         | `&lt;b&gt;bold&lt;/b&gt;`
- `Hi, I'm Joe.        ` | `Hi, I'm Joe.              ` | `Hi, I&#39;m Joe.    `
- `It's "Good" & safe  ` | `It's &quot;Good&quot; &amp; safe` | `It&#39;s &quot;Good&quot; &amp; safe` 
- `<img src="foo">     ` | `                          ` | `&lt;img src=&quot;foo&quot;&gt;` 
- `<script>alert('bad')</script>` | `          ` | `&lt;script&gt;alert(&#39;bad&#39;)&lt;/script&gt;`
+  Input                 | SanitizeHtml(false)          |  SanitizeHtml(true)           |HtmlEncode               
+-----------------       | ------------------------     | -----------------------       |-------------------
+ `<b>bold</b>`          | `<b>bold</b>`                | `                  `          | `&lt;b&gt;bold&lt;/b&gt;`
+ `Hi, I'm Joe.        ` | `Hi, I'm Joe.              ` | `Hi, I'm Joe.              `  | `Hi, I&#39;m Joe.    `
+ `It's "Good" & safe  ` | `It's "Good" &amp; safe`     | `It's "Good" & safe`          | `It&#39;s &quot;Good&quot; &amp; safe` 
+ `<img src="foo">     ` | `<img srce="foo" />`         | `                          `  | `&lt;img src=&quot;foo&quot;&gt;` 
+ `<script>alert('bad')</script>` | `          `        | `          `                  | `&lt;script&gt;alert(&#39;bad&#39;)&lt;/script&gt;`
+ `<div onclick="alert('xss')">Clickable Content</div>` | `<div>Clickable Content</div>` | `                  ` | `&lt;div onclick=&quot;alert(&#39;xss&#39;)&quot;&gt;Clickable Content&lt;/div&gt;`
+
 
  There may be certain cases where you've decided that it's quite safe to encode or sanitize before the data is saved, but be warned if you're not 100% correct you could end up with various encoding problems.  For example, consider the following scenario where input was encoded before being saved to the entity/database and then again encoded (as usual) before being displayed:
 
