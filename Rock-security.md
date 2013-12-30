@@ -1,4 +1,3 @@
-
 Rock supports a flexible security system that can be used for both object level security and/or entity-type based security.  The framework's security can be thought to work like this:
 
 1. First, authorization is checked for the particular entity _instance_.  
@@ -6,7 +5,7 @@ Rock supports a flexible security system that can be used for both object level 
 
 ## Example Security Walk-through
 
-Let's consider the 'page security' example to help illustrate this mechanism.  When determining whether or not a person has access to view a page, the page's security is checked, followed by it's parent page (which is a page's 'ParentAuthority`), etc. up to the root page.  However if a page does not have a parent page (ie, it is a root-level page) the `Page` entity class defines the `ParentAuthority` as the page's `Layout.Site` (shown below).
+Let's consider the 'page security' example to help illustrate this mechanism.  When determining whether or not a person has access to view a page, the page's security is checked, followed by it's parent page (which is a page's `ParentAuthority`), etc. up to the root page.  However if a page does not have a parent page (ie, it is a root-level page) the `Page` entity class defines the `ParentAuthority` as the page's `Layout.Site` (shown below).
 
 
 ### ParentAuthority
