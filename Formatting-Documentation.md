@@ -46,7 +46,7 @@ Below is the 'stub' markup for a simple chapter that has two sections.
 
 That's it, pretty simple, right?  Let's look at some additional items you can add to make your chapters a bit more rich.
 
-## Sub-Sections1
+## Sub-Sections
 Yes, sections can have sub sections.  Before you add one though really think through if this is needed.  We should try to keep the documentation as concise and 'light' as possible.  If you must though here is the markup.
 
 ```html
