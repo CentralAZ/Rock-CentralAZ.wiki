@@ -52,10 +52,17 @@ To get only the official version number call the Rock.Version's `GetRockProductV
 
 ### RockUpdate Package MetaData & Package Contents
 
-* **Id:** - This should be something that _starts with_ "RockUpdate".  The Id for each update should be unique unless you intend on it completely replacing the previous update.
-* **Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding Rock package.
-* **Title:** - unused.
-* **Package contents:** - the Rock.Version.DLL should always be included in the `lib` folder along with any other assemblies required with the release/patch.  All other content should be included under the NuGet `content` folder.  Any files that are to be deleted must be listed in a file called `App_Data\deletefile.lst`.  After installing, the RockUpdate block will remove each file listed in that file.
++ **Id:** - This should be something that _starts with_ "RockUpdate".  The Id for each update should be unique unless you intend on it completely replacing the previous update.
++ **Version:** - This is largely unused at this point, but it may make sense to simply use the same versioning as the corresponding Rock package.
++ **Title:** - unused.
++ **Package contents:** - 
+  + the Rock.Version.DLL should always be included in the `lib` folder along with any other assemblies required with the release/patch.
+  + All other content should be included under the NuGet `content` folder.
+  + Any files that are to be deleted must be listed in a `App_Data\deletefile.lst` file.  After installing, the RockUpdate block will remove each file listed in that file and then remove the `deletefile.lst`. 
+  + Any XML files that are to be tranformed must be listed in a `App_Data\transform.lst` (along with a corresponding `*.transform` file to be used.) After installing, the system will perform the transforms and then remove the `*.transform` and the `transform.lst` files.
+
+> Each line in the `transform.lst` file must have a relative path to the sourcefile to transform and a .transform file.  The sourcefile and transformfile are whitespace delimited.  The transform file must have the file extension `.transform`.
+
 
 ### Steps for Creating a Rock Update
 
