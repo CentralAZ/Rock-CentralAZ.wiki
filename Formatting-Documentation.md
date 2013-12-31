@@ -27,6 +27,7 @@ Below is the 'stub' markup for a simple chapter that has two sections.
 
 ```html
 <section data-type="chapter" id="sample-chapter">           
+     <h1>Chapter Title</h1>
      <p>
          Chapter intro text...
      </p>
@@ -217,6 +218,12 @@ To add a person to a new security role go to <span data-action="action-navigatio
 ```
 
 > Note: Be careful when considering adding actions.  Ask yourself is telling the user this step really necessary, or are they able to intuitively figure it out. We do not want our documentation to become a long list of "Push this... Then Push That... Finally Click This".
+
+### Page Breaking for PDF
+For this most part you should not have to worry too much about page breaking.  Each chapter will start on a new page.  The generator will also ensure that images do not get split across a page.  Should you want to enforce a page break in some specific place you can add the `.page-break` CSS class to an element.  This will page break before the element.
+
+You may also wish to keep certain content together on a page. The CSS class `.page-break-avoid` will attempt to keep the element it decorates from being split across a page break.  The only time this will not be enforced is if the element is larger than a single page. You may be tempted to add this to tables so as not to split the table header from the content rows.  The PDF generator is set to repeat the header across page breaks so this should not be necessary.
+
 
 # Versioning
 Rock will not stand still.  It will grow and evolve. This means our documentation will have to evolve with it.  Below are topics that address how we'll make sure our documentation not only stays current but also works to enhance our updates.
