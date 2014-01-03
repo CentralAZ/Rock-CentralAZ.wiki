@@ -2,7 +2,7 @@ Blocks are _instances_ of BlockTypes that can have configurable properties (aka 
 
 Besides using the REST API, Blocks are the primary mechanism for accessing and changing all the data in Rock. They are the primary building blocks, and by creating and combining Blocks together on one or more pages, you can do just about anything you can imagine.
 
-You already created [an ultra-simple Hello World block][Building-your-first-custom-block], but let's continue with more details on how to really tap into the power of the RockBlock.
+You already created [an ultra-simple Hello World block](Building-a-Hello-World-Block), but let's continue with more details on how to really tap into the power of the RockBlock.
 
 # Developing Custom Blocks
 
