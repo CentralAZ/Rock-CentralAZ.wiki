@@ -84,7 +84,8 @@ When you're using a control in your block or other code, name them with the pref
 
                Control Type              | Prefix         | Example                      
                ------------------------- | -------------- | ---------------------------- 
-               AccountPicker             | `acctp`        |                              
+               AccountPicker             | `acctp`        |     
+               AutoCompleteDropDown      | `ac`           | acPersonSelect                         
                AttributeEditor           | `edt`          | edtGroupMemberAttributes     
                Badge                     | `badge`        | badgeNotice                  
                BinaryFilePicker          | `bfp`          |                              
