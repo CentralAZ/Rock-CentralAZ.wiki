@@ -105,10 +105,25 @@ Use the markup below it insert images to your chapter.  Note the use of a versio
          {ImagePath} - will be substituted by code to the base path to the images
          1 - the document id
          1.0.0 - the semantic version   -->
+
+    <!-- optional call-out markup, note that the dd element is an optional description -->
+    <dl class="callout-key">
+        <dt>Photo</dt>
+        <dd>Shows a photo of the current person. If no photo is availabled a gender appropriate   
+            anonymous photo will be shown.</dd>
+            	
+         <dt>Tags</dt>
+         <dd>Tag list for the current person.</dd>
+            	
+         <dt>Contact Information</dt>
+         <dd>Phone numbers and email address.</dd>
+    </dl>
 </figure>
 ```
 
 You might be asking where you should put your images.  We will be storing the images on our Azure file storage account.  Please ask for an account if you need access.  We highly recommend [CloudXplorer](http://clumsyleaf.com/products/cloudxplorer) `$$$` or [Azure Storage Explorer](http://azurestorageexplorer.codeplex.com/) `free` for moving your files to Azure.
+
+Also note the optional call-out mark-up.  If you screenshot has call-outs defined (discussed in next section) you can add a call-out key in markup.  The `dd` element is an optional description for the item and is not required.
 
 ####Screenshots
 In an effort to make screenshots as consistent as possible please take all screenshots at a browser resolution of 1280x960.  When appropriate be user that the logged in user has the name of `Alisha Marble`.  Also please ensure that the Admin Bar (at the bottom) is hidden. This may mean that you need to hide it by editing in in page CSS. 
@@ -120,6 +135,10 @@ Also, if your screenshot is going to data shown be sure to use the official test
 * info@rocksolidchurchdemo.com
 * www.rocksolidchurchdemo.com
 * Demo user record `Ted Decker`
+
+Screenshots should be saved in a `png` format with an 8-bit color depth if possible (24-bit is acceptable for screenshots that require transparency or need the additional colorspace to display in a high quality manner.
+
+If your screenshot needs call-outs please use the `callout.psd` template to get the common size, color and font call-outs. 
 
 ### Table
 This is just your standard HTML syntax.
