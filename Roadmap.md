@@ -54,7 +54,7 @@ Rock Minimal Functionality
 * v1.1.1 0 McKinley 1.1 (patches)
 * v1.1.2 0 McKinley 1.2 (patches)
 * v1.1.3 0 McKinley 1.3 (patches)
-* v1.1.4 0 McKinley 1.4 (patches)
+* v1.1.4 0 McKinley 2.0 (feature release)
 
 
 > We respect the work of community and third party developers.  We will maintain a consistent and trustworthy API.  Developers can rest assured knowing that their work will function between major releases or Rock.
