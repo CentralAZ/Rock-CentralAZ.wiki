@@ -27,7 +27,6 @@ Below is the 'stub' markup for a simple chapter that has two sections.
 
 ```html
 <section data-type="chapter" id="sample-chapter">           
-     <h1>Chapter Title</h1>
      <p>
          Chapter intro text...
      </p>
