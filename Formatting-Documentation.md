@@ -164,14 +164,22 @@ This is just your standard HTML syntax.
 ```
 
 ### Notes / Call-outs
-HTMLBook has both note and a warning element.  This seems a little limiting so we will use just the note element and add an additional data- attribute to specify a couple of different types of notes.  Is is a slight departure from the spec, but this will allow us to give a specific icon and possibly background colors to each of the note types.
+HTMLBook supports five types of notes (Notes, Tips, Important, Caution and Warning).  Below is the mark-up to use for adding a note to your chapter.
 
 ```html
-<div data-type="note" data-note-type="<tip, warning, note, remember, example, code, learn-more>">
-    <h1>Helpful Info</h1>
+<div data-type="note, tip, warning, important, caution">
+    <h1>Note</h1>
     <p>Just a note...</p>
 </div>
 ```
+
+Below we outline when to use which:
++ Note - Use to extend or add an additional point to a topic.
++ Tip - To give a suggestion in a topics usage.
++ Important - To highlight a point to remember such as a limitation.
++ Warning - Used to notify the user of possible unintended consequences. 
++ Caution - To notify that an action is dangerous and could cause undue frustration (e.g. data being deleted)
+
 
 ### Video
 Video, why not!  The syntax below will allow us to show the video in mediums where it's easy and appropriate and have a fallback for those that are disconnected.
