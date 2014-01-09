@@ -50,12 +50,14 @@ Rock Minimal Functionality
 * ... etc ...
 * v1.0.7 - McKinley 0.7 (beta) (official beta release scheduled for Jan 2014)
     * Rock "Spaces" (in crock pot)
-* v1.1.0 - McKinley 1.0 - This version would be released 3-6 months after v0.7 so that we can make any needed refactoring changes which might make it impossible to maintain backwards compatibility with the v0.* releases.  Once v1.0.0 is released it is our intention to maintain compatibility with all future v1.* releases as per Rule #4 in [Semantic Versioning](http://semver.org/).
-* v1.1.1 0 McKinley 1.1 (patches)
-* v1.1.2 0 McKinley 1.2 (patches)
-* v1.1.3 0 McKinley 1.3 (patches)
-* v1.1.4 0 McKinley 2.0 (feature release)
-
+* v1.1.0 - McKinley 1.0 - This version would be released 3-4 months after v0.7 so that we can make any needed refactoring changes which might make it impossible to maintain backwards compatibility with the v0.* releases.  Once v1.0.0 is released it is our intention to maintain compatibility with all future v1.* releases as per Rule #4 in [Semantic Versioning](http://semver.org/).
+* v1.1.1 0 McKinley 1.1 (bug fix)
+* v1.1.2 0 McKinley 1.2 (bug fix)
+* v1.1.3 0 McKinley 1.3 (bug fix)
+* v1.2.0 0 McKinley 2.0 (feature release)
+* v1.2.1 0 McKinley 2.1 (bug fix)
+* v1.2.1 0 McKinley 2.2 (bug fix)
+* v1.3.0 0 McKinley 3.0 (feature release)
 
 > We respect the work of community and third party developers.  We will maintain a consistent and trustworthy API.  Developers can rest assured knowing that their work will function between major releases or Rock.
 
