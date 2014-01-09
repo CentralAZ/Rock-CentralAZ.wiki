@@ -22,7 +22,7 @@ namespace com.mychurch.Blocks
 {
     [DisplayName("Potluck Dinner List")]
     [Category( "Benevolence" )]
-    [Description( "This provides a way for administrators to see all potluck dinners." )]
+    [Description( "Provides a way for administrators to see all potluck dinners." )]
     public partial class PotluckDinnerList : RockBlock
     {
 ```
