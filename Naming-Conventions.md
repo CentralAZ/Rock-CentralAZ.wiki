@@ -150,7 +150,6 @@ When you're using a control in your block or other code, name them with the pref
                **Panel**                     | `pnl`          | pnlValue                     
                PanelWidget               | `pnlw`         | pnlwDisplay                  
                PersonPicker              | `pp`           | ppGroupMemberPerson          
-               PersonPicker2             | `pp2`          |                              
                PersonProfileBadgeList    | `badgel`       |                              
                PlaceHolder               | `ph`           | phSuccess                    
                PostBackTrigger           | `trgr`         |                              
