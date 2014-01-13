@@ -1,4 +1,4 @@
-**Rock ChMS** is the open-source, extensible Church Management System which is currently in alpha development with a planned beta in January. 
+**Rock RMS** is the open-source, extensible Relationship Management System (for managing People, Families, Groups, etc.) which is currently in alpha development with a planned beta in Q1 2014. 
 
 This wiki is the main source of documentation for **developers** working with or contributing to Rock.  If you're not a developer, we recommend you visit the [Spark Development Network website](http://www.sparkdevelopmentnetwork.com/).
 
