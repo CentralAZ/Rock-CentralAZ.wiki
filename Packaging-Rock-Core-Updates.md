@@ -47,6 +47,7 @@ To get only the official version number call the Rock.Version's `GetRockProductV
 * **Version:** - This is the [semantic version](http://semver.org/) of the release.
 * **Title:** - This should be a friendly name for the release (if any; otherwise Rock Update will suffice).
 * **Summary/Description:** - This will be displayed to the user so they can understand more about the release.
+* **Tags:** - Use the format "requires-A.B.C" to denote that the A.B.C Rock package MUST be installed prior to this package installation. 
 * **Release notes:** - These will be displayed immediately following the install (if successful).
 * **Dependencies:** - This should refer to the corresponding RockUpdate* package.
 
