@@ -108,14 +108,14 @@ Use the markup below it insert images to your chapter.  Note the use of a versio
 
     <!-- optional call-out markup, note that the dd element is an optional description -->
     <dl class="callout-key">
-        <dt>Photo</dt>
+        <dt><span class="callout-number accent-bold-color">1</span> Photo</dt>
         <dd>Shows a photo of the current person. If no photo is availabled a gender appropriate   
             anonymous photo will be shown.</dd>
             	
-         <dt>Tags</dt>
+         <dt><span class="callout-number accent-bold-color">2</span> Tags</dt>
          <dd>Tag list for the current person.</dd>
             	
-         <dt>Contact Information</dt>
+         <dt><span class="callout-number accent-bold-color">3</span> Contact Information</dt>
          <dd>Phone numbers and email address.</dd>
     </dl>
 </figure>
