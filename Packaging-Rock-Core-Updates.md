@@ -60,7 +60,7 @@ To get only the official version number call the Rock.Version's `GetRockProductV
   + the Rock.Version.DLL should always be included in the `lib` folder along with any other assemblies required with the release/patch.
   + All other content should be included under the NuGet `content` folder.
   + Any files that are to be deleted must be listed in a `App_Data\deletefile.lst` file.  After installing, the RockUpdate block will remove each file listed in that file and then remove the `deletefile.lst`. 
-  + Any XML files (such as `foo\example.config`) that are to be transformed must have a corresponding `*.rock.xdt` file (as in `foo\example.config.rock.xdt`).  Details regarding [the Transformation Syntax](http://msdn.microsoft.com/en-us/library/dd465326%28=vs.110%29.aspx) can be found on the MSDN site.) After installing, the system will perform the transform and then remove the `*.rock.xdt` files.
+  + Any XML files (such as `foo\example.config`) that are to be transformed must have a corresponding `*.rock.xdt` file (as in `foo\example.config.rock.xdt`).  Details regarding [the Transformation Syntax](http://msdn.microsoft.com/en-us/library/dd465326%28=vs.110%29.aspx) can be found on the MSDN site. (There is also a [testing tool](https://webconfigtransformationtester.apphb.com/) over at appHarbor) After installing, the system will perform the transform and then remove the `*.rock.xdt` files.
 
 
 ### Steps for Creating a Rock Update
