@@ -163,6 +163,8 @@ This is just your standard HTML syntax.
 </table>
 ```
 
+>Note: Should you have the need to add a table with no borders simply add the class `borderless` to the table.
+
 ### Notes / Call-outs
 HTMLBook supports five types of notes (Notes, Tips, Important, Caution and Warning).  Below is the mark-up to use for adding a note to your chapter.
 
