@@ -144,7 +144,7 @@ If your screenshot needs call-outs please use the `callout.psd` template to get 
 This is just your standard HTML syntax.
 
 ```html
-<table>
+<table class="table table-bordered">
     <caption>Table Caption</caption>
     <thead>
         <tr>
@@ -163,7 +163,7 @@ This is just your standard HTML syntax.
 </table>
 ```
 
->Note: Should you have the need to add a table with no borders simply add the class `borderless` to the table.
+>Note: Should you have the need to add a table with no borders simply removed the `table table-bordered` CSS classes from the table.
 
 ### Notes / Call-outs
 HTMLBook supports five types of notes (Notes, Tips, Important, Caution and Warning).  Below is the mark-up to use for adding a note to your chapter.
