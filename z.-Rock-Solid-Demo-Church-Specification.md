@@ -1,4 +1,4 @@
-These are the specifications for the Rock Solid demo church and sample data we're planning that people can use when explaining or building tutorials.  This is Rock's "Northwind" type sample data.
+These are the specifications for the Rock Solid demo church and sample data we're planning that people can use when explaining or building tutorials.  This is Rock's "Northwind" type sample data: [`/Dev Tools/Sql/_com_rocksoliddemochurch_spCreateSampleData.sql`](https://github.com/SparkDevNetwork/Rock/blob/develop/Dev%20Tools/Sql/_com_rocksoliddemochurch_spCreateSampleData.sql)
 
 ## Names
 The initial set of names of are below.  The 250 remaining names can be initially randomly generated (like we do in the Populate_Plethora_of_Person_wRandomNames.sql script) but once generated it must become a static list of known names.
