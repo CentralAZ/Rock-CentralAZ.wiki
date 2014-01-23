@@ -338,7 +338,9 @@ Below are 250+ more random addresses from around the demo church address.
 Both Alisha and Ted are “on staff” at the church “Rock Solid Church” so they are in the Staff Users group (group type Security Role).
 
 ## Attendance Data
-This part is a bit sketchy…  We need 16 weeks of attendance data for families.  Jon’s thinking was that each family would have a percentage attendance rate. The sample data then would create attendance data based on this rate.  I would see that that attendance data is entered from the current data and goes backward 16 weeks so you get fresh data with every run. (? - Jon’s words)
+We need 16 weeks of attendance data for families.  Jon’s thinking was that each family would have a percentage attendance rate. The sample data then would create attendance data based on this rate.  I would see that that attendance data is entered from the current data and goes backward 16 weeks so you get fresh data with every run. (? - Jon’s words)
+
+The Decker family attends approximately 80% of the time but that drops to 50% during the summer months (Jul - Sep).  88% of the time they attend the 9:00am service on Sunday but occasionally attend the 10:30am due to their hectic life schedule.  They check-in typically 0-15 minutes early, but 1 out of 4 times they are 0-15 minutes late (arriving after the event start time).
 
 ## Other stuff (future TODO)
 + After check-in I think giving data would be next. Need something similar to map out different levels of giving.
