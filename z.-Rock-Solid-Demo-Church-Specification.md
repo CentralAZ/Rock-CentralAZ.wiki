@@ -48,6 +48,12 @@ Age  7
 
 Madison is only in a family with Mariah but has the relationship of “Allow check-in by” to Craig (with reverse relationship back).
 
+TODO: one of these families should be "new" and one (or more) of these families should be no-longer-attending due to family moving, misc-dropp-off, etc. (and their attendance data should reflect this too).
+
+## Duplicates
+
+Some records will need to be duplicates too in order to illustrate and show how merging works in Rock. 
+
 
 ## Phone Numbers
 These can be initially randomly generated using (480)|(602)|(623) 555 - #### (excluding those listed below and 623-555-2444 since this is the demo church phone number).
