@@ -89,6 +89,6 @@ These are the steps we'll follow when creating an official update:
       3.  Verify it has a dependency to the current RockUpdate package.
   7. Open the RockUpdate-X-Y-Z.x.y.z.nupkg:
       1.  Verify it has a dependency to the previous RockUpdate package.
-  7. When ready, **publish** both the new Rock and RockUpdate packages to the update.rockrms.com NuGet repository (on MyGet).
+  7. When ready, **publish** both the new Rock and RockUpdate packages to the update.rockrms.com NuGet repository (on MyGet): https://www.myget.org/F/rock/.
 
 At a future date, our 'nightly' or 'weekly' build process will do auto-increment of the build number before building a package.  Jenkins will build the the Rock.Version project in "Release" configuration along with the BuildServer=true parameter to make that happen.
