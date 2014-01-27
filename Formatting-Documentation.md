@@ -247,6 +247,18 @@ To add a person to a new security role go to <span data-type="action" data-actio
 
 > Note: Be careful when considering adding actions.  Ask yourself is telling the user this step really necessary, or are they able to intuitively figure it out. We do not want our documentation to become a long list of "Push this... Then Push That... Finally Click This".
 
+### Highlighted References
+When writing your documentation you will need to reference different types of elements in the application. Examples of this would be specific pages (‘Person Profile’), fields (‘First Name’) and UI elements (‘Smart Search’).  These elements should use special styling to help add context to the reader that they are specific references and not general descriptions. A list of the required reference callouts are below with sample markup.
+
+```html
+<!-- Reference A Specific Page -->
+The <em data-type="reference" data-reference="reference-page">Person Profil</em> contains...
+
+<!-- Generic Highlighted Reference -->
+A person's <em data-type="reference" data-reference="reference-highlight">Baptism Date</em> is listed on...
+```
+
+
 ### Page Breaking for PDF
 For this most part you should not have to worry too much about page breaking.  Each chapter will start on a new page.  The generator will also ensure that images do not get split across a page.  Should you want to enforce a page break in some specific place you can add the `.page-break` CSS class to an element.  This will page break before the element.
 
