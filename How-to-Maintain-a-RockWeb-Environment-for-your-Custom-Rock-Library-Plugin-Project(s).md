@@ -1,6 +1,6 @@
 If you are Plugin Developer and often update to a newer version of the Rock Core, this doc is for you!
 
-**NOTE**: If you a plug-in developer and want to keep up with the develop branch, you might want read [[How to Maintain a RockWeb Plugin Environment with a fork]] instead of this doc
+**NOTE**: If you're a plug-in developer and want to keep up with the develop branch, you might want read [[How to Maintain a RockWeb Plugin Environment with a fork]] _instead_ of this doc
 
 The main topics in this doc are
 + Organizing your GitHub repo for the solution
