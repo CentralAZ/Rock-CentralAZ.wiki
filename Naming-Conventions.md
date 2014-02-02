@@ -142,7 +142,7 @@ When you're using a control in your block or other code, name them with the pref
                MonthDayPicker            | `mdp`          |                              
                MonthYearPicker           | `myp`          |                              
                NewFamilyMembers          | `nfm`          | nfmMembers                   
-               NoteEditor                | `note`         | noteComments                 
+               NoteContainer             | `note`         | noteComments                 
                **NotificationBox**           | `nb`           | nbError                      
                NumberBox                 | `numb`         |                              
                NumberRangeEditor         | `nre`          |                              
