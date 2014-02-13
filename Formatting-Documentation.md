@@ -244,8 +244,6 @@ Press the <span data-type="action" data-action="action-rock-button">Done</span> 
 <!-- Navigating a user through down a menu structure path -->
 To add a person to a new security role go to <span data-type="action" data-action="action-navigate">Administration > General Settings > Security Roles</span> ...
 
-<!-- Rock Term -->
-Go to the <span data-type="action" data-action="action-term">Person Profile</span> page ...
 ```
 
 > Note: Be careful when considering adding actions.  Ask yourself is telling the user this step really necessary, or are they able to intuitively figure it out. We do not want our documentation to become a long list of "Push this... Then Push That... Finally Click This".
