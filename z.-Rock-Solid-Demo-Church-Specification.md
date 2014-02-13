@@ -80,263 +80,250 @@ Below are 250+ more random addresses from around the demo church address.
 
 ### 257 Random Addresses Near Demo Church
 
-+ 10225 W Camelback Rd # 21 , Phoenix , AZ
-+ 10225 W Camelback Rd # 35 , Phoenix , AZ
-+ 10305 W Monterosa Ave , Phoenix , AZ
-+ 10601 N 32nd Dr , Phoenix , AZ
-+ 10617 N 37th Ave , Phoenix , AZ
-+ 10623 N 18th Dr , Phoenix , AZ
-+ 10638 N 16th Ave , Phoenix , AZ
-+ 10806 N 33rd Ave , Phoenix , AZ
-+ 10822 N 17th Dr , Phoenix , AZ
-+ 10828 N Biltmore Dr APT 109 , Phoenix , AZ
-+ 10828 N Biltmore Dr APT 117 , Phoenix , AZ
-+ 10828 N Biltmore Dr APT 157 , Phoenix , AZ
-+ 10828 N Biltmore Dr APT 239 , Phoenix , AZ
-+ 11012 N 34th Ave , Phoenix , AZ
-+ 11016 N 28th Ave , Phoenix , AZ
-+ 11022 N 35th Dr , Phoenix , AZ
-+ 11026 N 28th Dr UNIT 20 , Phoenix , AZ
-+ 11026 N 28th Dr UNIT 29 , Phoenix , AZ
-+ 11026 N 28th Dr UNIT 30 , Phoenix , AZ
-+ 11026 N 28th Dr UNIT 46 , Phoenix , AZ
-+ 11038 N 28th Dr # 122 , Phoenix , AZ
-+ 11038 N 28th Dr UNIT 118 , Phoenix , AZ
-+ 11042 N 28th Dr UNIT 235 , Phoenix , AZ
-+ 11044 N 28th Dr UNIT 237 , Phoenix , AZ
-+ 11048 N 28th Dr UNIT 245 , Phoenix , AZ
-+ 11048 N 28th Dr UNIT 345 , Phoenix , AZ
-+ 11048 N 28th Dr , Phoenix , AZ
-+ 11443 N 25th Ave , Phoenix , AZ
-+ 11444 N 28th Dr APT 6 , Phoenix , AZ
-+ 11445 N 30th Ave , Phoenix , AZ
-+ 11449 N 30th Ave , Phoenix , AZ
-+ 11612 N 20th Ave , Phoenix , AZ
-+ 11624 N 31st Dr , Phoenix , AZ
-+ 11666 N 28th Dr UNIT 105 , Phoenix , AZ
-+ 11666 N 28th Dr UNIT 113 , Phoenix , AZ
-+ 11666 N 28th Dr UNIT 192 , Phoenix , AZ
-+ 11666 N 28th Dr UNIT 215 , Phoenix , AZ
-+ 11666 N 28th Dr UNIT 236 , Phoenix , AZ
-+ 11666 N 28th Dr UNIT 244 , Phoenix , AZ
-+ 11666 N 28th Dr UNIT 254 , Phoenix , AZ
-+ 11666 N 28th Dr UNIT 295 , Phoenix , AZ
-+ 11827 N 33rd Cir , Phoenix , AZ
-+ 11833 N 40th Dr , Phoenix , AZ
-+ 11839 N 40th Dr , Phoenix , AZ
-+ 12201 N 29th Ave , Phoenix , AZ
-+ 12224 N 25th Ave , Phoenix , AZ
-+ 12227 N 30th Ave , Phoenix , AZ
-+ 12235 N 25th Ave , Phoenix , AZ
-+ 12245 N 41st Ave , Phoenix , AZ
-+ 12445 N 21st Ave UNIT 29 , Phoenix , AZ
-+ 12446 N 36th Dr , Phoenix , AZ
-+ 12606 N 20th Dr , Phoenix , AZ
-+ 12620 N 38th Ave , Phoenix , AZ
-+ 12631 N 17th Ave , Phoenix , AZ
-+ 12648 N 17th Ave , Phoenix , AZ
-+ 12648 N 32nd Ave , Phoenix , AZ
-+ 12819 N 17th Ave , Phoenix , AZ
-+ 12833 N 40th Dr , Phoenix , AZ
-+ 13015 N 33rd Ave , Phoenix , AZ
-+ 13025 N 36th Dr , Phoenix , AZ
-+ 13219 N 31st Dr , Phoenix , AZ
-+ 13222 N 26th Dr , Phoenix , AZ
-+ 13230 N 34th Dr , Phoenix , AZ
-+ 13236 N 17th Ave , Phoenix , AZ
-+ 13249 N 33rd Ave , Phoenix , AZ
-+ 13409 N 24th Ln , Phoenix , AZ
-+ 13423 N 37th Ave , Phoenix , AZ
-+ 13432 N 18th Ave , Phoenix , AZ
-+ 13432 N 31st Ave , Phoenix , AZ
-+ 13436 N 18th Dr , Phoenix , AZ
-+ 13614 N 18th Ave , Phoenix , AZ
-+ 13615 N 24th Ave , Phoenix , AZ
-+ 13617 N 19th Ave , Phoenix , AZ
-+ 13635 N 32nd Dr , Phoenix , AZ
-+ 13636 N 18th Dr , Phoenix , AZ
-+ 13652 N 40th Dr , Phoenix , AZ
-+ 13658 N 21st Ave , Phoenix , AZ
-+ 1543 W Joan De Arc Ave , Phoenix , AZ
-+ 15430 N 25th St APT 112 , Phoenix , AZ
-+ 1548 W Sahuaro Dr APT 2 , Phoenix , AZ
-+ 1610 W Becker Ln , Phoenix , AZ
-+ 1633 W Andora Dr , Phoenix , AZ
-+ 1649 W Cholla St , Phoenix , AZ
-+ 1649 W Pershing Ave , Phoenix , AZ
-+ 1712 W Voltaire Ave , Phoenix , AZ
-+ 1716 W Cortez St UNIT 216 , Phoenix , AZ
-+ 1716 W Cortez St UNIT 245 , Phoenix , AZ
-+ 1716 W Cortez St , Phoenix , AZ
-+ 1722 W Aster Dr , Phoenix , AZ
-+ 1727 W Wood Dr , Phoenix , AZ
-+ 1733 W Voltaire Ave , Phoenix , AZ
-+ 1809 E Marco Polo Rd , Phoenix , AZ
-+ 1819 W Cholla St , Phoenix , AZ
-+ 1901 W Eugie Ave , Phoenix , AZ
-+ 1950 W Aster Dr # 1030 , Phoenix , AZ
-+ 1950 W Aster Dr # 1032 , Phoenix , AZ
-+ 1950 W Aster Dr # 1036 , Phoenix , AZ
-+ 1950 W Aster Dr # 1040 , Phoenix , AZ
-+ 2 Biltmore Est UNIT 100 , Phoenix , AZ
-+ 2 Biltmore Est UNIT 102 , Phoenix , AZ
-+ 2 Biltmore Est UNIT 202 , Phoenix , AZ
-+ 2010 W Wood Dr , Phoenix , AZ
-+ 2027 W Lupine Ave , Phoenix , AZ
-+ 2031 W Windrose Dr , Phoenix , AZ
-+ 2032 W Cactus Rd APT A , Phoenix , AZ
-+ 2032 W Cactus Rd , Phoenix , AZ
-+ 2034 W Cactus Rd APT C , Phoenix , AZ
-+ 2039 E Heartwood Ln , Phoenix , AZ
-+ 2041 E Heartwood Ln , Phoenix , AZ
-+ 2043 E Heartwood Ln , Phoenix , AZ
-+ 2045 E Heartwood Ln , Phoenix , AZ
-+ 2049 W Joan De Arc Ave , Phoenix , AZ
-+ 2065 E Heartwood Ln , Phoenix , AZ
-+ 2113 W Lupine Ave , Phoenix , AZ
-+ 2122 W Poinsettia Dr , Phoenix , AZ
-+ 21255 N 36th Pl , Phoenix , AZ
-+ 2131 W Cholla St , Phoenix , AZ
-+ 2143 W Eugie Ave , Phoenix , AZ
-+ 2202 W Sunnyside Dr , Phoenix , AZ
-+ 2210 W Wethersfield Rd , Phoenix , AZ
-+ 2234 W Laurel Ln , Phoenix , AZ
-+ 2242 W Windrose Dr , Phoenix , AZ
-+ 2250 W Altadena Ave , Phoenix , AZ
-+ 2250 W Larkspur Dr , Phoenix , AZ
-+ 2250 W Sierra St , Phoenix , AZ
-+ 2301 W Bloomfield Rd , Phoenix , AZ
-+ 2302 E Curnow Dr , Phoenix , AZ
-+ 2315 N 52nd St UNIT 145 , Phoenix , AZ
-+ 23221 N 40th Way , Phoenix , AZ
-+ 2324 W Shaw Butte Dr , Phoenix , AZ
-+ 2338 W Cortez St , Phoenix , AZ
-+ 2339 W Shaw Butte Dr , Phoenix , AZ
-+ 2409 W Lupine Ave , Phoenix , AZ
-+ 2419 W Laurel Ln , Phoenix , AZ
-+ 2424 W Laurel Ln , Phoenix , AZ
-+ 2427 W Sweetwater Ave , Phoenix , AZ
-+ 2514 W Pershing Ave , Phoenix , AZ
-+ 2607 W Pershing Ave , Phoenix , AZ
-+ 2640 W Wood Dr , Phoenix , AZ
-+ 2641 W Sweetwater Ave , Phoenix , AZ
-+ 2800 W Sahuaro Dr, Phoenix, AZ
-+ 2907 W Windrose Dr , Phoenix , AZ
-+ 2917 W Charter Oak Rd # 1 , Phoenix , AZ
-+ 2918 W Sierra St , Phoenix , AZ
-+ 3005 W Sierra St , Phoenix , AZ
-+ 3009 W Orangewood Ave , Phoenix , AZ
-+ 3016 W Mescal St , Phoenix , AZ
-+ 3023 W Clinton St , Phoenix , AZ
-+ 3023 W Windrose Dr , Phoenix , AZ
-+ 3029 W Shaw Butte Dr , Phoenix , AZ
-+ 3033 W Columbine Dr , Phoenix , AZ
-+ 3040 W Columbine Dr , Phoenix , AZ
-+ 3115 W Cactus Rd , Phoenix , AZ
-+ 3120 W Sahuaro Dr , Phoenix , AZ
-+ 3124 W Desert Cove Ave , Phoenix , AZ
-+ 3125 W Cortez St , Phoenix , AZ
-+ 3139 W Bloomfield Rd , Phoenix , AZ
-+ 3141 W Surrey Ave , Phoenix , AZ
-+ 3162 W Altadena Ave , Phoenix , AZ
-+ 3224 W Sahuaro Dr , Phoenix , AZ
-+ 3226 W Sharon Ave , Phoenix , AZ
-+ 3239 W Mescal St , Phoenix , AZ
-+ 3240 W Cholla St , Phoenix , AZ
-+ 3240 W Mescal St , Phoenix , AZ
-+ 3245 W Corrine Dr , Phoenix , AZ
-+ 3247 W Mercer Ln , Phoenix , AZ
-+ 3301 W Windrose Dr , Phoenix , AZ
-+ 3325 W Aster Dr , Phoenix , AZ
-+ 3325 W Shaw Butte Dr , Phoenix , AZ
-+ 3328 W Corrine Dr , Phoenix , AZ
-+ 3401 W Rosewood Ave , Phoenix , AZ
-+ 3402 W Columbine Dr , Phoenix , AZ
-+ 3402 W Laurel Ln , Phoenix , AZ
-+ 3402 W Lupine Ave , Phoenix , AZ
-+ 3402 W Sierra St , Phoenix , AZ
-+ 3424 W Bloomfield Rd , Phoenix , AZ
-+ 3435 W Columbine Dr , Phoenix , AZ
-+ 3442 W Sunnyside Dr , Phoenix , AZ
-+ 3532 W Altadena Ave , Phoenix , AZ
-+ 3536 W Sahuaro Dr , Phoenix , AZ
-+ 3569 W Wood Dr , Phoenix , AZ
-+ 3615 W Yucca St , Phoenix , AZ
-+ 3620 W Shangri La Rd # A , Phoenix , AZ
-+ 3620 W Shangri La Rd , Phoenix , AZ
-+ 3626 W Windrose Dr , Phoenix , AZ
-+ 3630 E Cat Balue Dr , Phoenix , AZ
-+ 3646 W Cholla St , Phoenix , AZ
-+ 3649 E Zachary Dr , Phoenix , AZ
-+ 3670 E Zachary Dr , Phoenix , AZ
-+ 3701 W Aster Dr , Phoenix , AZ
-+ 3713 W Rosewood Ave , Phoenix , AZ
-+ 3715 W Yucca St , Phoenix , AZ
-+ 3717 W Columbine Dr , Phoenix , AZ
-+ 3719 E Matthew Dr , Phoenix , AZ
-+ 3725 W Shangri La Rd , Phoenix , AZ
-+ 3730 W Shangri La Rd , Phoenix , AZ
-+ 3750 E Matthew Dr , Phoenix , AZ
-+ 3755 E Fairmount Ave , Phoenix , AZ
-+ 3757 W Willow Ave , Phoenix , AZ
-+ 3778 E Zachary Dr , Phoenix , AZ
-+ 3802 W Wethersfield Rd , Phoenix , AZ
-+ 3807 W Sweetwater Ave , Phoenix , AZ
-+ 3825 W Sahuaro Dr , Phoenix , AZ
-+ 3826 W Wethersfield Rd , Phoenix , AZ
-+ 3837 W Charter Oak Rd , Phoenix , AZ
-+ 3902 W Joan De Arc Ave , Phoenix , AZ
-+ 3910 W Wood Dr , Phoenix , AZ
-+ 3912 W Surrey Ave , Phoenix , AZ
-+ 3918 W Paradise Dr , Phoenix , AZ
-+ 3926 W Voltaire Ave , Phoenix , AZ
-+ 3927 W Mercer Ln , Phoenix , AZ
-+ 3935 E Rough Rider Rd UNIT 1232 , Phoenix , AZ
-+ 3935 E Rough Rider Rd UNIT 1247 , Phoenix , AZ
-+ 3935 E Rough Rider Rd UNIT 1251 , Phoenix , AZ
-+ 4001 W Desert Cove Ave , Phoenix , AZ
-+ 4014 E Walter Way , Phoenix , AZ
-+ 4021 E Hashknife Rd , Phoenix , AZ
-+ 4023 E Casitas Del Rio Dr , Phoenix , AZ
-+ 4025 W Corrine Dr , Phoenix , AZ
-+ 4036 W Lupine Ave , Phoenix , AZ
-+ 4062 W Mercer Ln , Phoenix , AZ
-+ 4125 W Altadena Ave , Phoenix , AZ
-+ 4129 W Charter Oak Rd , Phoenix , AZ
-+ 4132 W Sweetwater Ave , Phoenix , AZ
-+ 4145 W Paradise Dr , Phoenix , AZ
-+ 4146 W Columbine Dr , Phoenix , AZ
-+ 4151 W Bloomfield Rd , Phoenix , AZ
-+ 4151 W Paradise Dr , Phoenix , AZ
-+ 4157 W Columbine Dr , Phoenix , AZ
-+ 4206 W Garden Dr , Phoenix , AZ
-+ 4216 W Willow Ave , Phoenix , AZ
-+ 4225 E Mcdowell Rd, Phoenix, AZ
-+ 4435 E Angela Dr , Phoenix , AZ
-+ 4439 E Angela Dr , Phoenix , AZ
-+ 4702 E Clarendon Ave , Phoenix , AZ
-+ 4924 N 108th Dr , Phoenix , AZ
-+ 4931 E White Gates Dr , Phoenix , AZ
-+ 5010 N 34th St # 3 , Phoenix , AZ
-+ 5010 N 34th St , Phoenix , AZ
-+ 513 E Ames Pl # 7 , Phoenix , AZ
-+ 517 E Ames Pl , Phoenix , AZ
-+ 521 E Ames Pl , Phoenix , AZ
-+ 525 E Ames Pl , Phoenix , AZ
-+ 5301 E Wonderview Rd , Phoenix , AZ
-+ 5350 E Deer Valley Dr UNIT 1260 , Phoenix , AZ
-+ 5350 E Deer Valley Dr UNIT 1263 , Phoenix , AZ
-+ 537 E Ames Pl , Phoenix , AZ
-+ 60 E Mitchell Dr , Phoenix , AZ
-+ 6102 E Carnation Cir , Phoenix , AZ
-+ 7821 W Pike Pl , Phoenix , AZ
-+ 7822 W Palm Ln , Phoenix , AZ
-+ 7834 W Holly St , Phoenix , AZ
-+ 7841 W Pike Pl , Phoenix , AZ
-+ 7855 N 20th Gln , Phoenix , AZ
-+ 7859 N 20th Gln , Phoenix , AZ
-+ 810 E Harmont Dr , Phoenix , AZ
-+ 8196 W Lynwood St , Phoenix , AZ
++ 10601 N 32nd Dr, Phoenix, AZ 85029 (33.5822525, -112.1283722)
++ 10623 N 18th Dr, Phoenix, AZ 85029 (33.5829163, -112.0983353)
++ 10638 N 16th Ave, Phoenix, AZ 85029 (33.5835953, -112.09478)
++ 10806 N 33rd Ave, Phoenix, AZ 85029 (33.5844955, -112.1309509)
++ 10822 N 17th Dr, Phoenix, AZ 85029 (33.5841959, -112.0966105)
++ 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
++ 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
++ 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
++ 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
++ 11012 N 34th Ave, Phoenix, AZ 85029 (33.5861397, -112.132782)
++ 11016 N 28th Ave, Phoenix, AZ 85029 (33.5856743, -112.1217728)
++ 11022 N 35th Dr, Phoenix, AZ 85029 (33.58622, -112.135094)
++ 11026 N 28th Dr, Phoenix, AZ 85029 (33.5881844, -112.121933)
++ 11026 N 28th Dr, Phoenix, AZ 85029 (33.5881844, -112.121933)
++ 11026 N 28th Dr, Phoenix, AZ 85029 (33.5881844, -112.121933)
++ 11026 N 28th Dr, Phoenix, AZ 85029 (33.5881844, -112.121933)
++ 11038 N 28th Dr, Phoenix, AZ 85029 (33.5895233, -112.1217804)
++ 11038 N 28th Dr, Phoenix, AZ 85029 (33.5895233, -112.1217804)
++ 11042 N 28th Dr, Phoenix, AZ 85029 (33.5906067, -112.12043)
++ 11044 N 28th Dr, Phoenix, AZ 85029 (33.590199, -112.120049)
++ 11048 N 28th Dr, Phoenix, AZ 85029 (33.5899353, -112.1206055)
++ 11048 N 28th Dr, Phoenix, AZ 85029 (33.5899353, -112.1206055)
++ 11048 N 28th Dr, Phoenix, AZ 85029 (33.5899353, -112.1206055)
++ 11443 N 25th Ave, Phoenix, AZ 85029 (33.5907784, -112.1117249)
++ 11444 N 28th Dr, Phoenix, AZ 85029 (33.591507, -112.1197281)
++ 11445 N 30th Ave, Phoenix, AZ 85029 (33.5908737, -112.1233215)
++ 11449 N 30th Ave, Phoenix, AZ 85029 (33.5909958, -112.1232681)
++ 11612 N 20th Ave, Phoenix, AZ 85029 (33.5916367, -112.1023865)
++ 11624 N 31st Dr, Phoenix, AZ 85029 (33.5930443, -112.1265182)
++ 11666 N 28th Dr, Phoenix, AZ 85029 (33.593037, -112.120491)
++ 11666 N 28th Dr, Phoenix, AZ 85029 (33.5930367, -112.120491)
++ 11666 N 28th Dr, Phoenix, AZ 85029 (33.5930367, -112.120491)
++ 11666 N 28th Dr, Phoenix, AZ 85029 (33.5930367, -112.120491)
++ 11666 N 28th Dr, Phoenix, AZ 85029 (33.5930367, -112.120491)
++ 11666 N 28th Dr, Phoenix, AZ 85029 (33.593037, -112.120491)
++ 11666 N 28th Dr, Phoenix, AZ 85029 (33.593037, -112.120491)
++ 11666 N 28th Dr, Phoenix, AZ 85029 (33.5930367, -112.120491)
++ 11827 N 33rd Circle, Phoenix, AZ 85029 (33.5943947, -112.1305923)
++ 11833 N 40th Dr, Phoenix, AZ 85029 (33.5938797, -112.145874)
++ 11839 N 40th Dr, Phoenix, AZ 85029 (33.5940895, -112.1458817)
++ 12201 N 29th Ave, Phoenix, AZ 85029 (33.5966911, -112.1207657)
++ 12224 N 25th Ave, Phoenix, AZ 85029 (33.597435, -112.113121)
++ 12235 N 25th Ave, Phoenix, AZ 85029 (33.5977936, -112.1125565)
++ 12245 N 41st Ave, Phoenix, AZ 85029 (33.5981178, -112.1464539)
++ 12445 N 21st Ave, Phoenix, AZ 85029 (33.5999908, -112.1035614)
++ 12446 N 36th Dr, Phoenix, AZ 85029 (33.6000061, -112.1360474)
++ 12606 N 20th Dr, Phoenix, AZ 85029 (33.6004677, -112.1031189)
++ 12620 N 38th Ave, Phoenix, AZ 85029 (33.6000862, -112.1402817)
++ 12631 N 17th Ave, Phoenix, AZ 85029 (33.601307, -112.094826)
++ 12648 N 17th Ave, Phoenix, AZ 85029 (33.6018982, -112.0954895)
++ 12648 N 32nd Ave, Phoenix, AZ 85029 (33.6017151, -112.1276169)
++ 12819 N 17th Ave, Phoenix, AZ 85029 (33.6030045, -112.0949478)
++ 12833 N 40th Dr, Phoenix, AZ 85029 (33.6027679, -112.1456223)
++ 13015 N 33rd Ave, Phoenix, AZ 85029 (33.6043091, -112.1279068)
++ 13219 N 31st Dr, Phoenix, AZ 85029 (33.6063461, -112.125824)
++ 13222 N 26th Dr, Phoenix, AZ 85029 (33.6071854, -112.1157608)
++ 13230 N 34th Dr, Phoenix, AZ 85029 (33.6064339, -112.13311)
++ 13236 N 17th Ave, Phoenix, AZ 85029 (33.6077461, -112.0962143)
++ 13249 N 33rd Ave, Phoenix, AZ 85029 (33.6068268, -112.1288147)
++ 13409 N 24th Ln, Phoenix, AZ 85029 (33.6091232, -112.1124115)
++ 13423 N 37th Ave, Phoenix, AZ 85029 (33.6081505, -112.1380157)
++ 13432 N 18th Ave, Phoenix, AZ 85029 (33.6092911, -112.0976105)
++ 13432 N 31st Ave, Phoenix, AZ 85029 (33.6083183, -112.1254883)
++ 13436 N 18th Dr, Phoenix, AZ 85029 (33.6090927, -112.0984421)
++ 13614 N 18th Ave, Phoenix, AZ 85029 (33.6101379, -112.0976105)
++ 13615 N 24th Ave, Phoenix, AZ 85029 (33.6100693, -112.1101913)
++ 13635 N 32nd Dr, Phoenix, AZ 85029 (33.6103249, -112.1275101)
++ 13636 N 18th Dr, Phoenix, AZ 85029 (33.610847, -112.098579)
++ 13652 N 40th Dr, Phoenix, AZ 85029 (33.6104965, -112.1458664)
++ 13658 N 21st Ave, Phoenix, AZ 85029 (33.6102676, -112.1041794)
++ 1543 W Joan de Arc Ave, Phoenix, AZ 85029 (33.6075439, -112.0931931)
++ 15430 N 25th St, Phoenix, AZ 85032 (33.6266908, -112.0285374)
++ 1548 W Sahuaro Dr, Phoenix, AZ 85029 (33.5841179, -112.0935364)
++ 1610 W Becker Ln, Phoenix, AZ 85029 (33.5830767, -112.0938841)
++ 1633 W Andorra Dr, Phoenix, AZ 85029 (33.606216, -112.095131)
++ 1649 W Cholla St, Phoenix, AZ 85029 (33.589157, -112.095268)
++ 1649 W Pershing Ave, Phoenix, AZ 85029 (33.6055489, -112.095726)
++ 1712 W Voltaire Ave, Phoenix, AZ 85029 (33.6092644, -112.096344)
++ 1716 W Cortez St, Phoenix, AZ 85029 (33.5917625, -112.0954666)
++ 1716 W Cortez St, Phoenix, AZ 85029 (33.5917625, -112.0954666)
++ 1716 W Cortez St, Phoenix, AZ 85029 (33.5917625, -112.0954666)
++ 1727 W Wood Dr, Phoenix, AZ 85029 (33.6042366, -112.0971527)
++ 1733 W Voltaire Ave, Phoenix, AZ 85029 (33.6088409, -112.0971451)
++ 1809 E Marco Polo Rd, Phoenix, AZ 85024 (33.6679001, -112.0421371)
++ 1819 W Cholla St, Phoenix, AZ 85029 (33.5890465, -112.0979385)
++ 1901 W Eugie Ave, Phoenix, AZ 85029 (33.6079559, -112.0999908)
++ 1950 W Aster Dr, Phoenix, AZ 85029 (33.6026497, -112.1012802)
++ 1950 W Aster Dr, Phoenix, AZ 85029 (33.6026497, -112.1012802)
++ 1950 W Aster Dr, Phoenix, AZ 85029 (33.6026497, -112.1012802)
++ 1950 W Aster Dr, Phoenix, AZ 85029 (33.6026497, -112.1012802)
++ 2010 W Wood Dr, Phoenix, AZ 85029 (33.6045609, -112.1020355)
++ 2027 W Lupine Ave, Phoenix, AZ 85029 (33.5899048, -112.1036224)
++ 2031 W Windrose Dr, Phoenix, AZ 85029 (33.6018295, -112.1030121)
++ 2032 W Cactus Rd, Phoenix, AZ 85029 (33.5975342, -112.1023941)
++ 2032 W Cactus Rd, Phoenix, AZ 85029 (33.597534, -112.102394)
++ 2034 W Cactus Rd, Phoenix, AZ 85029 (33.5972748, -112.1023941)
++ 2039 E Heartwood Ln, Phoenix, AZ 85022 (33.6381874, -112.0386279)
++ 2041 E Heartwood Ln, Phoenix, AZ 85022 (33.6381807, -112.0385917)
++ 2043 E Heartwood Ln, Phoenix, AZ 85022 (33.6381747, -112.0385548)
++ 2045 E Heartwood Ln, Phoenix, AZ 85022 (33.638168, -112.0385186)
++ 2049 W Joan de Arc Ave, Phoenix, AZ 85029 (33.6071968, -112.1036758)
++ 2065 E Heartwood Ln, Phoenix, AZ 85022 (33.6381552, -112.038137)
++ 2113 W Lupine Ave, Phoenix, AZ 85029 (33.5898666, -112.1044464)
++ 2122 W Poinsettia Dr, Phoenix, AZ 85029 (33.5941582, -112.1048584)
++ 21255 N 36th Pl, Phoenix, AZ 85050 (33.6793566, -112.0041528)
++ 2131 W Cholla St, Phoenix, AZ 85029 (33.5890312, -112.1052399)
++ 2143 W Eugie Ave, Phoenix, AZ 85029 (33.6078758, -112.1058807)
++ 2202 W Sunnyside Ave, Phoenix, AZ 85029 (33.5933533, -112.1061096)
++ 2210 W Wethersfield Rd, Phoenix, AZ 85029 (33.5974655, -112.1061096)
++ 2234 W Laurel Ln, Phoenix, AZ 85029 (33.5943871, -112.1073532)
++ 2242 W Windrose Dr, Phoenix, AZ 85029 (33.601944, -112.1075211)
++ 2250 W Altadena Ave, Phoenix, AZ 85029 (33.5922966, -112.1076126)
++ 2250 W Larkspur Dr, Phoenix, AZ 85029 (33.600296, -112.1077652)
++ 2250 W Sierra St, Phoenix, AZ 85029 (33.59161, -112.1076202)
++ 2301 W Bloomfield Rd, Phoenix, AZ 85029 (33.5984535, -112.108223)
++ 2302 E Curnow Dr, Phoenix, AZ 85016 (33.4840026, -112.0321966)
++ 2315 N 52nd St, Phoenix, AZ 85008 (33.4732704, -111.9693527)
++ 23221 N 40th Way, Phoenix, AZ 85050 (33.6972396, -111.9802992)
++ 2324 W Shaw Butte Dr, Phoenix, AZ 85029 (33.5961533, -112.1091385)
++ 2338 W Cortez Ave, Phoenix, AZ 85029 (33.5908966, -112.1096802)
++ 2339 W Shaw Butte Dr, Phoenix, AZ 85029 (33.5956751, -112.1090935)
++ 2409 W Lupine Ave, Phoenix, AZ 85029 (33.5897827, -112.1107635)
++ 2419 W Laurel Ln, Phoenix, AZ 85029 (33.5943184, -112.1112061)
++ 2424 W Laurel Ln, Phoenix, AZ 85029 (33.5947227, -112.1113281)
++ 2427 W Sweetwater Ave, Phoenix, AZ 85029 (33.6034317, -112.1126099)
++ 2514 W Pershing Ave, Phoenix, AZ 85029 (33.6067848, -112.1127472)
++ 2607 W Pershing Ave, Phoenix, AZ 85029 (33.6065483, -112.1142426)
++ 2640 W Wood Dr, Phoenix, AZ 85029 (33.604866, -112.1156235)
++ 2641 W Sweetwater Ave, Phoenix, AZ 85029 (33.6033897, -112.1161423)
++ 2800 W Sahuaro Dr, Phoenix, AZ 85029 (33.5845451, -112.1196671)
++ 2907 W Windrose Dr, Phoenix, AZ 85029 (33.601337, -112.121399)
++ 2917 W Charter Oak Rd, Phoenix, AZ 85029 (33.597755, -112.121902)
++ 2918 W Sierra St, Phoenix, AZ 85029 (33.5919991, -112.1223602)
++ 3005 W Sierra St, Phoenix, AZ 85029 (33.5915184, -112.1237183)
++ 3009 W Orangewood Ave, Phoenix, AZ 85051 (33.5453415, -112.1235657)
++ 3016 W Mescal St, Phoenix, AZ 85029 (33.5878792, -112.1240616)
++ 3023 W Windrose Dr, Phoenix, AZ 85029 (33.6012383, -112.1237717)
++ 3029 W Shaw Butte Dr, Phoenix, AZ 85029 (33.5952873, -112.1236038)
++ 3033 W Columbine Dr, Phoenix, AZ 85029 (33.5991058, -112.124382)
++ 3040 W Columbine Dr, Phoenix, AZ 85029 (33.5995026, -112.1244049)
++ 3115 W Cactus Rd, Phoenix, AZ 85029 (33.5959969, -112.126236)
++ 3120 W Sahuaro Dr, Phoenix, AZ 85029 (33.5840607, -112.1262436)
++ 3124 W Desert Cove Dr, Phoenix, AZ 85029 (33.58617, -112.126556)
++ 3125 W Cortez Ave, Phoenix, AZ 85029 (33.5918541, -112.126564)
++ 3139 W Bloomfield Rd, Phoenix, AZ 85029 (33.598404, -112.12709)
++ 3141 W Surrey Ave, Phoenix, AZ 85029 (33.605278, -112.1268539)
++ 3162 W Altadena Ave, Phoenix, AZ 85029 (33.5934715, -112.1280441)
++ 3224 W Sahuaro Dr, Phoenix, AZ 85029 (33.5837936, -112.1293106)
++ 3226 W Sharon Ave, Phoenix, AZ 85029 (33.6096802, -112.1281586)
++ 3239 W Mescal St, Phoenix, AZ 85029 (33.5864944, -112.1294174)
++ 3240 W Cholla St, Phoenix, AZ 85029 (33.5900726, -112.1292496)
++ 3240 W Mescal St, Phoenix, AZ 85029 (33.5867433, -112.1291403)
++ 3245 W Corrine Dr, Phoenix, AZ 85029 (33.6002617, -112.1290054)
++ 3247 W Mercer Ln, Phoenix, AZ 85029 (33.5849609, -112.129509)
++ 3301 W Windrose Dr, Phoenix, AZ 85029 (33.6012688, -112.1302261)
++ 3325 W Aster Dr, Phoenix, AZ 85029 (33.6019669, -112.1311417)
++ 3325 W Shaw Butte Dr, Phoenix, AZ 85029 (33.5953751, -112.1308365)
++ 3328 W Corrine Dr, Phoenix, AZ 85029 (33.6009636, -112.1312866)
++ 3401 W Rosewood Ave, Phoenix, AZ 85029 (33.5998459, -112.1319046)
++ 3402 W Columbine Dr, Phoenix, AZ 85029 (33.5995293, -112.1321259)
++ 3402 W Laurel Ln, Phoenix, AZ 85029 (33.5943718, -112.1320343)
++ 3402 W Lupine Ave, Phoenix, AZ 85029 (33.5907745, -112.132019)
++ 3402 W Sierra St, Phoenix, AZ 85029 (33.5915527, -112.1319427)
++ 3424 W Bloomfield Rd, Phoenix, AZ 85029 (33.5987968, -112.1329575)
++ 3435 W Columbine Dr, Phoenix, AZ 85029 (33.5991135, -112.1334)
++ 3442 W Sunnyside Ave, Phoenix, AZ 85029 (33.5929718, -112.1336823)
++ 3532 W Altadena Ave, Phoenix, AZ 85029 (33.5918999, -112.1354752)
++ 3536 W Sahuaro Dr, Phoenix, AZ 85029 (33.5845604, -112.1349258)
++ 3569 W Wood Dr, Phoenix, AZ 85029 (33.6039352, -112.1369629)
++ 3615 W Yucca St, Phoenix, AZ 85029 (33.5873642, -112.1366501)
++ 3620 W Shangri la Rd, Phoenix, AZ 85029 (33.586998, -112.1368332)
++ 3620 W Shangri la Rd, Phoenix, AZ 85029 (33.586998, -112.1368332)
++ 3626 W Windrose Dr, Phoenix, AZ 85029 (33.6019592, -112.1357651)
++ 3630 E Cat Balue Dr, Phoenix, AZ 85050 (33.6841049, -112.0021591)
++ 3646 W Cholla St, Phoenix, AZ 85029 (33.5889778, -112.1381836)
++ E Zachary Dr, Phoenix, AZ 85050 (33.6791306, -111.9993973)
++ E Zachary Dr, Phoenix, AZ 85050 (33.6791306, -111.9993973)
++ 3701 W Aster Dr, Phoenix, AZ 85029 (33.601944, -112.138489)
++ 3713 W Rosewood Ave, Phoenix, AZ 85029 (33.6005707, -112.1389542)
++ 3715 W Yucca St, Phoenix, AZ 85029 (33.5873184, -112.1391449)
++ 3717 W Columbine Dr, Phoenix, AZ 85029 (33.598835, -112.1392136)
++ 3719 E Matthew Dr, Phoenix, AZ 85050 (33.6771431, -112.0023041)
++ 3725 W Shangri la Rd, Phoenix, AZ 85029 (33.5865364, -112.1394348)
++ 3730 W Shangri la Rd, Phoenix, AZ 85029 (33.5869675, -112.1396484)
++ 3750 E Matthew Dr, Phoenix, AZ 85050 (33.6781044, -112.0013962)
++ 3755 E Fairmount Ave, Phoenix, AZ 85018 (33.4926105, -112.000578)
++ 3757 W Willow Ave, Phoenix, AZ 85029 (33.6061859, -112.1403427)
++ 3778 E Zachary Dr, Phoenix, AZ 85050 (33.6787148, -111.9971924)
++ 3802 W Wethersfield Rd, Phoenix, AZ 85029 (33.5971069, -112.1405792)
++ 3807 W Sweetwater Ave, Phoenix, AZ 85029 (33.6035219, -112.1411962)
++ 3825 W Sahuaro Dr, Phoenix, AZ 85029 (33.5834427, -112.14151)
++ 3826 W Wethersfield Rd, Phoenix, AZ 85029 (33.5971069, -112.1414795)
++ 3837 W Charter Oak Rd, Phoenix, AZ 85029 (33.597393, -112.1419296)
++ 3902 W Joan de Arc Ave, Phoenix, AZ 85029 (33.607845, -112.142761)
++ 3910 W Wood Dr, Phoenix, AZ 85029 (33.6046257, -112.1443176)
++ 3912 W Surrey Ave, Phoenix, AZ 85029 (33.6054115, -112.1442108)
++ 3918 W Paradise Dr, Phoenix, AZ 85029 (33.5953979, -112.1436081)
++ 3926 W Voltaire Ave, Phoenix, AZ 85029 (33.6086655, -112.1437454)
++ 3927 W Mercer Ln, Phoenix, AZ 85029 (33.58461, -112.1440964)
++ 3935 E Rough Rider Rd, Phoenix, AZ 85050 (33.6878242, -111.9908905)
++ 3935 E Rough Rider Rd, Phoenix, AZ 85050 (33.6878242, -111.9908905)
++ 3935 E Rough Rider Rd, Phoenix, AZ 85050 (33.6878242, -111.9908905)
++ 4001 W Desert Cove Ave, Phoenix, AZ 85029 (33.5853271, -112.1446457)
++ 4014 E Walter Way, Phoenix, AZ 85050 (33.695753, -111.9820091)
++ 4021 E Hashknife Rd, Phoenix, AZ 85050 (33.6948558, -111.9820742)
++ 4023 E Casitas del Rio Dr, Phoenix, AZ 85050 (33.6979853, -111.9811488)
++ 4025 W Corrine Dr, Phoenix, AZ 85029 (33.6001129, -112.1465149)
++ 4036 W Lupine Ave, Phoenix, AZ 85029 (33.5900497, -112.1470871)
++ 4062 W Mercer Ln, Phoenix, AZ 85029 (33.5850296, -112.1469955)
++ 4125 W Altadena Ave, Phoenix, AZ 85029 (33.5910339, -112.1484222)
++ 4129 W Charter Oak Rd, Phoenix, AZ 85029 (33.5978737, -112.1479263)
++ 4132 W Sweetwater Ave, Phoenix, AZ 85029 (33.6038284, -112.1490555)
++ 4145 W Paradise Dr, Phoenix, AZ 85029 (33.5942154, -112.1493073)
++ 4146 W Columbine Dr, Phoenix, AZ 85029 (33.5997963, -112.1484451)
++ 4151 W Bloomfield Rd, Phoenix, AZ 85029 (33.5986137, -112.148674)
++ 4151 W Paradise Dr, Phoenix, AZ 85029 (33.5942116, -112.1495514)
++ 4157 W Columbine Dr, Phoenix, AZ 85029 (33.5993538, -112.1488724)
++ 4206 W Garden Dr, Phoenix, AZ 85029 (33.588466, -112.1494541)
++ 4216 W Willow Ave, Phoenix, AZ 85029 (33.6069794, -112.1501541)
++ 4225 E McDowell Rd, Phoenix, AZ 85008 (33.4656423, -111.9908202)
++ E Angela Dr, Phoenix, AZ 85032 (33.6464882, -111.9951706)
++ E Angela Dr, Phoenix, AZ 85032 (33.6464882, -111.9951706)
++ 4702 E Clarendon Ave, Phoenix, AZ 85018 (33.4908409, -111.9807358)
++ 4924 N 108th Dr, Phoenix, AZ 85037 (33.506958, -112.2935791)
++ 4931 E White Gates Dr, Phoenix, AZ 85018 (33.5123291, -111.9730911)
++ 5010 N 34th St, Phoenix, AZ 85018 (33.5105364, -112.0086086)
++ 5010 N 34th St, Phoenix, AZ 85018 (33.5105364, -112.0086086)
++ Phoenix, AZ",  (33.4482613, -112.0757675)
++ Phoenix, AZ",  (33.4482613, -112.0757675)
++ Phoenix, AZ",  (33.4482613, -112.0757675)
++ Phoenix, AZ",  (33.4482613, -112.0757675)
++ 5301 E Wonderview Rd, Phoenix, AZ 85018 (33.5087433, -111.9679031)
++ 5350 E Deer Valley Dr, Phoenix, AZ 85054 (33.6768843, -111.9644272)
++ 5350 E Deer Valley Dr, Phoenix, AZ 85054 (33.6768843, -111.9644272)
++ Phoenix, AZ",  (33.4482613, -112.0757675)
++ 60 E Mitchell Dr, Phoenix, AZ 85012 (33.488945, -112.0711212)
++ 6102 E Carnation Circle, Phoenix, AZ 85018 (33.4829636, -111.9498825)
++ 7821 W Pike Pl, Phoenix, AZ 85035 (33.4692688, -112.227829)
++ 7822 W Palm Ln, Phoenix, AZ 85035 (33.4689751, -112.227829)
++ 7834 W Holly St, Phoenix, AZ 85035 (33.4701614, -112.228157)
++ 7841 W Pike Pl, Phoenix, AZ 85035 (33.4692726, -112.2283936)
++ N 20th Ln, Phoenix, AZ 85015 (33.52845, -112.1031113)
++ 810 E Harmont Dr, Phoenix, AZ 85020 (33.5554962, -112.0633087)
++ 8196 W Lynwood St, Phoenix, AZ 85043 (33.464592, -112.2351227)
 
 
 
