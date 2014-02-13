@@ -3,7 +3,7 @@ These are the specifications for the Rock Solid demo church and sample data we'r
 ## Names
 The initial set of names of are below.  The 250 remaining names can be initially randomly generated (like we do in the Populate_Plethora_of_Person_wRandomNames.sql script) but once generated it must become a static list of known names.
 
-+ **Ted Decker** age 38 married to **Cindy** Age 37 with kids **Noah** 10 and **Alexis** 7
++ **Ted Decker** age 38 married to **Cindy** Age 37 with kids **Noah** 10 and **Alexis** (nickname Alex) 7
 + **Alisha Marble** age 48 married to **Bill** Age 50
 
 Attached are the photos of the key people (Alisha and Ted). Other photos can be used legally from http://uifaces.com/authorized.  You’ll have to dig pretty deep to get good ones though.
