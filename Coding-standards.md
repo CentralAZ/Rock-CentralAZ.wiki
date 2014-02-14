@@ -71,33 +71,56 @@ Code regions (`#region X` and `#endregion`) should be used to organize code.  Mo
 * Use brackets around table and column names
 * Use proper capitalization for table and column names
 
-Example
+Example 1
+
+```sql
+   ALTER PROCEDURE [dbo].[spCheckin_WeeksAttendedInDuration]
+       @PersonId int
+       ,@WeekDuration int = 16
+    AS
+    BEGIN
+
+       DECLARE @LastSunday datetime 
+
+       SET @LastSunday = [dbo].[ufnUtility_GetPreviousSundayDate]()
+
+       SELECT 
+          COUNT(DISTINCT dbo.ufnUtility_GetSundayDate(a.[StartDateTime]) )
+       FROM
+          [Attendance] A
+      WHERE 
+          [GroupId] IN (SELECT [Id] FROM [dbo].[ufnCheckin_WeeklyServiceGroups]())
+          AND A.[PersonId] IN (SELECT [Id] FROM [dbo].[ufnCrm_FamilyMembersOfPersonId](@PersonId))
+          AND A.[StartDateTime] BETWEEN DATEADD("week", (@WeekDuration * -1), @LastSunday) AND @LastSunday 
+    END
+```
+
+Example 2
 
 ```sql
     INSERT INTO [AttributeValue] 
-      ([IsSystem]
-      ,[AttributeId]
-      ,[EntityId]
-      ,[Order]
-      ,[Value]
-      ,[Guid])
+        ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Order]
+        ,[Value]
+        ,[Guid])
     SELECT
-       1,
-       @AttributeId,
-       B.[Id],
-       0,
-       '290C53DC-0960-484C-B314-8301882A454C',
-       NEWID()
+        1
+        ,@AttributeId
+        ,B.[Id]
+        ,0
+        ,'290C53DC-0960-484C-B314-8301882A454C'
+        ,NEWID()
     FROM
-       [Block] B
-    INNER JOIN [Layout] L 
-	ON L.[Id] = B.[LayoutId] 
-	AND L.[SiteId] = @RockSiteId
+        [Block] B
+        INNER JOIN [Layout] L ON L.[Id] = B.[LayoutId] AND L.[SiteId] = @RockSiteId
     WHERE
-       [BlockTypeId] = @BlockTypeID
+        [BlockTypeId] = @BlockTypeID
 ```
 
-Example 2:
+Example 3
+
 ```sql
     -- Delete all the security linked page attribute values for the rock and public sites
     DELETE [AV]
@@ -112,7 +135,8 @@ Example 2:
     WHERE
        A.[EntityTypeId] = @BlockEntityTypeId 
        AND A.[EntityTypeQualifierColumn] = 'BlockTypeId' 
-       AND A.[EntityTypeQualifierValue] IN (@LoginStatusBlockTypeId,@LoginBlockTypeId,@ConfirmBlockTypeId,@NewAccountBlockTypeId,@ForgotBlockTypeId) 
+       AND A.[EntityTypeQualifierValue] IN (@LoginStatusBlockTypeId,@LoginBlockTypeId,@ConfirmBlockTypeId,
+            @NewAccountBlockTypeId,@ForgotBlockTypeId) 
        AND A.[FieldTypeId] = 8
        AND S.[Id] IN ( @PublicSiteId, @RockSiteId )
 ```
