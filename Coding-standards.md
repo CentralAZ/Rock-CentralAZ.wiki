@@ -97,6 +97,25 @@ Example
        [BlockTypeId] = @BlockTypeID
 ```
 
+Example 2:
+```sql
+    -- Delete all the security linked page attribute values for the rock and public sites
+    DELETE [AV]
+    FROM
+       [AttributeValue] AV
+       INNER JOIN [Attribute] A ON A.[Id] = AV.[AttributeId]
+       INNER JOIN [Block] B ON B.[Id] = AV.[EntityId]
+       LEFT OUTER JOIN [Page] P ON P.[Id] = B.[PageId]
+       LEFT OUTER JOIN [Layout] PL ON PL.[Id] = P.[LayoutId]
+       LEFT OUTER JOIN [Layout] BL ON BL.[Id] = B.[LayoutId]
+       LEFT OUTER JOIN [Site] S ON (S.[Id] = PL.[SiteId] OR S.[Id] = BL.[SiteId])
+    WHERE
+       A.[EntityTypeId] = @BlockEntityTypeId 
+       AND A.[EntityTypeQualifierColumn] = 'BlockTypeId' 
+       AND A.[EntityTypeQualifierValue] IN (@LoginStatusBlockTypeId,@LoginBlockTypeId,@ConfirmBlockTypeId,@NewAccountBlockTypeId,@ForgotBlockTypeId) 
+       AND A.[FieldTypeId] = 8
+       AND S.[Id] IN ( @PublicSiteId, @RockSiteId )
+```
 
 # [[Naming Conventions]] 
 
