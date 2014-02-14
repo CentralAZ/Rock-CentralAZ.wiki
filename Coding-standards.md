@@ -74,24 +74,24 @@ Code regions (`#region X` and `#endregion`) should be used to organize code.  Mo
 Example 1
 
 ```sql
-   ALTER PROCEDURE [dbo].[spCheckin_WeeksAttendedInDuration]
-       @PersonId int
-       ,@WeekDuration int = 16
+    ALTER PROCEDURE [dbo].[spCheckin_WeeksAttendedInDuration]
+        @PersonId int
+        ,@WeekDuration int = 16
     AS
     BEGIN
 
-       DECLARE @LastSunday datetime 
+        DECLARE @LastSunday datetime 
 
-       SET @LastSunday = [dbo].[ufnUtility_GetPreviousSundayDate]()
+        SET @LastSunday = [dbo].[ufnUtility_GetPreviousSundayDate]()
 
-       SELECT 
-          COUNT(DISTINCT dbo.ufnUtility_GetSundayDate(a.[StartDateTime]) )
-       FROM
-          [Attendance] A
-      WHERE 
-          [GroupId] IN (SELECT [Id] FROM [dbo].[ufnCheckin_WeeklyServiceGroups]())
-          AND A.[PersonId] IN (SELECT [Id] FROM [dbo].[ufnCrm_FamilyMembersOfPersonId](@PersonId))
-          AND A.[StartDateTime] BETWEEN DATEADD("week", (@WeekDuration * -1), @LastSunday) AND @LastSunday 
+        SELECT 
+            COUNT(DISTINCT dbo.ufnUtility_GetSundayDate(a.[StartDateTime]) )
+        FROM
+            [Attendance] A
+        WHERE 
+            [GroupId] IN (SELECT [Id] FROM [dbo].[ufnCheckin_WeeklyServiceGroups]())
+            AND A.[PersonId] IN (SELECT [Id] FROM [dbo].[ufnCrm_FamilyMembersOfPersonId](@PersonId))
+            AND A.[StartDateTime] BETWEEN DATEADD("week", (@WeekDuration * -1), @LastSunday) AND @LastSunday 
     END
 ```
 
@@ -125,20 +125,20 @@ Example 3
     -- Delete all the security linked page attribute values for the rock and public sites
     DELETE [AV]
     FROM
-       [AttributeValue] AV
-       INNER JOIN [Attribute] A ON A.[Id] = AV.[AttributeId]
-       INNER JOIN [Block] B ON B.[Id] = AV.[EntityId]
-       LEFT OUTER JOIN [Page] P ON P.[Id] = B.[PageId]
-       LEFT OUTER JOIN [Layout] PL ON PL.[Id] = P.[LayoutId]
-       LEFT OUTER JOIN [Layout] BL ON BL.[Id] = B.[LayoutId]
-       LEFT OUTER JOIN [Site] S ON (S.[Id] = PL.[SiteId] OR S.[Id] = BL.[SiteId])
+        [AttributeValue] AV
+        INNER JOIN [Attribute] A ON A.[Id] = AV.[AttributeId]
+        INNER JOIN [Block] B ON B.[Id] = AV.[EntityId]
+        LEFT OUTER JOIN [Page] P ON P.[Id] = B.[PageId]
+        LEFT OUTER JOIN [Layout] PL ON PL.[Id] = P.[LayoutId]
+        LEFT OUTER JOIN [Layout] BL ON BL.[Id] = B.[LayoutId]
+        LEFT OUTER JOIN [Site] S ON (S.[Id] = PL.[SiteId] OR S.[Id] = BL.[SiteId])
     WHERE
-       A.[EntityTypeId] = @BlockEntityTypeId 
-       AND A.[EntityTypeQualifierColumn] = 'BlockTypeId' 
-       AND A.[EntityTypeQualifierValue] IN (@LoginStatusBlockTypeId,@LoginBlockTypeId,@ConfirmBlockTypeId,
+        A.[EntityTypeId] = @BlockEntityTypeId 
+        AND A.[EntityTypeQualifierColumn] = 'BlockTypeId' 
+        AND A.[EntityTypeQualifierValue] IN (@LoginStatusBlockTypeId,@LoginBlockTypeId,@ConfirmBlockTypeId,
             @NewAccountBlockTypeId,@ForgotBlockTypeId) 
-       AND A.[FieldTypeId] = 8
-       AND S.[Id] IN ( @PublicSiteId, @RockSiteId )
+        AND A.[FieldTypeId] = 8
+        AND S.[Id] IN ( @PublicSiteId, @RockSiteId )
 ```
 
 # [[Naming Conventions]] 
