@@ -77,7 +77,12 @@ Example
     INSERT INTO
        [AttributeValue] ([IsSystem], [AttributeId], [EntityId], [Order], [Value], [Guid])
     SELECT
-       1, @AttributeId, B.[Id], 0, '290C53DC-0960-484C-B314-8301882A454C', NEWID()
+       1,
+       @AttributeId,
+       B.[Id],
+       0,
+       '290C53DC-0960-484C-B314-8301882A454C',
+       NEWID()
     FROM
        [Block] B
     INNER JOIN [Layout] L 
