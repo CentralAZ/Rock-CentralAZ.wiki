@@ -68,9 +68,14 @@ To get only the official version number call the Rock.Version's `GetRockProductV
 These are the steps we'll follow when creating an official update:
 
 1. Merge-Master (David) Role
-   1. David will increment the `AssemblyVersion` and `AssemblyFileVersion` version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest project properties `AssemblyInfo.cs` then commit.
-   2. David will merge the develop (or other appropriate branch) into the master branch.
-   3. David will tag the release as 'X.Y.Z'.
+   1. Increment the `AssemblyVersion` and `AssemblyFileVersion` version numbers in the `AssemblyInfo.cs` for each project:
+      1. Rock
+      2. Rock.Version
+      3. Rock.Migrations
+      4. Rock.Rest
+   2. Commit these changes.
+   3. Merge the develop (or other appropriate branch) into the master branch.
+   4. Tag the release as 'X.Y.Z'.
 2. Package-Master (anyone) Role
    1. **Git pull** and **switch to master**.
    2. Verify that the version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest projects are correct.
