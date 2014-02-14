@@ -74,8 +74,13 @@ Code regions (`#region X` and `#endregion`) should be used to organize code.  Mo
 Example
 
 ```sql
-    INSERT INTO
-       [AttributeValue] ([IsSystem], [AttributeId], [EntityId], [Order], [Value], [Guid])
+    INSERT INTO [AttributeValue] 
+      ([IsSystem]
+      ,[AttributeId]
+      ,[EntityId]
+      ,[Order]
+      ,[Value]
+      ,[Guid])
     SELECT
        1,
        @AttributeId,
