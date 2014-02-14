@@ -81,8 +81,8 @@ These are the steps we'll follow when creating an official update:
    2. Verify that the version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest projects are correct.
   3. **Build the Rock** solution with **RELEASE** (_not Debug_) configuration.
   4. Open the RockPackageBuilder:
+      1. Set the LAST_VERSION_TAG to be the name of the last tag.
       1. **Set the version number** in the SEMANTIC_VERSION_NUMBER static variable.
-      2. **Set the SHA** of the last package update in the LAST_PACKAGE_COMMIT_SHA static variable.
       2. Verify the repoPath option is your current build folder.
       3. Verify the packageFolder option is your local NuGet repository (preferably where you put the last update package).
   5. **Run the RockPackageBuilder** -- it will get list of all files added/changed/deleted since last tag and...
