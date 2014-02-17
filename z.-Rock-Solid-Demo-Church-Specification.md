@@ -341,3 +341,42 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
 + Next up would be group data.  Need 10-15 "bible study groups".
 
 + More than anything we should make sure that our data tells stories.  You might even make some notes that we should read to get some of the back-story of the individuals.
+
+## XML Data
+
+```xml
+<data>
+ 
+  <families>
+    
+    <family name="Decker Family" guid="53A02527-C2A7-4F36-8585-71A85B8E4601">
+      <address street1="11624 N 31st Dr" street2="" city="Phoenix" state="AZ" zip="" lat="33.593043"
+          long="-112.126518" />
+      <members>
+        <person guid="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4" firstName="Theodore" nickName="Ted"
+            lastName="Decker" birthDate="2/10/1973" age="38" gender="Male" mail="ted@rocksoliddemochurch.com​"
+            emailIsActive="​true" emailDoNotEmail="false" recordType="person" recordStatus="active"
+            connectionStatus="member"  maritalStatus="" familyRole="adult"
+            photoUrl="http://STORAGE.ROCKRMS.COM/photos/teddecker.jpg" 
+            homePhone="6235553322" mobilePhone="6235553322" workPhone="602555-2911"/>
+      </members>
+      <attendance weeks="52" endingWeeksAgo="0" percentAttendance="80" percentAttendedRegularService="88"
+            regularScheduleId="3" alternateScheduleId="4" />
+    </family>
+    
+    <family name="Jones Family" guid="">
+      <members>
+        <person guid="2D562281-F4C5-4A0D-A2D2-CFA6D9217E77" firstName="Brian" ... />
+      </members>
+    </family>
+
+    <family name="Simmons Family" guid="">
+      <members>
+        <person guid="2D562281-F4C5-4A0D-A2D2-CFA6D9217E77" firstName="Brian" />
+      </members>​
+    </family>​
+
+  </families>
+  
+</data>
+```
