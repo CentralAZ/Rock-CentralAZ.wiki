@@ -350,8 +350,8 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
   <families>
     
     <family name="Decker Family" guid="53A02527-C2A7-4F36-8585-71A85B8E4601">
-      <address street1="11624 N 31st Dr" street2="" city="Phoenix" state="AZ" zip="" lat="33.593043"
-          long="-112.126518" />
+      <address type="home" street1="11624 N 31st Dr" street2="" city="Phoenix" state="AZ" zip=""
+          lat="33.593043" long="-112.126518" />
       <members>
         <person guid="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4" firstName="Theodore" nickName="Ted"
             lastName="Decker" birthDate="2/10/1973" age="38" gender="Male" mail="ted@rocksoliddemochurch.com​"
