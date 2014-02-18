@@ -73,6 +73,10 @@ These are the steps we'll follow when creating an official update:
       2. Rock.Version
       3. Rock.Migrations
       4. Rock.Rest
+      5. CheckScannerUtility
+      6. Rock.Wpf
+      7. StatementGenerator
+      8. RockJobSchedulerService
    2. Commit these changes.
    3. Merge the develop (or other appropriate branch) into the master branch.
    4. Tag the release as 'X.Y.Z'.
