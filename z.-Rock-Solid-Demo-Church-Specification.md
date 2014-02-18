@@ -354,9 +354,9 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
           lat="33.593043" long="-112.126518" />
       <members>
         <person guid="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4" firstName="Theodore" nickName="Ted"
-            lastName="Decker" birthDate="2/10/1973" age="38" gender="Male" mail="ted@rocksoliddemochurch.com​"
+            lastName="Decker" birthDate="2/10/1973" age="38" gender="male" email="ted@rocksoliddemochurch.com​"
             emailIsActive="​true" emailDoNotEmail="false" recordType="person" recordStatus="active"
-            connectionStatus="member"  maritalStatus="" familyRole="adult"
+            connectionStatus="member"  maritalStatus="married" familyRole="adult"
             photoUrl="http://STORAGE.ROCKRMS.COM/photos/teddecker.jpg" 
             homePhone="6235553322" mobilePhone="6235553322" workPhone="602555-2911"/>
       </members>
