@@ -364,8 +364,6 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
             photoUrl="http://STORAGE.ROCKRMS.COM/photos/teddecker.jpg" 
             homePhone="6235553322" mobilePhone="6235553322" workPhone="602555-2911"/>
       </members>
-      <attendance weeks="52" endingWeeksAgo="0" percentAttendance="80" percentAttendedRegularService="88"
-            regularScheduleId="3" alternateScheduleId="4" />
     </family>
     
     <family name="Jones Family" guid="">
