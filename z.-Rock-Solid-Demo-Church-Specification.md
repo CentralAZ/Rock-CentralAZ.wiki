@@ -349,9 +349,11 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
  
   <families>
     
-    <family name="Decker Family" guid="53A02527-C2A7-4F36-8585-71A85B8E4601" campus="" >
+    <family name="Decker Family" guid="53A02527-C2A7-4F36-8585-71A85B8E4601" campus="main campus"
+            startingAttendance="12/25/2012" endingAttendanceWeeksAgo="0" percentAttendance="80" 
+            percentAttendedRegularService="88" attendingScheduleId="3" attendingAltScheduleId="4">
       <addresses>
-          <address type="home" street1="11624 N 31st Dr" street2="" city="Phoenix" state="AZ" zip=""
+          <address type="home" street1="11624 N 31st Dr" street2="" city="Phoenix" state="AZ" zip="85029"
               lat="33.593043" long="-112.126518" />
       </addresses>
       <members>
@@ -379,6 +381,16 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
     </family>​
 
   </families>
+
+  <groups>
+
+    <group type="" name="TBD" guid="">
+      <members>
+        <person guid="AAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAA" firstName="Joe" />
+      </members>​
+    </group>​
+
+  </groups>
   
 </data>
 ```
