@@ -241,6 +241,10 @@ Press <span data-type="action" data-action="action-os-button">OK</span> when com
 <!-- A Rock specific button press (used in the Rock webapp) -->
 Press the <span data-type="action" data-action="action-rock-button">Done</span> button to save your work...
 
+<!-- A reference to another Rock manual () -->
+For more information see the <span data-type="action" data-action="action-document-ref">Admin Hero Guide</span> .
+
+
 <!-- Navigating a user through down a menu structure path -->
 To add a person to a new security role go to <span data-type="action" data-action="action-navigate">Administration > General Settings > Security Roles</span> ...
 
