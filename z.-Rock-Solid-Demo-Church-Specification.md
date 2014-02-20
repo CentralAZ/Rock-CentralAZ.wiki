@@ -15,10 +15,13 @@ Families should pattern blended situations with a couple of kids in both familie
   + Ben Jones (single after the divorce)
 Age 36
 http://uifaces.com/jonathansimmons
+10601 N 32nd Dr, Phoenix, AZ 85029 (33.5822525, -112.1283722)
 
   + Jim Simmons
 Age 35
 http://uifaces.com/andrewarrow
+
+10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
 
   + Sandy Simmons (formerly Sandy Jones, remarried)
 Age 34
@@ -80,12 +83,12 @@ Below are 250+ more random addresses from around the demo church address.
 
 ### 257 Random Addresses Near Demo Church
 
-+ 10601 N 32nd Dr, Phoenix, AZ 85029 (33.5822525, -112.1283722)
++ Jones Family: 10601 N 32nd Dr, Phoenix, AZ 85029 (33.5822525, -112.1283722)
 + 10623 N 18th Dr, Phoenix, AZ 85029 (33.5829163, -112.0983353)
 + 10638 N 16th Ave, Phoenix, AZ 85029 (33.5835953, -112.09478)
 + 10806 N 33rd Ave, Phoenix, AZ 85029 (33.5844955, -112.1309509)
 + 10822 N 17th Dr, Phoenix, AZ 85029 (33.5841959, -112.0966105)
-+ 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
++ Simmons Family: 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
 + 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
 + 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
 + 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
