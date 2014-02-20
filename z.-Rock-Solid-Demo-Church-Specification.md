@@ -15,13 +15,12 @@ Families should pattern blended situations with a couple of kids in both familie
   + Ben Jones (single after the divorce)
 Age 36
 http://uifaces.com/jonathansimmons
-10601 N 32nd Dr, Phoenix, AZ 85029 (33.5822525, -112.1283722)
+Address: 10601 N 32nd Dr, Phoenix, AZ 85029 (33.5822525, -112.1283722)
 
   + Jim Simmons
 Age 35
 http://uifaces.com/andrewarrow
-
-10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
+Address: 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
 
   + Sandy Simmons (formerly Sandy Jones, remarried)
 Age 34
