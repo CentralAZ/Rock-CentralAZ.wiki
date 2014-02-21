@@ -65,6 +65,8 @@ To get only the official version number call the Rock.Version's `GetRockProductV
 
 ### Steps for Creating a Rock Update
 
+The RockPackageBuilder will do most of the work when it comes to packaging. It will get list of all files added/changed/deleted since last tag, builds a new nuget package (Id: RockUpdate-X-Y-Z) with a dependency to the last RockUpdate, and build a Rock package (Id: Rock) with a dependency to the current RockUpdate-X-Y-Z package. However, there are still some steps that humans must perform.
+
 These are the steps we'll follow when creating an official update:
 
 1. Merge-Master (David) Role
@@ -83,23 +85,25 @@ These are the steps we'll follow when creating an official update:
 2. Package-Master (anyone) Role
    1. **Git pull** and **switch to master**.
    2. Verify that the version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest projects are correct.
-  3. **Build the Rock** solution with **RELEASE** (_not Debug_) configuration.
-  4. Open the RockPackageBuilder:
-      1. **Set the LAST_VERSION_TAG** static variable to the name of the last tag.
-      1. **Set the SEMANTIC_VERSION_NUMBER** static variable to be the the tagged version number.
-      2. Verify the repoPath option is your current build folder.
-      3. Verify the packageFolder option is your local NuGet repository (preferably where you put the last update package).
-  5. **Run the RockPackageBuilder** -- it will get list of all files added/changed/deleted since last tag and...
-      1. it builds new nuget package (Id: RockUpdate-X-Y-Z) with a dependency to the last RockUpdate
-      2. it build a Rock package (Id: Rock) with a dependency to the current RockUpdate-X-Y-Z package.
-  6. Open the Rock.#.#.#.nupkg:
-      1.  **Edit the release notes**.
-      2.  **Edit the description and summary**.
-      3.  Verify it has a dependency to the current RockUpdate package.
-  7. Open the RockUpdate-X-Y-Z.x.y.z.nupkg:
-      1.  Verify it has a dependency to the previous RockUpdate package.
-  8. When ready, **publish** the two packages to MyGet (https://www.myget.org/F/rock/) in the following order:
-      1. RockUpdate-X-Y-Z.x.y.z.nupkg
-      2. Rock.x.y.z.nupkg
+   3. **Build the Rock** solution with **RELEASE** (_not Debug_) configuration.
 
-At a future date, our 'nightly' or 'weekly' build process will do auto-increment of the build number before building a package.  Jenkins will build the the Rock.Version project in "Release" configuration along with the BuildServer=true parameter to make that happen.
+   4. Pull the latest from the [Rock-UpdatePackageBuilder](https://github.com/SparkDevNetwork/Rock-UpdatePackageBuilder)
+       1. Open the Rock-UpdatePackageBuilder solution and re-build
+       2. Change to the `Rock-UpdatePackageBuilder\RockPackageBuilder\bin\Debug` folder
+       3. Run the RockPackageBuilder from the command line (example: `RockPackageBuilder.exe -r C:\Misc\Rock-ChMS -l 0.1.6 -c 0.1.7`
+           1. Set the -r arg to be the location of your local repository
+           1. Set the -l arg to be the last version (ie. the tag) that was built
+           1. Set the -c arg to be the current version that is being built
+
+       4. Open the Rock.#.#.#.nupkg created during the previous step.
+           1.  **Edit the release notes**.
+           1.  **Edit the description and summary**.
+           1.  Verify it has a dependency to the current RockUpdate package.
+       5. Open the RockUpdate-X-Y-Z.x.y.z.nupkg created during the earlier step.
+           1.  Verify it has a dependency to the previous RockUpdate package.
+       6. When ready, **publish** the two packages to MyGet (https://www.myget.org/F/rock/) in the following order:
+          1. RockUpdate-X-Y-Z.x.y.z.nupkg
+          2. Rock.x.y.z.nupkg
+
+
+> NOTE: At a future date, our 'nightly' or 'weekly' build process will do auto-increment of the build number before building a package.  Jenkins will build the the Rock.Version project in "Release" configuration along with the BuildServer=true parameter to make that happen.
