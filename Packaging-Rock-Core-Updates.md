@@ -69,7 +69,7 @@ The RockPackageBuilder will do most of the work when it comes to packaging. It w
 
 These are the steps we'll follow when creating an official update:
 
-1. Merge-Master (David) Role
+1. Merge-Master Role
    1. Increment the `AssemblyVersion` and `AssemblyFileVersion` version numbers in the `AssemblyInfo.cs` for each project:
       1. Rock
       2. Rock.Version
@@ -82,11 +82,10 @@ These are the steps we'll follow when creating an official update:
    2. Commit these changes.
    3. Merge the develop (or other appropriate branch) into the master branch.
    4. Tag the release as 'X.Y.Z'.
-2. Package-Master (anyone) Role
+2. Package-Master Role
    1. **Git pull** and **switch to master**.
    2. Verify that the version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest projects are correct.
    3. **Build the Rock** solution with **RELEASE** (_not Debug_) configuration.
-
    4. Pull the latest from the [Rock-UpdatePackageBuilder](https://github.com/SparkDevNetwork/Rock-UpdatePackageBuilder)
        1. Open the Rock-UpdatePackageBuilder solution and re-build
        2. Change to the `Rock-UpdatePackageBuilder\RockPackageBuilder\bin\Debug` folder
@@ -101,6 +100,7 @@ These are the steps we'll follow when creating an official update:
            1.  Verify it has a dependency to the current RockUpdate package.
        5. Open the RockUpdate-X-Y-Z.x.y.z.nupkg created during the earlier step.
            1.  Verify it has a dependency to the previous RockUpdate package.
+           2.  If there are any web.config (or other .xml) transformations needed, add any necessary  `*.rock.xdt` files in the appropriate folder under content as described in the Package MetaData section above.  Also keep a copy of them in the `Rock-UpdatePackageBuilder\NuGetLocal\artifacts\<x.y.z>` folder  
        6. When ready, **publish** the two packages to MyGet (https://www.myget.org/F/rock/) in the following order:
           1. RockUpdate-X-Y-Z.x.y.z.nupkg
           2. Rock.x.y.z.nupkg
