@@ -1,4 +1,4 @@
-These are the specifications for the Rock Solid demo church and sample data we're planning that people can use when explaining or building tutorials.  This is Rock's "Northwind" type sample data: [`/Dev Tools/Sql/_com_rocksoliddemochurch_spCreateSampleData.sql`](https://github.com/SparkDevNetwork/Rock/blob/develop/Dev%20Tools/Sql/_com_rocksoliddemochurch_spCreateSampleData.sql)
+These are the specifications for the Rock Solid demo church and sample data we're planning that people can use when explaining or building tutorials.  This is Rock's "Northwind" type sample data: [`/Documentation/sampledata.xml`](https://github.com/SparkDevNetwork/Rock/blob/develop/Documentation/sampledata.xml)
 
 ## Families
 The initial set of names of are below.  The 250 remaining names can be initially randomly generated (like we do in the Populate_Plethora_of_Person_wRandomNames.sql script) but once generated it must become a static list of known names.
@@ -63,6 +63,12 @@ TODO: one of these families should be "new" and one (or more) of these families 
 
 Some records will need to be duplicates too in order to illustrate and show how merging works in Rock. 
 
++ Tom Miller and Thomas Miller
+   + Same address: + 11827 N 33rd Circle, Phoenix, AZ 85029 (33.5943947, -112.1305923)
+   + different emails: tom@rocksoliddemochurch.com & tommy@rocksoliddemochurch.com
+   + birthdate: Tom has birthdate: 4/1/1979 Thomas has none
+   + connectionStatus: Tom is "member" Thomas is "web prospect"
+
 
 ## Phone Numbers
 These can be initially randomly generated using (480)|(602)|(623) 555 - #### (excluding those listed below and 623-555-2444 since this is the demo church phone number).
@@ -121,7 +127,6 @@ Below are 250+ more random addresses from around the demo church address.
 + 11666 N 28th Dr, Phoenix, AZ 85029 (33.593037, -112.120491)
 + 11666 N 28th Dr, Phoenix, AZ 85029 (33.593037, -112.120491)
 + 11666 N 28th Dr, Phoenix, AZ 85029 (33.5930367, -112.120491)
-+ 11827 N 33rd Circle, Phoenix, AZ 85029 (33.5943947, -112.1305923)
 + 11833 N 40th Dr, Phoenix, AZ 85029 (33.5938797, -112.145874)
 + 11839 N 40th Dr, Phoenix, AZ 85029 (33.5940895, -112.1458817)
 + 12201 N 29th Ave, Phoenix, AZ 85029 (33.5966911, -112.1207657)
