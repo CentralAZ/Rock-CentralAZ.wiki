@@ -29,7 +29,7 @@ Age 35
 http://uifaces.com/andrewarrow
 Address: 10828 N Biltmore Dr, Phoenix, AZ 85029 (33.5855064, -112.1186981)
 
-  + Sandy Simmons (formerly Sandy Jones, remarried)
+  + Sarah Simmons (formerly Sarah Jones, remarried)
 Age 34
 http://uifaces.com/dutchnadia
 
