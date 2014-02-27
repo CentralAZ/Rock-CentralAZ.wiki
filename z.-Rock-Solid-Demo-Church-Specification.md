@@ -64,8 +64,10 @@ TODO: one of these families should be "new" and one (or more) of these families 
 Some records will need to be duplicates too in order to illustrate and show how merging works in Rock. 
 
 + Tom Miller and Thomas Miller
-   + Same address: + 11827 N 33rd Circle, Phoenix, AZ 85029 (33.5943947, -112.1305923)
-   + different emails: tom@rocksoliddemochurch.com & tommy@rocksoliddemochurch.com
+   + different address:
+      + 11827 N 33rd Circle, Phoenix, AZ 85029 (33.5943947, -112.1305923)
+      + 2302 E Curnow Dr, Phoenix, AZ 85016 (33.4840026, -112.0321966)
+   + same emails: tom.miller@rocksoliddemochurch.com
    + birthdate: Tom has birthdate: 4/1/1979 Thomas has none
    + connectionStatus: Tom is "member" Thomas is "web prospect"
 
@@ -204,7 +206,7 @@ Below are 250+ more random addresses from around the demo church address.
 + 2250 W Larkspur Dr, Phoenix, AZ 85029 (33.600296, -112.1077652)
 + 2250 W Sierra St, Phoenix, AZ 85029 (33.59161, -112.1076202)
 + 2301 W Bloomfield Rd, Phoenix, AZ 85029 (33.5984535, -112.108223)
-+ 2302 E Curnow Dr, Phoenix, AZ 85016 (33.4840026, -112.0321966)
++ Tom Miller: 2302 E Curnow Dr, Phoenix, AZ 85016 (33.4840026, -112.0321966)
 + 2315 N 52nd St, Phoenix, AZ 85008 (33.4732704, -111.9693527)
 + 23221 N 40th Way, Phoenix, AZ 85050 (33.6972396, -111.9802992)
 + 2324 W Shaw Butte Dr, Phoenix, AZ 85029 (33.5961533, -112.1091385)
