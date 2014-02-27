@@ -353,7 +353,7 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
 
 + More than anything we should make sure that our data tells stories.  You might even make some notes here and in the Rock sample data "Notes" system that we should read to get some of the back-story of the individuals.
 
-## XML Data
+## Example XML Data
 
 ```xml
 <data>
@@ -373,9 +373,12 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
             emailIsActive="​true" emailDoNotEmail="false" recordType="person" recordStatus="active"
             connectionStatus="member"  maritalStatus="married" familyRole="adult"
             photoUrl="http://STORAGE.ROCKRMS.COM/photos/teddecker.jpg" 
-            homePhone="6235553322" mobilePhone="6235553322" workPhone="602555-2911"
-            baptismDate="9/13/2001"
-            />
+            homePhone="6235553322" mobilePhone="6235553322" workPhone="602555-2911">
+          <attributes>
+            <attribute BaptismDate="9/13/2001"/>
+            <attribute FirstVisit="12/15/2012"/>
+          </attributes>
+        </person>
       </members>
     </family>
     
@@ -390,16 +393,31 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
         <person guid="2D562281-F4C5-4A0D-A2D2-CFA6D9217E77" firstName="Brian" />
       </members>​
     </family>​
-
   </families>
 
-  <groups>
+  <relationships>
+    <relationship a="Ben" personGuid="3C402382-3BD2-4337-A996-9E62F1BAB09D" is="step-parent" forGuid="3D7F6605-3666-4AB5-9F4E-D7FEBF93278E" name="Brian" />
+    <relationship a="Brian" personGuid="3D7F6605-3666-4AB5-9F4E-D7FEBF93278E" is="step-child" forGuid="3C402382-3BD2-4337-A996-9E62F1BAB09D" name="Ben" />
 
-    <group type="" name="TBD" guid="">
-      <members>
-        <person guid="AAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAA" firstName="Joe" />
-      </members>​
-    </group>​
+    <relationship a="Craig" personGuid="B701E5D2-ADBD-4C66-91E8-3D6CD298D9A0" is="can-check-in" forGuid="C398A8E3-C9BC-4017-A3F6-7C2BFF654056" name="Madison Lowe"/>
+    <relationship a="Madison" personGuid="C398A8E3-C9BC-4017-A3F6-7C2BFF654056" is="allow-check-in-by" forGuid="B701E5D2-ADBD-4C66-91E8-3D6CD298D9A0" name="Craig"/>
+  </relationships>
+
+  <groups>
+    <group type="serving" name="Ushers" guid="0BA93D66-21B1-4229-979D-F76CEB57666D">
+      <person fullname="Ted Decker" guid="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4"/>
+      <person fullname="Jim Simmons" guid="FB5D2DC6-5AB4-4CBD-B02F-3FB9ADBEFD33"/>
+    </group>
+
+    <group type="smallgroup" name="Decker Group" guid="62DC3753-01D5-48B5-B22D-D2825D92900B" parentGroupGuid="C05E60C4-6DFC-420D-8DBA-28DBB5F0E3F9"
+           meetsAtHomeOfFamily="53A02527-C2A7-4F36-8585-71A85B8E4601" meetsAtHomeOfPerson="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4"
+           studyTopic="Book of Genesis" meetingTime="19:00:00"
+           description ="Small group with Ted as the group leader.">
+      <person fullname="Ted Decker" guid="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4"/>
+      <person fullname="Cindy Decker" guid="B71494DB-D809-451A-A950-28898D0FD92C"/>
+      <person fullname="Bill Marble" guid="1EA811BB-3118-42D1-B020-32A82BC8081A"/>
+      <person fullname="Alisha Marble" guid="69DC0FDC-B451-4303-BD91-EF17C0015D23"/>
+    </group>
 
   </groups>
   
