@@ -99,8 +99,9 @@ These are the steps we'll follow when creating an official update:
            1.  **Edit the description and summary**.
            1.  Verify it has a dependency to the current RockUpdate package.
        5. Open the RockUpdate-X-Y-Z.x.y.z.nupkg created during the earlier step.
-           1.  Verify it has a dependency to the previous RockUpdate package.
-           2.  If there are any web.config (or other .xml) transformations needed, add any necessary  `*.rock.xdt` files in the appropriate folder under content as described in the Package MetaData section above.  Also keep a copy of them in the `Rock-UpdatePackageBuilder\NuGetLocal\artifacts\<x.y.z>` folder  
+           1.  Examine any files listed in the App_Data\deletefile.lst (if it exists).
+           2.  Verify it has a dependency to the previous RockUpdate package.
+           3.  If there are any web.config (or other .xml) transformations needed, add any necessary  `*.rock.xdt` files in the appropriate folder under content as described in the Package MetaData section above.  Also keep a copy of them in the `Rock-UpdatePackageBuilder\NuGetLocal\artifacts\<x.y.z>` folder  
        6. When ready, **publish** the two packages to MyGet (https://www.myget.org/F/rock/) in the following order:
           1. RockUpdate-X-Y-Z.x.y.z.nupkg
           2. Rock.x.y.z.nupkg
