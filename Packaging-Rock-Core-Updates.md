@@ -83,7 +83,7 @@ These are the steps we'll follow when creating an official update:
    3. Create a new Release-x.y.z branch from the develop branch and push
    4. Tag the release branch as 'X.Y.Z'.
 2. Package-Master Role
-   1. **Git pull** and **switch to master**.
+   1. **Git pull** and **switch to Release-x.y.z branch** (may have to select option to configure tracking for local branch).
    2. Verify that the version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest projects are correct.
    3. **Build the Rock** solution with **RELEASE** (_not Debug_) configuration.
    4. Pull the latest from the [Rock-UpdatePackageBuilder](https://github.com/SparkDevNetwork/Rock-UpdatePackageBuilder)
