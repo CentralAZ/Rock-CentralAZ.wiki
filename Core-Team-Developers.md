@@ -1,9 +1,16 @@
 These are a few of the most important pages you'll probably need to frequently refer to:
 
+## Coding
 * [[Coding Standards]]
-   * [[JavaScript Coding Standards]]
+* [[JavaScript Coding Standards]]
 * [[Naming Conventions]]
+
+## Git
 * [[Git Branching Strategy]]
-   * [[Committing Your Code]]
+* [[Committing Your Code]]
+
+## Migrations
 * [[Creating Rock Migrations]]
+
+## Packaging
 * [[Packaging Rock Core Updates]]
