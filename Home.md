@@ -1,4 +1,4 @@
-**Rock RMS** is the open-source, extensible Relationship Management System (for managing People, Families, Groups, etc.) which is currently in alpha development with a planned beta in Q1 2014. 
+**Rock RMS** is the open-source, extensible Relationship Management System (for managing People, Families, Groups, etc.) which is currently in an open-beta. 
 
 This wiki is the main source of documentation for **developers** working with or contributing to Rock.  If you're not a developer, we recommend you visit the [Rock RMS website](http://www.rockrms.com/).
 
