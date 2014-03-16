@@ -13,8 +13,8 @@ This wiki is the main source of documentation for **developers** working with or
 
 Unfortunately we're not ready to answer your questions. We're still in "heads down" mode and can't take time to answer the hundreds of questions we're getting. Please be patient.
 
-### [[Rock Administration]]
-This section will eventually be moved somewhere else, but in the mean time, here are some things that we've captured and don't want to loose. 
+### [[Core Team Developers]]
+This TOC page has the links to the most relevant pages we use weekly. 
 
 
 ![](http://build.rockchms.com:8080/buildStatus/icon?job=RockChMS&.png)
