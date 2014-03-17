@@ -12,5 +12,5 @@ These are a few of the most important pages you'll probably need to frequently r
 ## Migrations
 * [[Creating Rock Migrations]]
 
-## Packaging
+## Rock Updates
 * [[Packaging Rock Core Updates]]
