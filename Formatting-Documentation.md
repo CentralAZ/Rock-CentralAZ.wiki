@@ -125,6 +125,8 @@ You might be asking where you should put your images.  We will be storing the im
 
 Also note the optional call-out mark-up.  If you screenshot has call-outs defined (discussed in next section) you can add a call-out key in markup.  The `dd` element is an optional description for the item and is not required. Note that you do not need to add the numbers to the call-outs.  These will be added for you based on the order of the `dt` elements.
 
+>Note: At times you may want to adjust the height of an image to help with pagination with PDFs. You can add height 'hints' by adding `style='height: 450xp'` to the img tag. This height will be used when converting to PDF but will be ignored when rendering in the browser.
+
 ####Screenshots
 In an effort to make screenshots as consistent as possible please take all screenshots at a browser resolution of 1280x960.  When appropriate be user that the logged in user has the name of `Alisha Marble`.  Also please ensure that the Admin Bar (at the bottom) is hidden. This may mean that you need to hide it by editing in in page CSS. 
 
