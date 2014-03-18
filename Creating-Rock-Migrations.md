@@ -199,7 +199,6 @@ If you run into trouble during a git pull rebase it probably implies that someon
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
   `AddPage` |  Adds a new Page to the given parent page. The new page will be ordered as last child of the parent page.  | string `parentPageGuid`, string `layoutGuid`, string `name`, string `description`, string `guid`, string `iconCssClass`
-  `AddPage` |  Adds the page.  | string `parentPageGuid`, string `layoutGuid`, string `name`, string `description`, string `guid`, string `iconCssClass`
   `MovePage` |  Moves the Page to the new given parent page.  | string `pageGuid`, string `parentPageGuid`
   `DeletePage` |  Deletes the Page and any PageViews that use the page.  | string `guid`
 
