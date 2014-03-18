@@ -2,6 +2,7 @@ There are some complexities with managing EF migrations in a multi-developer env
 
 * Pull latest develop branch and make sure you've run the latest migrations
 * If needed, merge your develop into your feature branch.
+* Claim the [Migration Token](http://admin.sparkdevnetwork.org/page/19)
 * Create a new migration for your branch and test, test, test (up and down).
 * If needed, merge your feature branch to the develop branch.
 * Push your develop branch to origin.
@@ -12,7 +13,7 @@ Review and use the following checklists.
 
 ## Create the new migration class
 
-1. Run the `Dev Tools\Sql\CodeGen_PagesBlocksAttributesMigration.sql` script.  It will output stuff you'll want to use in your next step.
+1. Run any dev tools such as `Dev Tools\Sql\CodeGen_PagesBlocksAttributesMigration.sql` script.  It will output stuff you'll want to use in your next step.
 2. Run `Add-Migration [YOUR_MIGRATION_NAME]`
 3. Edit this skeleton migration and paste in the stuff from the MigrationUp output into your migration's `Up()` method and then the MigrationDown output into the `Down()` method.  Pay particular attention to the _order_ that things are deleted since you cannot delete many things unless any related items are first deleted.
 4. **REVIEW** each item you just pasted.  Not all of them will be things you should include in _your_ migration.
@@ -21,6 +22,8 @@ Review and use the following checklists.
   * NoteTypes
   * PageContext (if any of your blocks use Context you should double-check this one)
   * Global Attributes
+
+> Note: You can use the methods listed in the [Migration Helper Methods](Creating-Rock-Migrations#migrationhelpermethods) section below.
 
 **Important**: You should consider a few things when you're creating your `Up()` and `Down()` migration. For example, if your migration adds a new `NoteType` be aware that there could be `Note` records using it.  Those notes are things you did not create and it might be problematic if you destroyed that data. Similarly, if you could not delete it during a `Down()` then you probably should check if it exists already during the `Up()`.  Therefore you may want to do something like this in the `Up()`:
 
@@ -87,3 +90,148 @@ If you run into trouble during a git pull rebase it probably implies that someon
    3. Re-include any migrations (if you excluded them in step 1) and run Update-Database.
    4. Recreate your migration using the procedure described in the earlier section.
    5. When everything's ready commit and push your changes to Github.
+
+## Migration Helper Methods
+
+### Attribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  DeleteAttribute |  Deletes the attribute.  |  string guid 
+
+### AttributeValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddAttributeValue |  Adds the attribute value.  |  string attributeGuid, int entityId, string value, string guid 
+
+### Block
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddBlock |  Adds the block.  |  string pageGuid, string layoutGuid, string blockTypeGuid, string name, string zone, int order, string guid 
+  AddBlock |  Adds the block.  |  string pageGuid, string layoutGuid, string blockTypeGuid, string name, string zone, string preHtml, string postHtml, int order, string guid 
+  DeleteBlock |  Deletes the block.  |  string guid 
+
+### BlockAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  DeleteBlockAttribute |  Deletes the block attribute.  |  string guid 
+
+### BlockAttributeValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddBlockAttributeValue |  Adds the block attribute value.  |  string blockGuid, string attributeGuid, string value 
+  DeleteBlockAttributeValue |  Deletes the block attribute value.  |  string blockGuid, string attributeGuid 
+
+### BlockType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddBlockType |  Adds the type of the block.  |  string name, string description, string path, string guid 
+  UpdateBlockType |  Adds the type of the block.  |  string name, string description, string path, string category, string guid 
+  DeleteBlockType |  Deletes the type of the block.  |  string guid 
+
+### BlockTypeAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  UpdateBlockTypeAttribute |  |  string blockTypeGuid, string fieldTypeGuid, string name, string key, string category, string description, int order, string defaultValue, string guid 
+
+### DefinedType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddDefinedType |  Adds the type of the defined.  |  string category, string name, string description, string guid 
+  DeleteDefinedType |  Deletes the type of the defined.  |  string guid 
+
+### DefinedValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddDefinedValue |  Adds the defined value.  |  string definedTypeGuid, string name, string description, string guid, bool isSystem = true 
+  DeleteDefinedValue |  Deletes the defined value.  |  string guid 
+
+### EntityAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddEntityAttribute |  Adds the entity attribute.  |  string entityTypeName, string fieldTypeGuid, string entityTypeQualifierColumn, string entityTypeQualifierValue, string name, string category, string description, int order, string defaultValue, string guid 
+
+### EntityType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  UpdateEntityType |  Updates the type of the entity.  |  string name, string guid, bool isEntity, bool isSecured 
+  UpdateEntityType |  Updates the type of the entity.  |  string name, string friendlyName, string assemblyName, bool isEntity, bool isSecured, string guid 
+  DeleteEntityType |  Deletes the type of the entity.  |  string guid 
+
+### FieldType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  UpdateFieldType |  Updates the type of the field.  |  string name, string description, string assembly, string className, string guid, bool IsSystem = true 
+  DeleteFieldType |  Deletes the type of the field.  |  string guid 
+
+### GlobalAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddGlobalAttribute |  Adds a global attribute.  |  string fieldTypeGuid, string entityTypeQualifierColumn, string entityTypeQualifierValue, string name, string description, int order, string defaultValue, string guid 
+
+### GroupTypeGroupAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddGroupTypeGroupAttribute |  Adds a GroupType "Group Attribute" for the given GroupType (guid) with given parameters.  |  string groupTypeGuid, string fieldTypeGuid, string name, string description, int order, string defaultValue, string guid 
+
+### Layout
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddLayout |  Adds the Layout.  |  string siteGuid, string fileName, string name, string description, string guid 
+  DeleteLayout |  Deletes the page.  |  string guid 
+
+### Page
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddPage |  Adds the page.  |  string parentPageGuid, string layoutGuid, string name, string description, string guid, string iconCssClass = "" 
+  AddPage |  Adds the page.  |  string parentPageGuid, string layoutGuid, string name, string description, string guid, string iconCssClass = ""  
+  MovePage |  Moves the page.  |  string pageGuid, string parentPageGuid 
+  DeletePage |  Deletes the page.  |  string guid 
+
+### PageContext
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddPageContext |  Adds the page context.  |  string pageGuid, string entity, string idParameter 
+
+### PageRoute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddPageRoute |  Adds the page route.  |  string pageGuid, string route 
+
+### SecurityAuth
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddSecurityAuth |  Adds the security auth.  |  string entityTypeName, string action, string groupGuid, string authGuid 
+  DeleteSecurityAuth |  Deletes the security auth.  |  string guid 
+
+### SecurityAuthForPage
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddSecurityAuthForPage |  Adds the page security authentication. Set GroupGuid to null when setting to a special role  |  string pageGuid, string action, string groupGuid, Rock.Model.SpecialRole specialRole, string authGuid 
+
+### SecurityRoleGroup
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  AddSecurityRoleGroup |  Adds the security role group.  |  string name, string description, string guid 
+  DeleteSecurityRoleGroup |  Deletes the security role group.  |  string guid 
+
