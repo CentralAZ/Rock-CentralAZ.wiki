@@ -97,141 +97,140 @@ If you run into trouble during a git pull rebase it probably implies that someon
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  DeleteAttribute |  Deletes the attribute.  |  string guid 
+  `DeleteAttribute` |  Deletes the attribute.  | string `guid`
 
 ### AttributeValue
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddAttributeValue |  Adds the attribute value.  |  string attributeGuid, int entityId, string value, string guid 
+  `AddAttributeValue` |  Adds the attribute value.  | string `attributeGuid`,int `entityId`,string `value`,string `guid`
 
 ### Block
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddBlock |  Adds the block.  |  string pageGuid, string layoutGuid, string blockTypeGuid, string name, string zone, int order, string guid 
-  AddBlock |  Adds the block.  |  string pageGuid, string layoutGuid, string blockTypeGuid, string name, string zone, string preHtml, string postHtml, int order, string guid 
-  DeleteBlock |  Deletes the block.  |  string guid 
+  `AddBlock` |  Adds the block.  | string `pageGuid`,string `layoutGuid`,string `blockTypeGuid`,string `name`,string `zone`,int `order`,string `guid`
+  `AddBlock` |  Adds the block.  | string `pageGuid`,string `layoutGuid`,string `blockTypeGuid`,string `name`,string `zone`,string `preHtml`,string `postHtml`,int `order`,string `guid`
+  `DeleteBlock` |  Deletes the block.  | string `guid`
 
 ### BlockAttribute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  DeleteBlockAttribute |  Deletes the block attribute.  |  string guid 
+  `DeleteBlockAttribute` |  Deletes the block attribute.  | string `guid`
 
 ### BlockAttributeValue
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddBlockAttributeValue |  Adds the block attribute value.  |  string blockGuid, string attributeGuid, string value 
-  DeleteBlockAttributeValue |  Deletes the block attribute value.  |  string blockGuid, string attributeGuid 
+  `AddBlockAttributeValue` |  Adds the block attribute value.  | string `blockGuid`,string `attributeGuid`,string `value`
+  `DeleteBlockAttributeValue` |  Deletes the block attribute value.  | string `blockGuid`,string `attributeGuid`
 
 ### BlockType
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddBlockType |  Adds the type of the block.  |  string name, string description, string path, string guid 
-  UpdateBlockType |  Adds the type of the block.  |  string name, string description, string path, string category, string guid 
-  DeleteBlockType |  Deletes the type of the block.  |  string guid 
+  `AddBlockType` |  Adds the type of the block.  | string `name`,string `description`,string `path`,string `guid`
+  `UpdateBlockType` |  Adds the type of the block.  | string `name`,string `description`,string `path`,string `category`,string `guid`
+  `DeleteBlockType` |  Deletes the type of the block.  | string `guid`
 
 ### BlockTypeAttribute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  UpdateBlockTypeAttribute |  |  string blockTypeGuid, string fieldTypeGuid, string name, string key, string category, string description, int order, string defaultValue, string guid 
+  `UpdateBlockTypeAttribute` |  | string `blockTypeGuid`,string `fieldTypeGuid`,string `name`,string `key`,string `category`,string `description`,int `order`,string `defaultValue`,string `guid`
 
 ### DefinedType
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddDefinedType |  Adds the type of the defined.  |  string category, string name, string description, string guid 
-  DeleteDefinedType |  Deletes the type of the defined.  |  string guid 
+  `AddDefinedType` |  Adds the type of the defined.  | string `category`,string `name`,string `description`,string `guid`
+  `DeleteDefinedType` |  Deletes the type of the defined.  | string `guid`
 
 ### DefinedValue
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddDefinedValue |  Adds the defined value.  |  string definedTypeGuid, string name, string description, string guid, bool isSystem = true 
-  DeleteDefinedValue |  Deletes the defined value.  |  string guid 
+  `AddDefinedValue` |  Adds the defined value.  | string `definedTypeGuid`,string `name`,string `description`,string `guid`,bool `isSystem`
+  `DeleteDefinedValue` |  Deletes the defined value.  | string `guid`
 
 ### EntityAttribute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddEntityAttribute |  Adds the entity attribute.  |  string entityTypeName, string fieldTypeGuid, string entityTypeQualifierColumn, string entityTypeQualifierValue, string name, string category, string description, int order, string defaultValue, string guid 
+  `AddEntityAttribute` |  Adds the entity attribute.  | string `entityTypeName`,string `fieldTypeGuid`,string `entityTypeQualifierColumn`,string `entityTypeQualifierValue`,string `name`,string `category`,string `description`,int `order`,string `defaultValue`,string `guid`
 
 ### EntityType
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  UpdateEntityType |  Updates the type of the entity.  |  string name, string guid, bool isEntity, bool isSecured 
-  UpdateEntityType |  Updates the type of the entity.  |  string name, string friendlyName, string assemblyName, bool isEntity, bool isSecured, string guid 
-  DeleteEntityType |  Deletes the type of the entity.  |  string guid 
+  `UpdateEntityType` |  Updates the type of the entity.  | string `name`,string `guid`,bool `isEntity`,bool `isSecured`
+  `UpdateEntityType` |  Updates the type of the entity.  | string `name`,string `friendlyName`,string `assemblyName`,bool `isEntity`,bool `isSecured`,string `guid`
+  `DeleteEntityType` |  Deletes the type of the entity.  | string `guid`
 
 ### FieldType
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  UpdateFieldType |  Updates the type of the field.  |  string name, string description, string assembly, string className, string guid, bool IsSystem = true 
-  DeleteFieldType |  Deletes the type of the field.  |  string guid 
+  `UpdateFieldType` |  Updates the type of the field.  | string `name`,string `description`,string `assembly`,string `className`,string `guid`,bool `IsSystem`
+  `DeleteFieldType` |  Deletes the type of the field.  | string `guid`
 
 ### GlobalAttribute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddGlobalAttribute |  Adds a global attribute.  |  string fieldTypeGuid, string entityTypeQualifierColumn, string entityTypeQualifierValue, string name, string description, int order, string defaultValue, string guid 
+  `AddGlobalAttribute` |  Adds a global attribute.  | string `fieldTypeGuid`,string `entityTypeQualifierColumn`,string `entityTypeQualifierValue`,string `name`,string `description`,int `order`,string `defaultValue`,string `guid`
 
 ### GroupTypeGroupAttribute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddGroupTypeGroupAttribute |  Adds a GroupType "Group Attribute" for the given GroupType (guid) with given parameters.  |  string groupTypeGuid, string fieldTypeGuid, string name, string description, int order, string defaultValue, string guid 
+  `AddGroupTypeGroupAttribute` |  Adds a GroupType "Group Attribute" for the given GroupType (guid) with given parameters.  | string `groupTypeGuid`,string `fieldTypeGuid`,string `name`,string `description`,int `order`,string `defaultValue`,string `guid`
 
 ### Layout
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddLayout |  Adds the Layout.  |  string siteGuid, string fileName, string name, string description, string guid 
-  DeleteLayout |  Deletes the page.  |  string guid 
+  `AddLayout` |  Adds the Layout.  | string `siteGuid`,string `fileName`,string `name`,string `description`,string `guid`
+  `DeleteLayout` |  Deletes the page.  | string `guid`
 
 ### Page
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddPage |  Adds the page.  |  string parentPageGuid, string layoutGuid, string name, string description, string guid, string iconCssClass = "" 
-  AddPage |  Adds the page.  |  string parentPageGuid, string layoutGuid, string name, string description, string guid, string iconCssClass = ""  
-  MovePage |  Moves the page.  |  string pageGuid, string parentPageGuid 
-  DeletePage |  Deletes the page.  |  string guid 
+  `AddPage` |  Adds the page.  | string `parentPageGuid`,string `layoutGuid`,string `name`,string `description`,string `guid`,string `iconCssClass`
+  `AddPage` |  Adds the page.  | string `parentPageGuid`,string `layoutGuid`,string `name`,string `description`,string `guid`,string `iconCssClass`
+  `MovePage` |  Moves the page.  | string `pageGuid`,string `parentPageGuid`
+  `DeletePage` |  Deletes the page.  | string `guid`
 
 ### PageContext
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddPageContext |  Adds the page context.  |  string pageGuid, string entity, string idParameter 
+  `AddPageContext` |  Adds the page context.  | string `pageGuid`,string `entity`,string `idParameter`
 
 ### PageRoute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddPageRoute |  Adds the page route.  |  string pageGuid, string route 
+  `AddPageRoute` |  Adds the page route.  | string `pageGuid`,string `route`
 
 ### SecurityAuth
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddSecurityAuth |  Adds the security auth.  |  string entityTypeName, string action, string groupGuid, string authGuid 
-  DeleteSecurityAuth |  Deletes the security auth.  |  string guid 
+  `AddSecurityAuth` |  Adds the security auth.  | string `entityTypeName`,string `action`,string `groupGuid`,string `authGuid`
+  `DeleteSecurityAuth` |  Deletes the security auth.  | string `guid`
 
 ### SecurityAuthForPage
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddSecurityAuthForPage |  Adds the page security authentication. Set GroupGuid to null when setting to a special role  |  string pageGuid, string action, string groupGuid, Rock.Model.SpecialRole specialRole, string authGuid 
+  `AddSecurityAuthForPage` |  Adds the page security authentication. Set GroupGuid to null when setting to a special role  | string `pageGuid`,string `action`,string `groupGuid`,Rock.Model.SpecialRole `specialRole`,string `authGuid`
 
 ### SecurityRoleGroup
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  AddSecurityRoleGroup |  Adds the security role group.  |  string name, string description, string guid 
-  DeleteSecurityRoleGroup |  Deletes the security role group.  |  string guid 
-
+  `AddSecurityRoleGroup` |  Adds the security role group.  | string `name`,string `description`,string `guid`
+  `DeleteSecurityRoleGroup` |  Deletes the security role group.  | string `guid`
