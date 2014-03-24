@@ -13,6 +13,38 @@ The initial set of names of are below.  The 250 remaining names can be initially
    + William (Bill) - age: 50
    + Alisha - age: 48
 
+### Security Groups
+
++ Alisha Marble (login: amarble)
+   + Administrators
+   + Prayer Admin
+   + Prayer Team
+   + Finance Admin
+   + Staff User
+   + Website Content Editor
+
++ Ted Decker (login: tdecker)
+   + Pastoral Staff 
+   + Communication Admin
+   + Prayer Team
+   + Staff User
+   + Website Administrator
+
++ Cindy Decker (she volunteers; login: cdecker )
+   + Prayer Team
+   + Staff-Like User
+   + Website Content Editor
+   + Finance User (she helps count)
+
++ Peter  Foster (login: pfoster)
+   + Prayer Team
+   + Staff User
+   + Pastoral Staff
+
++ Adelle Foster (peter’s wife; login: afoster)
+   + Prayer Team
+   + Staff-Like User
+
 Attached are the photos of the key people (Alisha and Ted). Other photos can be used legally from http://uifaces.com/authorized.  You’ll have to dig pretty deep to get good ones though.
 
 ## Blended Families
