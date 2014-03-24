@@ -13,6 +13,10 @@ The initial set of names of are below.  The 250 remaining names can be initially
    + William (Bill) - age: 50
    + Alisha - age: 48
 
++ Foster family - address: 1543 W Joan de Arc Ave, Phoenix, AZ 85029 (33.6075439, -112.0931931)
+   + Peter (Pete) - age: 50
+   + Adelle (Pamela) - age: 50
+
 ### Security Groups
 
 + Alisha Marble (login: amarble)
@@ -193,7 +197,7 @@ Below are 250+ more random addresses from around the demo church address.
 + 13636 N 18th Dr, Phoenix, AZ 85029 (33.610847, -112.098579)
 + 13652 N 40th Dr, Phoenix, AZ 85029 (33.6104965, -112.1458664)
 + 13658 N 21st Ave, Phoenix, AZ 85029 (33.6102676, -112.1041794)
-+ 1543 W Joan de Arc Ave, Phoenix, AZ 85029 (33.6075439, -112.0931931)
++ Foster Family: 1543 W Joan de Arc Ave, Phoenix, AZ 85029 (33.6075439, -112.0931931)
 + 15430 N 25th St, Phoenix, AZ 85032 (33.6266908, -112.0285374)
 + 1548 W Sahuaro Dr, Phoenix, AZ 85029 (33.5841179, -112.0935364)
 + 1610 W Becker Ln, Phoenix, AZ 85029 (33.5830767, -112.0938841)
