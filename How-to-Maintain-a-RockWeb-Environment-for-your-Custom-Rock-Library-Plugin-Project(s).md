@@ -58,8 +58,8 @@ Step 3 - Copy and Paste C:\Projects\RockCore\RockWeb into C:\Projects\SomeAwesom
 
 Step 4 - After copying, clean up some of the files that came from RockCore/RockWeb
 + Delete from C:\Projects\SomeAwesomeChurch\RockWeb...
-    + contents of RockWeb\Cache
-    + contents of RockWeb\Logs
+    + contents of RockWeb\App_Data\Cache
+    + contents of RockWeb\App_Data\Logs
     + all of the *.refresh files in RockWeb\Bin
     + all of the *.pdb files in RockWeb\Bin
 + Keep the RockWeb\Bin\*.xml files (and store them in your git repo). They are handy for showing inline documentation on stuff.
