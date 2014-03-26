@@ -23,16 +23,16 @@ In your c:\Projects\SomeAwesomeChurch-Rock\ folder, we'll want
 
 So, let's say you just have one plugin so far. Here what the contents of your c:\Projects\SomeAwesomeChurch-Rock\ should look like
 
-    PotluckDinner\
-    RockWeb\
+    org.SomeAwesomeChurch.PotluckDinner\
+    RockWeb\Plugins\org_SomeAwesomeChurch\PotluckDinner
     SomeAwesomeChurch-Rock.sln
 
 and as you add additional plugins, you'll have a folder for each and add those projects to your main solution
 
-    NewPastorTraining\
-    PotluckDinner\
-    StaffVacationPlanner\
-    SummerCampSignup\    
+    org.SomeAwesomeChurch.NewPastorTraining\
+    org.SomeAwesomeChurch.PotluckDinner\
+    org.SomeAwesomeChurch.StaffVacationPlanner\
+    org.SomeAwesomeChurch.SummerCampSignup\    
     RockWeb\
     SomeAwesomeChurch-Rock.sln
 
