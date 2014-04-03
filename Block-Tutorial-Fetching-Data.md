@@ -84,4 +84,4 @@ Add the block to a page (see the [[first tutorial|building-a-hello-world-block]]
 
 [[Attachments/block-tutorial-fetching-data/fetching-data-person-grid.png]]
 
->NOTE: Don't see anyone listed? Try adding some fake people data to your database. The dev team included a SQL script in the `Dev Tools\Sql` folder called `Populate_Plethora_of_Person_wRandomNames.sql` which will create 100k random people in your database.
+>NOTE: Don't see anyone listed? Try adding some fake people data to your database. Use the Sample Data block found under Admin Tools > Power Tools.  If that's not enough, the dev team has a SQL script in the `Dev Tools\Sql` folder called `Populate_Plethora_of_Person_wRandomNames.sql` which will create 100k random people in your database.
