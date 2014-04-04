@@ -392,7 +392,7 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
 
 ## Sample Data XML Specification
 
-### <mapping><person_attributes> Section
+### Section: `<mapping><person_attributes>`
 
 ```xml
   <mapping>
@@ -488,5 +488,12 @@ The import tool will pre-process the XML looking for all distinct recordStatus v
 
   </groups>
   
+  <security_roles>
+    <group name="Communication Administrators" guid="B1906B7D-1A1E-41B9-BBA4-F4482CECAF7B" >
+      <members>
+        <person fullname="Ted Decker" guid="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4"/>
+      </members>
+    </group>
+  </security_roles>
 </data>
 ```
