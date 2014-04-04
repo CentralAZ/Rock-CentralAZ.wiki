@@ -392,22 +392,35 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
 
 ## Sample Data XML Specification
 
-1. The `<mapping>` section allows you to map Rock attribute keys to a foreign ids:
-      `<attribute key="BaptismDate" id="[foreign_id]" />`
+### `<mapping><person_attributes>` Section
+
+```xml
+  <mapping>
+    <person_attributes>
+      <attribute name="Baptism Date" id="[foreign_id]" /> 
+    </person_attributes>
+  </mapping>
+```
+
+The `<mapping><person_attributes>` section allows you specify person attributes from a foreign system.
+
+Each attribute will be presented back to the user (upon first run) along with a drop down list of unmatched Rock Person Attributes so the user can select a Rock attribute to map it to.  If none is selected, a new one with a datatype of `string` will be created automatically.  Once matched, the value of the foreign id will be stored in Rock for the attribute.
+
 These foreign ids may be referenced later in in the `<attribute ...>` element of the `<person><attributes>` section like this:
-   `<attribute id="[foreign_id]" value="[value]" />`
-If an attribute key is defined in this section but is not found in Rock, the import will create a new one with a datatype of `string`.
 
-2. Any items that do not specify a `key` but instead specify a `name` will be presented back to the user (upon first run) along with a drop down list of unused Rock Person Attributes so that the user can select a matching Rock attribute to map it to.  Not selecting an existing Rock attribute to will create a new one with a datatype of `string`.
+    `<attribute id="[foreign_id]" value="[value]" />`
 
-3. The import tool will pre-process the XML looking for all distinct recordStatus values, connectionStatus  values, and maritalStatus values. No matching values can be found in Rock, the import tool will warn the user that new ones will be added.
+### recordStatus, connectionStatus, maritalStatus
 
+The import tool will pre-process the XML looking for all distinct recordStatus values, connectionStatus  values, and maritalStatus values.  If no matching values can be found in Rock, the import tool will warn the user which items will be created as new values (for the corresponding Rock DefinedType's DefinedValues) new ones will be added.  This will give the user a chance to correct any problems they may have with invalid data in their XML file.
+
+### Example
 
 ```xml
 <data>
   <mapping>
     <person_attributes>
-      <attribute key="BaptismDate" id="[foreign_id]" /> 
+      <attribute name="Baptism Date" id="[foreign_id]" /> 
     </person_attributes>
   </mapping>
 
