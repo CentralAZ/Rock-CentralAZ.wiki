@@ -14,7 +14,8 @@ Besides what was covered in the [[Coding Standards]] section, when you write cus
     API path          | `api/<reversed.domain>/`   | `api/com.mychurch/`
     Global Attributes | `com.mychurch.<variable>` | `com.mychurch.AmazingWidgetFoo`
     Private Class Property  | `_<property>` | `_fooId`
-
+    Querystring Parameters | use field/property case (Pascal Case)  | `GroupId`
+ 
 *Note that for Blocks, the Reversed Domain uses an Underscore instead of a Dot. This is intentional to help prevent namespace resolution conflicts.
 
 
