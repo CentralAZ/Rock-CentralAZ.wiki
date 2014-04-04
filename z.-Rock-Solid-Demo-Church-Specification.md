@@ -389,11 +389,28 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
 
 + More than anything we should make sure that our data tells stories.  You might even make some notes here and in the Rock sample data "Notes" system that we should read to get some of the back-story of the individuals.
 
-## Example XML Data
+
+## Sample Data XML Specification
+
+1. The `<mapping>` section allows you to map Rock attribute keys to a foreign ids:
+      `<attribute key="BaptismDate" id="[foreign_id]" />`
+These foreign ids may be referenced later in in the `<attribute ...>` element of the `<person><attributes>` section like this:
+   `<attribute id="[foreign_id]" value="[value]" />`
+If an attribute key is defined in this section but is not found in Rock, the import will create a new one with a datatype of `string`.
+
+2. Any items that do not specify a `key` but instead specify a `name` will be presented back to the user (upon first run) along with a drop down list of unused Rock Person Attributes so that the user can select a matching Rock attribute to map it to.  Not selecting an existing Rock attribute to will create a new one with a datatype of `string`.
+
+3. The import tool will pre-process the XML looking for all distinct recordStatus values, connectionStatus  values, and maritalStatus values. No matching values can be found in Rock, the import tool will warn the user that new ones will be added.
+
 
 ```xml
 <data>
- 
+  <mapping>
+    <person_attributes>
+      <attribute key="BaptismDate" id="[foreign_id]" /> 
+    </person_attributes>
+  </mapping>
+
   <families>
     
     <family name="Decker Family" guid="53A02527-C2A7-4F36-8585-71A85B8E4601" campus="main campus"
@@ -411,6 +428,7 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
             photoUrl="http://STORAGE.ROCKRMS.COM/photos/teddecker.jpg" 
             homePhone="6235553322" mobilePhone="6235553322" workPhone="602555-2911">
           <attributes>
+            <attribute id="[foreign_id]" value="[value]" />
             <attribute BaptismDate="9/13/2001"/>
             <attribute FirstVisit="12/15/2012"/>
           </attributes>
