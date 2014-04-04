@@ -392,7 +392,7 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
 
 ## Sample Data XML Specification
 
-### `<mapping><person_attributes>` Section
+### <mapping><person_attributes> Section
 
 ```xml
   <mapping>
