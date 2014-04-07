@@ -17,6 +17,12 @@ The initial set of names of are below.  The 250 remaining names can be initially
    + Peter (Pete) - age: 50
    + Adelle (Pamela) - age: 50
 
++ Michaels family - address: 3139 W Bloomfield Rd, Phoenix, AZ 85029 (33.598404, -112.12709)
+   + Jennifer (Jenny) - age: 28, email: jenny@rocksolidchurchdemo.com, home: 602-555-9659
+
+> Jennifer Michael notes: She's been coming for 4 yrs. Jenny is not on staff, but she helps coordinate the Annual Car Show so that’s why she has the email address.
+ 
+
 ### Security Groups
 
 + Alisha Marble (login: amarble)
@@ -49,7 +55,10 @@ The initial set of names of are below.  The 250 remaining names can be initially
    + Prayer Team
    + Staff-Like User
 
-Attached are the photos of the key people (Alisha and Ted). Other photos can be used legally from http://uifaces.com/authorized.  You’ll have to dig pretty deep to get good ones though.
++ Jenny Michaels
+   + Staff-Like User
+
+Other photos can be used legally from http://uifaces.com/authorized.  You’ll have to dig pretty deep to get good ones though.
 
 ## Blended Families
 Families should pattern blended situations with a couple of kids in both families.  Try to pattern some of the odd cases as I’m sure they will become known use cases to test with.
@@ -123,6 +132,7 @@ Alisha & Bill Marble's local Bible study group member addresses:
 + Brian & Becky Peterson: 3028 W Lupine Ave, Phoenix, AZ 85029 33° 35.478', -112° 7.479'
 + James & Nancy Sweeney: 11428 N 30th Ave, Phoenix, AZ 85029 33° 35.426', -112° 7.423'
 + Robert & Sheryl Tennant: 11462 N 30th Ln, Phoenix, AZ 85029 33° 35.486', -112° 7.503'
++ Jenny Michaels:
 
 Below are 250+ more random addresses from around the demo church address.
 
@@ -271,7 +281,7 @@ Below are 250+ more random addresses from around the demo church address.
 + 3120 W Sahuaro Dr, Phoenix, AZ 85029 (33.5840607, -112.1262436)
 + 3124 W Desert Cove Dr, Phoenix, AZ 85029 (33.58617, -112.126556)
 + 3125 W Cortez Ave, Phoenix, AZ 85029 (33.5918541, -112.126564)
-+ 3139 W Bloomfield Rd, Phoenix, AZ 85029 (33.598404, -112.12709)
++ Jenny Michaels: 3139 W Bloomfield Rd, Phoenix, AZ 85029 (33.598404, -112.12709)
 + 3141 W Surrey Ave, Phoenix, AZ 85029 (33.605278, -112.1268539)
 + 3162 W Altadena Ave, Phoenix, AZ 85029 (33.5934715, -112.1280441)
 + Lowe Family: 3224 W Sahuaro Dr, Phoenix, AZ 85029 (33.5837936, -112.1293106)
