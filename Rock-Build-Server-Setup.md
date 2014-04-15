@@ -18,4 +18,4 @@ These are notes for the core team on how we set up our build server.
    2. `set SHFBROOT=%DXROOT%`
    3. `set LANGUAGE=%SHFBROOT%\SandcastleBuilderGUI.exe`
 5. Add Build step into Jenkins to "Execute Windows Batch Command"
-   1. "Build\buildrockdocs.bat"
+   1. `Build\buildrockdocs.bat`
