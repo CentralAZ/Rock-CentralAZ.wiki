@@ -8,3 +8,7 @@ These are notes for the core team on how we set up our build server.
   1. Skip install of the two Help File Formats, but press "Install SHFB" button.
   2. Skip install of 'Sandcastle Help File Builder Visual Studio Package'
   3. Loosely followed [these instructions](http://broadcast.oreilly.com/2010/09/build-html-documentation-for-y.html)
+4. Configure Sandcastle's environment variables
+   1. set DXROOT=c:\Program Files (x86)\EWSoftware\Sandcastle Help File Builder
+   2. set SHFBROOT="%DXROOT%"
+   3. set LANGUAGE="%SHFBROOT%\SandcastleBuilderGUI.exe"
