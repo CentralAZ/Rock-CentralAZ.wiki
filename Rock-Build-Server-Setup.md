@@ -1,6 +1,7 @@
 These are notes for the core team on how we set up our build server.
 
 1. Install Jenkins
+   1. Loosely followed [my instructions from RC v4](http://refreshcache.github.io/presentations/2012/HTML/RC2012-NickA-DailyBuilds/assets/fallback/index.html)
 2. Install Visual Studio 2013 Express (for 4.5.1 and reduced complexity)
 3. Install [Sandcastle Help File Builder](http://shfb.codeplex.com/downloads/get/797040)
   1. Skip install of the two Help File Formats, but press "Install SHFB" button.
