@@ -1,5 +1,6 @@
 These are notes for the core team on how we set up our build server.
 
+0. Set up ACLs for Jenkins endpoint on Azure.  (Github's IPs: https://github.com/blog/1457-upcoming-ip-address-changes)
 1. Install Jenkins
    1. Loosely followed [my instructions from RC v4](http://refreshcache.github.io/presentations/2012/HTML/RC2012-NickA-DailyBuilds/assets/fallback/index.html)
 2. Install Visual Studio 2013 Express (for 4.5.1 and reduced complexity)
