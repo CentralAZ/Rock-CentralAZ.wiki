@@ -18,4 +18,4 @@ This TOC page has the links to the most relevant pages we use weekly.
 
 
 ![](http://build.rockchms.com:8080/buildStatus/icon?job=RockChMS&.png)
-![](http://sparkbuild.cloudapp.net:8080/buildStatus/icon?job=Rock)
+![](http://sparkbuild.cloudapp.net:8080/buildStatus/icon?job=Rock&.png)
