@@ -1,6 +1,6 @@
 Rock Minimal Functionality
 
-![](http://dev.sparkdevelopmentnetwork.com:8080/buildStatus/icon?job=RockChMS&.png)
+![Build Status](http://sparkbuild.cloudapp.net:8080/buildStatus/icon?job=Rock&.png)
 
 * v0.0.1 ("atom" Dec 31 2012)
     * ![done](Attachments/icons/checkmark.png) CMS capable of supporting the features below (no external
@@ -40,9 +40,10 @@ Rock Minimal Functionality
     * ![done](Attachments/icons/checkmark.png) Prayer public-facing
 
 * ... etc ...
-* v1.0.7 - McKinley 0.7 (beta) (official beta release scheduled for Jan 2014)
+* v1.0.1 - McKinley 0.1 (beta) (official beta release scheduled for Jan 2014)
+* v1.0.7 - McKinley 0.7 (beta)
 
-* v1.1.0 - McKinley 1.0 - This version would be released 3-4 months after v0.7 so that we can make any needed refactoring changes which might make it impossible to maintain backwards compatibility with the v0.* releases.  Once v1.0.0 is released it is our intention to maintain compatibility with all future v1.* releases as per Rule #4 in [Semantic Versioning](http://semver.org/).
+* v1.1.0 - McKinley 1.0 - This version would be released 3-4 months after v0.1 so that we can make any needed refactoring changes which might make it impossible to maintain backwards compatibility with the v0.* releases.  Once v1.1.0 is released it is our intention to maintain compatibility with all future v1.* releases as per Rule #4 in [Semantic Versioning](http://semver.org/).
 * v1.1.1 - McKinley 1.1 (bug fix)
 * v1.1.2 - McKinley 1.2 (bug fix)
 * v1.1.3 - McKinley 1.3 (bug fix)
