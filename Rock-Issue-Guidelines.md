@@ -8,7 +8,7 @@ Thanks for taking time to use Rock and for your idea to make it better.  We use 
 > Copy, paste, then close issue.
 
 ## Is the issue a request for help? 
-We hope you're enjoying Rock but understand that some things may not be as intuitive as they might be. We use this issue system strictly for tracking bugs.  Assuming your question is not covered in one of our [Getting Started Guides at rockrms.com/Rock/Learn](http://www.rockrms.com/Rock/Learn) would you mind asking your question over on our [Ask system at rockrms.com/Rock/Ask](http://www.rockrms.com/Rock/Ask)? submit your idea over on our [Idea Little Black Book at http://www.rockrms.com/Rock/Ideas](http://www.rockrms.com/Rock/Ideas)?
+We hope you're enjoying Rock but understand that some things may not be as intuitive as they might be. We use this issue system strictly for tracking bugs.  Assuming your question is not covered in one of our [Getting Started Guides at rockrms.com/Rock/Learn](http://www.rockrms.com/Rock/Learn) would you mind asking your question over on our [Ask system at rockrms.com/Rock/Ask](http://www.rockrms.com/Rock/Ask)?
 
 > Copy, paste, then close issue.
 
