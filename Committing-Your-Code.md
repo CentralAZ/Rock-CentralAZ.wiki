@@ -1,6 +1,6 @@
 Your commit messages are the foundation for *release notes* and for the *documentation team*.  You can help by following these guidelines when committing your changes:
 
-1. Write as if the end user admin was reading them:
+1. **Use English** Write as if the end user admin was reading them:
 
    BAD
 > `+ Added a migration`
