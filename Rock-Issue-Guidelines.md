@@ -3,17 +3,20 @@
 Here are our canned responses for dealing with misplaced, stale or other scenarios involving the Issues system.
 
 ## Is the issue a feature request? 
-Thanks for taking time to use Rock and for your idea to make it better.  We use this issue system strictly for tracking bugs.  Would you be so kind as to submit your idea over on our [Idea Little Black Book at rockrms.com/Rock/Ideas](http://www.rockrms.com/Rock/Ideas)?
+
+Thanks for taking the time to use Rock and for your idea to make it better. This issue system is used strictly for tracking bugs. We have a spot dedicated to great ideas like yours though.  You can submit them here: [Idea Little Black Book (www.rockrms.com/Rock/Ideas)](http://www.rockrms.com/Rock/Ideas)
 
 > Label as "Enhancement". Copy, paste, then close issue.
 
 ## Is the issue a request for help? 
-We hope you're enjoying Rock but understand that some things may not be as intuitive as they might be. We use this issue system strictly for tracking bugs.  Assuming your question is not covered in one of our [Getting Started Guides at rockrms.com/Rock/Learn](http://www.rockrms.com/Rock/Learn) would you mind asking your question over on our [Ask system at rockrms.com/Rock/Ask](http://www.rockrms.com/Rock/Ask)?
+
+Rock can solve a lot of problems at your organization, but it might take awhile to get the hang of it. We'd love to help you work through this request, but this issue system is only used for tracking bugs. If your question isn't covered in one of our [Getting Started Guides (www.rockrms.com/Rock/Learn)](http://www.rockrms.com/Rock/Learn), you can post it on our [Q&A page (www.rockrms.com/Rock/Ask)](http://www.rockrms.com/Rock/Ask) for best results.
 
 > Copy, paste, then close issue.
 
 ## Was this issue for an older version of Rock than is currently supported?
-Hmmm, it looks like this reported issue is for an older version of Rock. It would be super helpful if someone could confirm that this is still happening in the current version.  If no one is able to confirm this is the case, we'll be closing this issue in two weeks. 
+
+Hmmm, it looks like this reported issue is for an older version of Rock. Can anyone else confirm that this is happening in the current version? If no one is able to confirm this within two weeks, we'll close this issue.  In the meantime, you might try installing the latest update (found under `Admin Tools > General Settings > Rock Update`) and checking to see if you are still having this issue.
 
 > Copy, paste as comment.  Wait two weeks, if no feedback close issue.
 
