@@ -455,6 +455,9 @@ The import tool will pre-process the XML looking for all distinct recordStatus v
             <attribute BaptismDate="9/13/2001"/>
             <attribute FirstVisit="12/15/2012"/>
           </attributes>
+          <notes>
+            <note type="Timeline" text="Left a message for Ted to follow up with Debbie Green who is looking for financial assistance." />
+          </notes>
         </person>
       </members>
     </family>
