@@ -441,11 +441,12 @@ The import tool will pre-process the XML looking for all distinct recordStatus v
             percentAttendedRegularService="88" attendingScheduleId="3" attendingAltScheduleId="4">
       <addresses>
           <address type="home" street1="11624 N 31st Dr" street2="" city="Phoenix" state="AZ" zip="85029"
-              lat="33.593043" long="-112.126518" />
+            lat="33.593043" long="-112.126518" />
       </addresses>
       <members>
         <person guid="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4" firstName="Theodore" nickName="Ted"
-            lastName="Decker" birthDate="2/10/1973" age="38" gender="male" email="ted@rocksoliddemochurch.com​"
+            lastName="Decker" birthDate="2/10/1973" age="38" gender="male"
+            email="ted@rocksoliddemochurch.com​"
             emailIsActive="​true" emailDoNotEmail="false" recordType="person" recordStatus="active"
             connectionStatus="member"  maritalStatus="married" familyRole="adult"
             photoUrl="http://STORAGE.ROCKRMS.COM/photos/teddecker.jpg" 
@@ -455,8 +456,12 @@ The import tool will pre-process the XML looking for all distinct recordStatus v
             <attribute BaptismDate="9/13/2001"/>
             <attribute FirstVisit="12/15/2012"/>
           </attributes>
+          <logins>
+              <login userName="tdecker"/>
+          </logins>
           <notes>
-            <note type="Timeline" text="Left a message for Ted to follow up with Debbie Green who is looking for financial assistance." />
+            <note type="Timeline" text="Left a message for Ted to follow up with Debbie Green
+               who is looking for financial assistance." />
           </notes>
         </person>
       </members>
@@ -476,11 +481,15 @@ The import tool will pre-process the XML looking for all distinct recordStatus v
   </families>
 
   <relationships>
-    <relationship a="Ben" personGuid="3C402382-3BD2-4337-A996-9E62F1BAB09D" is="step-parent" forGuid="3D7F6605-3666-4AB5-9F4E-D7FEBF93278E" name="Brian" />
-    <relationship a="Brian" personGuid="3D7F6605-3666-4AB5-9F4E-D7FEBF93278E" is="step-child" forGuid="3C402382-3BD2-4337-A996-9E62F1BAB09D" name="Ben" />
+    <relationship a="Ben" personGuid="3C402382-3BD2-4337-A996-9E62F1BAB09D" is="step-parent"
+        forGuid="3D7F6605-3666-4AB5-9F4E-D7FEBF93278E" name="Brian" />
+    <relationship a="Brian" personGuid="3D7F6605-3666-4AB5-9F4E-D7FEBF93278E" is="step-child"
+        forGuid="3C402382-3BD2-4337-A996-9E62F1BAB09D" name="Ben" />
 
-    <relationship a="Craig" personGuid="B701E5D2-ADBD-4C66-91E8-3D6CD298D9A0" is="can-check-in" forGuid="C398A8E3-C9BC-4017-A3F6-7C2BFF654056" name="Madison Lowe"/>
-    <relationship a="Madison" personGuid="C398A8E3-C9BC-4017-A3F6-7C2BFF654056" is="allow-check-in-by" forGuid="B701E5D2-ADBD-4C66-91E8-3D6CD298D9A0" name="Craig"/>
+    <relationship a="Craig" personGuid="B701E5D2-ADBD-4C66-91E8-3D6CD298D9A0" is="can-check-in" 
+        forGuid="C398A8E3-C9BC-4017-A3F6-7C2BFF654056" name="Madison Lowe"/>
+    <relationship a="Madison" personGuid="C398A8E3-C9BC-4017-A3F6-7C2BFF654056" is="allow-check-in-by" 
+       forGuid="B701E5D2-ADBD-4C66-91E8-3D6CD298D9A0" name="Craig"/>
   </relationships>
 
   <groups>
@@ -489,8 +498,10 @@ The import tool will pre-process the XML looking for all distinct recordStatus v
       <person fullname="Jim Simmons" guid="FB5D2DC6-5AB4-4CBD-B02F-3FB9ADBEFD33"/>
     </group>
 
-    <group type="smallgroup" name="Decker Group" guid="62DC3753-01D5-48B5-B22D-D2825D92900B" parentGroupGuid="C05E60C4-6DFC-420D-8DBA-28DBB5F0E3F9"
-           meetsAtHomeOfFamily="53A02527-C2A7-4F36-8585-71A85B8E4601" meetsAtHomeOfPerson="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4"
+    <group type="smallgroup" name="Decker Group" guid="62DC3753-01D5-48B5-B22D-D2825D92900B"
+           parentGroupGuid="C05E60C4-6DFC-420D-8DBA-28DBB5F0E3F9"
+           meetsAtHomeOfFamily="53A02527-C2A7-4F36-8585-71A85B8E4601"
+           meetsAtHomeOfPerson="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4"
            studyTopic="Book of Genesis" meetingTime="19:00:00"
            description ="Small group with Ted as the group leader.">
       <person fullname="Ted Decker" guid="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4"/>
