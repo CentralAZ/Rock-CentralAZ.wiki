@@ -460,7 +460,7 @@ The import tool will pre-process the XML looking for all distinct recordStatus v
               <login userName="tdecker"/>
           </logins>
           <notes>
-            <note type="Timeline" text="Left a message for Ted to follow up with Debbie Green
+            <note type="TimeLine" text="Left a message for Ted to follow up with Debbie Green
                who is looking for financial assistance." />
           </notes>
         </person>
