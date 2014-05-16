@@ -1,7 +1,7 @@
 Here are some quick notes on a method to recreate migrations from scratch.
 
 - Use Visual Studio 2013 to create scripts for the new first migration so that the database will have all the same data as one would have had if they had migrated thru all the old migrations
-  - From the Visual Studio menu, choose SQL, then Data Compare (not Schema Compare).  If you don't see Data Compare in the menu, select SQL | Check for Updates to make sure you have at least the June 2013 version of the SQL Server Data Tools (SSDT).  You can also get them from http://msdn.microsoft.com/en-us/data/hh297027
+  - From the Visual Studio menu, choose Tools | Sql Server | New Data Comparison...
 
 - Data Compare Notes
   - You need two databases.  
