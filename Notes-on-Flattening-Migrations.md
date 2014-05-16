@@ -5,10 +5,10 @@ Here are some quick notes on a method to recreate migrations from scratch.
 
 - Data Compare Notes
   - You need two databases.  
-    -  First, create a new database and do Update-Database to get it updated with all the migrations. Let's name the database **RockChMS_Clean**
-    -  Next, using Sql Server Management Studio, right click on your clean migrated database and choose Tasks | Generate Scripts. Do all the default settings on the wizard and you'll get a script that recreates the database, but with no data.  Use this to create an empty version of the Rock Database.  Edit the scripts so that the new database is named **RockChMS_Empty**, and then execute it
+    -  First, create a new database and do Update-Database to get it updated with all the migrations. Let's name the database **RockRMS_Clean**
+    -  Next, using Sql Server Management Studio, right click on your clean migrated database and choose Tasks | Generate Scripts. Do all the default settings on the wizard and you'll get a script that recreates the database, but with no data.  Use this to create an empty version of the Rock Database.  Edit the scripts so that the new database is named **RockRMS_Empty**, and then execute it
 
-  - Use Data Compare and make the Source Database **RockChMS_Clean** and the Target Database **RockChMS_Empty**.
+  - Use Data Compare and make the Source Database **RockRMS_Clean** and the Target Database **RockRMS_Empty**.
     - Follow all the steps in the wizard and you'll see a grid that looks like this
 [[Attachments/Notes-on-Flattening-Migrations/grid.png]]
 
@@ -37,7 +37,7 @@ DECLARE @pv binary(16)
 
 Then edit the first migration making sure that it includes
   -  the result of "Add-Migration CreateDatabase" (your new first migration)
-  -  the storedprocs, functions, etc that are in Rock-ChMS\database
+  -  the storedprocs, functions, etc that are in Rock-RMS\database
   -  Any special Schema things that the Add-Migration did not figure out.
     - Computed Columns and Indexes that Add-Migration didn't figure out. There are some on [Person] and possibly others. HINT: Try running the migration and then using Schema Compare to see what needs to be put in manually. NOTE! Make sure that the computed column is deleted before trying to create it. The CreateTable probably created the computed column as a regular field.
   -  the results of the populate script
