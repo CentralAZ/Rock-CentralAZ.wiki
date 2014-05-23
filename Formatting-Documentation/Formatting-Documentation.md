@@ -222,13 +222,34 @@ Again nothing new.
 </blockquote>
 ```
 
-### Code Example
-Bet we'll have some of these... no?
+
+### Code (for inline code elements: markup, variables, functions, control references, etc.)
+For all your inline code needs.
+
+```html
+Use the <code>Rock:Grid</code> in your block when...
+```
+
+
+### Code Block Example
+Bet we'll have some of these... no? For when you need a square block code example.
 
 ```html
 <div data-type="example">
-    <h5>Hello World in Python</h5>
-    <pre data-type="programlisting" data-code-language="<python, csharp, html, aspx>">print "Hello World"</pre>
+    <pre data-type="programlisting" data-code-language="<python, csharp, html, aspx>">
+	{% if Person %} 
+	    {% if Person.BaptismDate != '' %}
+	        {{ Person.NickName }}, remember the joy of your baptism? Share that joy
+	        with a friend who hasn't yet taken the plunge at one of our upcoming
+	        baptism events!
+	    {% else %}
+	        {{ Person.NickName }}, now is the time! Don't put off baptism any longer,
+	        take the plunge at one of our upcoming events!
+	    {% endif %}
+	{% else %}
+	    Take the plunge at one of our upcoming baptism events!
+	{% endif %}
+    </pre>
 </div>
 ```
 >Note: Again, this markup might have to change.
@@ -246,7 +267,6 @@ Press the <span data-type="action" data-action="action-rock-button">Done</span> 
 <!-- A reference to another Rock manual () -->
 For more information see the <span data-type="action" data-action="action-document-ref">Admin Hero Guide</span> .
 
-
 <!-- Navigating a user through down a menu structure path -->
 To add a person to a new security role go to <span data-type="action" data-action="action-navigate">Administration > General Settings > Security Roles</span> ...
 
@@ -259,10 +279,13 @@ When writing your documentation you will need to reference different types of el
 
 ```html
 <!-- Reference A Specific Page -->
-The <em data-type="reference" data-reference="reference-page">Person Profil</em> contains...
+The <em data-type="reference" data-reference="reference-page">Person Profile</em> contains...
 
 <!-- Generic Highlighted Reference -->
 A person's <em data-type="reference" data-reference="reference-highlight">Baptism Date</em> is listed on...
+Use the <em data-type="reference" data-reference="reference-highlight">Rock.Web.UI</em> namespace...
+Look in the <em data-type="reference" data-reference="reference-highlight">RockWeb\Plugins\</em> folder...
+
 ```
 
 
