@@ -223,8 +223,8 @@ Again nothing new.
 ```
 
 
-### Code (for inline code elements: markup, variables, functions, control references, etc.)
-For all your inline code needs.
+### Code (inline)
+Used for inline markup, variables, functions, control references, etc.
 
 ```html
 Use the <code>Rock:Grid</code> in your block when...
