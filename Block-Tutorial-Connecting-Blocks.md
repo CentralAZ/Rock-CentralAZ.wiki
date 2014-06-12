@@ -1,6 +1,6 @@
 This tutorial continues from the [[third tutorial|Block-Tutorial-Configurable-Blocks]] and shows you how to link your block to blocks on other pages.
 
-[[Attachments/block-tutorial-fetching-data/fetching-data-person-grid.png]]
+[[Attachments/Block-Tutorial-Fetching-Data/fetching-data-person-grid.png]]
 
 ## Do Something When I Click a Row
 
@@ -38,13 +38,13 @@ That was a bit too easy.  What will you do when there is no _named route_ availa
 
 ## Blocks Connect to Other Blocks
 
-[[Attachments/block-tutorial-fetching-data/blocks-connect.png|align=right|float]] It's a common situation to link your block to another page where a _somewhat related_ block lives.  If you add the `LinkedPage` attribute to your block, the administrator can wire up the page at run-time.
+[[Attachments/Block-Tutorial-Fetching-Data/blocks-connect.png|align=right|float]] It's a common situation to link your block to another page where a _somewhat related_ block lives.  If you add the `LinkedPage` attribute to your block, the administrator can wire up the page at run-time.
 
 ```csharp
     [LinkedPage( "Related Page", Order = 0 ) ]
 ```
 
-[[Attachments/block-tutorial-fetching-data/block-properties-settings-linkedpage.png]]
+[[Attachments/Block-Tutorial-Fetching-Data/block-properties-settings-linkedpage.png]]
 
 
 All you need to do in your `gPeople_RowSelected` handler code is call the `NavigateToLinkedPage()` method and pass in the _name_ of the query string parameter and the _value_ for that parameter.
