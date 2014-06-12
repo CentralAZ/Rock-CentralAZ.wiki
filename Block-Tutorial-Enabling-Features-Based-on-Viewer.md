@@ -25,7 +25,7 @@ Use the `IsUserAuthorized()` method by passing it the name of an action.  If it 
 
 Assuming you've got the correct permissions, the end result is a grid with the standard Add button on the bottom.
 
-![](Attachments/block-tutorial-fetching-data/grid-with-add-button.png)
+![](Attachments/Block-Tutorial-Fetching-Data/grid-with-add-button.png)
 
 # Wrap Up
 
