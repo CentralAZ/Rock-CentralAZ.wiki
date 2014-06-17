@@ -236,7 +236,7 @@ Bet we'll have some of these... no? For when you need a square block code exampl
 
 ```html
 <div data-type="example">
-    <pre data-type="programlisting" data-code-language="<python, csharp, html, aspx>">
+    <pre data-type="programlisting" data-code-language="<aspx, csharp, css, html, javascript, js, sql, xml>">
 	{% if Person %} 
 	    {% if Person.BaptismDate != '' %}
 	        {{ Person.NickName }}, remember the joy of your baptism? Share that joy
