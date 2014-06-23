@@ -5,8 +5,8 @@
 5. Use Package Manager Console and run Update-Database
 6. Open Sql Server Management Studio (SSMS)
 
-[Generate Scripts](Attachments/How-to-generate-a-CreateAndPopulate-SQL-script-for-the-Rock-Installer/tasks_generate_scripts.png)
+![Generate Scripts](Attachments/How-to-generate-a-CreateAndPopulate-SQL-script-for-the-Rock-Installer/tasks_generate_scripts.png)
 
-[Select Advanced](Attachments/How-to-generate-a-CreateAndPopulate-SQL-script-for-the-Rock-Installer/advanced.png)
+![Select Advanced](Attachments/How-to-generate-a-CreateAndPopulate-SQL-script-for-the-Rock-Installer/advanced.png)
 
-[Schema and Data](Attachments/How-to-generate-a-CreateAndPopulate-SQL-script-for-the-Rock-Installer/schema_and_data.png)
+![Schema and Data](Attachments/How-to-generate-a-CreateAndPopulate-SQL-script-for-the-Rock-Installer/schema_and_data.png)
