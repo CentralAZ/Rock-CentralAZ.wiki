@@ -79,6 +79,7 @@ These are the steps we'll follow when creating an official update:
       6. Rock.Wpf
       7. StatementGenerator
       8. RockJobSchedulerService
+      9. CheckinClient
    2. Commit these changes.
    3. Create a new Release-x.y.z branch from the develop branch and push
    4. Tag the release branch as 'X.Y.Z'.
