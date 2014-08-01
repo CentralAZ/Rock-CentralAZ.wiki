@@ -28,9 +28,7 @@ Review and use the following checklists.
 
   1. Never use an ID always use a GUID
   2. SELECT TOP(1) instead of assuming there is only one
-
-
-> Note: You can use the methods listed in the [Migration Helper Methods](Creating-Rock-Migrations#migrationhelpermethods) section below.
+  3. 
 
 **Important**: You should consider a few things when you're creating your `Up()` and `Down()` migration. For example, if your migration adds a new `NoteType` be aware that there could be `Note` records using it.  Those notes are things you did not create and it might be problematic if you destroyed that data. Similarly, if you could not delete it during a `Down()` then you probably should check if it exists already during the `Up()`.  Therefore you may want to do something like this in the `Up()`:
 
@@ -68,6 +66,8 @@ Review and use the following checklists.
             // ...
     }
 ```
+
+> Note: You can use the methods listed in the [Migration Helper Methods](Creating-Rock-Migrations#migrationhelpermethods) section below.
 
 ## Test your new migration class
 
