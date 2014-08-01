@@ -23,6 +23,13 @@ Review and use the following checklists.
   * PageContext (if any of your blocks use Context you should double-check this one)
   * Global Attributes
 
+### Verify Your Assumptions
+**You MUST** double check your SQL looking for possible problems with your assumptions.  Use the following checklist to help you verify your SQL:
+
+  1. Never use an ID always use a GUID
+  2. SELECT TOP(1) instead of assuming there is only one
+
+
 > Note: You can use the methods listed in the [Migration Helper Methods](Creating-Rock-Migrations#migrationhelpermethods) section below.
 
 **Important**: You should consider a few things when you're creating your `Up()` and `Down()` migration. For example, if your migration adds a new `NoteType` be aware that there could be `Note` records using it.  Those notes are things you did not create and it might be problematic if you destroyed that data. Similarly, if you could not delete it during a `Down()` then you probably should check if it exists already during the `Up()`.  Therefore you may want to do something like this in the `Up()`:
