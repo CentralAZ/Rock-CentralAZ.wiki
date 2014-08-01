@@ -27,7 +27,7 @@ Review and use the following checklists.
 **You MUST** double check your SQL looking for possible problems with your assumptions.  Use the following checklist to help you verify your SQL:
 
   1. Include GOOD comments.  Tell us what you're doing!
-  2. Never use an ID always use a GUID
+  2. Never use an ID always use a GUID.  If you need an ID go fetch it using a GUID.
   2. SELECT TOP(1) instead of assuming there is only one
   3. Explicitly add any needed attributes for your new block types.  DON'T rely on the system to add them for you.
 
