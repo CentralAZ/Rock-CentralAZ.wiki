@@ -397,8 +397,16 @@ The Decker family attends approximately 80% of the time but that drops to 50% du
 
 + Next up would be group data.  Need 10-15 "bible study groups".
 
-+ More than anything we should make sure that our data tells stories.  You might even make some notes here and in the Rock sample data "Notes" system that we should read to get some of the back-story of the individuals.
++ More than anything we should make sure that our data tells stories.  Placing an xml comment in front of a section will include that story in the output when everything is successfully loaded.
 
+Example: 
+```xml
+    <!-- Mariah Jackson has sole custody of her child Madison Lowe.  Madison is also the child of 
+    of her father Craig, of the Lowe family.
+    -->
+    <family name="Jackson Family" guid="DFBF8D82-3D34-406B-8C84-9F10046ADE30" campus="main campus"
+       ...
+```
 
 ## Sample Data XML Specification
 
@@ -498,6 +506,13 @@ The import tool will pre-process the XML looking for all distinct recordStatus v
     <group type="serving" name="Ushers" guid="0BA93D66-21B1-4229-979D-F76CEB57666D">
       <person fullname="Ted Decker" guid="8FEDC6EE-8630-41ED-9FC5-C7157FD1EAA4"/>
       <person fullname="Jim Simmons" guid="FB5D2DC6-5AB4-4CBD-B02F-3FB9ADBEFD33"/>
+      <location guid="D5171D44-C801-4B7D-9335-D23FB4EA0E60">
+        <schedule guid="7883CAC8-6E30-482B-95A7-2F0DEE859BE1"/>
+        <schedule guid="33FF69E9-059B-4702-B1E5-4D499CB7B07A"/>
+        <schedule guid="FF6FB240-0C32-4542-BE40-159C522F7E51"/>
+        <schedule guid="4628D917-EC9C-4269-B39C-5BCBEF3658E7"/>
+        <schedule guid="1F6C15DA-982F-43B1-BDE9-D4E70CFBCB45"/>
+      </location>
     </group>
 
     <group type="smallgroup" name="Decker Group" guid="62DC3753-01D5-48B5-B22D-D2825D92900B"
