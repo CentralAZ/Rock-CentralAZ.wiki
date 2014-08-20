@@ -1,4 +1,4 @@
-There are a few ways to "install" Rock, but these instructions are meant for the developers.  At a later date we'll make everything much easier so even non-developers can kick Rock's tires.
+There are a few ways to "install" Rock, but these instructions are meant for the Rock developers.  If you're just interested in developing your own plugins for Rock you can alternatively download the [Rockit SDK](http://www.rockrms.com/Rock/Developer/Rockit) and run it from Visual Studio after you edit the `web.ConnectionStrings.config` file.
 
 You'll also need to make sure you've met the [[requirements|Rock-Requirements]]. 
 
