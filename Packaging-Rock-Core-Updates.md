@@ -80,9 +80,10 @@ These are the steps we'll follow when creating an official update:
       7. StatementGenerator
       8. RockJobSchedulerService
       9. CheckinClient
-   2. Commit these changes.
-   3. Create a new Release-x.y.z branch from the develop branch and push
-   4. Tag the release branch as 'X.Y.Z'.
+   2. Fix any compiler warnings
+   3. Commit these changes.
+   4. Create a new Release-x.y.z branch from the develop branch and push
+   5. Tag the release branch as 'X.Y.Z'.
 2. Package-Master Role
    1. **Git pull** and **switch to Release-x.y.z branch** (may have to select option to configure tracking for local branch).
    2. Verify that the version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest projects are correct.
@@ -100,9 +101,10 @@ These are the steps we'll follow when creating an official update:
            1.  **Edit the description and summary**.
            1.  Verify it has a dependency to the current RockUpdate package.
        5. Open the RockUpdate-X-Y-Z.x.y.z.nupkg created during the earlier step.
-           1.  **Verify the files listed in the App_Data\deletefile.lst** (if it exists).
-           2.  Verify it has a dependency to the previous RockUpdate package.
-           3.  If there are any web.config (or other .xml) transformations needed, add any necessary  `*.rock.xdt` files in the appropriate folder under content as described in the Package MetaData section above.  Also keep a copy of them in the `Rock-UpdatePackageBuilder\NuGetLocal\artifacts\<x.y.z>` folder  
+           1.  Verify that the App_Data\Run.Migration file exists.
+           2.  **Verify the files listed in the App_Data\deletefile.lst** (if it exists).
+           3.  Verify it has a dependency to the previous RockUpdate package.
+           4.  If there are any web.config (or other .xml) transformations needed, add any necessary  `*.rock.xdt` files in the appropriate folder under content as described in the Package MetaData section above.  Also keep a copy of them in the `Rock-UpdatePackageBuilder\NuGetLocal\artifacts\<x.y.z>` folder  
        6. Publish the two packages to https://www.myget.org/F/rockbeta/ in the following order:
           1. RockUpdate-X-Y-Z.x.y.z.nupkg
           2. Rock.x.y.z.nupkg
