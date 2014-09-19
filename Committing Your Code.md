@@ -22,7 +22,7 @@ Your commit messages are the foundation for *release notes* and for the *documen
 >  
 >   `+ [devdoc] block developers should now use the [Description] attribute on all blocks.`
 
-6. **[update-_NAME_]** If your change is for one of the external exe apps, use the `[udpate-FOO]` syntax so that the PackageBuilder app will know that it needs to inform the user that the _NAME_ app has changed and needs to be updated also.
+6. **[update-_NAME_]** If your change is for one of the external exe apps, use the `[update-FOO]` syntax so that the PackageBuilder app will know that it needs to inform the user that the _NAME_ app has changed and needs to be updated also.
 >   `+ [update-Check Scanner] Check scanner is now 30% more awesome.`
 
 
