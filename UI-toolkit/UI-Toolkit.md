@@ -945,6 +945,18 @@ Use the `Show()` method to unhide the modal and then use the `Hide()` method whe
     }
 ```
 
+You can set the text of the save button using the `SaveButtonText` property.  Alternatively, if you don't provide a save click handler, the modal will render with only a single Ok button that will hide the modal when clicked.
+
+```aspx-cs
+    <Rock:ModalDialog ID="mdProperties" runat="server" Title="Properties Updated" >
+        <Content>
+            <!-- your content goes here -->
+        </Content>
+    </Rock:ModalDialog>
+```
+
+![Rock:ModalDialog](Attachments/UI-Toolkit/s_rock-modaldialog-example2.png)
+
 
 # `Rock:NotificationBox`
 
