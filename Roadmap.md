@@ -31,11 +31,6 @@ Rock Minimal Functionality
     * ![done](Attachments/icons/checkmark.png) Groups management
     * ![done](Attachments/icons/checkmark.png) Communications via email (with plugin strategy for SMS, et al.)
 * v0.1.1 -  Humphreys 1.1 (alpha)
-    * Basic giving (close)
-    * Check entry (in progress)
-    * Batch processing (matching to a person)
-    * Ability to chart metrics (basic)
-    * Security on person attributes
     * ![done](Attachments/icons/checkmark.png) Upgrade process
     * ![done](Attachments/icons/checkmark.png) Prayer public-facing
 
@@ -56,9 +51,8 @@ Rock Minimal Functionality
 > We respect the work of community and third party developers.  We will maintain a consistent and trustworthy API.  Developers can rest assured knowing that their work will function between major releases or Rock.
 
 # Other Future Items 
+
 * Check-in system (built on Workflow engine)
-    * ![done](Attachments/icons/checkmark.png) Check-in workflow actions and admin blocks for setup, label setup, etc.
-    * ![done](Attachments/icons/checkmark.png) Check-in label printing from iPad
     * hardening: connection timeout, misc cleanup
     * mobile check-in
 * Event registration (in crock pot)
