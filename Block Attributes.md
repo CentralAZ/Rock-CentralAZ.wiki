@@ -35,10 +35,10 @@ Each attribute field type will generally have a name, description, default value
 
 ![ ](Attachments/Blocks/s_BlockProperties-explained.png)
 
-Please use a span tag with css class "tip tip-liquid" or "tip tip-html" in your block's Description (help) field if your block value supports HTML or Liquid syntax.
+Please use a span tag with css class "tip tip-lava" or "tip tip-html" in your block's Description (help) field if your block value supports HTML or Liquid syntax.
 
 ```html
-    <span class='tip tip-liquid'></span> <span class='tip tip-html'></span>
+    <span class='tip tip-lava'></span> <span class='tip tip-html'></span>
 ```
 
 > NOTE: There is a different kind of configurable property, called [[Global Attributes]], which are not block _instance_ specific but instead are used to store configurable, system-wide values that can be shared and used anywhere in Rock.  See the [[Global Attributes]] section for more information about these settings.
