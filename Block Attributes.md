@@ -35,7 +35,7 @@ Each attribute field type will generally have a name, description, default value
 
 ![ ](Attachments/Blocks/s_BlockProperties-explained.png)
 
-Please use a span tag with css class "tip tip-lava" or "tip tip-html" in your block's Description (help) field if your block value supports HTML or Liquid syntax.
+Please use a span tag with css class "tip tip-lava" or "tip tip-html" in your block's Description (help) field if your block value supports HTML or Lava syntax.
 
 ```html
     <span class='tip tip-lava'></span> <span class='tip tip-html'></span>
