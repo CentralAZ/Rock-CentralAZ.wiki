@@ -5,9 +5,9 @@ This is intended for internal use.  This page explains how official Rock-Update 
 
 An official Rock update (v1.0.3 for example) will consist of two NuGet packages. One will have "`Rock`" as the Id, and the other will have a unique Id (such as `RockUpdate-1-0-3`).  The `Rock` package will simply have a _dependency_ on the `RockUpdate-`* package, and the `RockUpdate-`* package _contents_ will include any changed file items for that update/release/patch.
 
-> _Why_, you ask?  Why not just put all those items into one single `Rock` package?  This is because NuGet will remove all the items contained in the previous package's contents when it updates the package.  Each package would then need to include **every** Rock file/item and the patch too large. We wanted a patch to be a small delta of only the files that have changed since the last release.  Incidentally this is also why each update package must be uniquely named (Id).
+> _Why_, you ask?  Why not just put all those items into one single `Rock` package? Due to the way NuGet works, each Rock package would have to include **every** Rock file.  When NuGet installs an updated package, it removes all the previous package file items and adds all the new package file items. We want small delta patches of only the files that changed since the last release.
 
-With our approach, the `Rock` package will have a dependency on one `RockUpdate-`* package and then _that_ package will include a dependency on the immediate/prior `RockUpdate-`* package (recursively, all the way back to the first update.  You can see these relationships depicted in the following diagram:
+With our approach, each release of the `Rock` package will have a dependency on the single, latest `RockUpdate-`* package and then _that_ package will include a dependency on the immediate/prior `RockUpdate-`* package (recursively, all the way back to the first update.  You can see these relationships depicted in the following diagram:
 
 [[Attachments/Exporting-and-Packaging/rock-package-chain.png]]
 
@@ -19,8 +19,6 @@ So, the NuGet package metadata for a couple of updates might look something like
 [img1]: Attachments/Exporting-and-Packaging/rock-package-metadata.png
 
 The RockUpdate **block** handles the update process.
-
-> NOTE: NuGet packages with the Id of "Rock" or RockUpdate*" will be hidden in any other locations that list Rock packages (such as the PluginManager block).
 
 **Regarding Uninstall**
 
@@ -122,4 +120,21 @@ These are the steps we'll follow when creating an official update:
 3. Package-Master Role
    1. Merge the develop (or other appropriate branch) into the master branch (causes issues to auto-close and email the issue reporters)
 
-> NOTE: At a future date, our 'nightly' or 'weekly' build process will do auto-increment of the build number before building a package.  Jenkins will build the the Rock.Version project in "Release" configuration along with the BuildServer=true parameter to make that happen.
+## RockUpdater Design Overview
+
+Using the `Rock.Services.NuGet.WebProjectManager` class, the RockUpdate block simply lists any pending updates and displays the results of an update.  All the real work to perform an update is done by the `Rock.Services.NuGet.WebProjectManager` (and related WebProjectSystem and RockProjectManager classes).  The RockUpdate block uses the `UpdateServerUrl` Global Attribute when constructing a WebProjectManager to determine the location of the NuGet package repository.
+
+From a high level, when an update is performed by the `RockUpdate` block, it will:
+
+1. Write an app offline page.
+2. Use the WebProjectManager to perform an update.
+3. If successful:
+   1. Move any new files found in the App_Data \ <version> folder to their respective folders. 
+   2. Record the new version to the "RockInstanceId" System Setting.
+   3. Register any new REST controllers.
+   4. Send statistics to the rockrms server (if successful).
+4. Is unsuccessful:
+   1. Display the errors.
+5. Remove the app offline page.
+
+The RockUpdate block also removes any old *.rdelete files found under app root every time it is loaded.
