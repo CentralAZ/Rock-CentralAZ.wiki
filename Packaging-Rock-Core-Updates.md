@@ -124,17 +124,36 @@ These are the steps we'll follow when creating an official update:
 
 Using the `Rock.Services.NuGet.WebProjectManager` class, the RockUpdate block simply lists any pending updates and displays the results of an update.  All the real work to perform an update is done by the `Rock.Services.NuGet.WebProjectManager` (and related WebProjectSystem and RockProjectManager classes).  The RockUpdate block uses the `UpdateServerUrl` Global Attribute when constructing a WebProjectManager to determine the location of the NuGet package repository.
 
+### RockUpdate
+
 From a high level, when an update is performed by the `RockUpdate` block, it will:
 
 1. Write an app offline page.
 2. Use the WebProjectManager to perform an update.
 3. If successful:
-   1. Move any new files found in the App_Data \ <version> folder to their respective folders. 
+   1. Move any new files found in the `App_Data\<version>` folder to their respective folders. 
    2. Record the new version to the "RockInstanceId" System Setting.
    3. Register any new REST controllers.
-   4. Send statistics to the rockrms server (if successful).
-4. Is unsuccessful:
+   4. Send statistics to the www.rockrms.com server (if successful).
+4. if unsuccessful:
    1. Display the errors.
 5. Remove the app offline page.
 
-The RockUpdate block also removes any old *.rdelete files found under app root every time it is loaded.
+The RockUpdate block also removes any old *.rdelete files found under app root every time it loads.
+
+### WebProjectManager
+
+From a high level, when the WebProjectManager `UpdatePackageAndBackup` method is called, it will:
+
+1. Backup the old package file (Rock.x.y.z.nupkg) to `App_Data\PackageRestore`.
+2. Use the `RockProjectManager` to invoke the NuGet `UpdatePackageReference` method.  NuGet will then invokes the RockProjectManager's `ExtractPackageFilesToProject` method which:
+      1. Extracts any *.rock.xdt files into a respective subfolder in the `App_Data\PackageRestore\xdt` folder
+      2. Runs the transform against the intended target and copies the output to the respective `App_Data\PackageRestore\xdt`folder.
+      3. Calls the NuGet base `ExtractPackageFilesToProject` method to continue the update which invokes the WebProjectSystem's `AddFile` method for each new file that is being added.  In `AddFile`:
+         1. If file is a DLL that is not in the bin folder, it moves the existing one to a *.rdelete file.
+         2. Calls the NuGet base `AddFile` method if the file is not a *.rock.xdt file.
+         2. If file is the `App_Data\deletefile.lst`, performs the delete of all files referenced.
+      4. Moves the transform files to the respective folder under app root.
+      5. Deletes the `App_Data\PackageRestore` folder
+3 If exceptions:
+   1. Restore the old package file back to the `App_Data\Packages` folder.
