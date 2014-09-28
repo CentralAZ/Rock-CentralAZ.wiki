@@ -154,6 +154,6 @@ From a high level, when the WebProjectManager `UpdatePackageAndBackup` method is
          2. Calls the NuGet base `AddFile` method if the file is not a *.rock.xdt file.
          2. If file is the `App_Data\deletefile.lst`, performs the delete of all files referenced.
       4. Moves the transform files to the respective folder under app root.
-      5. Deletes the `App_Data\PackageRestore` folder
-3 If exceptions:
+      5. Deletes the `App_Data\PackageRestore` folder.
+3. If exceptions:
    1. Restore the old package file back to the `App_Data\Packages` folder.
