@@ -79,16 +79,17 @@ These are the steps we'll follow when creating an official update:
       8. RockJobSchedulerService
       9. CheckinClient
    2. Verify all migrations rollups have been added
-   3. Verify that installers for the following have been built (if needed), added to azure storage, and a migration includes the new download links
+   3. Verify all migrations include [dbo] owner when creating stored procedures
+   4. Verify that installers for the following have been built (if needed), added to azure storage, and a migration includes the new download links
       1. Check Scanner
       2. Check-in Client  
       3. Job Scheduler Service
       4. Statement Generator
-   4. Create a version specific migration folder and move migrations
-   5. Fix any compiler warnings
-   6. Commit these changes.
-   7. Create a new Release-x.y.z branch from the develop branch and push
-   8. Tag the release branch as 'X.Y.Z'.
+   5. Create a version specific migration folder and move migrations
+   6. Fix any compiler warnings
+   7. Commit these changes.
+   8. Create a new Release-x.y.z branch from the develop branch and push
+   9. Tag the release branch as 'X.Y.Z'.
 2. Package-Master Role
    1. **Git pull** and **switch to Release-x.y.z branch** (may have to select option to configure tracking for local branch).
    2. Verify that the version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest projects are correct.
