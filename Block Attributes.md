@@ -316,9 +316,6 @@ This will render a drop down list of all known Rock [Entities](Entities-(General
 
 ![ ](Attachments/Blocks/FieldAttributes/entitytypefield-example.png)
 
-### Field
-
-> TODO: This section needs some actual content.
 
 ### GroupField
 
