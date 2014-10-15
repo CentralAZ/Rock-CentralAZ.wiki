@@ -2,8 +2,9 @@
 
 ## Standard Conventions for Naming Layouts
 
-A theme should have these which has seven standard layouts (Dialog, Error, FullWidth, Homepage, LeftSidebar, RightSidebar, and ThreeColumn) as shown below.
+A theme should have these which has eight standard layouts (Blank, Dialog, Error, FullWidth, Homepage, LeftSidebar, RightSidebar, and ThreeColumn) as shown below.
 
+* Blank
 * Dialog
 * Error
 * FullWidth
@@ -21,12 +22,12 @@ To make life easier for Rock administrators everywhere, use these same Zone name
 * Feature
 * SubFeature
 * Main
-* Section-A
-* Section-B
-* Section-C
-* Section-D
-* Sidebar-1
-* Sidebar-2
+* Section A
+* Section B
+* Section C
+* Section D
+* Sidebar 1
+* Sidebar 2
 * Footer
 * Sidebar
 * Login
