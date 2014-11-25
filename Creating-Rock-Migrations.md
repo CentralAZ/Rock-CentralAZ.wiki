@@ -70,6 +70,8 @@ Review and use the following checklists.
 
 > Note: You can use the methods listed in the [Migration Helper Methods](Creating-Rock-Migrations#migrationhelpermethods) section below.
 
+###Regarding quotes in migrations
+Be sure to double-up any quotations that you make within a SQL command. For example, if you were tp want to have a string that said {He said "Rock"}, then you would write it as 'He said ""Rock""'. If working with JSON values within a SQL command, remember to only use double single-quotation marks, as the double double-quotation marks are used to distinguish between JSON keys and values.
 ## Test your new migration class
 
 6. Replace your db name with a new database name into your RockContext connection string in your `web.connectionStrings.config` file.
