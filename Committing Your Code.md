@@ -6,7 +6,7 @@ Your commit messages are the foundation for *release notes* and for the *documen
 > `+ Add a migration`
 
    GOOD
-> `+ Added new View Serving Teams page to manage serving groups`
+> `+ Added new View Serving Teams page to manage serving groups.`
 
 2. **Asterisk or Plus** If your change needs to be in release notes, append an asterisk (*) or plus (+) to the beginning of the message. Example:
 > `+ Added vital new instructions for the administrator checklist on the Rock home page.`
