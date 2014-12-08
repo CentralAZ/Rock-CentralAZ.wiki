@@ -39,7 +39,13 @@ Your commit messages are the foundation for *release notes* and for the *documen
 
 The readme generator doesn't really parse a commit for multiple items, so if you have some lines starting with plus and others with minus, it’s just going to use whatever the entire commit had.  If you can, try breaking these up into multiple commits.
 
-## Be Kind
+## Be Kind to the Package Manager
 
-Be kind to the package builder. [Look at all these edits](http://www.diffnow.com/?report=3hnq9) he had to make during a recent package build.
+>  "I'm just as guilty of these as anyone, but if we all try to be consistent, it will make it a bit easier to package the updates." 
+>
+> -- <cite>the Package Manager</cite>
+
+Be kind to the package builder. [Look at all these edits](http://www.diffnow.com/?report=3hnq9) he had to make during a recent package build. :(
+
+
 
