@@ -28,6 +28,7 @@ Your commit messages are the foundation for *release notes* and for the *documen
 >   `+ [update-Check Scanner] Made the Check Scanner application 30% more awesome.`
 
 6. **Rockineese** Keep in mind that the audience reading these may not have intimate knowledge of the inner workings of Rock.
+
    BAD
 > `+ Added sproc ISecured implementation to the base Rock.Data.Model class.`
 
