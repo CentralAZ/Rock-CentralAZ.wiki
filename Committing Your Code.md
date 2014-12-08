@@ -17,15 +17,15 @@ Your commit messages are the foundation for *release notes* and for the *documen
 > `- Removed incorrect code comments from the Foo block.`
 
 4. **... (Fixes #000).** [If your change is for a fix](https://help.github.com/articles/closing-issues-via-commit-messages), write `(Fixes #000).` at the end of the sentence. Example:
-> `+ Fix communications not being sent problem (Fixes #375).`
+> `+ Fixed issue where communications were not being sent (Fixes #375).`
 
 5. **[doc] or [devdoc]** If your change needs to be documented in the user or developer docs, use the tag `[doc]` or `[devdoc]` in the message. Examples:
 >   `+ [doc] Added a small group locator block for use on a public website to locate groups by address.`
 >  
->   `+ [devdoc] block developers should now use the [Description] attribute on all blocks.`
+>   `+ [devdoc] Block developers should now use the [Description] attribute on all blocks.`
 
 6. **[update-_NAME_]** If your change is for one of the external exe apps, use the `[update-FOO]` syntax so that the PackageBuilder app will know that it needs to inform the user that the _NAME_ app has changed and needs to be updated also.
->   `+ [update-Check Scanner] Check scanner is now 30% more awesome.`
+>   `+ [update-Check Scanner] Made the Check Scanner application 30% more awesome.`
 
 6. **Rockineese** Keep in mind that the audience reading these may not have intimate knowledge of the inner workings of Rock.
    BAD
