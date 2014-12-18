@@ -34,6 +34,7 @@ In Develop Branch:
   * CHECK: And initialize new Submodules
 * Merge
   * Under 'Branches' drop-down, select your develop branches and your upstream\develop branches
+  * Select Fast-Forward Merge
   * Handle any conflicts
 * Select all files in right-side pane
 * Commit
