@@ -1,10 +1,12 @@
-**Rock RMS** is the open-source, extensible Relationship Management System (for managing People, Families, Groups, etc.) which is currently in an open-beta. 
+**Rock RMS** is the open-source, extensible Relationship Management System (for managing People, Families, Groups, etc.) which was released on October 21, 2014. 
 
-This wiki is the main source of documentation for **developers** working with or contributing to Rock.  If you're not a developer, we recommend you visit the [Rock RMS website](http://www.rockrms.com/).
+This wiki is the secondary source of documentation for **developers** working with or contributing to Rock.  If you're not a developer, we recommend you visit the [Rock RMS website](http://www.rockrms.com/).
 
 ### Where Do I Start?
 
 [![QuickStartTutorials](http://www.rockrms.com/GetImage.ashx?id=123&width=170&height=220)](http://www.rockrms.com/Rock/Book/19/19)
+
+These remaining sections are being converted to Rock Developer Books and will be [made available on the Rock RMS site](http://www.rockrms.com/Rock/Developer/Code) when they are ready. In the mean time, you can refer to these older wiki pages.
 
 [![AboutRock](https://raw.github.com/wiki/SparkDevNetwork/Rock/Attachments/Home/section_01.png)](https://github.com/SparkDevNetwork/Rock/wiki/About-Rock)
 [![Dev101](https://raw.github.com/wiki/SparkDevNetwork/Rock/Attachments/Home/section_02.png)](https://github.com/SparkDevNetwork/Rock/wiki/Development-101-Getting-Started)
