@@ -4,6 +4,8 @@ This wiki is the main source of documentation for **developers** working with or
 
 ### Where Do I Start?
 
+[![QuickStartTutorials](http://www.rockrms.com/GetImage.ashx?id=123&width=170&height=220)](http://www.rockrms.com/Rock/Book/19/19)
+
 [![AboutRock](https://raw.github.com/wiki/SparkDevNetwork/Rock/Attachments/Home/section_01.png)](https://github.com/SparkDevNetwork/Rock/wiki/About-Rock)
 [![Dev101](https://raw.github.com/wiki/SparkDevNetwork/Rock/Attachments/Home/section_02.png)](https://github.com/SparkDevNetwork/Rock/wiki/Development-101-Getting-Started)
 [![Dev202](https://raw.github.com/wiki/SparkDevNetwork/Rock/Attachments/Home/section_03.png)](https://github.com/SparkDevNetwork/Rock/wiki/Development-202-Additional-Essentials)
@@ -11,9 +13,9 @@ This wiki is the main source of documentation for **developers** working with or
 
 ### Questions?
 
-Unfortunately we're not ready to answer your developer questions. We're we're preparing a place on the Rock RMS site for Developer Q&A and a more organized version of what you may find here in this wiki.
+Head over to the [Rock Developer Q & A site](http://www.rockrms.com/Rock/Ask/Developing).
 
 ### [[Core Team Developers]]
 This TOC page has the links to the most relevant pages we use weekly. 
 
-![](http://sparkbuild.cloudapp.net:8080/buildStatus/icon?job=Rock&.png)
+[![Build status](https://ci.appveyor.com/api/projects/status/b8dmlwfcpn36xmln/branch/develop?svg=true)](https://ci.appveyor.com/project/sparkdevnetwork-service/rock/branch/develop)
