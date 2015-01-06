@@ -103,11 +103,29 @@ If you run into trouble during a git pull rebase it probably implies that someon
 
 ## Migration Helper Methods
 
+### ActionTypeAttributeValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddActionTypeAttributeValue` |  Adds the action type attribute value.  | string `actionTypeGuid`, string `attributeGuid`, string `value`
+
+### ActionTypePersonAttributeValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddActionTypePersonAttributeValue` |  Adds an action type person attribute value.  Because there's not way to link to another person in target database, person attribute values are just set to the first person alias record in target database which will most likely be the Admin, Admin record.  | string `actionTypeGuid`, string `attributeGuid`, string `value`
+
 ### Attribute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
   `DeleteAttribute` |  Deletes the attribute.  | string `guid`
+
+### AttributeQualifier
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddAttributeQualifier` |  Adds the attribute qualifier.  | string `attributeGuid`, string `key`, string `value`, string `guid`
 
 ### AttributeValue
 
@@ -115,11 +133,16 @@ If you run into trouble during a git pull rebase it probably implies that someon
   -------------- | -------------------------------------- | -------------------
   `AddAttributeValue` |  Adds a new attribute value for the given attributeGuid if it does not already exist.  | string `attributeGuid`, int `entityId`, string `value`, string `guid`
 
+### BinaryFileType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateBinaryFileType` |  Updates the type of the binary file.  | string `storageEntityTypeId`, string `name`, string `description`, string `iconCssClass`, string `guid`, bool `allowCaching`, bool `requiresViewSecurity`
+
 ### Block
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  `AddBlock` |  Adds the block.  | string `pageGuid`, string `layoutGuid`, string `blockTypeGuid`, string `name`, string `zone`, int `order`, string `guid`
   `AddBlock` |  Adds a new Block of the given block type to the given page (optional) and layout (optional), setting its values with the given parameter values. If only the layout is given, edit/configuration authorization will also be inserted into the Auth table for the admin role (GroupId 2).  | string `pageGuid`, string `layoutGuid`, string `blockTypeGuid`, string `name`, string `zone`, string `preHtml`, string `postHtml`, int `order`, string `guid`
   `DeleteBlock` |  Deletes the block and any authorization records that belonged to it.  | string `guid`
 
@@ -133,14 +156,14 @@ If you run into trouble during a git pull rebase it probably implies that someon
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  `AddBlockAttributeValue` |  Adds a new block attribute value for the given block guid and attribute guid, deleting any previously existing attribute value first.  | string `blockGuid`, string `attributeGuid`, string `value`
+  `AddBlockAttributeValue` |  Adds a new block attribute value for the given block guid and attribute guid, deleting any previously existing attribute value first.  | string `blockGuid`, string `attributeGuid`, string `value`, bool `appendToExisting`
   `DeleteBlockAttributeValue` |  Deletes the block attribute value.  | string `blockGuid`, string `attributeGuid`
 
 ### BlockType
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  `AddBlockType` |  Adds the type of the block.  | string `name`, string `description`, string `path`, string `guid`
+  `AddBlockType` |  Adds a new BlockType.  | string `name`, string `description`, string `path`, string `category`, string `guid`
   `UpdateBlockType` |  Updates the BlockType by path (if it exists); otherwise it inserts a new record. In either case it will be marked IsSystem.  | string `name`, string `description`, string `path`, string `category`, string `guid`
   `DeleteBlockType` |  Deletes the BlockType.  | string `guid`
 
@@ -148,27 +171,87 @@ If you run into trouble during a git pull rebase it probably implies that someon
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
+  `AddBlockTypeAttribute` |  Adds a new BlockType Attribute for the given blocktype and key.  | string `blockTypeGuid`, string `fieldTypeGuid`, string `name`, string `key`, string `category`, string `description`, int `order`, string `defaultValue`, string `guid`, bool `isRequired`
   `UpdateBlockTypeAttribute` |  Updates the BlockType Attribute for the given blocktype and key (if it exists); otherwise it inserts a new record.  | string `blockTypeGuid`, string `fieldTypeGuid`, string `name`, string `key`, string `category`, string `description`, int `order`, string `defaultValue`, string `guid`
+
+### Category
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateCategory` |  Updates the category.  | string `entityTypeGuid`, string `name`, string `iconCssClass`, string `description`, string `guid`, int `order`
+  `DeleteCategory` |  Deletes the category.  | string `guid`
 
 ### DefinedType
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  `AddDefinedType` |  Adds a new DefinedType.  | string `category`, string `name`, string `description`, string `guid`
+  `AddDefinedType` |  Adds a new DefinedType.  | string `category`, string `name`, string `description`, string `guid`, string `helpText`
   `DeleteDefinedType` |  Deletes the DefinedType.  | string `guid`
+
+### DefinedType_pre201409101843015
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddDefinedType_pre201409101843015` |  Adds the defined type_pre201409101843015.  | string `category`, string `name`, string `description`, string `guid`, string `helpText`
+
+### DefinedTypeAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddDefinedTypeAttribute` |  Adds the defined type attribute.  | string `definedTypeGuid`, string `fieldTypeGuid`, string `name`, string `key`, string `description`, int `order`, string `defaultValue`, string `guid`
 
 ### DefinedValue
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  `AddDefinedValue` |  Adds a new DefinedValue for the given DefinedType.  | string `definedTypeGuid`, string `name`, string `description`, string `guid`, bool `isSystem`
+  `AddDefinedValue` |  Adds a new DefinedValue for the given DefinedType.  | string `definedTypeGuid`, string `value`, string `description`, string `guid`, bool `isSystem`
+  `UpdateDefinedValue` |  Updates (or Adds) the defined value for the given DefinedType.  | string `definedTypeGuid`, string `value`, string `description`, string `guid`, bool `isSystem`
   `DeleteDefinedValue` |  Deletes the DefinedValue.  | string `guid`
+
+### DefinedValue_pre20140819
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddDefinedValue_pre20140819` |  Adds a new DefinedValue for the given DefinedType.  | string `definedTypeGuid`, string `name`, string `description`, string `guid`, bool `isSystem`
+  `UpdateDefinedValue_pre20140819` |  Updates (or Adds) the defined value for the given DefinedType.  | string `definedTypeGuid`, string `name`, string `description`, string `guid`, bool `isSystem`
+
+### DefinedValueAttributeValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddDefinedValueAttributeValue` |  Adds the defined value attribute value.  | string `definedValueGuid`, string `attributeGuid`, string `value`
+  `UpdateDefinedValueAttributeValue` |  Adds the defined value attribute value.  | string `definedValueGuid`, string `attributeGuid`, string `value`
+
+### DefinedValueAttributeValueByName_pre20140819
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddDefinedValueAttributeValueByName_pre20140819` |  Adds the name of the defined value attribute value by.  | string `definedTypeGuid`, string `definedValueName`, string `attributeKey`, string `value`
+
+### DefinedValueAttributeValueByValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddDefinedValueAttributeValueByValue` |  Adds the name of the defined value attribute value by.  | string `definedTypeGuid`, string `definedValueValue`, string `attributeKey`, string `value`
+
+### DefinedValueByName_pre20140819
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateDefinedValueByName_pre20140819` |  Updates the name of the defined value by.  | string `definedTypeGuid`, string `name`, string `description`, int `order`, bool `isSystem`
+
+### DefinedValueByValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateDefinedValueByValue` |  Updates the name of the defined value by.  | string `definedTypeGuid`, string `value`, string `description`, int `order`, bool `isSystem`
 
 ### EntityAttribute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
   `AddEntityAttribute` |  Adds a new EntityType Attribute for the given EntityType, FieldType, and name (key).  | string `entityTypeName`, string `fieldTypeGuid`, string `entityTypeQualifierColumn`, string `entityTypeQualifierValue`, string `name`, string `category`, string `description`, int `order`, string `defaultValue`, string `guid`
+  `UpdateEntityAttribute` |  Updates the Entity Attribute for the given EntityType, FieldType, and name (key). otherwise it inserts a new record.  | string `entityTypeName`, string `fieldTypeGuid`, string `entityTypeQualifierColumn`, string `entityTypeQualifierValue`, string `name`, string `description`, int `order`, string `defaultValue`, string `guid`
 
 ### EntityType
 
@@ -177,6 +260,18 @@ If you run into trouble during a git pull rebase it probably implies that someon
   `UpdateEntityType` |  Updates the EntityType by name (if it exists); otherwise it inserts a new record.  | string `name`, string `guid`, bool `isEntity`, bool `isSecured`
   `UpdateEntityType` |  Updates the EntityType by name (if it exists); otherwise it inserts a new record.  | string `name`, string `friendlyName`, string `assemblyName`, bool `isEntity`, bool `isSecured`, string `guid`
   `DeleteEntityType` |  Deletes the EntityType.  | string `guid`
+
+### EntityTypeMultiValueFieldType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateEntityTypeMultiValueFieldType` |  Updates the EntityType MultiValueFieldType  | string `entityTypeName`, string `fieldTypeGuid`
+
+### EntityTypeSingleValueFieldType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateEntityTypeSingleValueFieldType` |  Updates the EntityType SingleValueFieldType  | string `entityTypeName`, string `fieldTypeGuid`
 
 ### FieldType
 
@@ -191,11 +286,44 @@ If you run into trouble during a git pull rebase it probably implies that someon
   -------------- | -------------------------------------- | -------------------
   `AddGlobalAttribute` |  Adds a global Attribute for the given FieldType, entityTypeQualifierColumn, entityTypeQualifierValue and name (key). Note: This method delets the Attribute first if it had already existed.  | string `fieldTypeGuid`, string `entityTypeQualifierColumn`, string `entityTypeQualifierValue`, string `name`, string `description`, int `order`, string `defaultValue`, string `guid`
 
+### Group
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `DeleteGroup` |  Deletes the group.  | string `guid`, bool `orphanAnyChildren`
+
+### GroupMemberAttributeDefinedValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddGroupMemberAttributeDefinedValue` |  Adds or updates a group member Attribute for the given group for storing a particular defined value. The defined values are constrained by the given defined type.  | string `groupGuid`, string `name`, string `description`, int `order`, string `defaultValue`, bool `isGridColumn`, bool `isMultiValue`, bool `isRequired`, string `definedTypeGuid`, string `guid`, bool `isSystem`
+  `UpdateGroupMemberAttributeDefinedValue` |  Adds or updates a group member Attribute for the given group for storing a particular defined value. The defined values are constrained by the given defined type.  | string `groupGuid`, string `name`, string `description`, int `order`, string `defaultValue`, bool `isGridColumn`, bool `isMultiValue`, bool `isRequired`, string `definedTypeGuid`, string `guid`, bool `isSystem`
+
+### GroupType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `DeleteGroupType` |  Deletes the GroupType.  | string `guid`
+
 ### GroupTypeGroupAttribute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
   `AddGroupTypeGroupAttribute` |  Adds a new GroupType "Group Attribute" for the given GroupType using the given values.  | string `groupTypeGuid`, string `fieldTypeGuid`, string `name`, string `description`, int `order`, string `defaultValue`, string `guid`
+
+### GroupTypeRole
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddGroupTypeRole` |  Adds or Updates the GroupTypeRole for the given guid (if it exists); otherwise it inserts a new record.  Can also set the role as the default for the given GroupType if isDefaultGroupTypeRole is set to true.  | string `groupTypeGuid`, string `name`, string `description`, int `order`, int? `maxCount`, int? `minCount`, string `guid`, bool `isSystem`, bool `isLeader`, bool `isDefaultGroupTypeRole`
+  `UpdateGroupTypeRole` |  Adds or Updates the GroupTypeRole for the given guid (if it exists); otherwise it inserts a new record.  Can also set the role as the default for the given GroupType if isDefaultGroupTypeRole is set to true.  | string `groupTypeGuid`, string `name`, string `description`, int `order`, int? `maxCount`, int? `minCount`, string `guid`, bool `isSystem`, bool `isLeader`, bool `isDefaultGroupTypeRole`
+  `DeleteGroupTypeRole` |  Deletes the GroupTypeRole.  | string `guid`
+
+### HtmlContentBlock
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateHtmlContentBlock` |  Add or Updates the HTML content for an HTML Content Block  | string `blockGuid`, string `htmlContent`, string `guid`
 
 ### Layout
 
@@ -208,7 +336,7 @@ If you run into trouble during a git pull rebase it probably implies that someon
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  `AddPage` |  Adds a new Page to the given parent page. The new page will be ordered as last child of the parent page.  | string `parentPageGuid`, string `layoutGuid`, string `name`, string `description`, string `guid`, string `iconCssClass`
+  `AddPage` |  Adds a new Page to the given parent page. The new page will be ordered as last child of the parent page.  | string `parentPageGuid`, string `layoutGuid`, string `name`, string `description`, string `guid`, string `iconCssClass`, string `insertAfterPageGuid`
   `MovePage` |  Moves the Page to the new given parent page.  | string `pageGuid`, string `parentPageGuid`
   `DeletePage` |  Deletes the Page and any PageViews that use the page.  | string `guid`
 
@@ -216,13 +344,58 @@ If you run into trouble during a git pull rebase it probably implies that someon
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  `AddPageContext` |  Adds a new PageContext to the given page.  | string `pageGuid`, string `entity`, string `idParameter`
+  `AddPageContext` |  | string `pageGuid`, string `entity`, string `idParameter`
+  `UpdatePageContext` |  Adds or Updates PageContext to the given page, entity, idParameter  | string `pageGuid`, string `entity`, string `idParameter`, string `guid`
+  `DeletePageContext` |  Deletes the page context.  | string `guid`
 
 ### PageRoute
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
   `AddPageRoute` |  Adds a new PageRoute to the given page but only if the given route name does not exist.  | string `pageGuid`, string `route`
+
+### PersonAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdatePersonAttribute` |  Updates the BlockType Attribute for the given blocktype and key (if it exists); otherwise it inserts a new record.  | string `fieldTypeGuid`, string `categoryGuid`, string `name`, string `key`, string `iconCssClass`, string `description`, int `order`, string `defaultValue`, string `guid`
+
+### PersonAttributeCategory
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdatePersonAttributeCategory` |  Updates the person attribute category.  | string `name`, string `iconCssClass`, string `description`, string `guid`, int `order`
+
+### PersonBadge
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdatePersonBadge` |  Updates the PersonBadge by Guid (if it exists); otherwise it inserts a new record.  | string `name`, string `description`, string `entityTypeName`, int `order`, string `guid`
+
+### PersonBadgeAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddPersonBadgeAttribute` |  Adds (or Deletes and Adds) the person badge attribute.  | string `personBadgeGuid`, string `fieldTypeGuid`, string `name`, string `key`, string `description`, int `order`, string `defaultValue`, string `guid`
+
+### PersonBadgeAttributeValue
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddPersonBadgeAttributeValue` |  Adds/Updates the person badge attribute value.  | string `personBadgeGuid`, string `attributeGuid`, string `value`
+
+### Report
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddReport` |  Adds a report.  | string `categoryGuid`, string `dataViewGuid`, string `entityTypeGuid`, string `name`, string `description`, string `guid`, int? `fetchTop`
+  `DeleteReport` |  Deletes the report  | string `guid`
+
+### ReportField
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `DeleteReportField` |  Deletes the report field.  | string `guid`
 
 ### SecurityAuth
 
@@ -231,11 +404,52 @@ If you run into trouble during a git pull rebase it probably implies that someon
   `AddSecurityAuth` |  Adds the security auth record for the given entity type and group.  | string `entityTypeName`, string `action`, string `groupGuid`, string `authGuid`
   `DeleteSecurityAuth` |  Deletes the security auth record.  | string `guid`
 
+### SecurityAuthForAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddSecurityAuthForAttribute` |  Adds the attribute security authentication. Set GroupGuid to null when setting to a special role  | string `attributeGuid`, int `order`, string `action`, bool `allow`, string `groupGuid`, int `specialRole`, string `authGuid`
+  `DeleteSecurityAuthForAttribute` |  Deletes the security authentication for page.  | string `attributeGuid`
+
+### SecurityAuthForBinaryFileType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddSecurityAuthForBinaryFileType` |  Adds the binaryfiletype security authentication. Set GroupGuid to null when setting to a special role  | string `binaryFileTypeGuid`, int `order`, string `action`, bool `allow`, string `groupGuid`, Rock.Model.SpecialRole `specialRole`, string `authGuid`
+
+### SecurityAuthForBlock
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddSecurityAuthForBlock` |  Adds the page security authentication. Set GroupGuid to null when setting to a special role  | string `blockGuid`, int `order`, string `action`, bool `allow`, string `groupGuid`, Rock.Model.SpecialRole `specialRole`, string `authGuid`
+  `DeleteSecurityAuthForBlock` |  Deletes the security authentication for block.  | string `blockGuid`
+
+### SecurityAuthForCategory
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddSecurityAuthForCategory` |  Adds the category security authentication. Set GroupGuid to null when setting to a special role  | string `categoryGuid`, int `order`, string `action`, bool `allow`, string `groupGuid`, int `specialRole`, string `authGuid`
+  `DeleteSecurityAuthForCategory` |  Deletes the security authentication for category.  | string `categoryGuid`
+
+### SecurityAuthForEntityType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddSecurityAuthForEntityType` |  Adds the security auth record for the given entity type and group.  | string `entityTypeName`, int `order`, string `action`, bool `allow`, string `groupGuid`, int `specialRole`, string `authGuid`
+
+### SecurityAuthForGroupType
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddSecurityAuthForGroupType` |  Adds the page security authentication. Set GroupGuid to null when setting to a special role  | string `groupTypeGuid`, int `order`, string `action`, bool `allow`, string `groupGuid`, Rock.Model.SpecialRole `specialRole`, string `authGuid`
+  `DeleteSecurityAuthForGroupType` |  Deletes the security authentication for groupType.  | string `groupTypeGuid`
+
 ### SecurityAuthForPage
 
   Method         | Description                            | Signature
   -------------- | -------------------------------------- | -------------------
-  `AddSecurityAuthForPage` |  Adds the page security authentication. Set GroupGuid to null when setting to a special role  | string `pageGuid`, string `action`, string `groupGuid`, Rock.Model.SpecialRole `specialRole`, string `authGuid`
+  `AddSecurityAuthForPage` |  Adds the page security authentication. Set GroupGuid to null when setting to a special role  | string `pageGuid`, int `order`, string `action`, bool `allow`, string `groupGuid`, int `specialRole`, string `authGuid`
+  `DeleteSecurityAuthForPage` |  Deletes the security authentication for page.  | string `pageGuid`
 
 ### SecurityRoleGroup
 
@@ -243,3 +457,34 @@ If you run into trouble during a git pull rebase it probably implies that someon
   -------------- | -------------------------------------- | -------------------
   `AddSecurityRoleGroup` |  Adds the security role group.  | string `name`, string `description`, string `guid`
   `DeleteSecurityRoleGroup` |  Deletes the security role group.  | string `guid`
+
+### Site
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `AddSite` |  Adds a new Layout to the given site.  | string `name`, string `description`, string `theme`, string `guid`
+  `DeleteSite` |  Deletes the Layout.  | string `guid`
+
+### SystemEmail
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `DeleteSystemEmail` |  Deletes the SystemEmail.  | string `guid`
+
+### WorkflowActionEntityAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateWorkflowActionEntityAttribute` |  Updates the workflow action entity attribute.  | string `actionEntityTypeGuid`, string `fieldTypeGuid`, string `name`, string `key`, string `description`, int `order`, string `defaultValue`, string `guid`
+
+### WorkflowActivityTypeAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateWorkflowActivityTypeAttribute` |  Updates the workflow activity type attribute.  | string `workflowActivityTypeGuid`, string `fieldTypeGuid`, string `name`, string `key`, string `description`, int `order`, string `defaultValue`, string `guid`
+
+### WorkflowTypeAttribute
+
+  Method         | Description                            | Signature
+  -------------- | -------------------------------------- | -------------------
+  `UpdateWorkflowTypeAttribute` |  Updates the workflow type attribute.  | string `workflowTypeGuid`, string `fieldTypeGuid`, string `name`, string `key`, string `description`, int `order`, string `defaultValue`, string `guid`
