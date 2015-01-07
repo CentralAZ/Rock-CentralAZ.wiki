@@ -208,13 +208,6 @@ If you run into trouble during a git pull rebase it probably implies that someon
   `UpdateDefinedValue` |  Updates (or Adds) the defined value for the given DefinedType.  | string `definedTypeGuid`, string `value`, string `description`, string `guid`, bool `isSystem`
   `DeleteDefinedValue` |  Deletes the DefinedValue.  | string `guid`
 
-### DefinedValue_pre20140819
-
-  Method         | Description                            | Signature
-  -------------- | -------------------------------------- | -------------------
-  `AddDefinedValue_pre20140819` |  Adds a new DefinedValue for the given DefinedType.  | string `definedTypeGuid`, string `name`, string `description`, string `guid`, bool `isSystem`
-  `UpdateDefinedValue_pre20140819` |  Updates (or Adds) the defined value for the given DefinedType.  | string `definedTypeGuid`, string `name`, string `description`, string `guid`, bool `isSystem`
-
 ### DefinedValueAttributeValue
 
   Method         | Description                            | Signature
