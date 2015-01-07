@@ -188,11 +188,6 @@ If you run into trouble during a git pull rebase it probably implies that someon
   `AddDefinedType` |  Adds a new DefinedType.  | string `category`, string `name`, string `description`, string `guid`, string `helpText`
   `DeleteDefinedType` |  Deletes the DefinedType.  | string `guid`
 
-### DefinedType_pre201409101843015
-
-  Method         | Description                            | Signature
-  -------------- | -------------------------------------- | -------------------
-  `AddDefinedType_pre201409101843015` |  Adds the defined type_pre201409101843015.  | string `category`, string `name`, string `description`, string `guid`, string `helpText`
 
 ### DefinedTypeAttribute
 
@@ -215,11 +210,6 @@ If you run into trouble during a git pull rebase it probably implies that someon
   `AddDefinedValueAttributeValue` |  Adds the defined value attribute value.  | string `definedValueGuid`, string `attributeGuid`, string `value`
   `UpdateDefinedValueAttributeValue` |  Adds the defined value attribute value.  | string `definedValueGuid`, string `attributeGuid`, string `value`
 
-### DefinedValueAttributeValueByName_pre20140819
-
-  Method         | Description                            | Signature
-  -------------- | -------------------------------------- | -------------------
-  `AddDefinedValueAttributeValueByName_pre20140819` |  Adds the name of the defined value attribute value by.  | string `definedTypeGuid`, string `definedValueName`, string `attributeKey`, string `value`
 
 ### DefinedValueAttributeValueByValue
 
@@ -227,11 +217,6 @@ If you run into trouble during a git pull rebase it probably implies that someon
   -------------- | -------------------------------------- | -------------------
   `AddDefinedValueAttributeValueByValue` |  Adds the name of the defined value attribute value by.  | string `definedTypeGuid`, string `definedValueValue`, string `attributeKey`, string `value`
 
-### DefinedValueByName_pre20140819
-
-  Method         | Description                            | Signature
-  -------------- | -------------------------------------- | -------------------
-  `UpdateDefinedValueByName_pre20140819` |  Updates the name of the defined value by.  | string `definedTypeGuid`, string `name`, string `description`, int `order`, bool `isSystem`
 
 ### DefinedValueByValue
 
