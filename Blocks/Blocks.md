@@ -1,3 +1,11 @@
+**********************************************
+**NOTICE**!
+
+THIS DOCUMENT IS SCHEDULED FOR DELETION. 
+
+You can find this material in the [101 Launchpad book](http://www.rockrms.com/Rock/Book/16/16).
+**********************************************
+
 Blocks are _instances_ of BlockTypes that can have configurable properties (aka "[Attributes](Blocks#block-attributes)"). Changing the values of those properties will typically change the behavior or default functionality of the Block.  For simplicity we'll refer to BlockTypes as "Blocks".
 
 Besides using the REST API, Blocks are the primary mechanism for accessing and changing all the data in Rock. They are the primary building blocks, and by creating and combining Blocks together on one or more pages, you can do just about anything you can imagine.
