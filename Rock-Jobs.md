@@ -37,7 +37,9 @@ Copy the web.ConnectionString.config from your Rock website to the same director
 Edit the RockJobSchedulerService.exe.config.  Make sure the app setting OrgTimeZone has the correct timezone.
 
 Edit your Rock website web.config.  Change RunJobsInIISContext to false.
+```xml
 <add key="RunJobsInIISContext" value=“false" />
+```
 
 Start the service via Administrative Tools/Services.
 
