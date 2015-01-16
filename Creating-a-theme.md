@@ -1,4 +1,13 @@
-> TODO: This section needs some actual content.
+**********************************************
+**NOTICE**!
+
+THIS DOCUMENT IS SCHEDULED FOR DELETION. 
+
+This material will be included in a Rock guide called Creating Themes.
+
+In the mean time be sure to read the [section on Layouts](http://www.rockrms.com/Rock/BookContent/14/14#lookingdeeperatlayouts) in the Designing and Building Websites Using Rock and this [Rock Themes video](http://www.rockrms.com/page/513?Item=85) recorded at the 2014 CITRT.
+
+**********************************************
 
 ## Standard Conventions for Naming Layouts
 
