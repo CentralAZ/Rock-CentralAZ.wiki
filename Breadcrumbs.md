@@ -1,3 +1,11 @@
+**********************************************
+**NOTICE**!
+
+THIS DOCUMENT IS SCHEDULED FOR DELETION. 
+
+You can find this material in the [101 Launchpad book](http://www.rockrms.com/Rock/Book/16/16).
+**********************************************
+
 Rock has a breadcrumb system which understands the normal parent-child page hierarchy and will render a navigation breadcrumb as you'd expect. You can also control the breadcrumb trail and extend it further as your data/model requires.
 
 For example, consider the case of the Ad Campaigns block (Tool->Ad Campaigns). As you click on one of the sample items, you'll notice that the last item in the breadcrumb trail changes to the name (title) of the item you clicked.  
