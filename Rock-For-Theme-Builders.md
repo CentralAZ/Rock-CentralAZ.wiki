@@ -1,3 +1,14 @@
+**********************************************
+**NOTICE**!
+
+THIS DOCUMENT IS SCHEDULED FOR DELETION. 
+
+This material will be included in a Rock guide called Creating Themes.
+
+In the mean time be sure to read the [section on Layouts](http://www.rockrms.com/Rock/BookContent/14/14#lookingdeeperatlayouts) in the Designing and Building Websites Using Rock and this [Rock Themes video](http://www.rockrms.com/page/513?Item=85) recorded at the 2014 CITRT.
+
+**********************************************
+
 # Theming Conventions
 One of the design objectives for Rock was the ability to quickly and easily change the theme of an external site without having to change a lot of block settings and HTML.  Our goal was for a customer to be able to change the theme setting for an entire site and the whole site design updates. To enable this level of theming a few conventions must be upheld. Each convention is discussed below.
 
