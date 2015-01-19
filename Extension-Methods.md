@@ -1,6 +1,15 @@
+**********************************************
+**NOTICE**!
+
+THIS DOCUMENT IS SCHEDULED FOR DELETION. 
+
+You can find this material in the [101 Launchpad book](http://www.rockrms.com/Rock/Book/16/16).
+**********************************************
+
 Rock provides several extension methods to various .NET objects. For a developer to take advantage of these, they just need to add a using to the base `Rock` namespace.
 
 ```csharp
+
     using Rock;
 ```
 
