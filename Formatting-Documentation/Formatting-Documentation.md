@@ -171,10 +171,17 @@ This is just your standard HTML syntax.
 HTMLBook supports five types of notes (Notes, Tips, Important, Caution and Warning).  Below is the mark-up to use for adding a note to your chapter.
 
 ```html
-<div data-type="note, tip, warning, important, caution">
-    <h1>Note</h1>
+<div data-type="note" data-note-type="note, tip, warning, important, caution">
+    <h1>Note:</h1>
     <p>Just a note...</p>
 </div>
+
+<div data-type="note" data-note-type="tip">
+    <h1>Tip!</h1>
+    <p>If you do this...</p>
+</div>
+
+
 ```
 
 Below we outline when to use which:
