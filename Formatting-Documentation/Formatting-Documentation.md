@@ -175,13 +175,6 @@ HTMLBook supports five types of notes (Notes, Tips, Important, Caution and Warni
     <h1>Note:</h1>
     <p>Just a note...</p>
 </div>
-
-<div data-type="note" data-note-type="tip">
-    <h1>Tip!</h1>
-    <p>If you do this...</p>
-</div>
-
-
 ```
 
 Below we outline when to use which:
