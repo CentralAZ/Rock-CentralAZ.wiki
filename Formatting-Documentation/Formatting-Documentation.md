@@ -237,8 +237,7 @@ Bet we'll have some of these... no? For when you need a square block code exampl
 ```html
 <div data-type="example">
     <pre data-type="programlisting" 
-         data-code-language="<aspx, csharp, css, html, javascript, js, sql, xml>">
-	{% if Person %} 
+data-code-language="<aspx, csharp, css, html, javascript, js, sql, xml>">{% if Person %} 
 	    {% if Person.BaptismDate != '' %}
 	        {{ Person.NickName }}, remember the joy of your baptism? Share that joy
 	        with a friend who hasn't yet taken the plunge at one of our upcoming
@@ -249,11 +248,12 @@ Bet we'll have some of these... no? For when you need a square block code exampl
 	    {% endif %}
 	{% else %}
 	    Take the plunge at one of our upcoming baptism events!
-	{% endif %}
-    </pre>
+	{% endif %}</pre>
 </div>
 ```
 >Note: Again, this markup might have to change.
+
+Make sure you don't include any newlines after your opening pre tag or before your closing pre tag. Otherwise you'll have extra lines in the final styled document and it doesn't look good.
 
 ### Action Labels
 When writing technical documentation it is often necessary to encourage the user to take certain actions like pressing a button or navigating a menu structure. To help with the aesthetics of these actions we have defined the following  inline styles for specific actions (please let us know if additional ones would be helpful).
