@@ -148,7 +148,7 @@ Rock has tons of _other_ UI components you can use in your blocks.  Whereas the 
 
 ## User Preferences
 
-The Rock framework has a mechanism for storing and retrieving preferences (settings) for the current user.  For example, let's say your block has options for sorting or filtering, and you'd like to "remember" how the user sets them each time they use the block.  This is an ideal case for using this mechanism. See the [user's preferences](User-Preferences) document for more details.
+The Rock framework has a mechanism for storing and retrieving preferences (settings) for the current user.  For example, let's say your block has options for sorting or filtering, and you'd like to "remember" how the user sets them each time they use the block.  This is an ideal case for using this mechanism. See the [user's preferences](http://www.rockrms.com/Rock/BookContent/16/16#userpreferences) section of the _101 Launchpad_ book for more details.
 
 ## Fetching Values from "QueryString"
 
