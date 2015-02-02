@@ -1,3 +1,12 @@
+**********************************************
+**NOTICE**! :bangbang: 
+
+:clock10: THIS DOCUMENT IS SCHEDULED FOR DELETION. 
+
+You can find this material in the [Referencing Files and Images](http://www.rockrms.com/Rock/BookContent/16/16#referencingfilesandimages) section of the [101 Launchpad book](http://www.rockrms.com/Rock/BookContent/16/16#referencingfilesandimages).
+
+**********************************************
+
 There are two ways to fetch (reference) files and images from BLOB storage, using `GetFile.ashx` or `GetImage.ashx` passing either the ID or GUID as shown in this example:
 
     GetFile.ashx?guid=735A97A3-7A9A-4D3F-BE86-B3874E85E141
