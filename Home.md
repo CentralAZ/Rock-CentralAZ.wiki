@@ -5,6 +5,7 @@ This wiki is the secondary source of documentation for **developers** working wi
 ### Where Do I Start?
 
 [![QuickStartTutorials](http://www.rockrms.com/GetImage.ashx?id=123&width=170&height=220)](http://www.rockrms.com/Rock/Book/19/19)
+[![101LaunchPad](http://www.rockrms.com/GetImage.ashx?id=120&width=170&height=220)](http://www.rockrms.com/Rock/Book/16/16)
 
 These remaining sections are being converted to Rock Developer Books and will be [made available on the Rock RMS site](http://www.rockrms.com/Rock/Developer/Code) when they are ready. In the mean time, you can refer to these older wiki pages.
 
