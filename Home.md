@@ -10,7 +10,7 @@ This wiki is the secondary source of documentation for **developers** working wi
 These remaining sections are being converted to Rock Developer Books and will be [made available on the Rock RMS site](http://www.rockrms.com/Rock/Developer/Code) when they are ready. In the mean time, you can refer to these older wiki pages.
 
 [![AboutRock](https://raw.github.com/wiki/SparkDevNetwork/Rock/Attachments/Home/section_01.png)](https://github.com/SparkDevNetwork/Rock/wiki/About-Rock)
-[![Dev101](https://raw.github.com/wiki/SparkDevNetwork/Rock/Attachments/Home/section_02.png)](https://github.com/SparkDevNetwork/Rock/wiki/Development-101-Getting-Started)
+
 [![Dev202](https://raw.github.com/wiki/SparkDevNetwork/Rock/Attachments/Home/section_03.png)](https://github.com/SparkDevNetwork/Rock/wiki/Development-202-Additional-Essentials)
 [![Dev303](https://raw.github.com/wiki/SparkDevNetwork/Rock/Attachments/Home/section_04.png)](https://github.com/SparkDevNetwork/Rock/wiki/Development-303-Advanced-Stuff)
 
