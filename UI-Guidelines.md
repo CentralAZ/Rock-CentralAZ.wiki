@@ -35,7 +35,7 @@ Use left-aligned labels on top of form controls as shown in the [Boostrap Forms]
 
 ## Rock:Grid Filtering
 
-When using a [Rock Grid](UI-Toolkit#Rock:Grid) you should always display ALL items initially by default until the user has set [user preferences](User-Preferences) using the grid filter.
+When using a [Rock Grid](UI-Toolkit#Rock:Grid) you should always display ALL items initially by default until the user has set [user preferences](http://www.rockrms.com/Rock/BookContent/16/16#userpreferences) using the grid filter.
 
 Use a dropdown list instead of radio buttons when you want to give a choice such as (show all, show only active, show only inactive). 
 
