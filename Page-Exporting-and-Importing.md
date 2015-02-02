@@ -1,4 +1,10 @@
+**********************************************
+**NOTICE**! :bangbang: 
 
+:no_entry_sign: THIS DOCUMENT IS NO LONGER CORRECT. 
+
+The page export/import feature was broken in 2014.  If you want to submit a pull request to correct or re-implement this feature, we'd be grateful. 
+**********************************************
 A simple mechanism for exporting a page (and it's child pages) along with all the corresponding blocks will create a "throw away" package.  That package can then be imported into another page in Rock (on the same server or another Rock server). 
 
 ### Exporting
