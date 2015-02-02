@@ -1,5 +1,5 @@
 **********************************************
-**NOTICE**! :bangbang: 
+**NOTICE**:warning: 
 
 :no_entry_sign: THIS DOCUMENT IS NO LONGER CORRECT. 
 
