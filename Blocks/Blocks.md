@@ -1,7 +1,7 @@
 **********************************************
-**NOTICE**!
+**NOTICE**! :bangbang: 
 
-THIS DOCUMENT IS SCHEDULED FOR DELETION. 
+:clock10: THIS DOCUMENT IS SCHEDULED FOR DELETION. 
 
 You can find this material in the [101 Launchpad book](http://www.rockrms.com/Rock/Book/16/16).
 **********************************************
