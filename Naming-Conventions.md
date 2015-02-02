@@ -1,6 +1,6 @@
 
 **********************************************
-**NOTICE** :bangbang:
+:clock10: **NOTICE** :bangbang:
 
 THIS DOCUMENT IS SCHEDULED FOR DELETION. 
 
