@@ -1,3 +1,12 @@
+
+**********************************************
+**NOTICE** :bangbang:
+
+THIS DOCUMENT IS SCHEDULED FOR DELETION. 
+
+You can find this material in the [Naming Conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions) section of the [101 Launchpad book](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions).
+**********************************************
+
 Besides what was covered in the [[Coding Standards]] section, when you write custom stuff please adhere to the rules below to avoid collisions with other developer's stuff.  We've decided to standardize on using your church or organizations's domain name as the main naming prefix.
 
 ## Quick Reference
