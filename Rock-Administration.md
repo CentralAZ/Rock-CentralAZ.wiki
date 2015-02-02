@@ -1,10 +1,5 @@
 This section includes some bits of information we've collected that will eventually be moved into some sort of Administrative Guide.
 
-## Page Exporting and Importing
-
-See the section called [[Page Exporting and Importing]] for details on sharing pages and their blocks.
-
-
 ## Authentication Configuration Setup
 
 Rock uses a pluggable services (MEF) for authentication. Currently there are working services for **Database**, **Active Directory**, and **Facebook**. By default, only the Database service is active but you can activate the others by going to Administration > General Settings > Authentication Services.
