@@ -1,3 +1,5 @@
+Dear Core Team,
+
 There are some complexities with managing EF migrations in a multi-developer environment.  In fact, you really have to avoid having a situation where multiple developers have created overlapping (or parallel) migrations. We've found it's best to use the following high-level strategy for adding migrations to source control:
 
 * Pull latest develop branch and make sure you've run the latest migrations
