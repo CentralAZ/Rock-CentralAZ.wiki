@@ -957,6 +957,9 @@ You can set the text of the save button using the `SaveButtonText` property.  Al
 
 ![Rock:ModalDialog](Attachments/UI-Toolkit/s_rock-modaldialog-example2.png)
 
+Q - is it possible to prevent the Save button from being enabled if their are client side validation
+errors?
+
 
 # `Rock:NotificationBox`
 
