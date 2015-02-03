@@ -85,11 +85,12 @@ These are the steps we'll follow when creating an official update:
       2. Check-in Client  
       3. Job Scheduler Service
       4. Statement Generator
-   5. Create a version specific migration folder and move migrations
-   6. Fix any compiler warnings
-   7. Commit these changes.
-   8. Create a new Release-x.y.z branch from the develop branch and push
-   9. Tag the release branch as 'X.Y.Z'.
+   5. Verify that there is a [migration that includes the latest version of the installers](Creating a migration for updated Installers).
+   6. Create a version specific migration folder and move migrations
+   7. Fix any compiler warnings
+   8. Commit these changes.
+   9. Create a new Release-x.y.z branch from the develop branch and push
+   10. Tag the release branch as 'X.Y.Z'.
 2. Package-Master Role
    1. **Git pull** and **switch to Release-x.y.z branch** (may have to select option to configure tracking for local branch).
    2. Verify that the version numbers in the Rock, Rock.Version, Rock.Migrations, and Rock.Rest projects are correct.
