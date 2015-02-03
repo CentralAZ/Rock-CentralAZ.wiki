@@ -1,3 +1,6 @@
+This is the format to use when updating the new download location for installers. Replace [Version] with the version. For example: 1.3.0
+
+
     // update new location of checkscanner installer
 	Sql( "UPDATE [AttributeValue] set [Value] = 'http://storage.rockrms.com/externalapplications/sparkdevnetwork/checkscanner/[Version]/checkscanner.exe' where [Guid] = '82960DBD-2EAA-47DF-B9AC-86F7A2FCA180'" );
 
