@@ -1,1 +1,0 @@
-See the [Adding Content to Rock](http://www.rockrms.com/Rock/BookContent/14/14#addingapage) section of the [Designing and Building Websites Using Rock](http://www.rockrms.com/Rock/Book/14/14) for details on how to add pages and blocks.
