@@ -1,3 +1,12 @@
+**********************************************
+**NOTICE** :bangbang:
+
+:clock10: THIS DOCUMENT IS SCHEDULED FOR DELETION. 
+
+You can find this material in the [Dates and Times](http://www.rockrms.com/Rock/BookContent/16/16#datesandtimes) section of the [101 Launchpad book](http://www.rockrms.com/Rock/BookContent/16/16#datesandtimes).
+**********************************************
+
+
 ## Intro
 When writing Linq (or SQL) queries where there is a Date, Time, Date/Time, or Numeric comparison involved, it's important to be consistent in how they are written.  For example, if the user wants to filter the a list of records using a Date/Time range, do you use `>=` and `<` or `>` and `<=`? 
 
