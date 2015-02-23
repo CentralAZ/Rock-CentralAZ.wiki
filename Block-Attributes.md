@@ -41,6 +41,10 @@ Please use a span tag with css class "tip tip-lava" or "tip tip-html" in your bl
     <span class='tip tip-lava'></span> <span class='tip tip-html'></span>
 ```
 
+> Tip: If you set your block property to have a category of "Advanced" it will place it on the
+Advanced Settings tab.  We recommend you move your 20% (you know, the 80-20 rule?) over there
+to keep the typical settings simplified and less cluttered.
+
 > NOTE: There is a different kind of configurable property, called [[Global Attributes]], which are not block _instance_ specific but instead are used to store configurable, system-wide values that can be shared and used anywhere in Rock.  See the [[Global Attributes]] section for more information about these settings.
 
 ## Types of Block Attributes
