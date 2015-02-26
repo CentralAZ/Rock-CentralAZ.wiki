@@ -427,6 +427,16 @@ You also need to implement a `GridRebind` handler for data rebinding:
        //...
 ```
 
+## Responsive Grid Features
+
++ When adding columns to grids you should now use Rock:RockBoundField instead of asp:BoundField and Rock:RockTemplateField instead of asp:TemplateField.
+
++ There is a property on all Rock grid column fields called ColumnPriority. This controls when the column will show based on the width of the browser. If you do not provide a value, the column will always show. Also, if you forget and use one of the asp: column field types it will also default to always show.
+
++ The available column priority values are "Always"(default), "TabletSmall", "Tablet", "DesktopSmall", "Desktop", "DesktopLarge".  Think of it like this: using the value TabletSmall will cause your column to appear once the width becomes the size of a small tablet (or larger).
+
+TIP: It's easy to over think all the cases of when-what-should-show.  We say keep it simple.   Unless you really have something that requires great specificity, only set a few columns with one of the "Desktop" values. That will mean they won't be seen unless the user is on a desktop.
+
 
 ## Styling Rock:Grid
 
