@@ -20,6 +20,14 @@ The initial set of names of are below.  The 250 remaining names can be initially
 + Michaels family - address: 3139 W Bloomfield Rd, Phoenix, AZ 85029 (33.598404, -112.12709)
    + Jennifer (Jenny) - age: 28, email: jenny@rocksolidchurchdemo.com, home: 602-555-9659
 
++ Smith family - address: 3935 E Rough Rider Rd, Phoenix, AZ 85050 (33.6878242, -111.9908905)
+   + Paul - age: 20, email: paul@rocksolidchurchdemo.com, mobile: 623-555-9981
+
+
++ McClintock family - address: 3944 E Cat Balue Dr, Phoenix, AZ 85050, (33.685314, -111.991045)
+   + Taylor (Ty) - age: 20, email: taylor@rocksolidchurchdemo.com, mobile: 623-555-9876
+
+
 > Jennifer Michael notes: She's been coming for 4 yrs. Jenny is not on staff, but she helps coordinate the Annual Car Show so that’s why she has the email address.
  
 
@@ -336,9 +344,7 @@ Below are 250+ more random addresses from around the demo church address.
 + 3918 W Paradise Dr, Phoenix, AZ 85029 (33.5953979, -112.1436081)
 + 3926 W Voltaire Ave, Phoenix, AZ 85029 (33.6086655, -112.1437454)
 + 3927 W Mercer Ln, Phoenix, AZ 85029 (33.58461, -112.1440964)
-+ 3935 E Rough Rider Rd, Phoenix, AZ 85050 (33.6878242, -111.9908905)
-+ 3935 E Rough Rider Rd, Phoenix, AZ 85050 (33.6878242, -111.9908905)
-+ 3935 E Rough Rider Rd, Phoenix, AZ 85050 (33.6878242, -111.9908905)
++ Paul Smith Family: 3935 E Rough Rider Rd, Phoenix, AZ 85050 (33.6878242, -111.9908905)
 + 4001 W Desert Cove Ave, Phoenix, AZ 85029 (33.5853271, -112.1446457)
 + 4014 E Walter Way, Phoenix, AZ 85050 (33.695753, -111.9820091)
 + 4021 E Hashknife Rd, Phoenix, AZ 85050 (33.6948558, -111.9820742)
