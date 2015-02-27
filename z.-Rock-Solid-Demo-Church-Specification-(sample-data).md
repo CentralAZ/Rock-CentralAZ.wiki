@@ -21,11 +21,11 @@ The initial set of names of are below.  The 250 remaining names can be initially
    + Jennifer (Jenny) - age: 28, email: jenny@rocksolidchurchdemo.com, home: 602-555-9659
 
 + Smith family - address: 3935 E Rough Rider Rd, Phoenix, AZ 85050 (33.6878242, -111.9908905)
-   + Paul - age: 20, email: paul@rocksolidchurchdemo.com, mobile: 623-555-9981
+   + Paul - age: 20, email: paul@rocksolidchurchdemo.com, mobile: 623-555-9981 http://uifaces.com/oykun
 
 
 + McClintock family - address: 3944 E Cat Balue Dr, Phoenix, AZ 85050, (33.685314, -111.991045)
-   + Taylor (Ty) - age: 20, email: taylor@rocksolidchurchdemo.com, mobile: 623-555-9876
+   + Taylor (Ty) - age: 20, email: taylor@rocksolidchurchdemo.com, mobile: 623-555-9876 http://uifaces.com/glif
 
 
 > Jennifer Michael notes: She's been coming for 4 yrs. Jenny is not on staff, but she helps coordinate the Annual Car Show so that’s why she has the email address.
