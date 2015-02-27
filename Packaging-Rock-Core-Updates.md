@@ -1,5 +1,11 @@
 This is intended for internal use.  This page explains how official Rock-Update packages should be made and it also includes design notes and instructions regarding exporting pages, blocks, etc. from Rock.  This is for [Trello card #34](https://trello.com/c/E1f4xPzx) and [Trello card #133](https://trello.com/c/lDmdempX).
 
+## Forward: When Creating a New 1.x Release
+
++ we'll branch develop to X.Y
++ we'll create a X.Y.Z fix branch
++ any bugs we find MUST be fixed in the X.Y.Z branch
+
 
 ## Packaging Design Overview
 
