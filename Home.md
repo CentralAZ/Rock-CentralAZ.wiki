@@ -18,7 +18,7 @@ These remaining sections are being converted to Rock Developer Books and will be
 
 Head over to the [Rock Developer Q & A site](http://www.rockrms.com/Rock/Ask/Developing).
 
-### [[Core Team Developers]]
+### [[z. Core Team Developers]]
 This TOC page has the links to the most relevant pages we use weekly. 
 
 [![Build status](https://ci.appveyor.com/api/projects/status/b8dmlwfcpn36xmln/branch/develop?svg=true)](https://ci.appveyor.com/project/sparkdevnetwork-service/rock/branch/develop)
