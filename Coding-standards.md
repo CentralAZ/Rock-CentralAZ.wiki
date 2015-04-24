@@ -141,6 +141,6 @@ Example 3
         AND S.[Id] IN ( @PublicSiteId, @RockSiteId )
 ```
 
-# [[Naming Conventions]] 
+# [Naming Conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions)
 
-Be sure to keep the [[Naming Conventions]] page handy when you are writing new entities and blocks.
+Be sure to keep the [Naming Conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions) page handy when you are writing new entities and blocks.
