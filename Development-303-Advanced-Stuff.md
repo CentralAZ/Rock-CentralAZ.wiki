@@ -26,7 +26,7 @@ This last section has all the remaining details you should be familiar with.
 * [[Git Branching Strategy]]
 * [[Writing & Running Unit Tests]]
 * [[Other Coding Suggestions]]
-* [[Creating Rock Migrations]]
+* [[z. Creating Rock Migrations]]
 * [[Packaging Rock Core Updates]]
 
 ## Lastly...
