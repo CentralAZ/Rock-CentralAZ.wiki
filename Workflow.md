@@ -99,4 +99,4 @@ As you might expect, the "Post" trigger types will fire _after_ the entity is sa
 
 ## Checkin Workflow
 
-The check-in system uses workflow behind the scenes in conjunction with a set of check-in Blocks.  These matters are covered in the [[Check-In System]] wiki page.
+The check-in system uses workflow behind the scenes in conjunction with a set of check-in Blocks.  These matters are covered in the [[z. Check-In System]] wiki page.
