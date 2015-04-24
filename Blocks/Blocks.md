@@ -3,7 +3,16 @@
 
 :clock10: THIS DOCUMENT IS SCHEDULED FOR DELETION. 
 
-You can find this material in the [101 Launchpad book](http://www.rockrms.com/Rock/Book/16/16).
+You can find *most* of this material in the [101 Launchpad book](http://www.rockrms.com/Rock/Book/16/16) except these specific sections:
+* Regarding External Facing Blocks
+* Relative Paths
+* Sharing Objects Between Blocks
+* Liquid Markup and Text/Report Templating
+* Implementing IDetailBlock
+* Performance Considerations
+
+> So don't delete me until these sections find a new home.
+
 **********************************************
 
 Blocks are _instances_ of BlockTypes that can have configurable properties (aka "[Attributes](Blocks#block-attributes)"). Changing the values of those properties will typically change the behavior or default functionality of the Block.  For simplicity we'll refer to BlockTypes as "Blocks".
