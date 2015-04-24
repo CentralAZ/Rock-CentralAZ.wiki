@@ -3,7 +3,7 @@ These are a few of the most important pages you'll probably need to frequently r
 ## Coding
 * [[Coding Standards]]
 * [[JavaScript Coding Standards]]
-* [[Naming Conventions]]
+* [Naming Conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions)
 
 ## Git
 * [[Git Branching Strategy]]
