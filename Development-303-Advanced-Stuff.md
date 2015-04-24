@@ -6,15 +6,16 @@ This last section has all the remaining details you should be familiar with.
 * [[Exception Handling]]
 * [[Workflow]]
 * [[Performance Related Considerations]]
-* [[Extension Methods]]
+* [Extension Methods](http://www.rockrms.com/Rock/BookContent/16/16#extensionmethods)
 * [[Context Aware Blocks]]
 * [[Rock Jobs]]
 * [[Rock Security]]
-* [[Breadcrumbs]]
+* [Breadcrumbs](http://www.rockrms.com/Rock/BookContent/16/16#usingbreadcrumbs)
 * [[z. Check-In System]]
-* [[Files & Images]]
-* [[Packaging Plugins and Themes]] - How to manually package your Rock Packages and Rock Themes.
+* [Files & Images](http://www.rockrms.com/Rock/BookContent/16/16#referencingfilesandimages)
+* [Packaging Plugins and Themes](http://www.rockrms.com/Rock/Developer/Book/26/26) - How to manually package your Rock Packages and Rock Themes.
 * [[RockTree jQuery Extension]]
+* [[Creating Pull Requests]]
 
 ## Internal Overview for Rock Core Developers
 * Solution Structure
