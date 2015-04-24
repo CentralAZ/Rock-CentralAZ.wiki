@@ -37,7 +37,7 @@ Read the [[JavaScript Coding Standards]] page to get up to speed on what we like
 
 # Date, Time, Datetime and Numeric Comparison Logic
 
-Read the [[Date, Time, Datetime and Numeric Comparison Logic Standards]] for vital things you should be aware of when writing Linq/SQL code involving Date, Time, Date/Time, or Numeric comparisons.
+Read the [Dates and Times section of the 101 book](http://www.rockrms.com/Rock/BookContent/16/16#datesandtimes) for vital things you should be aware of when writing Linq/SQL code involving Date, Time, Date/Time, or Numeric comparisons.
 
 # Code Regions
 
