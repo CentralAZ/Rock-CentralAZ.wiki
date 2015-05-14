@@ -5,12 +5,14 @@ We're trying Selenium to do some QA during Alpha and Beta.  We have some [notes 
 1. Fork the SparkDevNetwork/Rock repo in your Github.
 1. Clone your forked repo locally, with an upstream at SparkDevNetwork/Rock.
 
-   > You will then have an origin at <YourGithub>/Rock and an upstream at SparkDevNetwork/Rock
-1. Create and checkout a feature branch (example: 'feature-\<initials\>-\<descriptiveName\>')
+   > You will then have an origin at \<YourGithub\>/Rock and an upstream at SparkDevNetwork/Rock
+1. Create and checkout a feature branch 
+
+   > example: 'feature-\<initials\>-\<descriptiveName\>'
 1. Build your tests.
-1. When your tests are ready to submit, do a pull from origin/develop and upstream/develop.
+1. When your tests are ready to submit, sync your fork (see: https://help.github.com/articles/syncing-a-fork/).
 1. When finished, create a single commit with your changes.
-1. 
+1. Submit pull request.
 
 ## Needed Tests
 
