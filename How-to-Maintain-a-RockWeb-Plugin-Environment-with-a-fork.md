@@ -87,7 +87,7 @@ Now, from now on, open your 'Rock-yourname.sln' instead of 'Rock.sln' (it'll get
 
 ### Adding Plugin-Projects
 
-If you're plugin requires that you write your own .dll, go ahead and add those projects to your 'Rock-yourname.sln'. Name them using the [[naming conventions]]. For example, 'com.yourdomain.PotluckDinner'
+If you're plugin requires that you write your own .dll, go ahead and add those projects to your 'Rock-yourname.sln'. Name them using the [Rock naming conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions). For example, 'com.yourdomain.PotluckDinner'
 
 ### Adding Plugin Blocks
 
