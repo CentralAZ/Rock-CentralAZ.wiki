@@ -19,7 +19,11 @@ We're trying Selenium to do some QA during Alpha and Beta.  We have some [notes 
 Here are some tests you can put your initials on and submit a pull request for:
 
 * add 5 people to a new group
-
+* edit/change the selected topic (Group Attribute Values) of a group
+* edit/add a location (Meeting Details) to be the Main Campus location (& verify)
+* edit/add a location (Meeting Details) to be a example address (& verify)
+* edit/add a location (Meeting Details) to be the a Member Location (& verify)
+* edit a group's Meeting Details and set/change their Group Schedule: Day of the Week and Time of Day
 
 ## Completed Tests
 
