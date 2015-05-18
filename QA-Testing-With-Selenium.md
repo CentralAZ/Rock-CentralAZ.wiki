@@ -6,18 +6,22 @@ We're trying Selenium to do some QA during Alpha and Beta.  We have some [notes 
 1. Clone your forked repo locally, with an upstream at SparkDevNetwork/Rock.
 
    > You will then have an origin at \<YourGithub\>/Rock and an upstream at SparkDevNetwork/Rock
+
 1. Create and checkout a feature branch based on the Develop branch 
 
    > example: 'feature-\<initials\>-\<descriptiveName\>'
+
 1. Build your tests.
 1. When your tests are ready to submit, stash all of your Selenium Tests/Suites files.
 1. Merge upstream\develop into local\develop.
 1. Push local\develop to origin\develop.
 
    > This gets your develop branch current with the Spark/Develop branch.
+
 1. Create a new local feature branch for your Selenium tests, based off of upstream/develop.
 
    > This branch is what you will use to create your single commit for your tests.
+
 1. Un-stash/apply your Selenium tests into your new, clean feature branch.
 1. Commit and push this branch.
 1. On Github, submit pull request from this branch to upstream (Spark).
