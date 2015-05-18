@@ -18,7 +18,7 @@ We're trying Selenium to do some QA during Alpha and Beta.  We have some [notes 
 1. Create a new local feature branch for your Selenium tests, based off of upstream/develop.
 
    > This branch is what you will use to create your single commit for your tests.
-1. Un-stash your Selenium tests into your new, clean branch.
+1. Un-stash/apply your Selenium tests into your new, clean feature branch.
 1. Commit and push this branch.
 1. On Github, submit pull request from this branch to upstream (Spark).
 
