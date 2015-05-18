@@ -10,7 +10,7 @@ Follow [the steps outlined in this other document](https://github.com/SparkDevNe
 
 ## Create Pull Requests as Follows:
 
-Once you've got some changes that have been developed and tested, here are the steps you can use to create a clean, single commit Pull Request for the core team.  The idea here is to avoid the [[What if...|Creating-Pull-Requests#What-if...]] scenario described below.
+Once you've got some changes that have been developed and tested, here are the steps you can use to create a clean, single commit Pull Request for the core team.  The idea here is to avoid the [[What if...|Creating-Pull-Requests#what-if]] scenario described below.
 
 1. Using SmartGit...
 1. Pull the upstream (Spark) Rock "develop" branch and double-click it to create a local feature branch (and name it according to the pull request).
