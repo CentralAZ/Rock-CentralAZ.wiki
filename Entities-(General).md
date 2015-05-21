@@ -64,6 +64,8 @@ If a property is being computed in the database, then you don't want Entity Fram
   }
 ```
 
+### [DataMember]
+This is a critical EF attribute, but among other things, this decorator will also control whether or not the `JsonConvert.SerializeObject` function will serialize the property.
 
 ### [DefinedValue]
 
