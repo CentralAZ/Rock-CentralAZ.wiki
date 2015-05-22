@@ -31,6 +31,7 @@ We're trying Selenium to do some QA during Alpha and Beta.  We have some [notes 
 Here are some tests you can put your initials on and submit a pull request for:
 
 * Group Tests
+   * Inactive groups should not show up in GroupFinder block (external website).
 
 * People Tests
 
