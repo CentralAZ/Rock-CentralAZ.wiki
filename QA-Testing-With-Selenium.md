@@ -50,3 +50,7 @@ Here are some tests you can put your initials on and submit a pull request for:
    * edit/add a location (Meeting Details) to be a example address (& verify)
    * edit/add a location (Meeting Details) to be the a Member Location (& verify)
    * edit a group's Meeting Details and set/change their Group Schedule: Day of the Week and Time of Day
+
+Notes:
+Use this to click the edit button on a table row with a value 'AttributeName' somewhere in it
+//tr[td[contains(text(),'AttributeName')]]//td[a/@title='Edit']//a
