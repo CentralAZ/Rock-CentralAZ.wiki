@@ -37,6 +37,10 @@ Here are some tests you can put your initials on and submit a pull request for:
 
 * Web Content Channel Tests
 
+* Workflow Creation Tests
+
+* Communication Tests
+
 ## Completed Tests
 
 * DataViews Tests
