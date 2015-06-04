@@ -427,6 +427,11 @@ You also need to implement a `GridRebind` handler for data rebinding:
        //...
 ```
 
+#### Confirm Delete Dialog
+
+If using a DeleteField in a grid but you want to suppress the delete confirmation dialog popup from appearing, set the `ShowConfirmDeleteDialog` property to false.
+
+
 ## Responsive Grid Features
 
 + When adding columns to grids you should now use Rock:RockBoundField instead of asp:BoundField and Rock:RockTemplateField instead of asp:TemplateField.
@@ -458,10 +463,6 @@ In addition to the three classes (`grid-table`, `table-bordered`, and `table-str
 
 ### Grid Modal Alerts
 The Rock Grid uses [bootbox](http://bootboxjs.com/) which uses Twitter Bootstrap Modals for things like delete confirmation, etc.  Therefore theme makers will be able to style the modals to suite their needs.
-
-#### ShowConfirmDeleteDialog
-
-Set this property to false to disable the delete confirmation dialog popup from appearing.
 
 
 ## Rock:GridFilter
