@@ -568,6 +568,10 @@ There are a growing number of custom data-bound fields you can use inside a Rock
     </Rock:Grid>
 ```
 
+### ShowConfirmDeleteDialog
+
+Set this property to false to disable the delete confirmation dialog popup from appearing.
+
 
 ## Grid `Rock:BadgeField`
 
