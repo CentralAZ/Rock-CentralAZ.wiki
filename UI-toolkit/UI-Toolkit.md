@@ -459,6 +459,10 @@ In addition to the three classes (`grid-table`, `table-bordered`, and `table-str
 ### Grid Modal Alerts
 The Rock Grid uses [bootbox](http://bootboxjs.com/) which uses Twitter Bootstrap Modals for things like delete confirmation, etc.  Therefore theme makers will be able to style the modals to suite their needs.
 
+#### ShowConfirmDeleteDialog
+
+Set this property to false to disable the delete confirmation dialog popup from appearing.
+
 
 ## Rock:GridFilter
 
@@ -567,11 +571,6 @@ There are a growing number of custom data-bound fields you can use inside a Rock
         </Columns>
     </Rock:Grid>
 ```
-
-### ShowConfirmDeleteDialog
-
-Set this property to false to disable the delete confirmation dialog popup from appearing.
-
 
 ## Grid `Rock:BadgeField`
 
