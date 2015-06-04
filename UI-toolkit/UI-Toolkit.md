@@ -427,7 +427,7 @@ You also need to implement a `GridRebind` handler for data rebinding:
        //...
 ```
 
-#### Confirm Delete Dialog
+## Confirm Delete Dialog
 
 If using a DeleteField in a grid but you want to suppress the delete confirmation dialog popup from appearing, set the `ShowConfirmDeleteDialog` property to false.
 
