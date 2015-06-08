@@ -490,10 +490,11 @@ The import tool will pre-process the XML looking for all distinct recordStatus v
               <login userName="tdecker"/>
           </logins>
           <notes>
-            <note type="TimeLine" text="Left a message for Ted to follow up with Debbie Green
+            <note type="Personal Note" text="Left a message for Ted to follow up with Debbie Green
                who is looking for financial assistance."/>
-            <note type="TimeLine" text="Notes can have a date and by a person's guid."
+            <note type="Personal Note" text="Notes can have a date and be by a person's guid."
                date="4/1/2012 1:30 PM" byGuid="2D562281-F4C5-4A0D-A2D2-CFA6D9217E77" />
+            <note type="Personal Note" text="Important: notes can be marked as Alert" isAlert="true" />
           </notes>
         </person>
       </members>
