@@ -28,12 +28,20 @@ We're trying Selenium to do some QA during Alpha and Beta.  We have some [notes 
 
 ## Needed Tests
 
-Here are some tests you can put your initials on and submit a pull request for:
+Here are some tests you can put your initials on and submit a pull request for.  As always, perform a verify step when necessary to ensure the action occurred correctly.
+
+* People Tests
+   * Add/Edit/Delete Note to person record
+   * Add Note with Alert checked (verify color is alert color)
+   * Add Note with Private checked (verify only person who entered it can view it)
+
+* Prayer Requests
+   * Add request with expiration date
+   * Verify expired requests are no longer shown on prayer session block
+   * Add Note/comment to prayer request (verify appears in prayers session)
 
 * Group Tests
    * Inactive groups should not show up in GroupFinder block (external website).
-
-* People Tests
 
 * Web Content Channel Tests
 
