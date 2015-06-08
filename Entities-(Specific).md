@@ -117,3 +117,9 @@ Notes (and NoteType) are generic, reusable entities in Rock.  You can create ent
 You are probably asking, 'I see how to related a Note to it's related entity (via the NoteType) but how does the actual note get related to the person who created it?'  **I have no idea.**
 
 David?
+
+## Security in the Notes Block
+
+A note's parent authority is it's note type. Users will only see notes they have VIEW rights for. They will only be able to add notes with a note type that they have EDIT rights to. They will only be able to edit existing notes if they have ADMINISTRATE rights to note. Whenever a user adds a new note, they are automatically given ADMINISTRATE rights to that note, so they can continue to edit the note ( but other users with only EDIT rights cannot ).
+
+By default all user have VIEW rights to all note types. Staff, Staff-Like, and Rock Administrators are given EDIT rights to the one 'Note' type for each of the entities (there are other note types for some of the entities that they are not given edit rights to). Rock Administrators by default have ADMINISTRATE rights to all note types.
