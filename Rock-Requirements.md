@@ -4,4 +4,4 @@ Requirements for developing in Rock:
 The minimum requirements for running Rock:
 * ASP.NET 4.5
 * A web server such as IIS Express 7.5 or IIS 7.x.
-* An MS SQL Server database version 2008, 2008 R2 or 2012 (including SQL Express editions)
+* An MS SQL Server database version ~~2008, 2008 R2 or~~ 2012 or 2014 (including SQL Express editions)
