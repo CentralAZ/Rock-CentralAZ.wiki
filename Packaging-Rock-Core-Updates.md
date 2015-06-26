@@ -165,3 +165,13 @@ From a high level, when the WebProjectManager `UpdatePackageAndBackup` method is
       5. Deletes the `App_Data\PackageRestore` folder.
 3. If exceptions:
    1. Restore the old package file back to the `App_Data\Packages` folder.
+
+## Notes
+
+The RockInstanceId key (`public static readonly string ROCK_INSTANCE_ID = "RockInstanceId";`) is used by the `SystemSettings.GetRockInstanceId()` method to retrieve a globally unique identifier for each installation of Rock.  The value comes from the Guid of the RockInstanceId Attribute:
+
+```sql
+   SELECT [Guid]
+   FROM [Attribute]
+   WHERE [Key] = 'RockInstanceId'
+```
