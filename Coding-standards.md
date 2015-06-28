@@ -23,6 +23,7 @@ The following are the adopted coding standards:
         * Insert spaces inside parenthesis for control flow statements
 
     * ![Check four more spacing options for delimiters](Attachments/Coding-Standards/s_vs-formatting-spacing-2.png)
+
      Check:
         * Insert space after colon for base of interface in type declaration
         * Insert space after comma
