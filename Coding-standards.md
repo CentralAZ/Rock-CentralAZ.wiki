@@ -18,17 +18,17 @@ The following are the adopted coding standards:
     ![Check three other spacing options](Attachments/Coding-Standards/s_vs-formatting-spacing-2.png)
 
      Check:
-        * Insert space after keywords in control flow statements
-        * Insert space within parenthesis of expressions
-        * Insert spaces inside parenthesis for control flow statements
+    * Insert space after keywords in control flow statements
+    * Insert space within parenthesis of expressions
+    * Insert spaces inside parenthesis for control flow statements
 
     ![Check four more spacing options for delimiters](Attachments/Coding-Standards/s_vs-formatting-spacing-2.png)
 
      Check:
-        * Insert space after colon for base of interface in type declaration
-        * Insert space after comma
-        * Insert space after semicolon in "for" statement
-        * Insert space before colon for base or interface in type declaration
+    * Insert space after colon for base of interface in type declaration
+    * Insert space after comma
+    * Insert space after semicolon in "for" statement
+    * Insert space before colon for base or interface in type declaration
 
 * Use the Organize Usings | Remove and Sort tools when editing your .cs files. Sort your usings putting 'System' directives first.
 
