@@ -11,15 +11,28 @@ The following are the adopted coding standards:
 
 * Other C# "Spacing" Settings
 
-  [[Attachments/Coding-Standards/s_vs-formatting-spacing-1.png|frame|alt=Check both 'Insert space within argument list parenthesis' options]]
+    * ![Check both 'Insert space within argument list parenthesis' options](Attachments/Coding-Standards/s_vs-formatting-spacing-1.png)
 
-  [[Attachments/Coding-Standards/s_vs-formatting-spacing-2.png|frame|alt=three other spacing options]]
+     Check both 'Insert space within argument list parenthesis' options
 
-  [[Attachments/Coding-Standards/s_vs-formatting-spacing-3.png|frame|alt=four more spacing for delimiter options]]
+    * ![Check three other spacing options](Attachments/Coding-Standards/s_vs-formatting-spacing-2.png)
 
-* Use the Organize Usings | Remove and Sort tool when editing your cs files.  Sort them putting 'System' directives first.  Turn this option on in Visual Studio, under Tools->Options, Text Editor, C#, Advanced, and enable "Place 'System' directives first when sorting usings"
+     Check:
+        * Insert space after keywords in control flow statements
+        * Insert space within parenthesis of expressions
+        * Insert spaces inside parenthesis for control flow statements
+
+    * ![Check four more spacing options for delimiters](Attachments/Coding-Standards/s_vs-formatting-spacing-2.png)
+     Check:
+        * Insert space after colon for base of interface in type declaration
+        * Insert space after comma
+        * Insert space after semicolon in "for" statement
+        * Insert space before colon for base or interface in type declaration
+
+* Use the Organize Usings | Remove and Sort tools when editing your .cs files. Sort your usings putting 'System' directives first.
 
   ![Tab Settings](Attachments/Coding-Standards/s_vs-organize-usings-settings.png)
+    * Turn this option on in Visual Studio, under Tools->Options, Text Editor, C#, Advanced, and enable "Place 'System' directives first when sorting usings"
 
 * Use GhostDoc
 
