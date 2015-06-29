@@ -5,6 +5,8 @@ The following are the adopted coding standards:
 * See http://www.dotnetspider.com/tutorials/CodingStandards.doc
   * Except where noted in our [Naming Conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions) follow items 1 through 11 in section **7. Naming Conventions and Standards**.
 
+* Always use braces -- even for single line cases (for, if/else, etc.).
+
 * Use **Spaces** not TABs.  Use 4 spaces instead of a tab. In Visual Studio, under Tools->Options, Text Editor, C#, Tabs, set your Tab size and Indent size to 4 and radio option to "Insert spaces".
 
   ![Tab Settings](Attachments/Coding-Standards/s_vs-tab-settings.png)
