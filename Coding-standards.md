@@ -3,7 +3,7 @@ The following are the adopted coding standards:
 * First and foremost, follow the established patterns you see in the existing code base.  _Don’t invent your own patterns!_
 
 * See http://www.dotnetspider.com/tutorials/CodingStandards.doc
-  * Except where noted in our [Naming Conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions) follow items 1 through 11 in section **7. Naming Conventions and Standards**.
+  * Except where noted in our [Naming Conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions) also follow items 1 through 11 in section **7. Naming Conventions and Standards**.
 
 * Always use braces -- even for single line cases (for, if/else, etc.).
 
