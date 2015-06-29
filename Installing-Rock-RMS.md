@@ -2,12 +2,8 @@ There are a few ways to "install" Rock, but these instructions are meant for the
 
 You'll also need to make sure you've met the [[requirements|Rock-Requirements]]. 
 
-The current build status of Rock is: 
-[![Build Status](http://sparkbuild.cloudapp.net:8080/buildStatus/icon?job=Rock&.png)]
-(http://sparkbuild.cloudapp.net:8080/job/RockChMS/) Proceed with caution if the build is currently "broken".
-
 ## Step 1
-Clone the [[Rock|https://github.com/SparkDevNetwork/Rock]] repo or download [the an older Rock website zip file here](https://github.com/SparkDevNetwork/Rock/archive/develop.zip), and then unzip it.
+Clone the [[Rock|https://github.com/SparkDevNetwork/Rock]] repo or download [an older Rock website zip file here](https://github.com/SparkDevNetwork/Rock/archive/develop.zip), and then unzip it.
 
 ## Step 2
 Create an empty "RockChMS" database on your local system with a default user (owner) of "RockUser". When you run ```Update-Database``` (described below), the EF framework will create all the needed tables and data.
@@ -46,7 +42,7 @@ tables and initial seed data required to be able to run Rock as the
 Administrator user.
 
 ### Pulling Rock Updates
-> In the event that you pull down the lastest `develop` branch of Rock, you will probably need to run the ```Update-Database``` command again.  This is needed in order to synchronize your development database with the changes that have been made to the core project.
+> In the event that you pull down the latest `develop` branch of Rock, you will probably need to run the ```Update-Database``` command again.  This is needed in order to synchronize your development database with the changes that have been made to the core project.
 
 ## Step 5
 Press F5 to launch Rock in Debug mode and then login to rock using the 
