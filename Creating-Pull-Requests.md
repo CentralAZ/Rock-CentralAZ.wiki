@@ -15,7 +15,7 @@ Once you've got some changes that have been developed and tested, here are the s
 1. Using SmartGit...
 1. Pull the upstream (Spark) Rock "develop" branch and double-click it to create a local feature branch (and name it according to the pull request).
 1. Uncheck "track remote" when you checkout the branch (since you don't have rights to push to Spark)
-1. Apply your changes (see below**) to your local feature branch and then make a single commit.
+1. Apply your changes (see below**) to your local feature branch and then make a single commit [(w/proper commit message)](https://github.com/SparkDevNetwork/Rock/wiki/Committing-Your-Code).
 1. Click "Push" and SmartGit will create a branch on your fork with the updated changes.
 1. Go to GitHub and create a new Pull Request, comparing changes between SparkDevNetwork/Rock base:develop and YourFork/Rock base:this-pull-request.
 1. There should be a minimal number of files and lines changed so the core team can see exactly what's been changed.
@@ -24,6 +24,8 @@ Once you've got some changes that have been developed and tested, here are the s
 
 * When making changes keep the changes simple (i.e. don't refactor boldly) otherwise the git diff will obscure your change and make it difficult to quickly see the actual change.
 * Remember these [Coding Standards](https://github.com/SparkDevNetwork/Rock/wiki/Coding-standards)
+* Remember these [Committing Your Code standards](https://github.com/SparkDevNetwork/Rock/wiki/Committing-Your-Code)
+* Use a tool like [GhostDoc](http://submain.com/download/ghostdoc/) to *help* document your methods.
 * Try a tool like CodeMaid (free, in the online VS store). It will auto-align your code, add brackets to single-line if statements, remove unnecessary whitespace and more.
 
 > Thanks goes to [David Stevens](https://github.com/dcs619) for providing these steps!
