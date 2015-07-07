@@ -235,6 +235,21 @@ There are several useful classes/methods in the Rock project you may want to bec
 
 # Tips and Tricks
 
+## LINQ Performance Tips
+
+* .AsNoTracking()
+
+For example
+
+```csharp
+// Change this:
+foreach ( var groupMember in service.GetByGroupId( family.Group.Id ).ToList() )
+
+// to this:
+foreach ( var groupMember in service.GetByGroupId( family.Group.Id ).AsNoTracking().ToList() )
+```
+
+
 ## Avoiding EF Deferred Execution
 
 This is something to be aware of when using the Entity Framework. There are certain scenarios where we would want to avoid getting data through [EF's Deferred Execution](http://msdn.microsoft.com/en-us/library/bb738633.aspx).  An example:
