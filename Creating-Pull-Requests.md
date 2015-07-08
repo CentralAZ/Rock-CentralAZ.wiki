@@ -33,6 +33,10 @@ Once you've got some changes that have been developed and tested, here are the s
 
 ## What if...
 
+Q) What if I have to clean up a commit?
+
+A) See Arran's "[What to do if you need to clean up a commit](http://blog.arranfrance.com/arrans-guide-to-fixing-a-pull-request/)" blog post.
+
 Q) What if the upstream (Spark) Rock/develop code moves ahead while I am working?
 
 A) If the files you are working on are modified in the upstream (if someone else's pull request is merged in, for example), you will need to update your feature branch to include these changes.
