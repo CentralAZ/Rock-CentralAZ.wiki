@@ -162,3 +162,7 @@ Example 3
 # [Naming Conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions)
 
 Be sure to keep the [Naming Conventions](http://www.rockrms.com/Rock/BookContent/16/16#namingconventions) page handy when you are writing new entities and blocks.
+
+# Security Considerations
+
+We have [a whole separate page for this topic](https://github.com/SparkDevNetwork/Rock/wiki/Security-Considerations).
