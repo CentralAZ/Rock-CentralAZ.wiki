@@ -1,4 +1,4 @@
-As mentioned in the Block Attributes section of the [[Blocks]] documentation, you can create your own FieldTypes for use in your own Blocks, Jobs, or anything that inherits from `Rock.Attribute.IHasAttributes` - provided you heed the following instructions.
+As mentioned in the [Block Attributes](https://github.com/SparkDevNetwork/Rock/wiki/Block-Attributes) section of the [Blocks](https://github.com/SparkDevNetwork/Rock/wiki/Blocks) documentation, you can create your own FieldTypes for use in your own Blocks, Jobs, or anything that inherits from `Rock.Attribute.IHasAttributes` - provided you heed the following instructions.
 
 1. Create a FieldType class that inherits from `Rock.Field.FieldType` and implements the `Rock.Field.IFieldType` interface
 2. Create a FieldAttribute class that inherits from `Rock.Attribute.FieldAttribute`
