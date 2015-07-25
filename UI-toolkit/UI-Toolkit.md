@@ -337,7 +337,7 @@ If you're expecting images to be uploaded, check out the [Rock:ImageUploader](UI
 
 
 # `Rock:Grid`
-The Rock Grid makes it a breeze to quickly display your entity lists. (Note: use an `IList`, not `IQueryable`, for your DataSource.)
+The Rock Grid makes it a breeze to quickly display your entity lists. 
 
 ```aspx-cs
         <Rock:Grid ID="gSites" runat="server" AllowSorting="true" OnRowSelected="gSites_Edit">
@@ -359,6 +359,44 @@ The Rock Grid makes it a breeze to quickly display your entity lists. (Note: use
 ```
 
 ![Rock Grid](Attachments/UI-Toolkit/rock-grid.png)
+
+## DataSource Options
+
+Prior to Rock McKinley v4 (1.4.0), you could only use an `IList` and not a `IQueryable` for your DataSource. However as of v4, we've created a new `SetLinqDataSource( queryable )` option.  This was done to improve performance for grids that are binding to large lists.
+
+A v3 IList example from the PageList block:
+
+```aspx-cs
+    var qry = pageService.Queryable("Layout")
+        .Where( t =>  t.Layout.SiteId == siteId || sitePages.Contains( t.Id ) );
+    gPages.DataSource = qry.ToList();
+    gPages.DataBind();
+
+```
+
+A v4 IQueryable example taken from WorkflowList block:
+
+```aspx-cs
+    var qry = workflows.Select( w => new
+    {
+        w.Id,
+        w.Name,
+        Initiator = w.InitiatorPersonAlias.Person,
+        Activities = w.Activities.Where( a => a.ActivatedDateTime.HasValue && !a.CompletedDateTime.HasValue
+            ).OrderBy( a => a.ActivityType.Order ).Select( a => a.ActivityType.Name ),
+        w.CreatedDateTime,
+        Status = w.Status,
+        IsCompleted = w.CompletedDateTime.HasValue
+    } );
+
+    gWorkflows.SetLinqDataSource( qry );
+    gWorkflows.DataBind();
+```
+
+When using an IQueryable you need to make sure you've sorted first because the grid will only fetch the correct amount of records if paging is enabled (`AllowPaging`).
+
+Also note how an new anonymous object was created for the result select. This is done to further improve performance since only certain properties are needed in the view.
+
 
 ## Enabling Row Hover Description
 
