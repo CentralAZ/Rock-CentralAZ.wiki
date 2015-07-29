@@ -9,4 +9,4 @@
 
 # Entity Notes
 
-When you create new models, add the [DataMember] attribute to all of the entity properties and none of the virtual properties.  Then, as you code blocks and need an object to serialize one or more of its virtual properties, add the [DataMember] attribute, but make sure that you never have both the parent and the child objects having each other’s referencing properties both with the [DataMember] attribute.
+* When you create new models, add the [DataMember] attribute to all of the entity properties and none of the virtual properties.  Then, as you code blocks and need an object to serialize one or more of its virtual properties, add the [DataMember] attribute, but make sure that you never have both the parent and the child objects having each other’s referencing properties both with the [DataMember] attribute.
