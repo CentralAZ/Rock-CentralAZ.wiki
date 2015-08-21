@@ -61,4 +61,4 @@ With Mapping, you no longer have to clutter up your Tender Type Defined Type! In
 
 SecureGive name = Rock name
 
-Be sure to split up the different tender types with either commas or semicolons. Happy Mapping!
+Be sure to split up the different tender types with either commas or semicolons. Happy mapping!
