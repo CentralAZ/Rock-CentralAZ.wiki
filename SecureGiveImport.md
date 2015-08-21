@@ -50,3 +50,15 @@ I believe the XML file format we get from SecureGive is based on the "F1 export"
         ...
     </Donation>
 ```
+
+## Tender Type Maping
+When importing transactions from SecureGive to Rock, the SecureGive tender types may not always match up to those in Rock. You may be worrying that you'll have to clutter up your Defined Type with new tender types in Rock in order to import your financial transactions. Never Fear! Mapping is here!
+
+
+--Picture Here--
+
+With Mapping, you no longer have to clutter up your Tender Type Defined Type! Instead, for each Securegive tender type, just assign it to an equivalent Rock tender type in the following format:
+
+SecureGive name = Rock name
+
+Be sure to split up the different tender types with either commas or semicolons.
