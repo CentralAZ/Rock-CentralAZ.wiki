@@ -9,3 +9,5 @@ New Developer Instructions:
 + Press F5 to build and run in Visual Studio
 
 At some point in the future, we'll probably make you a contributor to this main repo. When that day comes you shouldn't need any additional instructions on how to operate.
+
+[![Build status](https://ci.appveyor.com/api/projects/status/em2p450beff8ib0e/branch/central-develop?svg=true)](https://ci.appveyor.com/project/NickAirdo/rock-centralaz/branch/central-develop)
