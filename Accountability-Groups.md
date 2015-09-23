@@ -1,6 +1,17 @@
 ## Introduction
 The Accountability module will be used to keep track of group member’s weekly answers to questions (provided by the accountability group’s administrator).  The group administrators will be able to view reports showing some statistics about the relative health of each member of the group. 
 
+##New in Accountability Groups
+###Model
+**Response Sets**
+Members of an accountability group will submit reports, or response sets, on how well they did at meeting the goals for that week. Each response set contains one or more matched pairs of questions and responses.
+
+**Questions**  
+Questions are goals that the group tries to meet, posed as questions. One example would be "Did you read your bible each day this week?".
+
+**Responses**
+Responses are member's responses to the questions. They contain a boolean yes/no to whether they completed a goal, as well as a space for comments or further information
+
 ##Back-End Pages
 ###Accountability Group Types Page
 This page contains a list of all accountability group types. It is a child page to General Settings, for now. Put a GroupTypeList block here with the filter set to grouptypes with Purpose "Accountability Group", and set the detail page on the block to "Accountability Group Types Detail Page".
