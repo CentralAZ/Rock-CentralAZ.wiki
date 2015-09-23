@@ -20,3 +20,24 @@ This page contains a list of all accountability groups. It is a child page to th
 <- pic ->
 
 ###Accountability Group Detail Page
+This page gives details about the accountability group. It is the child page to the Accountability Groups page. It contains the following blocks, in order:
+* AccountabilityGroupDetail
+* SubmitReportBlock
+* AccountabilityGroupMemberList
+
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AccountabilityGroupDetailPage.png)
+
+###Submit Report Page
+This page allows members of the group to submit a report on how they did at meeting their goals. It is a child page to the Accountability Group Detail Page. It contains the following blocks, in order:
+* AccountabilityQuestionSummary
+* AccountabilityReportForm
+
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/SubmitReportPage.png)
+
+###Accountability Group Member Detail Page
+This page shows the details of a group member and tracks how well they do at meeting their group's goals. It is a child page to the Accountability Group Detail Page. It contains the following questions, in order:
+* AccountabilityGroupMemberDetail
+* QuestionScore
+* AccountabilityReportList
+
+<- pic ->
