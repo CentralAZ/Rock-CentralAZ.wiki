@@ -8,9 +8,9 @@ This page contains a list of all accountability group types. It is a child page 
 
 ###Accountability Group Types Detail Page
 This page lets you manage an accountability group type. It is a child page to the previous one. It contains the following blocks, in order:
-*AccountabilityGroupTypeDetail
-*AccountabilityQuestionSummary
-*GroupsOfGroupTypeList  
+* AccountabilityGroupTypeDetail
+* AccountabilityQuestionSummary
+* GroupsOfGroupTypeList  
 
 <- pic ->
 
