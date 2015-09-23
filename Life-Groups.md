@@ -2,13 +2,17 @@
 This is a list of the several pages that hold the blocks in this module.
 ###Group Search
 This page already exists, and is where we’ll be replacing the default small group search block with our own. Put the LifeGroupSearch block here.
- 
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/LifeGroupSearch.PNG)
+
 ###Group List
 This page displays the search results for the parameters entered in the previous page. Place the LifeGroupList block here.
- 
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/LifeGroupList.PNG)
+
 ###Group Detail
 This page shows a detail of a group that has been selected from the group list. Place the LifeGroupDetail block here.
-  
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/LifeGroupDetail1.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/LifeGroupDetail2.PNG)
+
 #Group Attributes
 The Life Groups module comes with several new group attributes, which you will need to fill out for each small group. These attributes either enhance searching or better convey a group’s culture / purpose:
 ###Has Pets
