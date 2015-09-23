@@ -18,11 +18,11 @@ The Life Groups module comes with several new group attributes, which you will n
 ###Has Pets
 This attribute is a Boolean that indicates whether a group has / is open to pets or not
 ###Has Children
-This attribute is a defined type multi-select with the following values:
-•	Early Childhood (0-3yrs)
-•	Children (PreK-5th)
-•	Junior High
-•	High School
+This attribute is a defined type multi-select with the following values:  
+•	Early Childhood (0-3yrs)  
+•	Children (PreK-5th)  
+•	Junior High  
+•	High School  
 This attribute indicates if the group has / allows children and what age range.
 ###Crossroads
 This is a string that gives the closest major crossroads of a location
