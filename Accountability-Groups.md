@@ -4,7 +4,7 @@ The Accountability module will be used to keep track of group member’s weekly 
 ##Back-End Pages
 ###Accountability Group Types Page
 This page contains a list of all accountability group types. It is a child page to General Settings, for now. Put a GroupTypeList block here with the filter set to grouptypes with Purpose "Accountability Group", and set the detail page on the block to "Accountability Group Types Detail Page".
-<- pic ->
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AccountabilityGroupTypesPage.png)
 
 ###Accountability Group Types Detail Page
 This page lets you manage an accountability group type. It is a child page to the previous one. It contains the following blocks, in order:
@@ -12,7 +12,7 @@ This page lets you manage an accountability group type. It is a child page to th
 * AccountabilityQuestionSummary
 * GroupsOfGroupTypeList  
 
-<- pic ->
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AccountabilityGroupTypeDetailPage.png)
 
 ##Front-End Pages
 ###Accountability Groups Page
