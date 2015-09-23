@@ -3,7 +3,7 @@ The Accountability module will be used to keep track of group member’s weekly 
 
 ##New in Accountability Groups
 ###Model
-**Response Sets**
+**Response Sets**  
 Members of an accountability group will submit reports, or response sets, on how well they did at meeting the goals for that week. Each response set contains one or more matched pairs of questions and responses.
 
 **Questions**  
