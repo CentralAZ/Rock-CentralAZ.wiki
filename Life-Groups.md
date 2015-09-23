@@ -1,4 +1,4 @@
-# Page Layout
+## Page Layout
 This is a list of the several pages that hold the blocks in this module.
 ###Group Search
 This page already exists, and is where we’ll be replacing the default small group search block with our own. Put the LifeGroupSearch block here.
@@ -13,7 +13,7 @@ This page shows a detail of a group that has been selected from the group list. 
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/LifeGroupDetail1.png)
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/66a01ad9cb1ca223dffdd1390f049a066b94852e/Documentation/LifeGroupDetail2.png)
 
-#Group Attributes
+##Group Attributes
 The Life Groups module comes with several new group attributes, which you will need to fill out for each small group. These attributes either enhance searching or better convey a group’s culture / purpose:
 ###Has Pets
 This attribute is a Boolean that indicates whether a group has / is open to pets or not
@@ -33,12 +33,12 @@ Oftentimes group leaders will have a video introducing themselves and the group�
 ###Group Photos
 Sometimes a leader may want to include photos of the group at different events or in everyday meetings on the detail page. These are places to upload those photos.
 
-#Group Member Attributes
+##Group Member Attributes
 This is a list of additional group member attributes that can be used by the module.
 ###Information Request
 This is a Boolean that is true if a person asked for info only in the group detail page rather than asking to sign up.
 
-#Block Attributes
+##Block Attributes
 ###LifeGroupSearch
 **Life Group List Page**  
 The page that the search results are on.  
