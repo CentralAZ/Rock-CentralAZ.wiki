@@ -11,7 +11,7 @@ This page displays the search results for the parameters entered in the previous
 ###Group Detail
 This page shows a detail of a group that has been selected from the group list. Place the LifeGroupDetail block here.
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/LifeGroupDetail1.png)
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/LifeGroupDetail2.png)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/66a01ad9cb1ca223dffdd1390f049a066b94852e/Documentation/LifeGroupDetail2.png)
 
 #Group Attributes
 The Life Groups module comes with several new group attributes, which you will need to fill out for each small group. These attributes either enhance searching or better convey a group’s culture / purpose:
