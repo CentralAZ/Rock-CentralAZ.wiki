@@ -90,7 +90,35 @@ Whether the filter should be displayed. Set to false by default.
 
 ###Accountability Group List
 
-(On hold because half of the attributes are irrelevant and should be gouged. )
+**Detail Page**  
+The detail page. Set this to be the group detail page.  
+
+**Include Group Types**  
+The group types to display in the list.  
+
+**Limit to Security Role Groups**  
+Determines whether only security role groups should be displayed. Set to false by default.  
+
+**Exclude Group Types**  
+The group types to exclude from the list.  
+
+**Display Group Type Column**  
+Whether the group type should be displayed. Set to true by default.  
+
+**Display Description Column**  
+Whether the group description should be displayed. Set to true by default.  
+
+**Display Active Status Column**  
+Whether the active status column should be displayed. Set to false by default.  
+
+**Display System Column**  
+Whether the System column should be displayed. Set to true by default.  
+
+**Display Filter**  
+Whether the filter should be displayed. Set to false by default.  
+
+**Is Editor**  
+Whether the user can add a new group or not.  
 
 ###Submit Report Block
 **Detail Page**  
