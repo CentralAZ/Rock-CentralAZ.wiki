@@ -120,6 +120,25 @@ Whether the filter should be displayed. Set to false by default.
 **Is Editor**  
 Whether the user can add a new group or not.  
 
+
+###Accountability Group Detail
+**Group Types**  
+Select group types to show in this block.  
+
+**Limit to Security Role Groups**  
+Determines whether only security role groups should be displayed. Set to false by default.  
+
+**Map Style**  
+The style of maps to use.  
+
+**Group Map Page**  
+The page to display a detailed group map.  Currently unused.  
+
 ###Submit Report Block
 **Detail Page**  
-This should like to the Submit Report Page.
+This should link to the Submit Report Page.  
+
+###Accountability Group Member List
+**Detail Page**  
+This should link to the Accountability Group Member Detail Page.  
+
