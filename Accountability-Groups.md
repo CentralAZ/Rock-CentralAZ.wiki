@@ -12,6 +12,21 @@ Questions are goals that the group tries to meet, posed as questions. One exampl
 **Responses**
 Responses are member's responses to the questions. They contain a boolean yes/no to whether they completed a goal, as well as a space for comments or further information
 
+###Defined Types
+The defined type "GroupType Purpose" now has a new value _Accountability Group_, which allows users to filter accountability groups in GroupTypeList blocks.
+
+###Group Types
+There is now a new Group Type _Accountability Group_. All accountability group types should inherit from this group. It comes with a Group Attribute "Report Start Date", which determines the first submission due date for the group.
+
+###Group Members
+Members of groups inheriting from the  _Accountability Group_ Group Type now have an additional _Member Start Date_ attribute, that dictates when the first due date that applies to the member is. When a member joins a group after the group has already started, this is used to ensure accurate analytics on how the member has met his/her goals.
+
+###System Jobs
+A new job has been added, _SendAccountabilityReportReminder_, which will fire as the due date approaches and send an email reminder to members to submit their reports.
+
+##Email Templates
+A new email template, _Accountability Report Reminder_, has been added, for use with the SendAccountabilityReportReminder job.
+
 ##Back-End Pages
 ###Accountability Group Types Page
 This page contains a list of all accountability group types. It is a child page to General Settings, for now. Put a GroupTypeList block here with the filter set to grouptypes with Purpose "Accountability Group", and set the detail page on the block to "Accountability Group Types Detail Page".
