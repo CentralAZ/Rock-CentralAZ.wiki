@@ -142,3 +142,6 @@ This should link to the Submit Report Page.
 **Detail Page**  
 This should link to the Accountability Group Member Detail Page.  
 
+###Accountability Group Member Detail
+**Able to choose leader**  
+A Boolean attribute to determine if the option to set a group member as leader is available.
