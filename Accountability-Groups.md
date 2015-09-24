@@ -24,7 +24,7 @@ Members of groups inheriting from the  _Accountability Group_ Group Type now hav
 ###System Jobs
 A new job has been added, _SendAccountabilityReportReminder_, which will fire as the due date approaches and send an email reminder to members to submit their reports.
 
-##Email Templates
+###Email Templates
 A new email template, _Accountability Report Reminder_, has been added, for use with the SendAccountabilityReportReminder job.
 
 ##Back-End Pages
