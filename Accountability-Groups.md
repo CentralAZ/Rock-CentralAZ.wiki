@@ -43,7 +43,7 @@ This page lets you manage an accountability group type. It is a child page to th
 ##Front-End Pages
 ###Accountability Groups Page
 This page contains a list of all accountability groups. It is a child page to the Connect page. Put the AccountabilityGroupList block below any HTML content blocks you have on this page.
-<- pic ->
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AccountabilityGroups.PNG)
 
 ###Accountability Group Detail Page
 This page gives details about the accountability group. It is the child page to the Accountability Groups page. It contains the following blocks, in order:
@@ -66,7 +66,7 @@ This page shows the details of a group member and tracks how well they do at mee
 * QuestionScore
 * AccountabilityReportList
 
-<- pic ->
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AccountabilityGroupMemberDetail.PNG)
 
 ##Block Settings
 ###GroupsOfGroupTypeList
