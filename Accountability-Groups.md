@@ -9,7 +9,7 @@ Members of an accountability group will submit reports, or response sets, on how
 **Questions**  
 Questions are goals that the group tries to meet, posed as questions. One example would be "Did you read your bible each day this week?".
 
-**Responses**
+**Responses**  
 Responses are member's responses to the questions. They contain a boolean yes/no to whether they completed a goal, as well as a space for comments or further information
 
 ###Defined Types
