@@ -3,7 +3,8 @@ This module was created because we wanted a different user experience to finding
 
 ## New in Life Groups
 ### Group Attributes
-These attributes either enhance searching or better convey a group’s culture / purpose:
+These attributes either enhance searching or better convey a group’s culture / purpose:  
+
 **Has Pets**  
 This attribute is a Boolean that indicates whether a group has / is open to pets or not  
 
@@ -14,7 +15,8 @@ This attribute is a defined type multi-select with the following values:
 * Junior High  
 * High School  
 
-This attribute indicates if the group has / allows children and what age range.
+This attribute indicates if the group has / allows children and what age range.  
+
 **Crossroads**  
 This is a string that gives the closest major crossroads of a location.  
 
