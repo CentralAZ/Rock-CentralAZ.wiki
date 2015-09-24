@@ -35,7 +35,7 @@ This page contains a list of all accountability group types. It is a child page 
 ###Accountability Group Types Detail Page
 This page lets you manage an accountability group type. It is a child page to the previous one. It contains the following blocks, in order:
 * AccountabilityGroupTypeDetail
-* AccountabilityQuestionSummary
+* AccountabilityQuestionList
 * GroupsOfGroupTypeList  
 
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AccountabilityGroupTypeDetailPage.png)
@@ -67,3 +67,31 @@ This page shows the details of a group member and tracks how well they do at mee
 * AccountabilityReportList
 
 <- pic ->
+
+##Block Settings
+###GroupsOfGroupTypeList
+**Detail Page**  
+The detail page. Set this to be the group detail page.  
+
+**Limit to Security Role Groups**  
+Determines whether only security role groups should be displayed. Set to false by default.  
+
+**Display Description Column**  
+Whether the group description should be displayed. Set to true by default.  
+
+**Display Active Status Column**  
+Whether the active status column should be displayed. Set to false by default.  
+
+**Display System Column**  
+Whether the System column should be displayed. Set to false by default.  
+
+**Display Filter**  
+Whether the filter should be displayed. Set to false by default.  
+
+###Accountability Group List
+
+(On hold because half of the attributes are irrelevant and should be gouged. )
+
+###Submit Report Block
+**Detail Page**  
+This should like to the Submit Report Page.
