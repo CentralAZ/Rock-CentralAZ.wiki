@@ -63,7 +63,7 @@ SecureGive name = Rock name
 Be sure to split up the different tender types with either commas or semicolons. Happy mapping!
 
 ##Block Info
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/SecureGiveInfo.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/SecureGiveImport.PNG)
 
 ###Block Attributes
 **Transaction Source**  
@@ -75,7 +75,7 @@ The type of transaction this is. Set to "Contribution".
 **Anonymous Giver PersonAliasID**  
 While Rock and SecureGiveImport require a PersonAliasID for each transaction, sometimes people wish to give anonymously. This is the PersonAliasID that SecureGiveImport uses in these cases.  
 
-*Use negative Foreign Keys*  
+**Use negative Foreign Keys**  
 Whether Rock uses the negative of the SecureGive ReferenceId for the contribution record's foreign key.  
 
 **Batch Name**  
