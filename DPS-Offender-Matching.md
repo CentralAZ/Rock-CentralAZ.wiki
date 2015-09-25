@@ -22,6 +22,10 @@ This action compares offenders to people and saves the matches to the Matches ta
 ###Tag
 There is now a new *Offender* tag that will be attached to anyone marked as an offender.
 
+##Page Layout
+###Offender Match Page
+This page is a child to the *People* page on the internal site, and is where a staff worker will go through potential matches and mark them as an actual match, not a match, or mark them to be hidden until the probability changes. The DPSEvaluation block is placed here.
+
 ##Business Workflow
 Setup:
 
