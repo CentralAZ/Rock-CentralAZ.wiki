@@ -67,6 +67,7 @@ This is the main hub for prayerbook functionality. It has the following blocks:
 * PageMenu 
 * HTMLContentDetail
 * PrayerBookHomePageSidebar
+
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/Prayerbook.PNG)
 
 ###App Management Page
