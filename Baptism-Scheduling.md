@@ -32,3 +32,24 @@ This attribute points to the specific service time schedule category for that ca
 
 ##Page Layout
 ###Baptisms Page
+This page is put under "People", and contains a Group List block limited to groups of type "Accountability Group"
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/BaptismsPage.png)
+
+###Baptism Scheduler Page
+This page is where you can view baptisms. It is the child page to the Baptisms Page and contains the CampusDetail block.
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/BaptismSchedulerPage.png)
+
+###Add Baptism Page
+This page allows people to add a baptism. It contains the Add Baptism block.
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AddBaptismsPage.png)
+
+###Add Blackout Date Page
+This age allows people to add a blackout date. It contains the Add Baptism block.
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AddBlackoutDatePage.png)
+
+##PDF Report
+Clicking on the "Print Report" button on the baptism scheduler page will print off a report in the format below.
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/BaptismReport.png)
+
+
+
