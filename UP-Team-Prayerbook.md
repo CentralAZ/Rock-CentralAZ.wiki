@@ -67,7 +67,7 @@ This is the main hub for prayerbook functionality. It has the following blocks:
 * PageMenu 
 * HTMLContentDetail
 * PrayerBookHomePageSidebar
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/UpteamPrayerbook.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/Prayerbook.PNG)
 
 ###App Management Page
 This is an empty page that is the child page of *UP Team Prayerbook Page*. It contains the following child pages:
@@ -83,31 +83,31 @@ From here, you can open, close, export, and publish prayer books. It contains a 
 
 ###Administrators Group Management Page
 Here you can manage members of the administrators group. It contains a GroupList block tied to groups of type Prayerbook Admin Groups.
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AdministatorsManage.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AdminGroupManagement.PNG)
 
 ###Administrators Group Member Detail Page
 Child page of *Administrators Group Management Page*. It contains a GroupMemberDetail block.
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AdministratorsAdd.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AdminGroupAdd.PNG)
 
 ###Contributors Group Management Page
 Here you can manage members of the Contributors group.  It contains a GroupList block tied to groups of type Prayerbook Contributor Groups.
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/ContributorsManage.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/ContributorGroupManage.PNG)
 
 ###Contributors Group Member Detail Page
 Child page of *Contributors Group Management Page*. It contains a GroupMemberDetail block.
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/ContributorsAdd.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/ContributorGroupAdd.PNG)
 
 ###Ministry List Management Page
 This page contains an HtmlContentDetail block as a sidebar, and a DefinedValueList block in the main zone tied to the *Prayerbook Ministry* Defined Type.
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/ContributorsAdd.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/MinistryManage.PNG)
 
 ###Subministry List Management Page
 This page contains an HtmlContentDetail block as a sidebar, and a DefinedValueList block in the main zone tied to the *Prayerbook Ministry* Defined Type.
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/ContributorsAdd.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/SubministryManage.PNG)
 
 ###Edit Entry Page
 This is a child page to the main *UP Team Prayerbook* Page. It contains the EditEntry block.
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/ContributorsAdd.PNG)
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AddEntry.PNG)
 
 ##Block Settings
 ###Prayerbook Home Page Side bar
