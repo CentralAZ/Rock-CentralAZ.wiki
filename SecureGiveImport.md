@@ -61,3 +61,31 @@ With Mapping, you no longer have to clutter up your Tender Type Defined Type! In
 SecureGive name = Rock name
 
 Be sure to split up the different tender types with either commas or semicolons. Happy mapping!
+
+##Block Info
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/SecureGiveInfo.PNG)
+
+###Block Attributes
+**Transaction Source**  
+Where the transaction is coming from.  Set to "Website"
+
+**TransactionType**  
+The type of transaction this is. Set to "Contribution".
+
+**Anonymous Giver PersonAliasID**  
+While Rock and SecureGiveImport require a PersonAliasID for each transaction, sometimes people wish to give anonymously. This is the PersonAliasID that SecureGiveImport uses in these cases.  
+
+*Use negative Foreign Keys*  
+Whether Rock uses the negative of the SecureGive ReferenceId for the contribution record's foreign key.  
+
+**Batch Name**  
+The name that should be used for the batches created.  
+
+**Tender Mappings**  
+If you don't want to clutter your tender types, just map them here. Split them with commas or semicolons, and write them in the format 'SecureGive Tender Type=Rock Tender type'.   
+
+**Batch Detail Page**  
+The page used to display the contributions for a specific batch.  
+
+**Contribution Detail Page**  
+The page used to display the contribution details.
