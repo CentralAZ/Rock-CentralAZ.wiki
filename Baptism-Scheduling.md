@@ -30,3 +30,5 @@ This attribute points to the specific blackout date schedule category for that c
 **Service Times**  
 This attribute points to the specific service time schedule category for that campus.  
 
+##Page Layout
+###Baptisms Page
