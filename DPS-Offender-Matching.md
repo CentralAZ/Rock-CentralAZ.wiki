@@ -22,8 +22,6 @@ This action compares offenders to people and saves the matches to the Matches ta
 ###Tag
 There is now a new *Offender* tag that will be attached to anyone marked as an offender.
 
-##Page Layout
-###
 ##Business Workflow
 Setup:
 
@@ -44,3 +42,11 @@ This is how it works:
 - The worker will then send an email to the requester with a link to the page for the "Offender" tag.
 
 - The requester will then disseminate the email as appropriate
+
+##Block Attributes
+###DPS Evaluation Block
+**Note Text**  
+The text for the note that is placed on the person's timeline.  
+
+**Completion Text**  
+The text to be shown upon verifying all matches.  
