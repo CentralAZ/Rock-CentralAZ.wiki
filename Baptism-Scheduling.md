@@ -60,7 +60,7 @@ This should point to the Baptism Scheduler Page.
 **Add Baptism Page**  
 This should point to the Add Baptism Page.  
 
-**Add Blackout Day Page**
+**Add Blackout Day Page**  
 This should point to the Add Blackout Date Page.  
 
 **Report Font**  
