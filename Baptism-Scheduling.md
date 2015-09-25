@@ -32,24 +32,42 @@ This attribute points to the specific service time schedule category for that ca
 
 ##Page Layout
 ###Baptisms Page
-This page is put under "People", and contains a Group List block limited to groups of type "Accountability Group"
+This page is put under "People", and contains the BaptismLocationList block.
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/BaptismsPage.png)
 
 ###Baptism Scheduler Page
-This page is where you can view baptisms. It is the child page to the Baptisms Page and contains the CampusDetail block.
+This page is where you can view baptisms. It is the child page to the Baptisms Page and contains the BaptismCampusDetail block.
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/BaptismSchedulerPage.png)
 
 ###Add Baptism Page
-This page allows people to add a baptism. It contains the Add Baptism block.
+This page allows people to add a baptism. It contains the BaptismAddBaptism block.
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AddBaptismsPage.png)
 
 ###Add Blackout Date Page
-This age allows people to add a blackout date. It contains the Add Baptism block.
+This age allows people to add a blackout date. It contains the BaptismAddBlackoutDate block.
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/AddBlackoutDatePage.png)
 
 ##PDF Report
 Clicking on the "Print Report" button on the baptism scheduler page will print off a report in the format below.
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/BaptismReport.png)
 
+##Block Attributes
+###Baptism Location List
+**Detail Page**  
+This should point to the Baptism Scheduler Page.  
+
+###Baptism Campus Detail
+**Add Baptism Page**  
+This should point to the Add Baptism Page.  
+
+**Add Blackout Day Page**
+This should point to the Add Blackout Date Page.  
+
+**Report Font**  
+The font the report should be in.  
+
+###Baptism Add Baptism
+**Limit to Valid Service Times**  
+Whether baptism should be limited to being scheduled for valid service times.  
 
 
