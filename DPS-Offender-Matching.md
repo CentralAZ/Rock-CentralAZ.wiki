@@ -1,3 +1,30 @@
+##Introduction
+The DS Offender Matching module is used to match offenders to members.
+
+##New in Offender Matching
+###Model
+**Offender**  
+This holds all relevant data on an offender, to be compared against People entities.  
+
+**Match** 
+A Match is a potential on confirmed match between an offender and a person, and has attributes include percentage likelyhood and confirmed or not.
+
+###Workflow Type
+There is now a new workflow type, *Offender Matching Request*, that will gather offenders from a CSV file and save potential matches to the database.
+
+###Workflow Actions
+**Import Sexual Offenders**  
+This action imports offenders from a provided CSV file into the Offenders table, by executing a stored procedure of the same name.
+
+**Populate Potential Matches Table**  
+This action compares offenders to people and saves the matches to the Matches table, by executing a stored procedure of the same name.
+
+###Tag
+There is now a new *Offender* tag that will be attached to anyone marked as an offender.
+
+##Page Layout
+###
+##Business Workflow
 Setup:
 
 - In the DPS workflow config, assign a worker to be sent an email alert
