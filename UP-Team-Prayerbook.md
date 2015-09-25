@@ -13,10 +13,10 @@ This defined type contains values representing the various subministries that ha
 **UP Team Prayerbook Admin Groups**  
 A GroupType for Prayerbook admin groups.
 
-**UP Team Prayerbook Admin Groups**
+**UP Team Prayerbook Admin Groups**  
 A GroupType for Prayerbook contributor groups.  
 
-**UP Team Prayerbook Groups**
+**UP Team Prayerbook Groups**  
 A GroupType whose groups represent books, and members represent entries.
 
 ###Group Attributes
