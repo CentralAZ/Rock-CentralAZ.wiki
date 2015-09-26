@@ -3,7 +3,7 @@ The Spiritual Gifts test is used to help find a person's spiritual giftings.
 
 ##New in Spiritual Gifts
 ###Defined Type
-**Spiritual Gifts** 
+**Spiritual Gifts**  
 A defined type for a person's spiritual gifting, with the following values:
 * Encouragement
 * Giving
