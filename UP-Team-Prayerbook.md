@@ -22,16 +22,16 @@ A GroupType whose groups represent books, and members represent entries.
 ###Group Attributes
 These attributes apply to groups of type *UP Team Prayerbook Groups*
 
-**isOpen**  
+**IsOpen**  
 Whether the book is open.  
 
-**isPublished**  
+**IsPublished**  
 Whether the book is published.  
 
-**openDate**  
+**OpenDate**  
 The date the book opens.  
 
-**closeDate**  
+**CloseDate**  
 The date the book closes.  
 
 ###Group Member Attributes
