@@ -50,7 +50,13 @@ A new PersonBadge, *Spiritual Gift*, has been added, and links to the person's g
 A new Workflow Type, *Spiritual Gifts Request*, is used to request a person to take the test. This workflow can be started from the Person Profile Page, much like the DISC Personality test.
 
 ##Page Layout
-<- Fill once fixed ->
+###Spiritual Gifts Test
+This page is under the external site's support pages, and contains the SpiritualGiftTest block.
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/SpiritualGiftsTest.PNG)
+
+###Spiritual Gifts Results
+This page is under the PersonProfile page, and contains the SpiritualGiftResult block.
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/SpiritualResult.PNG)
 
 ##Block Attributes
 ###SpiritualGiftTest
