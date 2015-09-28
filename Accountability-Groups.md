@@ -117,14 +117,7 @@ Whether the System column should be displayed. Set to true by default.
 **Display Filter**  
 Whether the filter should be displayed. Set to false by default.  
 
-**Is Editor**  
-Whether the user can add a new group or not.  
-
-
 ###Accountability Group Detail
-**Group Types**  
-Select group types to show in this block.  
-
 **Limit to Security Role Groups**  
 Determines whether only security role groups should be displayed. Set to false by default.  
 
@@ -141,7 +134,3 @@ This should link to the Submit Report Page.
 ###Accountability Group Member List
 **Detail Page**  
 This should link to the Accountability Group Member Detail Page.  
-
-###Accountability Group Member Detail
-**Able to choose leader**  
-A Boolean attribute to determine if the option to set a group member as leader is available.
