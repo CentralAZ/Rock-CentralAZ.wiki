@@ -5,7 +5,7 @@ Enables the user to change the header image and title for a page. Best used with
 
 ###Attributes
 **Image Subfolder**  
-The subfolder to use when displaying or uploading images. It will be appended to the base folder ~/Content/ExternalSite/. The most recent Photo uploaded will be used as the header.  
+The subfolder to use when displaying or uploading images. It will be appended to the base folder ~/Content/ExternalSite/Headers/. The most recent Photo uploaded will be used as the header.  
 
 **Feature Title**  
 Text entered here will be shown on top of the image.
@@ -20,12 +20,34 @@ A link to the user's account page.
 ## Media Block
 Displays photos from a given Twitter and Instagram Feed. This is a lava block.
 
+###Attributes
+**Maximum Number of Tweets**  
+The number of tweets to be sorted through for photos.  
+
+**Twitter Username**  
+The twitter username.  
+
+**Twitter Widget Id**  
+The Twitter widget id.  
+
+**Instagram Client Id**  
+The Instagram client id.  
+
+**Instagram User Id**  
+The Instagram user id.  
+
+**Number Of Images**  
+The number of images.  
+
+**Pixel Size**  
+The pixel size.  
+
 ## Photo Gallery
 This is a block that can display photos in either a slideshow or gallery format.
 
 ###Attributes
 **Image Subfolder**  
-The subfolder to use when displaying or uploading images. It will be appended to the base folder ~/Content/ExternalSite/. 
+The subfolder to use when displaying or uploading images. It will be appended to the base folder ~/Content/ExternalSite/PhotoGallery/. 
 
 **Pause Seconds**  
 When in slideshow mode, the number of seconds each photo is displayed.  
