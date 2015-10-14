@@ -14,11 +14,14 @@ Text entered here will be shown on top of the image.
 Displays groups that the user is following, sorted by group type and campus. This is a lava block.  
 
 ###Attributes  
-**SortProperty**  
+**Sort Property**  
 How to sort the list of followed groups, whether by GroupType first and then Campus, or by Campus first and then by GroupType.  
 
 **Link URL**  
 The address that each group will be linked to.  
+
+**Max Results**  
+The maximum number of results to display.  
 
 ## Login Status Lava
 Enables you to customize how your login bar appears. This is a lava block.
