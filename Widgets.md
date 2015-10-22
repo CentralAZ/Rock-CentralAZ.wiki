@@ -60,7 +60,7 @@ This is a block that can display photos in either a slideshow or gallery format.
 
 ###Attributes
 **Image Subfolder**  
-The subfolder to use when displaying or uploading images. It will be appended to the base folder ~/Content/ExternalSite/PhotoGallery/. 
+The subfolder to use when displaying or uploading images. Default is PhotoGallery. It will be appended to the base folder ~/Content/ExternalSite/. 
 
 **Pause Seconds**  
 When in slideshow mode, the number of seconds each photo is displayed.  
