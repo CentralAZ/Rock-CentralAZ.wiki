@@ -13,13 +13,13 @@ If you feel the default Login block is too unwieldy, or too restrictive, and you
 This block displays images from a twitter and instagram feed in a photo grid format. You can dictate the photo size, and how many are in the grid. Helpful for showing what the church has been doing to those who are social-media inclined!
 
 ## Photo Gallery
-This is a block that allows users to easily upload photos to the website and display them. It can display photos in either a slideshow or gallery format.
+This is a block that allows users to easily upload photos to the website and display them. It can display photos in either a slideshow or gallery format. Use it for a variety of uses: A photo gallery detailing the latest community event, a single-image sidebar whatnot showing pics from the latest sermon, and anything else you need.
 
 ## Popup Calendar
 A calendar that will display a modal listing events for a day that the user clicks. Geared for mobile users. This is a lava block.
 
 ## Search Result List
-A block that uses a running OpenSearchServer server to display results of search queries on your website pages. This is a lava block.
+Rock's search bar is great, but for your external website you need something that searches through your website content. This is a block that uses a running OpenSearchServer server to display results of search queries on your website pages. This is a lava block.
 
 ## Twitter Block
 This is a custom twitter block to display tweets from a single user. It allows the user to customize the look and feel of the tweets shown, in order to better match the website. This is a lava block.
