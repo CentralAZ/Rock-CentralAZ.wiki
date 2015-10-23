@@ -4,20 +4,19 @@ Central has also created several widgets. View them below.
 This block consists of a header image and title that the user is able to customize in the block settings. This provides a way for users to change them without any coding experience. It is best used when paired with our custom Rock theme, Ulfberht. This is a lava block.
 
 ## Following Groups
-Displays groups that the user is following, sorted by group type and campus. This is a lava block.
+For those that want a bit more organization to the 'Following Groups' panel on their account page, this block displays groups that the user is following, sorted by group type and campus. This is a lava block.
 
 ## Login Status Lava
-If you want to customize the login bar in Rock, this is a handy little Lava block that lets you do so. 
+If you feel the default Login block is too unwieldy, or too restrictive, and you want to customize the login bar in Rock, this is a handy little Lava block that lets you do so, by being nearly entirely lava. 
 
 ## Media Block
-This block displays images from a twitter and instagram feed in a photo grid format. You can dictate the photo size, and how many are in the grid.
+This block displays images from a twitter and instagram feed in a photo grid format. You can dictate the photo size, and how many are in the grid. Helpful for showing what the church has been doing to those who are social-media inclined!
 
 ## Photo Gallery
 This is a block that allows users to easily upload photos to the website and display them. It can display photos in either a slideshow or gallery format.
 
 ## Popup Calendar
 A calendar that will display a modal listing events for a day that the user clicks. Geared for mobile users. This is a lava block.
-
 
 ## Search Result List
 A block that uses a running OpenSearchServer server to display results of search queries on your website pages. This is a lava block.
