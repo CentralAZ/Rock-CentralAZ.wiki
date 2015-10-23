@@ -16,7 +16,7 @@ This block displays images from a twitter and instagram feed in a photo grid for
 This is a block that allows users to easily upload photos to the website and display them. It can display photos in either a slideshow or gallery format. Use it for a variety of uses: A photo gallery detailing the latest community event, a single-image sidebar whatnot showing pics from the latest sermon, and anything else you need.
 
 ## Popup Calendar
-A calendar that will display a modal listing events for a day that the user clicks. Geared for mobile users. This is a lava block.
+Calendars for desktops are great on desktops. On mobile, however, they're often iffy, and when a large part of your audience is using mobile to view your website, that can be a problem. This block takes the calendar from the new 4.0 updates and gears it towards mobile users, throwing up a modal listing the events for a day that has been clicked. This is a lava block.
 
 ## Search Result List
 Rock's search bar is great, but for your external website you need something that searches through your website content. This is a block that uses a running OpenSearchServer server to display results of search queries on your website pages. This is a lava block.
