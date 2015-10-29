@@ -25,4 +25,6 @@ Rock's search bar is great, but for your external website you need something tha
 This is a custom twitter block to display tweets from a single user. It allows the user to customize the look and feel of the tweets shown, in order to better match the website. This is a lava block.
  
 ## Take Profile Picture
-Sometimes you just need to put the power of photography into the hands of your congregants. This block, when someone authorized is logged in, allows for profile pictures of people to be taken on any device with a camera, and uploaded to their entry in Rock. Our involvement team uses it to add pictures of volunteers to their entries.
+Sometimes you just need to put the power of photography into the hands of your congregants. This block, when someone authorized is logged in, allows for profile pictures of people to be taken on any device with a camera, and uploaded to their entry in Rock. Our involvement team uses it to add pictures of volunteers to their entries.  
+###Tested On  
+Samsung Galaxy S5 with Android 5.0
