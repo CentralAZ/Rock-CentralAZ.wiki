@@ -25,8 +25,18 @@ Rock's search bar is great, but for your external website you need something tha
 This is a custom twitter block to display tweets from a single user. It allows the user to customize the look and feel of the tweets shown, in order to better match the website. This is a lava block.
  
 ## Take Profile Picture
-Sometimes you just need to put the power of photography into the hands of your congregants. This block, when someone authorized is logged in, allows for profile pictures of people to be taken on any device with a camera, and uploaded to their entry in Rock. Our involvement team uses it to add pictures of volunteers to their entries.  
+Sometimes you just need to put the power of photography into the hands of your leaders. If logged in and authorized, the block allows a photo to be taken on a device with a camera (tested devices listed below), and uploaded to a person's profile in Rock. Our involvement team uses it to take pictures of all volunteers. 
+
+[![TakeProfilePhoto](https://raw.github.com/wiki/CentralAZ/Rock-CentralAZ/Attachments/Widgets/TakeProfilePhoto-200x327.png)](https://raw.github.com/wiki/CentralAZ/Rock-CentralAZ/Attachments/Widgets/TakeProfilePhoto-400x654.png)
+ 
 ###Tested On  
-* [X] Chrome on Dell Venue8 Android 4.4.4
-* [X] Chrome on Samsung Galaxy S5 with Android 5.0
-* [ ] :x: Chrome on OnePlus with Android 5.1 
+
+Because it uses the newish power of HTML5, many devices do not work yet.  Here are the devices we've tested:
+
+| Device                                       | Status                      |
+| -------------------------------------------- | --------------------------- |
+| Dell Venue8 Android 4.4.4 (Chrome)           |   :ballot_box_with_check:   |
+| OnePlus with Android 5.1  (Chrome)           |   :x:                       |
+| Samsung Galaxy S5 with Android 5.0  (Chrome) |   :ballot_box_with_check:   |
+
+> NOTE: Devices with :x: have been tested and do NOT work.
