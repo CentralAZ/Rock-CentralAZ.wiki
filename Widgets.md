@@ -27,4 +27,6 @@ This is a custom twitter block to display tweets from a single user. It allows t
 ## Take Profile Picture
 Sometimes you just need to put the power of photography into the hands of your congregants. This block, when someone authorized is logged in, allows for profile pictures of people to be taken on any device with a camera, and uploaded to their entry in Rock. Our involvement team uses it to add pictures of volunteers to their entries.  
 ###Tested On  
-* Samsung Galaxy S5 with Android 5.0
+* [X] Chrome on Dell Venue8 Android 4.4.4
+* [X] Chrome on Samsung Galaxy S5 with Android 5.0
+* [ ] :x: Chrome on OnePlus with Android 5.1 
