@@ -19,7 +19,7 @@ This is a block that allows users to easily upload photos to the website and dis
 Calendars for desktops are great on desktops. On mobile, however, they're often iffy, and when a large part of your audience is using mobile to view your website, that can be a problem. This block takes the calendar from the new 4.0 updates and gears it towards mobile users, throwing up a modal listing the events for a day that has been clicked. This is a lava block.
 
 ## Search Result List
-Rock's search bar is great, but for your external website you need something that searches through your website content. This is a block that uses a running OpenSearchServer server to display results of search queries on your website pages. This is a lava block.
+Rock's search bar is great, but for your external website you need something that searches through your website content. This is a block that uses a running [OpenSearchServer](http://www.opensearchserver.com/) server to display results of search queries on your website pages. This is a lava block.
 
 ## Twitter Block
 This is a custom twitter block to display tweets from a single user. It allows the user to customize the look and feel of the tweets shown, in order to better match the website. This is a lava block.
