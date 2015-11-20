@@ -1,8 +1,4 @@
-[[_TOC_]]
-
-# Copy Prod to Test Environment
-
-## Summary
+# Copy Prod to Test Tool
 
 These scripts make a copy of a production Rock environment by copying the filesystem (web folder) and database to a pre-configured "Test" environment. The environment is a local IIS and a remote SQL server. The local IIS has both the production Rock and a RockTest website. The remote SQL server has both a production RockDB and a RockDB_Test database.
 
@@ -10,6 +6,8 @@ These scripts make a copy of a production Rock environment by copying the filesy
 This script does NOT disable Rock Jobs and it keeps your current Mandrill SMTP transport working as is.
 This will be a big problem if you don't disable these things if your test system starts churning 
 and starts sending emails out.  You have been warned.
+
+:exclamation: You will need to replace any folder locations, database names, domain names, user names, etc. with your own.
 
 ## Environments and Setup
 
@@ -91,7 +89,6 @@ In a nutshell, the PowerShell script does the following:
 			2.3.10 SiteDomains from 'rockweb.yourdomain.com' to 'rockwebTest.yourdomain.com'
 			2.3.11 UpdateServerUrl to http://update.rockrms.com/F/rockalpha/api/v2/
 			2.3.12 NOT FINISHED - Deactivate any other Communication Transports
-			
 	3. Stops the Test website and application pool.
 	4. Deletes the old Test website folder.
 	5. Copies the rock website folder to the Test website folder.
@@ -102,8 +99,61 @@ In a nutshell, the PowerShell script does the following:
 
 ## Scripts
 
-### RunAfterUpdate.bat
+:exclamation: You will need to replace any folder locations, database names, domain names, user names, etc. with your own in all these scripts. :exclamation: 
+
+### RockProdTooTest.bat
+```.bat
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File RockProdToTest.ps1
+PAUSE
 ```
+
+## Assets\theme.css
+```css
+@import url("theme_orig.css");
+
+#content-wrapper header .navbar-default {
+    background-color: orange;
+  }
+
+body {	
+    border: 3px dashed orange;
+}
+```
+
+### RockProdToTest.ps1
+```PowerShell
+Write-Host -ForegroundColor Yellow "Deleting old backup file, if it exists..."
+Invoke-Command -ComputerName YOURSQLSERVER -ScriptBlock {If (Test-Path E:\Backups\RockTest\RockDB_Test.bak){Remove-Item E:\Backups\RockTest\RockDB_Test.bak -Force}}
+
+Write-Host -ForegroundColor Yellow "Running DB operations..."
+Invoke-Command -ComputerName YOURSQLSERVER -ScriptBlock {sqlcmd -S YOURSQLSERVER -E -i "E:\Backups\RockTest\RockTestPrep.sql"}
+
+Write-Host -ForegroundColor Yellow "Stopping test website..."
+C:\windows\syswow64\inetsrv\appcmd.exe stop site "RockTest" 
+C:\windows\syswow64\inetsrv\appcmd.exe stop apppool "RockTest" 
+
+Write-Host -ForegroundColor Yellow "Deleting old wwwroot-test files..."
+Get-ChildItem C:\inetpub\wwwroot-test\RockWeb\* -Recurse | Remove-Item -Recurse -Force
+Get-ChildItem C:\inetpub\wwwroot-test\Rock\* -Recurse | Remove-Item -Recurse -Force
+
+Write-Host -ForegroundColor Yellow "Copying wwwroot files to wwwroot-test..."
+Copy-Item C:\inetpub\wwwroot\RockWeb\* -Destination C:\inetpub\wwwroot-test\RockWeb\ -Recurse -Force
+
+Write-Host -ForegroundColor Yellow "Updating connectionString file..."
+Copy-Item Assets\web.connectionStrings.config -Destination C:\inetpub\wwwroot-test\RockWeb\web.ConnectionStrings.config -Force
+
+Write-Host -ForegroundColor Yellow "Updating Theme file..."
+Copy-Item C:\inetpub\wwwroot-test\RockWeb\Themes\Rock\Styles\theme.css -Destination C:\inetpub\wwwroot-test\RockWeb\Themes\Rock\Styles\theme_orig.css -Force
+Copy-Item Assets\theme.css -Destination C:\inetpub\wwwroot-test\RockWeb\Themes\Rock\Styles\theme.css -Force
+
+Write-Host -ForegroundColor Yellow "Starting test website..."
+C:\windows\syswow64\inetsrv\appcmd.exe start apppool "RockTest"
+C:\windows\syswow64\inetsrv\appcmd.exe start site "RockTest"
+
+Write-Host -ForegroundColor Yellow "All Done!"
+```
+### RunAfterUpdate.bat
+```.bat
 @echo off
 
 echo.---------------------------------------------------------------------
@@ -142,5 +192,513 @@ if %size% GTR 500 (
 )
 
 echo.
-pause
+PAUSE
+```
+
+### RockTestPrep.sql
+```sql
+--
+-- Backup production DB
+--
+BACKUP DATABASE [RockDB] TO DISK = N'E:\backups\RockTest\RockDB_Test.bak' WITH NOFORMAT,
+  INIT,
+  NAME = N'RockDB_Test_Backup',
+  SKIP,
+  NOREWIND,
+  NOUNLOAD,
+  STATS = 10
+GO
+
+--
+-- DROP current test DB
+--
+USE [master]
+IF DB_ID('RockDB_Test') is not null
+BEGIN
+  EXEC msdb.dbo.sp_delete_database_backuphistory @database_name = N'RockDB_Test'
+  ALTER DATABASE [RockDB_Test] SET SINGLE_USER WITH ROLLBACK IMMEDIATE
+  DROP DATABASE [RockDB_Test]
+END
+GO
+
+--
+-- Restore DB into Test
+--
+RESTORE DATABASE [RockDB_Test] FROM DISK = N'E:\backups\RockTest\RockDB_Test.bak' WITH FILE = 1,
+  MOVE N'RockDB' TO N'E:\Program Files\Microsoft SQL Server\MSSQL11.MSSQLSERVER\MSSQL\DATA\RockDB_Test.mdf',
+  MOVE N'RockDB_log' TO N'E:\Program Files\Microsoft SQL Server\MSSQL11.MSSQLSERVER\MSSQL\DATA\RockDB_Test_log.ldf',
+  NOUNLOAD,
+  STATS = 5
+GO
+USE [RockDB_Test]
+GO
+ALTER DATABASE [RockDB_Test] MODIFY FILE (NAME=N'RockDB', NEWNAME=N'RockDB_Test')
+GO
+ALTER DATABASE [RockDB_Test] MODIFY FILE (NAME=N'RockDB_log', NEWNAME=N'RockDB_Test_log')
+GO
+
+--
+-- Update OrganizationWebSite
+--
+USE [RockDB_Test]
+GO
+DECLARE @OrganizationWebSiteId int = (SELECT Id from [Attribute] WHERE [Key] = 'OrganizationWebSite')
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @OrganizationWebSiteId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'http://rockwebtest.yourdomain.com/'
+  WHERE [AttributeId] = @OrganizationWebSiteId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+    ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (1
+        ,@OrganizationWebSiteId
+        ,null
+        ,'http://rockwebtest.yourdomain.com/'
+        ,'E257083E-B0C2-479B-880B-E8702A6E25A3'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update PublicationApplicationRoot to test
+--
+DECLARE @PublicApplicationRootId int = (select Id from [Attribute] WHERE [Key] = 'PublicApplicationRoot')
+IF EXISTS ( SELECT [Id] FROM [AttributeValue]  WHERE [AttributeId] = @PublicApplicationRootId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'http://rockwebtest.yourdomain.com/'
+  WHERE [AttributeId] = @PublicApplicationRootId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+    ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (1
+        ,@PublicApplicationRootId
+        ,null
+        ,'http://rockwebtest.yourdomain.com/'
+        ,'A416AD46-028C-4EEC-A23D-FB2093AEB1A8'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update Mandrill Transport to deactivate it
+--
+DECLARE @MandrillTransportEntityTypeId int = (SELECT TOP 1 [Id] from [EntityType] WHERE [Name] = 'Rock.Communication.Transport.MandrillSmtp')
+DECLARE @MandrillTransportActiveAttributeId int = (SELECT Id from [Attribute] WHERE [EntityTypeId] = @MandrillTransportEntityTypeId AND [Key] = 'Active' )
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @MandrillTransportActiveAttributeId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'False'
+  WHERE [AttributeId] = @MandrillTransportActiveAttributeId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+  ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (0
+        ,@MandrillTransportActiveAttributeId
+        ,0
+        ,'False'
+        ,'AF366435-6BE5-4985-9F22-8620FFAFDCA8'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update SMTP Transport to deactivate it
+--
+DECLARE @SMTPTransportEntityTypeId int = (SELECT TOP 1 [Id] from [EntityType] WHERE [Name] = 'Rock.Communication.Transport.SMTP')
+DECLARE @SMTPTransportAttributeId int = (SELECT Id from [Attribute] WHERE [EntityTypeId] = @SMTPTransportEntityTypeId AND [Key] = 'Active' )
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @SMTPTransportAttributeId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'False'
+  WHERE [AttributeId] = @SMTPTransportAttributeId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+  ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (0
+        ,@SMTPTransportAttributeId
+        ,0
+        ,'False'
+        ,'FCF41882-BE77-4817-BF40-5B01B9213602'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update Twilio Transport to deactivate it
+--
+DECLARE @TwilioTransportEntityTypeId int = (SELECT TOP 1 [Id] from [EntityType] WHERE [Name] = 'Rock.Communication.Transport.Twilio')
+DECLARE @TwilioTransportAttributeId int = (SELECT Id from [Attribute] WHERE [EntityTypeId] = @TwilioTransportEntityTypeId AND [Key] = 'Active' )
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @TwilioTransportAttributeId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'False'
+  WHERE [AttributeId] = @TwilioTransportAttributeId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+  ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (0
+        ,@TwilioTransportAttributeId
+        ,0
+        ,'False'
+        ,'62F159FC-FD0F-41E3-90B5-58D9C0D78EC3'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update CommChannelServer to be 'localhost'
+--
+DECLARE @CommChannelServerId int = (SELECT Id from [Attribute] WHERE [Guid] = '6CFFDF99-E93A-49B8-B440-0EF93878A51F')
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @CommChannelServerId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'localhost'
+  WHERE [AttributeId] = @CommChannelServerId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+  ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (1
+        ,@CommChannelServerId
+        ,0
+        ,'localhost'
+        ,'BD18DBE8-E8C0-4A5E-823D-BECBCDABF419'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update CommChannelPort to 25
+--
+DECLARE @CommChannelPortId int = (SELECT Id from [Attribute] WHERE [Guid] = 'C6B13F15-9D6F-45B2-BDB9-E77D29A32EBF')
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @CommChannelPortId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = '25'
+  WHERE [AttributeId] = @CommChannelPortId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+    ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (0
+        ,@CommChannelPortId
+        ,0
+        ,'25'
+        ,'F671DE32-F2FD-40B6-A7E4-84D42233972A'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update CommChannelActive to True
+--
+DECLARE @CommChannelActiveId int = (SELECT Id from [Attribute] WHERE [Guid] = '9ED9A07A-7074-4DD1-8B73-384E52C6DDE3')
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @CommChannelActiveId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'True'
+  WHERE [AttributeId] = @CommChannelActiveId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+    ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (1
+        ,@CommChannelActiveId
+        ,0
+        ,'True'
+        ,'FCF41882-BE77-4817-BF40-5B01B9213602'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update CommChannelUser
+--
+DECLARE @CommChannelUserId int = (SELECT Id from [Attribute] WHERE [Guid] = '2CE8D3AC-F851-462C-93D5-DB82F48DDBFD')
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @CommChannelUserId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = ''
+  WHERE [AttributeId] = @CommChannelUserId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+    ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (0
+        ,@CommChannelUserId
+        ,0
+        ,''
+        ,'1A7C18C0-1751-4F83-B3E3-7059990B5B24'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update CommChannelPassword
+--
+DECLARE @CommChannelPasswordId int = (SELECT Id from [Attribute] WHERE [Guid] = 'D3641DA0-9E50-4C98-A994-978AF308E745')
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @CommChannelPasswordId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = ''
+  WHERE [AttributeId] = @CommChannelPasswordId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+        ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (0
+        ,@CommChannelPasswordId
+        ,0
+        ,''
+        ,'9CC1623D-1A25-4554-AA8E-3593930F3739'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update CommChannelSSL
+--
+DECLARE @CommChannelSSLId int = (SELECT Id from [Attribute] WHERE [Guid] = 'B3B2308B-6CD2-4853-8220-C80D861F5D3C')
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @CommChannelSSLId)
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'False'
+  WHERE [AttributeId] = @CommChannelSSLId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+        ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (0
+        ,@CommChannelSSLId
+        ,0
+        ,'False'
+        ,'210A1472-6AAD-43F0-B346-FB5EBE9D4928'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
+-- Update SiteDomains
+--
+UPDATE  [SiteDomain]
+SET [Domain] = 'rocktest.yourdomain.com'
+WHERE [Domain] = 'rock.yourdomain.com'
+
+UPDATE  [SiteDomain]
+SET [Domain] = 'rockwebtest.yourdomain.com'
+WHERE [Domain] = 'rockweb.yourdomain.com'
+
+DECLARE @SiteId int;
+
+-- Add the "rocktest" host domain
+IF NOT EXISTS ( SELECT [Id] FROM [SiteDomain] WHERE [Guid] = '5999D316-E062-4DE2-9556-8333A2D97C42' )
+BEGIN
+   SET @SiteId = ( SELECT [Id] FROM [Site] WHERE [Guid] = 'C2D29296-6A87-47A9-A753-EE4E9159C4C4' )
+   INSERT INTO [SiteDomain]
+     ([IsSystem]
+      ,[SiteId]
+      ,[Domain]
+      ,[Guid])
+      VALUES
+      (0
+      ,@SiteId
+      ,'rocktest.yourdomain.com'
+      ,'5999D316-E062-4DE2-9556-8333A2D97C42')
+END
+
+-- Add the "wwwtest" host domain
+IF NOT EXISTS ( SELECT [Id] FROM [SiteDomain] WHERE [Guid] = '9A314D39-3122-43A6-8488-DFE81E5E0580' )
+BEGIN
+   SET @SiteId = ( SELECT [Id] FROM [Site] WHERE [Guid] = 'F3F82256-2D66-432B-9D67-3552CD2F4C2B' )
+   INSERT INTO [SiteDomain]
+     ([IsSystem]
+      ,[SiteId]
+      ,[Domain]
+      ,[Guid])
+      VALUES
+      (0
+      ,@SiteId
+      ,'wwwtest.yourdomain.com'
+      ,'9A314D39-3122-43A6-8488-DFE81E5E0580')
+END
+
+
+
+--
+-- Update UpdateServerUrl to be 'test'
+--
+DECLARE @UpdateServerUrlId int = (SELECT Id from [Attribute] WHERE [Guid] = '306E7E7C-9416-4098-9C25-488380B940A5')
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @UpdateServerUrlId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'http://update.rockrms.com/F/rockalpha/api/v2/'
+  WHERE [AttributeId] = @UpdateServerUrlId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+    ([IsSystem]
+     ,[AttributeId]
+     ,[EntityId]
+     ,[Value]
+     ,[Guid]
+     ,[CreatedDateTime]
+     ,[ModifiedDateTime]
+     ,[CreatedByPersonAliasId]
+     ,[ModifiedByPersonAliasId])
+     VALUES
+     (0
+     ,@UpdateServerUrlId
+     ,NULL
+     ,'http://update.rockrms.com/F/rockalpha/api/v2/'
+     ,'5CB48974-6BB6-435B-A04A-2BF9B7CD778E'
+     ,GetDate()
+     ,GetDate()
+     ,1
+     ,1)
+END
+
+
+-- Clear all non-admin people's emails:
+UPDATE [Person] SET [Email] = '' WHERE [Email] != '' AND IsSystem != 1 AND ( ( [Email] != 'nick.airdo@yourdomain.com' ) OR ( [Email] != 'taylor.cavaletto@yourdomain.com' ) OR ( [Email] != 'derek.mangrum@yourdomain.com' ))
+
 ```
