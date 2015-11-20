@@ -29,7 +29,7 @@ This preconfigured environment consists of:
 
 ### Remote SQL Server
 
-This is a regular MS SQL server with a folder that has the local script that performs the db operations.
+This is a regular MS SQL server with a folder that has the local script that performs the db operations.  Both your prod and test databases will be on this server.
 
 ### Scripts
 
