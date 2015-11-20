@@ -99,7 +99,7 @@ In a nutshell, the PowerShell script does the following:
 
 ## Scripts
 
-:exclamation: You will need to replace any folder locations, database names, domain names, user names, etc. with your own in all these scripts. :exclamation: 
+> :heavy_exclamation_mark: :heavy_exclamation_mark: :heavy_exclamation_mark:You will need to replace any folder locations, database names, domain names, user names, etc. with your own in all these scripts.
 
 ### RockProdTooTest.bat
 ```.bat
