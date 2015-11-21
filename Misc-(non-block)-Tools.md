@@ -2,6 +2,11 @@
 
 These scripts make a copy of a production Rock environment by copying the filesystem (web folder) and database to a pre-configured "Test" environment. The environment is a local IIS and a remote SQL server. The local IIS has both the production Rock and a RockTest website. The remote SQL server has both a production RockDB and a RockDB_Test database.
 
+Why all this trouble? Because you can create a clone of your production system in about 3 minutes which looks something like this:
+
+![Clone Wars](http://airdo.org/blog/images/RockTestHomePage.png)
+
+
 > :warning: WARNING!!! WARNING!!! WARNING!!! :warning: 
 This script does NOT disable Rock Jobs and it keeps your current Mandrill SMTP transport working as is.
 This will be a big problem if you don't disable these things if your test system starts churning 
@@ -96,6 +101,7 @@ In a nutshell, the PowerShell script does the following:
 	7. In the Test website, replaces the connection string using the one in the Assets folder
 	8. In the Test website, replaces the Rock theme.css using the one in the Assets folder
 	9. Starts the Test website and application pool.
+
 
 ## Scripts
 
