@@ -7,12 +7,12 @@ Why all this trouble? Because you can create a clone of your production system i
 ![Clone Wars](http://airdo.org/blog/images/RockTestHomePage.png)
 
 
-> :warning: WARNING!!! WARNING!!! WARNING!!! :warning: 
-This script does NOT disable Rock Jobs and it keeps your current Mandrill SMTP transport working as is.
-This will be a big problem if you don't disable these things if your test system starts churning 
-and starts sending emails out.  You have been warned.
-
-:exclamation: You will need to replace any folder locations, database names, domain names, user names, etc. with your own.
+> :warning: WARNING! 
+Although this SQL script does disable all but a few Rock Jobs, it keeps your current 
+Mandrill SMTP transport working as is. This will be a big problem something starts churning 
+and starts sending emails out. You have been warned.
+>
+> :exclamation: NOTE: You will need to replace any folder locations, database names, domain names, user names, etc. with your own.
 
 ## Environments and Setup
 
@@ -35,6 +35,9 @@ This preconfigured environment consists of:
 ### Remote SQL Server
 
 This is a regular MS SQL server with a folder that has the local script that performs the db operations.  Both your prod and test databases will be on this server.
+
+1. E: drive. (Although we put the SQL prep script on the E: drive you can put it wherever you choose -- in that case just adjust the scripts accordingly.)
+
 
 ### Scripts
 
