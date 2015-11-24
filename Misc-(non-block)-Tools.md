@@ -711,4 +711,19 @@ END
 -- Clear all non-admin people's emails:
 UPDATE [Person] SET [Email] = '' WHERE [Email] != '' AND IsSystem != 1 AND ( ( [Email] != 'nick.airdo@yourdomain.com' ) OR ( [Email] != 'taylor.cavaletto@yourdomain.com' ) OR ( [Email] != 'derek.mangrum@yourdomain.com' ))
 
+---
+--- Deactivate all Service Jobs except: Job Pulse, Rock Cleanup, Process Workflows, 
+---    Calculate Person Duplicates, Group Sync, Calculate Metrics, Calculate Group Requirements
+---
+UPDATE [ServiceJob] SET [IsActive] = 0 WHERE [Guid] NOT IN
+(
+'CB24FF2A-5AD3-4976-883F-DAF4EFC1D7C7'
+,'1A8238B1-038A-4295-9FDE-C6D93002A5D7'
+,'35EABBDB-1EFA-46F1-86D4-4199FFA2D9A7'
+,'C386528C-3AC6-44E8-884E-A57B571B65D5'
+,'57B539BC-7C4D-25BB-4EEB-39DF0EF62EBC'
+,'3425AE05-354C-4C0E-AF5E-50CD6A7F8740'
+,'ADC8FE8B-2C7D-46A4-885D-3EBB811DC03F'
+)
+
 ```
