@@ -48,6 +48,14 @@ This page shows a detail of a group that has been selected from the group list. 
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/LifeGroupDetail1.png)
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/66a01ad9cb1ca223dffdd1390f049a066b94852e/Documentation/LifeGroupDetail2.png)
 
+###Life Groups
+This page is placed on the internal site, underneath "People". It serves as the hub for any internal Life Groups functionality.  
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/LifeGroupsPage.PNG)  
+
+###Pending Group Members  
+This page is used to list any pending Life Group members. Place the PendingGroupMemberList block here.  
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/PendingGroupMembers.PNG)  
+
 ##Block Attributes
 ###LifeGroupSearch
 **Life Group List Page**  
@@ -87,3 +95,18 @@ If someone just submits a request for more information, rather than registering,
 
 **Result Page**  
 If you want Rock to redirect the user to another page after registration, put that page here.  
+
+###PendingGroupMemberList
+This block displays all pending group members that are in groups of type x, that are under root group y. In our case this displays all pending Life Group members in groups underneath our top-level Life Group.  
+**Group Type**  
+Any pending members of groups of this group type that are under the root group will be shown.  
+
+**Root Group**  
+Any pending members of groups of the specified group type that are under this root group will be shown.  
+
+**Group Member Detail Page**  
+When users click on a group member's name, they will be redirected to this page.  
+
+**Group Detail Page**  
+When users click on a group's name, this is the page they will be redirected to.
+
