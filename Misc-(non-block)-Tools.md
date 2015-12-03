@@ -255,6 +255,10 @@ GO
 --
 USE [RockDB_Test]
 GO
+
+-- Do this otherwise your updates may fail (depending on your DB settings, etc.)
+SET ANSI_NULLS, QUOTED_IDENTIFIER ON
+
 DECLARE @OrganizationWebSiteId int = (SELECT Id from [Attribute] WHERE [Key] = 'OrganizationWebSite')
 IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @OrganizationWebSiteId )
 BEGIN
