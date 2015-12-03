@@ -139,7 +139,7 @@ Write-Host -ForegroundColor Yellow "Deleting old backup file, if it exists..."
 Invoke-Command -ComputerName YOURSQLSERVER -ScriptBlock {If (Test-Path E:\Backups\RockTest\RockDB_Test.bak){Remove-Item E:\Backups\RockTest\RockDB_Test.bak -Force}}
 
 Write-Host -ForegroundColor Yellow "Running DB operations..."
-Invoke-Command -ComputerName YOURSQLSERVER -ScriptBlock {sqlcmd -S YOURSQLSERVER -E -i "E:\Backups\RockTest\RockTestPrep.sql"}
+Invoke-Command -ComputerName YOURSQLSERVER -ScriptBlock {sqlcmd -S YOURSQLSERVER -E -i "E:\Backups\RockTest\RockTestPrep.sql" -o "E:\Backups\RockTest\RockTestPrep.log" }
 
 Write-Host -ForegroundColor Yellow "Stopping test website..."
 C:\windows\syswow64\inetsrv\appcmd.exe stop site "RockTest" 
