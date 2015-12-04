@@ -733,4 +733,9 @@ UPDATE [ServiceJob] SET [IsActive] = 0 WHERE [Guid] NOT IN
 ,'ADC8FE8B-2C7D-46A4-885D-3EBB811DC03F'
 )
 
+---
+--- Prefix all the Site Name's with "TEST "
+---
+UPDATE [Site] SET [Name] = CONCAT('TEST ', [Name] ) 
+
 ```
