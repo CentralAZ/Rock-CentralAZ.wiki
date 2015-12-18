@@ -4,8 +4,11 @@ This utility takes a given SecureGive export and imports the transactions into a
 
 > NOTE: At the moment, there is a rather significant deficiency in that the FundCode ids in the export file must match the Rock Account Id.  We will be changing this to use a DefinedType with DefinedValues for mapping/finding matching values.
 
-The tool also requires that the person's Rock PersonAliasId be stored in the person's record in SecureGive.
-If a match can't be found, it will not import that transaction.
+The tool also requires that the person's Rock PersonAlias be stored in the person's record in SecureGive.
+If a match can't be found, it will not import that transaction.  
+
+> TIP: To be able to view a person's alias we added an HTML block to the person profile page with the following HTML & Lava and made it only visible to the Finanace team:
+`<small>Alias Id: {{ Context.Person.PrimaryAlias.AliasPersonId }}</small>`
 
 ## Export/Import File Format
 
@@ -17,7 +20,7 @@ I believe the XML file format we get from SecureGive is based on the "F1 export"
 * ReceivedDate - this is the TransactionDateTime for the FinancialTransaction record in Rock.
 * TransactionID - this is the TransactionCode for the FinancialTransaction record in Rock.
 * ReferenceNumber - store this in the Summary field of the FinancialTransactionDetail record in Rock.
-* ContributionType - this must match one of the ["Tender Type"](http://rock/page/119?definedTypeId=10) values in your Rock DefinedTypes list.
+* ContributionType - this must match one of the ["Tender Type"](http://rock/page/119?definedTypeId=10) values in your Rock DefinedTypes list.  You can use the Tender Type Mapping described below to ensure matching.
 * ContributorName - combine with Amount and ReceivedDate and put into the Summary field of the FinancialTransaction record in Rock.
 
 ```xml    
