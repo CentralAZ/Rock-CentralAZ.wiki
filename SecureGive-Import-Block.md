@@ -37,6 +37,7 @@ I believe the XML file format we get from SecureGive is based on the "F1 export"
             <TransactionID>223435</TransactionID>
             <ReferenceNumber>6054211</ReferenceNumber>
             <ContributionType>Credit Card</ContributionType>
+            <ContributionSource>Mobile</ContributionSource>
         </Gift>
         <Gift>
             <ChurchCode></ChurchCode>
@@ -49,6 +50,7 @@ I believe the XML file format we get from SecureGive is based on the "F1 export"
             <TransactionID>223849</TransactionID>
             <ReferenceNumber>6061363</ReferenceNumber>
             <ContributionType>Credit Card</ContributionType>
+            <ContributionSource>Kiosk</ContributionSource>
         </Gift>
         ...
     </Donation>
