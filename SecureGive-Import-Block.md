@@ -2,8 +2,6 @@
 
 This utility takes a given SecureGive export and imports the transactions into a Rock batch and ties the contributions to a matched person record.  There are block properties that allow some flexibility in how the tool behaves (such as which PersonAliasId to use for anonymous donations).
 
-> NOTE: At the moment, there is a rather significant deficiency in that the FundCode ids in the export file must match the Rock Account Id.  We will be changing this to use a DefinedType with DefinedValues for mapping/finding matching values.
-
 The tool also requires that the person's Rock PersonAlias be stored in the person's record in SecureGive.
 If a match can't be found, it will not import that transaction.  
 
