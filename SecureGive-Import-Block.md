@@ -15,7 +15,7 @@ If a match can't be found, it will not import that transaction.
 I believe the XML file format we get from SecureGive is based on the "F1 export".  These are the fields that make up a record in the XML import file:
 
 * IndividualID - this should match an AliasPersonId of a Person in Rock. Thankfully in Rock a person will always have that Id -- even after a merge happens (Yay!).  So once you've stitched a person's alias id to their SecureGive record you'll never need to worry about it again. 
-* FundCode - this should match the ID of a FinancialAccount in Rock.
+* FundCode - this should match the ID of a FinancialAccount in Rock (or be mapped using the Fund Mapping described in the block settings below).
 * Amount - this is the Amount for the FinancialTransactionDetail record in Rock.
 * ReceivedDate - this is the TransactionDateTime for the FinancialTransaction record in Rock.
 * TransactionID - this is the TransactionCode for the FinancialTransaction record in Rock.
@@ -56,7 +56,30 @@ I believe the XML file format we get from SecureGive is based on the "F1 export"
     </Donation>
 ```
 
-## Tender Type Mapping
+##Block Info
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/SecureGiveImport.PNG)
+
+###Block Attributes
+
+**Batch Name**  
+The name that should be used for the batches created.  
+
+**Anonymous Giver PersonAliasID**  
+While Rock requires a PersonAliasID for each transaction, sometimes people wish to give anonymously via SecureGive. This is the PersonAliasID of a record in your Rock system that will receive credit for the contribution in these cases.
+
+**TransactionType**  
+The type of transaction this is. Set to "Contribution".
+
+**Default Transaction Source**  
+This is the default value that will be used if a matching Contribution Source cannot be found in Rock.
+
+**Default Tender Type Value**  
+This is the default tender type that will be used if a matching value cannot be found in Rock.
+
+**Use negative Foreign Keys**  
+Whether Rock uses the negative of the SecureGive ReferenceId for the contribution record's foreign key.  
+
+**Tender Mappings**
 When importing transactions from SecureGive to Rock, the SecureGive tender types may not always match up to those in Rock. You may be worrying that you'll have to clutter up your Defined Type with new tender types in Rock in order to import your financial transactions. Never Fear! Mapping is here!
 
 ![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/tender_type_mapping.PNG)
@@ -67,30 +90,20 @@ SecureGive name = Rock name
 
 Be sure to split up the different tender types with either commas or semicolons. Happy mapping!
 
-##Block Info
-![](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/Documentation/SecureGiveImport.PNG)
+**Fund Code Mapping**
+If the SecureGive Fund Codes do not match those in Rock, you can map a SecureGive FundCode to a Rock Account ID. Delimit each pair with a comma or semicolon and write them in the format 'SecureGive_value=Rock_value'.
 
-###Block Attributes
-**Transaction Source**  
-Where the transaction is coming from.  Set to "Website"
+> **Example**
+> `3=7,2=6,4=8,32=27,24=21`
 
-**TransactionType**  
-The type of transaction this is. Set to "Contribution".
+**Source Mapping**
+Held in SecureGive's ContributionSource field, these correspond to Rock's TransactionSource (DefinedType). If you don't want to rename your current transaction source types, just map them here. Delimit them with commas or semicolons, and write them in the format 'SecureGive_value=Rock_value'.
 
-**Anonymous Giver PersonAliasID**  
-While Rock and SecureGiveImport require a PersonAliasID for each transaction, sometimes people wish to give anonymously. This is the PersonAliasID that SecureGiveImport uses in these cases.  
-
-**Use negative Foreign Keys**  
-Whether Rock uses the negative of the SecureGive ReferenceId for the contribution record's foreign key.  
-
-**Batch Name**  
-The name that should be used for the batches created.  
-
-**Tender Mappings**  
-If you don't want to clutter your tender types, just map them here. Split them with commas or semicolons, and write them in the format 'SecureGive Tender Type=Rock Tender type'.   
+> **Example**
+> `Mobile=Mobile Application,Online=Website,Recurring=Website`
 
 **Batch Detail Page**  
 The page used to display the contributions for a specific batch.  
 
 **Contribution Detail Page**  
-The page used to display the contribution details.
+The page used to display the transaction details.
