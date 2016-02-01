@@ -1,5 +1,8 @@
 Central has also created several widgets. View them below.
-
+  
+## Connection Request Entry Block
+This block allows people to add connection opportunity requests on a single person in bulk, by specifying a single person and then selecting all the connection opportunities they want to sign up for. This is useful for entering data into Rock from connection cards.
+  
 ## Feature Block
 This block consists of a header image and title that the user is able to customize in the block settings. This provides a way for users to change them without any coding experience. It is best used when paired with our custom Rock theme, Ulfberht. This is a lava block.
 
