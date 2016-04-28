@@ -24,6 +24,8 @@ Calendars for desktops are great on desktops. On mobile, however, they're often 
 ## Search Result List
 Rock's search bar is great, but for your external website you need something that searches through your website content. This is a block that uses a running [OpenSearchServer](http://www.opensearchserver.com/) server to display results of search queries on your website pages. This is a lava block.
 
+If you purchased this package from the Rock Shop and need to open an issue, click [here](https://github.com/CentralAZ/Rock-CentralAZ/issues).
+
 ## Twitter Block
 This is a custom twitter block to display tweets from a single user. It allows the user to customize the look and feel of the tweets shown, in order to better match the website. This is a lava block.
  
