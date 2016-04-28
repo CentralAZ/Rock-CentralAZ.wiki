@@ -24,6 +24,8 @@ Calendars for desktops are great on desktops. On mobile, however, they're often 
 ## Search Result List
 Rock's search bar is great, but for your external website you need something that searches through your website content. This is a block that uses a running [OpenSearchServer](http://www.opensearchserver.com/) server to display results of search queries on your website pages. This is a lava block.
 
+The documentation for this package is included in the plugin's Assets folder, and can be viewed or downloaded from the plugin's demo page.
+
 If you purchased this package from the Rock Shop and need to open an issue, click [here](https://github.com/CentralAZ/Rock-CentralAZ/issues).
 
 ## Twitter Block
