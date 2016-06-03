@@ -360,6 +360,41 @@ BEGIN
 END
 
 --
+-- Update Mailgun Transport to deactivate it
+--
+DECLARE @MailgunTransportEntityTypeId int = (SELECT TOP 1 [Id] from [EntityType] WHERE [Name] = 'Rock.Communication.Transport.MailgunSmtp')
+DECLARE @MailgunTransportActiveAttributeId int = (SELECT Id from [Attribute] WHERE [EntityTypeId] = @MailgunTransportEntityTypeId AND [Key] = 'Active' )
+IF EXISTS ( SELECT [Id] FROM [AttributeValue] WHERE [AttributeId] = @MailgunTransportActiveAttributeId )
+BEGIN
+  UPDATE  [AttributeValue]
+  SET   [Value] = 'False'
+  WHERE [AttributeId] = @MailgunTransportActiveAttributeId
+END
+ELSE
+BEGIN
+  INSERT INTO [AttributeValue]
+  ([IsSystem]
+        ,[AttributeId]
+        ,[EntityId]
+        ,[Value]
+        ,[Guid]
+        ,[CreatedDateTime]
+        ,[ModifiedDateTime]
+        ,[CreatedByPersonAliasId]
+        ,[ModifiedByPersonAliasId])
+     VALUES
+        (0
+        ,@MailgunTransportActiveAttributeId
+        ,0
+        ,'False'
+        ,'F53DB647-DE86-4E0A-BF85-968110D7D86C'
+        ,GetDate()
+        ,GetDate()
+        ,1
+        ,1)
+END
+
+--
 -- Update SMTP Transport to deactivate it
 --
 DECLARE @SMTPTransportEntityTypeId int = (SELECT TOP 1 [Id] from [EntityType] WHERE [Name] = 'Rock.Communication.Transport.SMTP')
