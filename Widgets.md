@@ -5,6 +5,10 @@ This block allows people to add connection opportunity requests on a single pers
   
 ## Feature Block
 This block consists of a header image and title that the user is able to customize in the block settings. This provides a way for users to change them without any coding experience. It is best used when paired with our custom Rock theme, Ulfberht. This is a lava block.
+ 
+## [Followed Registrations](https://github.com/CentralAZ/Rock-CentralAZ/blob/central-develop/RockWeb/Plugins/com_centralaz/Widgets/FollowedRegistrations.ascx.cs)
+For those that want a bit more functionality in viewing their followed registrations, this block enables viewing the number of registrants as well as the number of people that have selected different single-select and multi-select registration form options.
+![](https://github.com/CentralAZ/Rock-CentralAZ/blob/2447221676cf7f61fb38422fa82e874d7965824b/Documentation/FollowedRegistrations.png)
 
 ## Following Groups
 For those that want a bit more organization to the 'Following Groups' panel on their account page, this block displays groups that the user is following, sorted by group type and campus. This is a lava block.
