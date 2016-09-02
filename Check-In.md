@@ -20,7 +20,9 @@ Just drop the block on your check-in page of choice, then enable the debug block
 
 ### Custom Blocks
 
-Our custom check-in blocks are used to change the normal behavior of Rock's check-in system to allow for selecting multiple members of family to check-in.  This then requires a somewhat confusing situation where you will be asked to make choices for each person on each step of the process (What is Sally's ability level, what is Joey's ability level, etc., what group are you checking Sally into, what group are you checking Joey into). This is not ideal, but it is what our ministry leadership demanded.
+Our custom check-in blocks are used to change the normal behavior of Rock's check-in system to allow for selecting multiple members of family to check-in.  This was created before Rock v5 "Family Check-in" and is very similar, but very different in architecture.  Our architecture relies simply on changes made to blocks while the Rock v5 Family Check-in coordinates changes with the CheckInState object to achieve the final results.
+
+Success.ascx - This block allows for using an alternate method to print (using .Net's PrintDocument feature) which is necessary for printing to non-ZPL based printers.  The code says it all, but in a nutshell, the custom label's first line specifies the assembly and classname to load to handle the printing.  There is a helper class that performs the dynamic assembly loading so that only the assembly (.DLL) needs to exist in the bin folder and the assembly and classname reference in the label in order for this technique to work.  More details are below in the Custom Labels section.
 
 ### Custom Labels
 
