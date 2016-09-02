@@ -22,7 +22,9 @@ Just drop the block on your check-in page of choice, then enable the debug block
 
 Our custom check-in blocks are used to change the normal behavior of Rock's check-in system to allow for selecting multiple members of family to check-in.  This was created before Rock v5 "Family Check-in" and is very similar, but very different in architecture.  Our architecture relies simply on changes made to blocks while the Rock v5 Family Check-in coordinates changes with the CheckInState object to achieve the final results.
 
-Success.ascx - This block allows for using an alternate method to print (using .Net's PrintDocument feature) which is necessary for printing to non-ZPL based printers.  The code says it all, but in a nutshell, the custom label's first line specifies the assembly and classname to load to handle the printing.  There is a helper class that performs the dynamic assembly loading so that only the assembly (.DLL) needs to exist in the bin folder and the assembly and classname reference in the label in order for this technique to work.  More details are below in the Custom Labels section.
+> NOTE: We are going to move away from these custom blocks in favor of the Rock Family Check-in system -- with one exception.  We will continue using our custom Success block in order to do server side printing to our non-ZPL LP2824 Zebra printers.
+
+**Success.ascx** - This block allows for using an alternate method to print (using .Net's PrintDocument feature) which is necessary for printing to non-ZPL based printers.  The code says it all, but in a nutshell, the custom label's first line specifies the assembly and classname to load to handle the printing.  There is a helper class that performs the dynamic assembly loading so that only the assembly (.DLL) needs to exist in the bin folder and the assembly and classname reference in the label in order for this technique to work.  More details are below in the Custom Labels section.
 
 ### Custom Labels
 
