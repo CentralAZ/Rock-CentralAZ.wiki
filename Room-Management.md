@@ -1,6 +1,6 @@
 # Room & Resource Reservation Plugin
 
-[Download User Guide here](www.centralaz.com/Content/ExternalSite/IT/Room%20Management%20v1.0.pdf)
+[Download User Guide here](http://www.centralaz.com/Content/ExternalSite/IT/Room%20Management%20v1.0.pdf)
 
 ## Reporting Bugs
 If you run into a bug that you would like to report, please do so on the CentralAZ Issues page: https://github.com/CentralAZ/Rock-CentralAZ/issues
