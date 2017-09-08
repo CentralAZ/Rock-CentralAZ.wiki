@@ -17,9 +17,9 @@ The standard device detail page does not have any code that allows you to set de
 
 _At some point in the future, the standard core block might have this feature so you may want to avoid disturbing your device details page._  That's why we recommend just setting up a custom Device Details page and then re-configure your Device list page to use your new custom page.
 
-1. Download our custom Device Detail block and put it under the `Plugins/com_centralaz/Core/` folder.
-1. Go to your "Devices" list page and add a child page called "Device Detail (Custom)".
-2. Go to that page and add the custom `com_centralaz > Core` Device Detail block to that page:
+1. Download our custom Device Detail block (both the .ascx and .ascx.cs) and put it under the `Plugins/com_centralaz/Core/` folder.
+1. Go to your **Devices** list page and add a child page called "Device Detail (Custom)".
+2. Go to this new page and add the custom `com_centralaz > Core` Device Detail block to that page:
 ![Adding the custom Device Detail block](https://www.dropbox.com/s/j6xtuxrgzwmy9jp/CustomDeviceDetail.png) 
 3. Lastly, go to your back to your **Devices** list page and change the block's "Details Page" setting to your custom "Device Detail (Custom)" page.
 
