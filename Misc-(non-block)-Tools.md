@@ -750,8 +750,11 @@ BEGIN
 END
 
 
+--
 -- Clear all non-admin people's emails:
-UPDATE [Person] SET [Email] = '' WHERE [Email] != '' AND IsSystem != 1 AND ( ( [Email] != 'nick.airdo@yourdomain.com' ) OR ( [Email] != 'taylor.cavaletto@yourdomain.com' ) OR ( [Email] != 'derek.mangrum@yourdomain.com' ))
+--
+UPDATE [Person] SET [Email] = CONCAT([Email], '.test' ) WHERE [Email] != '' AND IsSystem != 1 AND ( ( [Email] != 'nick@yourdomain.com' ) OR ( [Email] != 'taylor@yourdomain.com' ) OR ( [Email] != 'derek@yourdomain.com' ))
+
 
 ---
 --- Deactivate all Service Jobs except: Job Pulse, Rock Cleanup, Process Workflows, 
