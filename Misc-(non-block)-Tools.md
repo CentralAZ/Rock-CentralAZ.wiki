@@ -2,14 +2,12 @@
 
 These scripts make a copy of a production Rock environment by copying the filesystem (web folder) and database to a pre-configured "Test" environment. The environment is a local IIS and a remote SQL server. The local IIS has both the production Rock and a RockTest website. The remote SQL server has both a production RockDB and a RockDB_Test database.
 
-Why all this trouble? Because you can create a clone of your production system in about 3 minutes which looks something like this:
-
-![Clone Wars](http://airdo.org/blog/images/RockTestHomePage.png)
+Why all this trouble? Because you can create a clone of your production system in about 10 minutes -- in a **repeatable** manner with the running of one script.
 
 
 > :warning: WARNING! 
-Although this SQL script does disable all but a few Rock Jobs, it keeps your current 
-Mandrill SMTP transport working as is. This will be a big problem something starts churning 
+Although this SQL script does disable all but a few Rock Jobs, and appends ".test" to all the email addresses,
+it keeps your current SMTP transport working as is. This might be a problem something starts churning 
 and starts sending emails out. You have been warned.
 >
 > :exclamation: NOTE: You will need to replace any folder locations, database names, domain names, user names, etc. with your own.
